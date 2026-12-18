@@ -116,11 +116,35 @@ export class UkrainianPage {
   }
 
   /**
+   * Waits until every animation and transition of the page that has an end has finished: a chevron
+   * halfway through its turn reaches beyond its button, and that is no cut. Endless animations, such
+   * as a pulse, are not waited for.
+   */
+  private async settled(): Promise<void> {
+    await this.page.evaluate(async (): Promise<void> => {
+      const ending = document.getAnimations().filter((animation) => {
+        const end = animation.effect?.getComputedTiming().endTime;
+        return typeof end === "number" && Number.isFinite(end);
+      });
+      await Promise.all(
+        ending.map(async (animation): Promise<void> => {
+          try {
+            await animation.finished;
+          } catch {
+            // A cancelled animation rejects `finished`; it no longer moves anything, so it is settled.
+          }
+        }),
+      );
+    });
+  }
+
+  /**
    * The labelled controls, headings and buttons of the page whose text is wider than their box, and
    * whether the document scrolls sideways. The method is the one of the other journeys:
    * `scrollWidth` against `clientWidth`.
    */
   public async cutOff(): Promise<readonly string[]> {
+    await this.settled();
     return this.page.evaluate((): string[] => {
       const name = (element: Element): string =>
         `${element.tagName.toLowerCase()} "${element.textContent.trim().slice(0, 60)}"`;

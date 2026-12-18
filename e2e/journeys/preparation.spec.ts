@@ -561,6 +561,8 @@ test.describe("the desktop and the sizes of the setup page", () => {
     await new ControlPanelPage(page).openSetup(session.sessionId, session.instructorToken);
     const preparation = new PreparationPage(page);
     await expect(preparation.statusBlocks()).toHaveCount(1, { timeout: JOIN_TIMEOUT_MS });
+    // The code box is drawn a moment after the status block of the device.
+    await expect(preparation.showQr()).toBeVisible();
     const block = await boxOf(preparation.statusBlocks().first());
     const toggle = await boxOf(preparation.showQr());
     expect(toggle.x).toBeGreaterThan(block.x + block.width);
