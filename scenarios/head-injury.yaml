@@ -1,0 +1,488 @@
+# Severe head injury: a cyclist without a helmet with a GCS of 9 falling to 7, a larger left pupil and the
+# Cushing response (bradycardia with hypertension). The story teaches cervical spine protection, airway and
+# ventilation at a GCS of 8 or less, the avoidance of hypoxia and hypotension, normocapnia, GCS and pupil checks
+# every 5 minutes, head elevation and a short scene time with a pre-alert to a neurosurgical centre. The red branch
+# is herniation after uncontrolled ventilation, then a traumatic arrest in PEA and asystole.
+# In our own words after the ERC 2025 guidelines (special circumstances: traumatic cardiac arrest, hypoxia and
+# brain injury) and general prehospital trauma practice; the clinical values are a teaching aid.
+schemaVersion: 1
+id: head-injury
+version: 2
+title:
+  en: Severe head injury
+  cs: Kraniotrauma
+  uk: "Тяжка травма голови"
+summary:
+  en: Man (25), cyclist without a helmet hit by a car. GCS 9 falling to 7, larger left pupil, vomiting, bradycardia with hypertension. Airway, oxygen, pressure, normocapnia, neurosurgical centre.
+  cs: Muž (25), cyklista bez helmy sražený autem. GCS 9 klesá na 7, širší levá zornice, zvracení, bradykardie s hypertenzí. Dýchací cesty, kyslík, tlak, normokapnie, neurochirurgické centrum.
+  uk: "Чоловік (25), велосипедист без шолома, збитий автомобілем. ШКГ 9, знижується до 7, ліва зіниця ширша, блювання, брадикардія з гіпертензією. Дихальні шляхи, кисень, тиск, нормокапнія, нейрохірургія."
+briefing:
+  en: A cyclist without a helmet was hit by a car at about 50 km/h. Witnesses say he was unconscious for a while and vomited twice. He groans, does not speak and does not open his eyes to voice.
+  cs: Cyklistu bez helmy srazilo auto asi v 50 km/h. Podle svědků byl chvíli v bezvědomí a dvakrát zvracel. Sténá, nemluví a na oslovení neotevírá oči.
+  uk: "Велосипедиста без шолома збив автомобіль на швидкості близько 50 км/год. Свідки кажуть, що він якийсь час був непритомний і двічі блював. Стогне, не говорить і не розплющує очей на голос."
+category: trauma
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 25
+  weightKg: 78
+  history:
+    en: "Healthy, no medication, no anticoagulants. Mechanism: cyclist without a helmet hit by a car at about 50 km/h, thrown onto the road; brief loss of consciousness, vomited twice."
+    cs: "Zdravý, bez léků, bez antikoagulace. Mechanismus: cyklista bez helmy sražený autem asi v 50 km/h, odhozen na vozovku; krátké bezvědomí, dvakrát zvracel."
+    uk: "Здоровий, ліків і антикоагулянтів не приймає. Механізм: велосипедист без шолома, збитий автомобілем на швидкості близько 50 км/год, упав на дорогу; короткочасна втрата свідомості, двічі блював."
+clock:
+  en: since the collision
+  cs: od střetu
+  uk: "від моменту зіткнення"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [airway-ventilation, gcs-pupils, avoid-hypotension, neurosurgical-alert]
+phases:
+  - id: primary-survey
+    title:
+      en: Primary survey, GCS 9
+      cs: Prvotní vyšetření, GCS 9
+      uk: "Первинний огляд, ШКГ 9"
+    description:
+      en: GCS 9 (E2 V2 M5), left pupil larger and sluggish, scalp wound. Pulse 52, pressure 150/80, SpO2 90 %, breathing 10 irregular, EtCO2 50, glucose normal. Spine, airway, oxygen, GCS and pupils.
+      cs: GCS 9 (E2 V2 M5), levá zornice širší a líná, rána na hlavě. Pulz 52, tlak 150/80, SpO2 90 %, dechy 10 nepravidelné, EtCO2 50, glykemie normální. Páteř, dýchací cesty, kyslík, GCS a zornice.
+      uk: "ШКГ 9 (E2 V2 M5), ліва зіниця ширша, реагує мляво, рана голови. Пульс 52, тиск 150/80, SpO2 90 %, ЧД 10, дихання нерегулярне, EtCO2 50, глюкоза в нормі. Хребет, дихальні шляхи, кисень, ШКГ, зіниці."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 52
+      vitals:
+        spo2: 90
+        etco2: 50
+        rr: 10
+        systolic: 150
+        diastolic: 80
+    tasks:
+      - id: cervical-spine
+        label:
+          en: Protect the cervical spine with manual in-line stabilisation, then a collar or head blocks by the local protocol
+          cs: Chránit krční páteř manuální stabilizací v ose, poté límec nebo fixační bloky podle místního protokolu
+          uk: "Захистити шийний відділ хребта ручною стабілізацією по осі, потім комір або фіксатори голови за місцевим протоколом"
+      - id: airway-ventilation
+        label:
+          en: Open the airway (jaw thrust, suction, oropharyngeal adjunct) and assist the breathing with a bag-valve mask and oxygen; irregular breathing at SpO2 90 % is not enough
+          cs: Uvolnit dýchací cesty (předsunutí čelisti, odsátí, ústní vzduchovod) a podpořit dýchání dýchacím vakem s kyslíkem; nepravidelné dechy při SpO2 90 % nestačí
+          uk: "Відкрити дихальні шляхи (виведення нижньої щелепи, відсмоктування, орофарингеальний повітровід) і допомагати диханню мішком і маскою з киснем; нерегулярного дихання за SpO2 90 % недостатньо"
+        note:
+          en: After the ventilation is controlled, raise the SpO2 and lower the EtCO2 by hand in the patient card.
+          cs: Po zajištění ventilace zvyšte SpO2 a snižte EtCO2 ručně v kartě pacienta.
+          uk: "Коли вентиляцію забезпечено, підвищте SpO2 і знизьте EtCO2 вручну в картці пацієнта."
+        deadlineMs: 300000
+      - id: gcs-pupils
+        label:
+          en: Record the GCS by component (E2 V2 M5 = 9) and the pupils (size, reaction) with the time; repeat every 5 minutes
+          cs: Zaznamenat GCS po složkách (E2 V2 M5 = 9) a zornice (velikost, reakce) s časem; opakovat každých 5 minut
+          uk: "Записати ШКГ за складовими (E2 V2 M5 = 9) і зіниці (розмір, реакція) з часом; повторювати кожні 5 хвилин"
+        deadlineMs: 300000
+      - id: glucose
+        label:
+          en: Measure the blood glucose (a low glucose mimics a head injury)
+          cs: Změřit glykemii (nízká glykemie napodobuje poranění hlavy)
+          uk: "Виміряти рівень глюкози в крові (низька глюкоза нагадує травму голови)"
+        note:
+          en: The glucose is normal.
+          cs: Glykemie je normální.
+          uk: "Глюкоза в нормі."
+      - id: scalp-wound
+        label:
+          en: Cover the scalp wound with a pressure dressing and look for other injuries (chest, abdomen, pelvis, limbs)
+          cs: Krýt ránu na hlavě tlakovým obvazem a pátrat po dalších poraněních (hrudník, břicho, pánev, končetiny)
+          uk: "Закрити рану голови стисною пов’язкою та шукати інші травми (груди, живіт, таз, кінцівки)"
+    transitions:
+      - source: task
+        to: airway-secured
+        label:
+          en: Airway and ventilation controlled, GCS and pupils recorded
+          cs: Dýchací cesty a ventilace zajištěny, GCS a zornice zaznamenány
+          uk: "Дихальні шляхи та вентиляцію забезпечено, ШКГ і зіниці записано"
+        condition:
+          tasks: [airway-ventilation, gcs-pupils]
+      - source: time
+        to: herniation
+        deterioration: true
+        label:
+          en: "5 minutes in this phase: signs of herniation"
+          cs: "5 minut v této fázi: známky herniace"
+          uk: "5 хвилин у цій фазі: ознаки вклинення мозку"
+        condition:
+          afterMs: 300000
+      - source: patient
+        to: herniation
+        deterioration: true
+        label:
+          en: SpO2 below 85 % for 3 minutes
+          cs: SpO2 pod 85 % 3 minuty
+          uk: "SpO2 нижче 85 % протягом 3 хвилин"
+        condition:
+          vital: spo2
+          below: 85
+          forMs: 180000
+      - source: instructor
+        to: airway-secured
+        label:
+          en: Airway secured
+          cs: Dýchací cesty zajištěny
+          uk: "Прохідність дихальних шляхів забезпечено"
+  - id: airway-secured
+    title:
+      en: Ventilated, GCS 7
+      cs: Ventilován, GCS 7
+      uk: "На вентиляції, ШКГ 7"
+    description:
+      en: "Ventilation is controlled: SpO2 97 %, EtCO2 38. The GCS fell to 7 (E1 V2 M4), the left pupil stays larger. Pulse 56, pressure 145/82. Targets: SpO2 94 % or more, EtCO2 35 to 40, systolic 110 or more."
+      cs: "Ventilace je zajištěna: SpO2 97 %, EtCO2 38. GCS kleslo na 7 (E1 V2 M4), levá zornice zůstává širší. Pulz 56, tlak 145/82. Cíle: SpO2 alespoň 94 %, EtCO2 35 až 40, systolický tlak alespoň 110."
+      uk: "Вентиляцію забезпечено: SpO2 97 %, EtCO2 38. ШКГ знизилася до 7 (E1 V2 M4), ліва зіниця й далі ширша. Пульс 56, тиск 145/82. Цілі: SpO2 від 94 %, EtCO2 35–40, систолічний тиск від 110."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 56
+      vitals:
+        spo2: 97
+        etco2: 38
+        rr: 12
+        systolic: 145
+        diastolic: 82
+    tasks:
+      - id: normocapnia
+        label:
+          en: Ventilate to an EtCO2 of 35 to 40 mmHg at about 10 breaths per minute; no hyperventilation without signs of herniation
+          cs: Ventilovat k EtCO2 35 až 40 mmHg asi 10 dechy za minutu; bez hyperventilace, pokud nejsou známky herniace
+          uk: "Вентилювати до EtCO2 35–40 мм рт. ст., близько 10 вдихів за хвилину; без гіпервентиляції, якщо немає ознак вклинення мозку"
+      - id: avoid-hypotension
+        label:
+          en: Keep the systolic pressure at 110 mmHg or above; if it falls, give a fluid bolus and look for bleeding elsewhere
+          cs: Udržet systolický tlak alespoň 110 mmHg; při poklesu podat bolus tekutin a pátrat po krvácení jinde
+          uk: "Утримувати систолічний тиск не нижче 110 мм рт. ст.; якщо падає, дати болюс рідини та шукати іншу кровотечу"
+        note:
+          en: After a fluid bolus, raise the pressure by hand in the patient card.
+          cs: Po bolusu tekutin zvyšte tlak ručně v kartě pacienta.
+          uk: "Після болюсу рідини підвищте тиск вручну в картці пацієнта."
+      - id: repeat-gcs-pupils
+        label:
+          en: Repeat the GCS and the pupils every 5 minutes; GCS 9 to 7 with a larger pupil, a slow pulse and a high pressure means a rising pressure in the skull
+          cs: Opakovat GCS a zornice každých 5 minut; GCS 9 na 7 se širší zornicí, pomalý pulz a vysoký tlak znamenají rostoucí nitrolební tlak
+          uk: "Повторювати ШКГ і зіниці кожні 5 хвилин; зниження ШКГ з 9 до 7 із ширшою зіницею, повільний пульс і високий тиск означають зростання внутрішньочерепного тиску"
+      - id: head-elevation
+        label:
+          en: Raise the head of the stretcher 30 degrees with the spine aligned; collar not too tight, no pressure on the neck veins
+          cs: Zvednout hlavovou část nosítek o 30 stupňů s páteří v ose; límec neutahovat, žádný tlak na krční žíly
+          uk: "Підняти головний кінець нош на 30 градусів, хребет по осі; комір не затягувати, не стискати шийні вени"
+      - id: drug-assisted-airway
+        label:
+          en: Drug-assisted intubation only by a qualified team and by the local protocol; otherwise keep ventilating with the adjunct and the bag-valve mask
+          cs: Intubace s léky jen kvalifikovaným týmem a podle místního protokolu; jinak dál ventilovat se vzduchovodem a dýchacím vakem
+          uk: "Медикаментозна інтубація лише кваліфікованою командою та за місцевим протоколом; інакше далі вентилювати мішком і маскою з повітроводом"
+      - id: analgesia-antiemetic
+        label:
+          en: Analgesia in small titrated doses and an antiemetic; watch the pressure and the breathing after every dose
+          cs: Analgezie v malých titrovaných dávkách a antiemetikum; po každé dávce sledovat tlak a dýchání
+          uk: "Знеболення малими титрованими дозами та протиблювотний засіб; після кожної дози стежити за тиском і диханням"
+    transitions:
+      - source: task
+        to: packaged
+        label:
+          en: Targets kept, GCS and pupils re-checked
+          cs: Cíle udrženy, GCS a zornice znovu zkontrolovány
+          uk: "Цільові показники утримано, ШКГ і зіниці перевірено повторно"
+        condition:
+          tasks: [normocapnia, avoid-hypotension, repeat-gcs-pupils]
+      - source: patient
+        to: herniation
+        deterioration: true
+        label:
+          en: Systolic above 180 mmHg for 2 minutes (Cushing response)
+          cs: Systolický tlak nad 180 mmHg 2 minuty (Cushingova reakce)
+          uk: "Систолічний тиск понад 180 мм рт. ст. протягом 2 хвилин (реакція Кушинга)"
+        condition:
+          vital: systolic
+          above: 180
+          forMs: 120000
+      - source: instructor
+        to: packaged
+        label:
+          en: Packaged and moving
+          cs: Zabalen a na cestě
+          uk: "Підготовлено до транспортування, у дорозі"
+  - id: herniation
+    title:
+      en: Signs of herniation
+      cs: Známky herniace
+      uk: "Ознаки вклинення мозку"
+    description:
+      en: Left pupil wide and fixed, right sluggish, GCS 4. Pulse 36, pressure 190/100 and about to fall, breathing irregular. Brief hyperventilation to EtCO2 30 to 35, hypertonic agent by protocol, leave now.
+      cs: Levá zornice široká a nereagující, pravá líná, GCS 4. Pulz 36, tlak 190/100 a začíná klesat, dýchání nepravidelné. Krátká hyperventilace k EtCO2 30 až 35, hypertonický přípravek dle protokolu, odjet.
+      uk: "Ліва зіниця широка, не реагує, права млява, ШКГ 4. Пульс 36, тиск 190/100, ось-ось упаде, дихання нерегулярне. Коротка гіпервентиляція до EtCO2 30–35, гіпертонічний засіб за протоколом, вирушати."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 36
+      vitals:
+        spo2: 92
+        etco2: 44
+        rr: 8
+        systolic: 190
+        diastolic: 100
+    deterioration: true
+    tasks:
+      - id: brief-hyperventilation
+        label:
+          en: Hyperventilate briefly to an EtCO2 of 30 to 35 mmHg as a bridge, only while the signs of herniation last
+          cs: Krátce hyperventilovat k EtCO2 30 až 35 mmHg jako most, jen dokud trvají známky herniace
+          uk: "Короткочасна гіпервентиляція до EtCO2 30–35 мм рт. ст. як тимчасовий захід, лише поки є ознаки вклинення мозку"
+        note:
+          en: Correct the EtCO2 by hand in the patient card.
+          cs: Opravte EtCO2 ručně v kartě pacienta.
+          uk: "Виправте EtCO2 вручну в картці пацієнта."
+      - id: hypertonic-agent
+        label:
+          en: Give a hypertonic agent against the raised pressure in the skull by the local protocol (agent and dose as the protocol says)
+          cs: Podat hypertonický přípravek proti zvýšenému nitrolebnímu tlaku podle místního protokolu (přípravek i dávku podle protokolu)
+          uk: "Ввести гіпертонічний засіб проти підвищеного внутрішньочерепного тиску за місцевим протоколом (засіб і доза — за протоколом)"
+      - id: immediate-transport
+        label:
+          en: Leave at once for the neurosurgical centre with a pre-alert; support the pressure as it falls
+          cs: Ihned odjet do neurochirurgického centra s avízem; podpořit tlak, až začne klesat
+          uk: "Негайно вирушати до нейрохірургічного центру із завчасним сповіщенням; підтримувати тиск, коли він падає"
+        note:
+          en: As the herniation proceeds, lower the pressure by hand in the patient card.
+          cs: S postupující herniací snižte tlak ručně v kartě pacienta.
+          uk: "У міру вклинення мозку знижуйте тиск вручну в картці пацієнта."
+    transitions:
+      - source: task
+        to: packaged
+        label:
+          en: Herniation treated, leaving for the neurosurgical centre
+          cs: Herniace léčena, odjezd do neurochirurgického centra
+          uk: "Вклинення лікують, виїзд до нейрохірургічного центру"
+        condition:
+          tasks: [brief-hyperventilation, hypertonic-agent, immediate-transport]
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "5 minutes in this phase: arrest with PEA"
+          cs: "5 minut v této fázi: zástava s PEA"
+          uk: "5 хвилин у цій фазі: зупинка серця з ЕАБП"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: packaged
+        label:
+          en: Signs eased, packaged and moving
+          cs: Známky ustoupily, zabalen a na cestě
+          uk: "Ознаки зменшилися, підготовлено до транспортування, у дорозі"
+  - id: packaged
+    title:
+      en: Packaged and moving
+      cs: Zabalen a na cestě
+      uk: "Підготовлено до транспортування, у дорозі"
+    description:
+      en: The patient is packaged with the spine aligned and the head up, ventilated to the targets, and the ambulance moves. Pulse 64, pressure 130/78, SpO2 97 %, EtCO2 37. Pre-alert, checks every 5 minutes.
+      cs: Pacient je zabalen s páteří v ose a zvednutou hlavou, ventilován k cílům a sanitka vyjíždí. Pulz 64, tlak 130/78, SpO2 97 %, EtCO2 37. Avízo, kontroly každých 5 minut.
+      uk: "Пацієнта зафіксовано, хребет по осі, голова піднята, вентиляція за цілями, автомобіль рушає. Пульс 64, тиск 130/78, SpO2 97 %, EtCO2 37. Попереднє сповіщення, перевірки кожні 5 хвилин."
+    patient:
+      rhythmId: sinus
+      rateBpm: 64
+      vitals:
+        spo2: 97
+        etco2: 37
+        rr: 12
+        systolic: 130
+        diastolic: 78
+    tasks:
+      - id: destination-neurosurgery
+        label:
+          en: Choose a centre with neurosurgery and CT around the clock and bypass a nearer hospital without them; keep the scene time short
+          cs: Zvolit centrum s neurochirurgií a nepřetržitým CT a minout bližší nemocnici bez nich; čas na místě držet krátký
+          uk: "Обрати центр із цілодобовими нейрохірургією та КТ, минаючи ближчу лікарню без них; не затримуватися на місці події"
+      - id: neurosurgical-alert
+        label:
+          en: Pre-alert the neurosurgical centre in ATMIST form (age, time, mechanism, injuries, signs with GCS and pupils, treatment)
+          cs: Avizovat neurochirurgické centrum ve formátu ATMIST (věk, čas, mechanismus, poranění, známky s GCS a zornicemi, léčba)
+          uk: "Завчасно сповістити нейрохірургічний центр за ATMIST (вік, час, механізм, травми, ознаки з ШКГ і зіницями, лікування)"
+        deadlineMs: 300000
+      - id: hypothermia-prevention
+        label:
+          en: Prevent hypothermia (dry, cover, warm the ambulance, warmed fluids)
+          cs: Předcházet hypotermii (osušit, přikrýt, vyhřát sanitku, ohřáté tekutiny)
+          uk: "Запобігати гіпотермії (висушити, укрити, прогріти автомобіль, підігріті рідини)"
+      - id: en-route-checks
+        label:
+          en: On the way repeat the GCS, the pupils, SpO2, EtCO2 and the pressure every 5 minutes and record them
+          cs: Během cesty každých 5 minut opakovat GCS, zornice, SpO2, EtCO2 a tlak a zaznamenat je
+          uk: "У дорозі кожні 5 хвилин повторювати ШКГ, зіниці, SpO2, EtCO2 і тиск та записувати їх"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient reaches the neurosurgical centre ventilated, with the pressure kept and the GCS trend known, and is handed over to the trauma team with a structured report.
+      cs: Pacient přijíždí do neurochirurgického centra ventilovaný, s udrženým tlakem a známým vývojem GCS a předává se traumatýmu se strukturovanou zprávou.
+      uk: "Пацієнт прибуває до нейрохірургічного центру на вентиляції, тиск утримано, динаміка ШКГ відома; його передають травматологічній команді зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus
+      rateBpm: 68
+      vitals:
+        spo2: 97
+        etco2: 37
+        rr: 12
+        systolic: 128
+        diastolic: 76
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form (ATMIST) with the times of every GCS and pupil reading, the drugs and the ventilation settings
+          cs: Předat ve strukturované podobě (ATMIST) s časy každého hodnocení GCS a zornic, léky a nastavením ventilace
+          uk: "Передати пацієнта за структурованою формою (ATMIST): час кожної оцінки ШКГ і зіниць, ліки та налаштування вентиляції"
+    transitions: []
+  - id: pea-arrest
+    title:
+      en: Traumatic arrest, PEA
+      cs: Traumatická zástava, PEA
+      uk: "Травматична зупинка серця, ЕАБП"
+    description:
+      en: "The brainstem failed: the pulse is gone while electrical activity stays on the monitor. Resuscitation by the traumatic arrest algorithm: oxygenate, ventilate, volume, compressions; poor outlook."
+      cs: "Selhal mozkový kmen: pulz vymizel, na monitoru trvá elektrická aktivita. Resuscitace podle algoritmu traumatické zástavy: okysličit, ventilovat, objem, stlačování hrudníku; vyhlídky jsou špatné."
+      uk: "Відмовив стовбур мозку: пульсу немає, на моніторі є електрична активність. Реанімація за алгоритмом травматичної зупинки: оксигенація, вентиляція, об’єм, компресії; прогноз поганий."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+    deterioration: true
+    tasks:
+      - id: traumatic-arrest-algorithm
+        label:
+          en: Treat the reversible causes (oxygenation, ventilation, volume) and compress; adrenaline by the ALS algorithm
+          cs: Léčit reverzibilní příčiny (okysličení, ventilace, objem) a stlačovat hrudník; adrenalin podle algoritmu ALS
+          uk: "Усувати оборотні причини (оксигенація, вентиляція, об’єм) і виконувати компресії; адреналін за алгоритмом ALS"
+    transitions:
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc-after-arrest
+    title:
+      en: ROSC after the arrest
+      cs: ROSC po zástavě
+      uk: "ВСК після зупинки серця"
+    description:
+      en: Circulation returned after the oxygenation and the volume. The patient is unstable; the pressure, oxygen and EtCO2 targets of the head injury apply again and the transport continues.
+      cs: Po okysličení a objemu se oběh obnovil. Pacient je nestabilní; znovu platí cíle tlaku, kyslíku a EtCO2 pro poranění hlavy a transport pokračuje.
+      uk: "Після оксигенації та об’єму кровообіг відновився. Пацієнт нестабільний; знову діють цілі щодо тиску, кисню та EtCO2 як за травми голови, транспортування триває."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 112
+      vitals:
+        spo2: 95
+        etco2: 36
+        rr: 12
+        systolic: 96
+        diastolic: 60
+    tasks:
+      - id: post-arrest-care
+        label:
+          en: Reach the targets again (systolic 110 or more, SpO2 94 % or more, EtCO2 35 to 40) and hand over with the times of the arrest and of ROSC
+          cs: Znovu dosáhnout cílů (systolický tlak alespoň 110, SpO2 alespoň 94 %, EtCO2 35 až 40) a předat s časy zástavy a ROSC
+          uk: "Знову досягти цілей (систолічний тиск від 110, SpO2 від 94 %, EtCO2 35–40) і передати пацієнта, назвавши час зупинки серця та ВСК"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The untreated herniation and the arrest ended in asystole. The team continues by the non-shockable rhythm algorithm and weighs, with the mechanism and the time in arrest, when to stop.
+      cs: Neléčená herniace a zástava skončily asystolií. Tým pokračuje podle algoritmu pro nedefibrilovatelný rytmus a s ohledem na mechanismus a čas v zástavě zvažuje, kdy ukončit.
+      uk: "Нелікований процес вклинення та зупинка серця призвели до асистолії. Команда продовжує алгоритм без дефібриляції та, зважаючи на механізм і тривалість зупинки, вирішує, коли припинити."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: deterioration-announced
+        label:
+          en: The leader announced the fall of the GCS and the pupil change to the whole team
+          cs: Vedoucí týmu oznámil celému týmu pokles GCS a změnu zornice
+          uk: "Лідер повідомив усій команді про зниження ШКГ і зміну зіниці"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Secure the safety of the scene and the traffic
+          cs: Zajistit bezpečnost místa a provoz
+          uk: "Убезпечити місце події та дорожній рух"
+      - id: mechanism
+        label:
+          en: Find out the mechanism, the speed, the helmet, the loss of consciousness and the vomiting from witnesses
+          cs: Zjistit od svědků mechanismus, rychlost, helmu, bezvědomí a zvracení
+          uk: "З’ясувати у свідків механізм, швидкість, наявність шолома, втрату свідомості та блювання"
+  - id: handover-report
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    tasks:
+      - id: atmist-complete
+        label:
+          en: The ATMIST report named the mechanism, the GCS trend, the pupils and the treatment
+          cs: Zpráva ATMIST uvedla mechanismus, vývoj GCS, zornice a léčbu
+          uk: "У доповіді за ATMIST названо механізм, динаміку ШКГ, зіниці та лікування"
+      - id: times-handed-over
+        label:
+          en: The times of the collision and of every GCS reading were handed over
+          cs: Byly předány časy střetu a každého hodnocení GCS
+          uk: "Передано час зіткнення та кожної оцінки ШКГ"

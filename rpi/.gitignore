@@ -1,0 +1,11 @@
+# Secrets and local choices of the image build (PI-01, SE-06)
+local.env
+
+# Outputs, logs and the work directory of a build (PI-09)
+out/
+
+# Downloaded base image, Node tarball and package store (PI-02)
+cache/
+
+# Your own custom folder: files and hooks for the image (PI-15, CUSTOM_DIR in local.env)
+custom/

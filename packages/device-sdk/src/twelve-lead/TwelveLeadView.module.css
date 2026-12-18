@@ -1,0 +1,82 @@
+/* Device scene rules (UI-01, UI-02): px only, no media or container queries. */
+
+/*
+ * The layer fills the host of the device page, outside every device stage. The button and the list
+ * are placed in CSS px of the host; the overlay stage of the sheet is transparent (ADR 0026).
+ */
+.layer {
+  --openresus-stage-background: transparent;
+
+  position: absolute;
+  inset: 0;
+  font-family: system-ui, sans-serif;
+  pointer-events: none;
+}
+
+/* Black at an opacity of 0.5 is the scrim colour rgba(0, 0, 0, 0.5) of SHEET_COLOURS. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background-color: #000;
+  opacity: 0.5;
+}
+
+.button,
+.row {
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  font: inherit;
+  font-size: 20px;
+  color: #000;
+  cursor: pointer;
+  background-color: #fff;
+  border: 1px solid #333;
+}
+
+.button {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  min-width: 180px;
+  padding: 0 20px;
+  pointer-events: auto;
+}
+
+.list {
+  position: absolute;
+  right: 24px;
+  bottom: 76px;
+  box-sizing: border-box;
+  width: 420px;
+  max-height: 600px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  pointer-events: auto;
+  list-style: none;
+  background-color: #fff;
+  border: 1px solid #333;
+}
+
+.item {
+  display: flex;
+}
+
+.row {
+  flex: 1 1 auto;
+  padding: 0 16px;
+  text-align: left;
+  border-width: 0 0 1px;
+}
+
+.button:focus-visible,
+.row:focus-visible {
+  outline: 4px solid #1a56c4;
+  outline-offset: -4px;
+}
+
+.item:last-child .row {
+  border-bottom-width: 0;
+}

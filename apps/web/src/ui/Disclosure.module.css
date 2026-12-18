@@ -1,0 +1,138 @@
+/* Paper disclosure (LK-07): the toggle is a link-style action; the chevron turns when it is open. */
+.disclosure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.head {
+  margin: 0;
+  font: inherit;
+}
+
+.chevron {
+  transition: transform var(--motion-duration);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* The card variant (SX-34): one bordered card around the head and the region. The head is a
+   52 px button with the label, a muted count and the chevron. */
+.card {
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.cardToggle,
+.rowToggle {
+  box-sizing: border-box;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  font: inherit;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+}
+
+.cardToggle {
+  min-height: 3.25rem;
+  padding: var(--app-space-2) var(--app-space-4);
+  border-radius: var(--radius-sm);
+}
+
+.lead {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.cardLabel {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
+/* The description with its line breaks, one line for each (the locked group of the scenario list, SX-64). */
+.descriptionLines {
+  white-space: pre-line;
+}
+
+.meta {
+  flex: none;
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+/* The row variant (SX-34): between two hairlines, an underlined label and a muted line. */
+.rowToggle {
+  min-height: 3.5rem;
+  padding: var(--app-space-2) 0;
+  border-block: var(--border-width) solid var(--color-hairline);
+}
+
+.rowLabel {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+/* The section variant (SX-79): the toggle of a page section, 56 px high, bold, 17 px (18 px from
+   --split), the label left and the chevron right, no frame. */
+.sectionToggle {
+  box-sizing: border-box;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--app-space-2) 0;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.sectionLabel {
+  overflow-wrap: anywhere;
+}
+
+@media (--split) {
+  .sectionToggle {
+    font-size: var(--font-size-heading);
+  }
+}
+
+.cardToggle:focus-visible,
+.rowToggle:focus-visible,
+.sectionToggle:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}

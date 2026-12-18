@@ -1,0 +1,38 @@
+.lead {
+  margin: 0 0 var(--app-space-3);
+  color: var(--color-muted);
+}
+
+.sets {
+  padding: var(--app-space-3);
+  margin-bottom: var(--app-space-3);
+  background-color: var(--color-raised);
+  border-radius: var(--radius-sm);
+}
+
+.setsCaption {
+  margin: 0 0 var(--app-space-1);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: var(--color-muted);
+  letter-spacing: var(--tracking-caps);
+}
+
+.setsText {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.drafts {
+  margin: 0 0 var(--app-space-3);
+  font-weight: 600;
+  color: var(--color-warn);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+}

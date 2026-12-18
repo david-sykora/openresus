@@ -1,0 +1,13 @@
+/* The end buttons: the width of the column on a phone, their own width from --split (SX-80). */
+.ending {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: stretch;
+}
+
+@media (--split) {
+  .ending {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,459 @@
+# Trauma with massive bleeding: haemorrhagic shock after a motorcycle crash, catastrophic bleeding first
+# (tourniquet, haemostatic dressing, pelvic binder), tranexamic acid, permissive hypotension, warmth,
+# a short scene time and a pre-alerted trauma centre; the red branch is a traumatic arrest from blood loss.
+# In our own words after the ERC 2025 guidelines (special circumstances: traumatic cardiac arrest; first aid:
+# control of life-threatening bleeding) and general prehospital trauma practice; the clinical values are a teaching aid.
+schemaVersion: 1
+id: trauma-haemorrhage
+version: 1
+title:
+  en: Trauma with massive bleeding
+  cs: Trauma s masivním krvácením
+  uk: "Травма з масивною кровотечею"
+summary:
+  en: "Man (29) after a motorcycle crash: open femur fracture with arterial bleeding, suspected pelvic fracture, in shock. Bleeding first, pelvic binder, tranexamic acid, short scene time, pre-alert."
+  cs: "Muž (29) po nehodě na motocyklu: otevřená zlomenina stehna s tepenným krvácením, podezření na zlomeninu pánve, šok. Nejdříve krvácení, pánevní pás, kyselina tranexamová, krátký čas na místě, avízo."
+  uk: "Чоловік (29) після аварії на мотоциклі: відкритий перелом стегна, артеріальна кровотеча, підозра на перелом таза, шок. Спершу кровотеча, тазовий пояс, транексамова кислота, швидкий виїзд, сповіщення."
+briefing:
+  en: A motorcyclist crashed into a crash barrier at speed. He lies beside the road, awake but confused, pale and sweating; his right thigh is deformed with a wound that spurts blood. The lane is closed.
+  cs: Motocyklista narazil ve vysoké rychlosti do svodidel. Leží u krajnice, při vědomí, ale zmatený, bledý a opocený; pravé stehno má deformované s ránou, ze které stříká krev. Jízdní pruh je uzavřen.
+  uk: "Мотоцикліст на швидкості врізався у відбійник. Лежить біля дороги, притомний, але сплутаний, блідий і спітнілий; праве стегно деформоване, з рани б’є кров. Смугу руху перекрито."
+category: trauma
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 29
+  weightKg: 80
+  history:
+    en: "Healthy, no medication. Mechanism: motorcycle against a crash barrier at about 80 km/h, helmet on, thrown off the bike."
+    cs: "Zdravý, bez léků. Mechanismus: motocykl proti svodidlům v rychlosti kolem 80 km/h, s helmou, z motocyklu vymrštěn."
+    uk: "Здоровий, ліків не приймає. Механізм: мотоцикл врізався у відбійник на швидкості близько 80 км/год, у шоломі, вилетів із сідла."
+clock:
+  en: since arrival at the scene
+  cs: od příjezdu na místo
+  uk: "від прибуття на місце події"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [tourniquet, pelvic-binder, tranexamic-acid, trauma-centre-alert]
+phases:
+  - id: primary-survey
+    title:
+      en: Primary survey, shock
+      cs: Primární vyšetření, šok
+      uk: "Первинний огляд, шок"
+    description:
+      en: The patient is pale, sweaty and cold, GCS 14, weak radial pulse. The right thigh spurts blood from an open fracture, the pelvis is painful and unstable. Catastrophic bleeding comes first.
+      cs: Pacient je bledý, opocený a chladný, GCS 14, radiální pulz slabý. Z otevřené zlomeniny pravého stehna stříká krev, pánev je bolestivá a nestabilní. Masivní krvácení se řeší před všemi dalšími kroky.
+      uk: "Пацієнт блідий, спітнілий і холодний, ШКГ 14, слабкий пульс на променевій артерії. З відкритого перелому правого стегна б’є кров, таз болючий, нестабільний. Спершу — катастрофічна кровотеча."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 130
+      vitals:
+        spo2: 95
+        rr: 26
+        systolic: 85
+        diastolic: 55
+        temperatureC: 35.5
+        etco2: 30
+    tasks:
+      - id: tourniquet
+        label:
+          en: Tourniquet on the thigh above the wound, tightened until the bleeding stops, time of application written on it
+          cs: Turniket na stehno nad ránu, utáhnout, až krvácení ustane, čas přiložení napsat na turniket
+          uk: "Турнікет на стегно вище рани, затягувати до зупинки кровотечі, час накладання написати на ньому"
+        deadlineMs: 120000
+      - id: haemostatic-dressing
+        label:
+          en: Haemostatic dressing into the wound and firm direct pressure, then a pressure dressing
+          cs: Hemostatické krytí do rány a pevný přímý tlak, poté tlakový obvaz
+          uk: "Гемостатична пов’язка в рану та сильний прямий тиск, потім стисна пов’язка"
+      - id: pelvic-binder
+        label:
+          en: Pelvic binder at the level of the greater trochanters, no repeated examination of the pelvis
+          cs: Pánevní pás ve výši velkých trochanterů, pánev znovu nevyšetřovat
+          uk: "Тазовий пояс на рівні великих вертлюгів, повторно таз не обстежувати"
+        deadlineMs: 300000
+      - id: airway-oxygen
+        label:
+          en: Check the airway and give high-flow oxygen
+          cs: Zkontrolovat dýchací cesty a podat kyslík vysokým průtokem
+          uk: "Перевірити дихальні шляхи та дати кисень із високим потоком"
+      - id: chest-check
+        label:
+          en: "Examine the chest: breath sounds on both sides, wounds, instability"
+          cs: "Vyšetřit hrudník: dýchání na obou stranách, rány, nestabilita"
+          uk: "Оглянути грудну клітку: дихальні шуми з обох боків, рани, нестабільність"
+      - id: vascular-access
+        label:
+          en: IV or IO access, 2 lines if possible
+          cs: Intravenózní nebo intraoseální přístup, pokud lze 2 vstupy
+          uk: "В/в або в/к доступ, за можливості 2 лінії"
+    transitions:
+      - source: task
+        to: bleeding-controlled
+        label:
+          en: Bleeding controlled, access secured
+          cs: Krvácení zastaveno, přístup zajištěn
+          uk: "Кровотечу зупинено, доступ забезпечено"
+        condition:
+          tasks: [tourniquet, pelvic-binder, vascular-access]
+      - source: patient
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 70 mmHg for 3 minutes
+          cs: Systolický tlak pod 70 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 70 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 70
+          forMs: 180000
+      - source: instructor
+        to: bleeding-controlled
+        label:
+          en: Bleeding controlled
+          cs: Krvácení zastaveno
+          uk: "Кровотечу зупинено"
+  - id: bleeding-controlled
+    title:
+      en: Bleeding controlled, access
+      cs: Krvácení zastaveno, přístup
+      uk: "Кровотечу зупинено, доступ"
+    description:
+      en: Tourniquet and binder hold, pulse 118, systolic pressure 88 mmHg. Tranexamic acid, small warmed boluses to a palpable radial pulse, warmth, analgesia and splinting; no time is lost on scene.
+      cs: Turniket i pánevní pás drží, pulz 118, systolický tlak 88 mmHg. Kyselina tranexamová, malé ohřáté bolusy k hmatnému radiálnímu pulzu, teplo, analgezie a dlahování; na místě se neztrácí čas.
+      uk: "Турнікет і пояс тримають, пульс 118, систолічний тиск 88 мм рт. ст. Транексамова кислота, малі підігріті болюси до пульсу на променевій артерії, тепло, знеболення, шина; не гаяти часу на місці."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 118
+      vitals:
+        spo2: 96
+        rr: 24
+        systolic: 88
+        diastolic: 58
+        temperatureC: 35.5
+        etco2: 32
+    tasks:
+      - id: tranexamic-acid
+        label:
+          en: Tranexamic acid 1 g IV or IO within 3 hours of the injury; the second gram according to the local protocol
+          cs: Kyselina tranexamová 1 g intravenózně nebo intraoseálně do 3 hodin od úrazu; druhý gram podle místního protokolu
+          uk: "Транексамова кислота 1 г в/в або в/к у межах 3 годин від травми; другий грам за місцевим протоколом"
+        deadlineMs: 600000
+      - id: permissive-hypotension
+        label:
+          en: "Permissive hypotension without head injury: aim for a palpable radial pulse, systolic around 80 to 90 mmHg"
+          cs: "Permisivní hypotenze bez poranění hlavy: cílem hmatný radiální pulz, systolický tlak kolem 80 až 90 mmHg"
+          uk: "Пермісивна гіпотензія, якщо травми голови немає: мета — відчутний пульс на променевій артерії, систолічний тиск близько 80–90 мм рт. ст."
+        note:
+          en: After a bolus, adjust the pressure by hand in the patient card.
+          cs: Po bolusu upravte tlak ručně v kartě pacienta.
+          uk: "Після болюсу виправте тиск вручну в картці пацієнта."
+      - id: warmed-fluids
+        label:
+          en: Warmed fluids or blood products in small boluses (250 ml), reassess after each
+          cs: Ohřáté tekutiny nebo krevní deriváty v malých bolusech (250 ml), po každém znovu zhodnotit
+          uk: "Підігріті рідини або препарати крові малими болюсами (250 мл), після кожного повторна оцінка"
+      - id: prevent-hypothermia
+        label:
+          en: "Prevent hypothermia: remove wet clothing, cover the patient, heat the ambulance"
+          cs: "Zabránit hypotermii: odstranit mokré oblečení, přikrýt pacienta, vytopit sanitku"
+          uk: "Запобігати гіпотермії: зняти мокрий одяг, укрити пацієнта, прогріти автомобіль"
+        note:
+          en: The temperature on the monitor is 35.5 °C.
+          cs: Teplota na monitoru je 35,5 °C.
+          uk: "Температура на моніторі 35,5 °C."
+      - id: analgesia
+        label:
+          en: Analgesia titrated to effect (ketamine or fentanyl by the local protocol)
+          cs: Analgezie titrovaná podle účinku (ketamin nebo fentanyl podle místního protokolu)
+          uk: "Знеболення, титроване до ефекту (кетамін або фентаніл за місцевим протоколом)"
+      - id: splinting
+        label:
+          en: Splint the femur in line and check the pulse below the fracture
+          cs: Dlahovat stehenní kost v ose a zkontrolovat pulz pod zlomeninou
+          uk: "Зафіксувати стегно шиною по осі та перевірити пульс нижче від перелому"
+    transitions:
+      - source: task
+        to: packaged
+        label:
+          en: Treatment under way, ready to move
+          cs: Léčba běží, připraven k přesunu
+          uk: "Лікування триває, готовий до переміщення"
+        condition:
+          tasks: [tranexamic-acid, permissive-hypotension, warmed-fluids, prevent-hypothermia]
+      - source: patient
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 70 mmHg for 3 minutes
+          cs: Systolický tlak pod 70 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 70 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 70
+          forMs: 180000
+      - source: instructor
+        to: packaged
+        label:
+          en: Packaged
+          cs: Zabalen
+          uk: "Підготовлено до транспортування"
+  - id: packaged
+    title:
+      en: Packaged and moving
+      cs: Zabalen a odjíždí
+      uk: "Підготовлено до транспортування, у дорозі"
+    description:
+      en: On the stretcher, pulse 105, systolic pressure 95 mmHg. The scene time stays under 10 minutes, the trauma centre gets a pre-alert and the team keeps reassessing on the way.
+      cs: Pacient je na nosítkách, pulz 105, systolický tlak 95 mmHg. Čas na místě zůstává pod 10 minut, traumacentrum dostává avízo a tým cestou průběžně znovu hodnotí stav.
+      uk: "На ношах, пульс 105, систолічний тиск 95 мм рт. ст. Час на місці події менше 10 хвилин, травмоцентр завчасно сповіщено, у дорозі команда повторно оцінює стан."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 105
+      vitals:
+        spo2: 97
+        rr: 20
+        systolic: 95
+        diastolic: 62
+        temperatureC: 35.8
+        etco2: 35
+    tasks:
+      - id: scene-time
+        label:
+          en: Leave the scene within 10 minutes of arrival; whatever can wait is done on the way
+          cs: Opustit místo do 10 minut od příjezdu; co může počkat, se dělá cestou
+          uk: "Залишити місце події протягом 10 хвилин від прибуття; усе, що може почекати, роблять у дорозі"
+      - id: trauma-centre-alert
+        label:
+          en: Pre-alert the trauma centre and declare massive bleeding (code red or the local equivalent)
+          cs: Avizovat traumacentrum a ohlásit masivní krvácení (code red nebo místní ekvivalent)
+          uk: "Завчасно сповістити травмоцентр і оголосити масивну кровотечу («червоний код» або місцевий відповідник)"
+        deadlineMs: 180000
+      - id: reassess
+        label:
+          en: Reassess the tourniquet, the binder, the pulse and the pressure every 5 minutes on the way
+          cs: Cestou každých 5 minut znovu zkontrolovat turniket, pánevní pás, pulz a tlak
+          uk: "У дорозі кожні 5 хвилин перевіряти турнікет, пояс, пульс і тиск"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Pre-alert given, moving
+          cs: Avízo předáno, odjezd
+          uk: "Попереднє сповіщення зроблено, у дорозі"
+        condition:
+          tasks: [trauma-centre-alert, scene-time]
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: traumatic-arrest
+    title:
+      en: Traumatic arrest
+      cs: Traumatická zástava
+      uk: "Травматична зупинка серця"
+    description:
+      en: "The pressure fell below 70 mmHg and the patient lost his pulse: PEA from blood loss. Bleeding control, airway, chest decompression and volume at the same time; compressions must not delay them."
+      cs: "Tlak klesl pod 70 mmHg a pacient ztratil pulz: PEA z krevní ztráty. Současně kontrola krvácení, dýchací cesty, dekomprese hrudníku a objem; stlačování hrudníku je nesmí zdržet."
+      uk: "Тиск упав нижче 70 мм рт. ст., пацієнт втратив пульс: ЕАБП через крововтрату. Одночасно зупинка кровотечі, дихальні шляхи, декомпресія грудної клітки та об’єм; компресії не мають їх затримувати."
+    patient:
+      rhythmId: pea
+      rateBpm: 90
+    deterioration: true
+    tasks:
+      - id: arrest-bleeding
+        label:
+          en: Check the tourniquet and the binder, pack and press any other bleeding
+          cs: Zkontrolovat turniket a pánevní pás, další krvácení vycpat a stlačit
+          uk: "Перевірити турнікет і пояс, будь-яку іншу кровотечу тампонувати й притиснути"
+      - id: arrest-airway
+        label:
+          en: Secure the airway and ventilate with oxygen, low tidal volumes
+          cs: Zajistit dýchací cesty a ventilovat kyslíkem s malými dechovými objemy
+          uk: "Забезпечити прохідність дихальних шляхів і вентилювати киснем малими дихальними об’ємами"
+      - id: arrest-decompression
+        label:
+          en: Decompress the chest on both sides
+          cs: Oboustranně dekomprimovat hrudník
+          uk: "Виконати декомпресію грудної клітки з обох боків"
+      - id: arrest-volume
+        label:
+          en: Blood products or warmed fluids as fast as possible through IV or IO access
+          cs: Krevní deriváty nebo ohřáté tekutiny co nejrychleji intravenózně nebo intraoseálně
+          uk: "Препарати крові або підігріті рідини якомога швидше через в/в або в/к доступ"
+    transitions:
+      - source: task
+        to: rosc-after-arrest
+        label:
+          en: Causes treated
+          cs: Příčiny léčeny
+          uk: "Причини усунуто"
+        condition:
+          tasks: all
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 10 minutes in this phase without ROSC
+          cs: 10 minut v této fázi bez ROSC
+          uk: "10 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc-after-arrest
+    title:
+      en: ROSC after traumatic arrest
+      cs: ROSC po traumatické zástavě
+      uk: "ВСК після травматичної зупинки серця"
+    description:
+      en: "Volume and bleeding control brought the pulse back. The patient is tachycardic and hypotensive and bleeding threatens again: volume to a radial pulse, load and go, code red to the trauma centre."
+      cs: "Objem a kontrola krvácení obnovily pulz. Pacient je tachykardický a hypotenzní, krvácení znovu hrozí: objem k radiálnímu pulzu, naložit a jet, hlášení masivního krvácení traumacentru."
+      uk: "Об’єм і зупинка кровотечі повернули пульс. Тахікардія, гіпотензія, знову загроза кровотечі: об’єм до пульсу на променевій артерії, вантажити й вирушати, «червоний код» для травмоцентру."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 125
+      vitals:
+        spo2: 93
+        etco2: 30
+        rr: 12
+        systolic: 78
+        diastolic: 48
+        temperatureC: 35.2
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm the pulse and keep the tourniquet and the binder in place
+          cs: Potvrdit pulz a ponechat turniket i pánevní pás
+          uk: "Підтвердити пульс, турнікет і пояс залишити на місці"
+      - id: continue-volume
+        label:
+          en: Continue blood products or warmed fluids in boluses to a palpable radial pulse
+          cs: Pokračovat v krevních derivátech nebo ohřátých tekutinách v bolusech k hmatnému radiálnímu pulzu
+          uk: "Продовжувати препарати крові або підігріті рідини болюсами до відчутного пульсу на променевій артерії"
+      - id: rapid-transport
+        label:
+          en: Load and go; pre-alert the trauma centre with the arrest and the ROSC
+          cs: Naložit a jet; avizovat traumacentrum se zástavou a obnovením oběhu
+          uk: "Негайно вантажити й вирушати; завчасно сповістити травмоцентр про зупинку серця та ВСК"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Moving after ROSC
+          cs: Odjezd po ROSC
+          uk: "У дорозі після ВСК"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient arrives at the trauma centre with a pulse and is handed over to the trauma team with a structured report.
+      cs: Pacient přijíždí do traumacentra s pulzem a je předán traumatýmu se strukturovanou zprávou.
+      uk: "Пацієнт прибуває до травмоцентру з пульсом; його передають травматологічній команді зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 104
+      vitals:
+        spo2: 97
+        rr: 20
+        systolic: 96
+        diastolic: 62
+        temperatureC: 35.8
+        etco2: 35
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form with the tourniquet time, the tranexamic acid and the fluids or blood given
+          cs: Předat ve strukturované podobě s časem turniketu, kyselinou tranexamovou a podanými tekutinami nebo krví
+          uk: "Передати за структурованою формою: час накладання турнікета, транексамова кислота, введені рідини або кров"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The bleeding was not controlled and the volume not replaced in time; the electrical activity of the heart has ceased.
+      cs: Krvácení nebylo zastaveno a objem nebyl včas nahrazen; elektrická aktivita srdce vyhasla.
+      uk: "Кровотечу не зупинили, а об’єм вчасно не поповнили; електрична активність серця припинилася."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm while the causes are still being treated
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus, příčiny se dál léčí
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, і далі усувати причини"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles and the tasks run in parallel
+          cs: Vedoucí týmu přidělil role a úkoly běží souběžně
+          uk: "Лідер команди розподілив ролі, завдання виконують паралельно"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: patient-informed
+        label:
+          en: The patient is told what is being done and why
+          cs: Pacient je informován, co se dělá a proč
+          uk: "Пацієнту кажуть, що роблять і навіщо"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Safety of the scene and the traffic, protective equipment
+          cs: Bezpečnost místa a provozu, ochranné pomůcky
+          uk: "Безпека місця події та дорожнього руху, засоби захисту"
+      - id: mechanism
+        label:
+          en: "Mechanism of injury: speed, helmet, how the patient landed"
+          cs: "Mechanismus úrazu: rychlost, helma, jak pacient dopadl"
+          uk: "Механізм травми: швидкість, шолом, як упав пацієнт"
+  - id: handover-report
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    tasks:
+      - id: atmist
+        label:
+          en: "The pre-alert and the handover follow ATMIST: age, time, mechanism, injuries, signs, treatment"
+          cs: "Avízo i předání se řídí ATMIST: věk, čas, mechanismus, poranění, známky, léčba"
+          uk: "Попереднє сповіщення та передача відповідають ATMIST: вік, час, механізм, травми, ознаки, лікування"
+      - id: tourniquet-time-reported
+        label:
+          en: The time of the tourniquet is handed over out loud
+          cs: Čas přiložení turniketu je předán nahlas
+          uk: "Час накладання турнікета повідомляють уголос під час передачі"

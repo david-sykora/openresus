@@ -1,0 +1,12 @@
+/* The replay switch under the notice of the About dialog (AN-10). */
+.replay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-self: stretch;
+}
+
+.reload {
+  font-size: var(--font-size-small);
+  color: var(--color-ink-muted);
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@openresus/tool-layout-codegen",
+  "version": "1.3.1",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@openresus/device-sdk": "workspace:*",
+    "fast-xml-parser": "^5.12.1",
+    "fast-xml-validator": "^1.4.2",
+    "prettier": "^3.9.10",
+    "svg-path-bbox": "^2.1.0",
+    "svgpath": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

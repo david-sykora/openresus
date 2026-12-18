@@ -1,0 +1,44 @@
+# Example for running OpenResus with Docker Compose (docker/README.md).
+# Copy this file as compose.yaml into a folder of its own, adjust it and start it there with:
+#   docker compose up --detach
+
+services:
+  openresus:
+    # The published image (linux/amd64 and linux/arm64). To stay on one version, use its tag instead
+    # of latest, for example openresus/openresus:1.3.
+    image: openresus/openresus:latest
+    restart: unless-stopped
+    # The server shuts down cleanly on SIGTERM and cuts open connections after about 10 s,
+    # which is also the default wait of `docker stop`; a longer grace period avoids a kill.
+    stop_grace_period: 20s
+    # Rotate the logs of the container, so a busy instance does not fill the disk.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      # address : host port : container port. 0.0.0.0 is every interface of this machine, so other
+      # devices can reach it; read "Security when you expose it" in docker/README.md first.
+      # To use the app on this machine only, publish on the loopback address: "127.0.0.1:3000:3000".
+      - "0.0.0.0:3000:3000"
+    environment:
+      # The address the browsers open, exactly as typed (scheme, host and port, no path). Only
+      # this origin passes CORS and the Socket.IO origin check. Replace 192.168.1.20 with the address
+      # of this computer in your network. Several addresses are separated by commas.
+      # Behind a reverse proxy with HTTPS, use its address: https://openresus.example.org
+      PUBLIC_ORIGIN: http://192.168.1.20:3000
+      # Other settings keep the server defaults; see the table in docker/README.md, for example:
+      # LOG_LEVEL: info
+      # SESSION_RETENTION_DAYS: 30
+      # Optional web analytics from your own Umami instance, off unless both of the first two are set
+      # (docs/deployment.md, "Optional analytics"):
+      # ANALYTICS_SCRIPT_URL: https://analytics.example.org/script.js
+      # ANALYTICS_WEBSITE_ID: 00000000-0000-4000-8000-000000000000
+      # ANALYTICS_RECORDER_URL: https://analytics.example.org/recorder.js
+    volumes:
+      # The database lives in this named volume and survives upgrades.
+      - openresus-data:/data
+
+volumes:
+  openresus-data:

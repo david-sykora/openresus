@@ -1,0 +1,74 @@
+/* The opened region (LL-20). The frame of the page gives the side margins (16 px at 360 px, 24 px from
+   390 px, 96 px from --split) and the page's own hairline stands above it. Below --split the content is
+   the centred column of at most 440 px of the first screen, 40 px between its blocks; from --split it is
+   as wide as the frame, 56 px between its blocks. The sizes of its pictures (picture-sizes.ts)
+   follow these numbers. */
+.region {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 27.5rem;
+  padding-block: var(--app-space-5) 3rem;
+  margin-inline: auto;
+}
+
+/* The heading is the name of the section for assistive technology and the target of the focus of the control of the
+   first screen (LL-43). It draws nothing, so the section looks as LL-20 draws it, and it takes no room in the flow. */
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  outline: none;
+}
+
+.intro {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  padding-top: var(--app-space-5);
+  border-block-start: var(--border-width) solid var(--color-hairline);
+}
+
+.licence {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+@media (--split) {
+  .region {
+    gap: 3.5rem;
+    max-width: none;
+    padding-block: 3.5rem 4rem;
+  }
+
+  .intro {
+    max-width: 45rem;
+    font-size: 1.125rem;
+  }
+
+  .closing {
+    gap: var(--app-space-2);
+  }
+}

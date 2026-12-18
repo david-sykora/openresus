@@ -1,0 +1,422 @@
+# Hyperkalaemia: a dialysis patient after missed sessions with a slow wide-complex rhythm and peaked T waves,
+# the ERC 2025 order of treatment (protect the heart with calcium, shift potassium with insulin-glucose and
+# salbutamol, no routine bicarbonate, remove potassium by dialysis) and the red branch into PEA when calcium is late.
+# In our own words after the ERC 2025 guidelines (special circumstances: hyperkalaemia); the clinical values are a teaching aid.
+schemaVersion: 1
+id: hyperkalaemia
+version: 1
+title:
+  en: Hyperkalaemia
+  cs: Hyperkalémie
+  uk: "Гіперкаліємія"
+summary:
+  en: Man (61) on haemodialysis, 2 sessions missed, bradycardia 38/min with a wide QRS and peaked T waves. Calcium first, then insulin-glucose and salbutamol, then a dialysis centre; without calcium PEA.
+  cs: Muž (61) na hemodialýze, 2 vynechané dialýzy, bradykardie 38/min se širokým QRS a hrotnatými vlnami T. Nejprve kalcium, poté inzulin s glukózou a salbutamol, poté dialyzační centrum; bez kalcia PEA.
+  uk: "Чоловік (61) на гемодіалізі, 2 сеанси пропущено, брадикардія 38/хв із широким QRS і загостреними зубцями T. Спершу кальцій, далі інсулін із глюкозою та сальбутамол, потім діаліз; без кальцію — ЕАБП."
+briefing:
+  en: You are called to a man on haemodialysis, weak and sick since the morning, who can hardly stand. His wife says he skipped his last 2 sessions. He is pale, his pulse slow. You arrive with the monitor.
+  cs: Jste voláni k muži na hemodialýze, který je od rána slabý, je mu špatně a nyní sotva stojí. Manželka říká, že vynechal poslední 2 dialýzy. Je bledý, pulz má pomalý. Přijíždíte s monitorem.
+  uk: "Вас викликали до чоловіка на гемодіалізі: зранку слабкість і нудота, ледве стоїть. Дружина каже, що він пропустив останні 2 сеанси. Він блідий, пульс повільний. Ви прибуваєте з монітором."
+category: arrest
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 61
+  weightKg: 75
+  history:
+    en: End-stage kidney disease on haemodialysis 3 times a week, hypertension, type 2 diabetes. Missed the last 2 dialysis sessions. Weakness, nausea and tingling of the limbs since the morning.
+    cs: Konečné selhání ledvin na hemodialýze 3krát týdně, hypertenze, cukrovka 2. typu. Vynechal poslední 2 dialýzy. Od rána slabost, nauzea a brnění končetin.
+    uk: "Термінальна хвороба нирок, гемодіаліз 3 рази на тиждень, гіпертензія, діабет 2 типу. Пропустив останні 2 сеанси діалізу. Зранку слабкість, нудота та поколювання в кінцівках."
+clock:
+  en: since arrival
+  cs: od příjezdu
+  uk: "від моменту прибуття"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [twelve-lead, calcium, insulin-glucose, dialysis-alert]
+phases:
+  - id: bradycardia-ecg-changes
+    title:
+      en: Bradycardia with ECG changes
+      cs: Bradykardie se změnami EKG
+      uk: "Брадикардія зі змінами на ЕКГ"
+    description:
+      en: Dialysis patient, 2 sessions missed, weak and nauseated, slow pulse, systolic 88. The 12-lead shows a wide QRS, tall peaked T waves and flat P waves. Treat as hyperkalaemia, calcium first.
+      cs: Dialyzovaný pacient, 2 vynechané dialýzy, slabý, nauzea, pomalý pulz, systolický tlak 88. Na 12svodovém EKG široké QRS, vysoké hrotnaté vlny T, ploché vlny P. Léčit jako hyperkalémii, nejprve kalcium.
+      uk: "Діалізний пацієнт, 2 сеанси пропущено, слабкий, нудить, повільний пульс, систолічний 88. ЕКГ у 12 відведеннях: широкий QRS, високі загострені T, плоскі P. Лікувати як гіперкаліємію, спершу кальцій."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 38
+      vitals:
+        spo2: 95
+        systolic: 88
+        diastolic: 52
+        rr: 18
+        etco2: 32
+    tasks:
+      - id: recognise-hyperkalaemia
+        label:
+          en: Suspect hyperkalaemia from the history (dialysis, missed sessions, weakness) and the slow wide-complex rhythm
+          cs: Vyslovit podezření na hyperkalémii z anamnézy (dialýza, vynechané dialýzy, slabost) a z pomalého rytmu se širokým QRS
+          uk: "Запідозрити гіперкаліємію за анамнезом (діаліз, пропущені сеанси, слабкість) і повільним ритмом із широкими комплексами"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        note:
+          en: "The trace shows a plain slow rhythm, not the hyperkalaemic changes: tell the team the 12-lead shows a wide QRS, tall peaked T waves and flattened P waves."
+          cs: "Křivka ukazuje jen pomalý rytmus bez změn hyperkalémie: řekněte týmu, že 12svodové EKG ukazuje široké QRS, vysoké hrotnaté vlny T a oploštělé vlny P."
+          uk: "Крива показує лише повільний ритм без змін гіперкаліємії: скажіть команді, що на ЕКГ у 12 відведеннях широкий QRS, високі загострені зубці T і сплощені зубці P."
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 180000
+      - id: oxygen-access
+        label:
+          en: Oxygen, IV access and a point-of-care potassium if available; monitor the ECG continuously
+          cs: Kyslík, žilní přístup a draslík z přístroje na místě, pokud je k dispozici; sledovat EKG nepřetržitě
+          uk: "Кисень, в/в доступ і експрес-визначення калію, якщо є; безперервний моніторинг ЕКГ"
+      - id: calcium
+        label:
+          en: Protect the heart with IV calcium (calcium chloride 10 ml of 10 % as a rapid bolus, or the equivalent calcium gluconate)
+          cs: Chránit srdce intravenózním kalciem (chlorid vápenatý 10 ml 10 % rychlým bolusem nebo odpovídající dávka kalcium glukonátu)
+          uk: "Захистити серце кальцієм в/в (кальцію хлорид 10 мл 10 % швидким болюсом або еквівалентна доза кальцію глюконату)"
+        note:
+          en: "Ticking the task raises the rate; the trace does not show the QRS narrowing, so tell the team the QRS is narrower after the calcium."
+          cs: "Odškrtnutím úkolu stoupne frekvence; zúžení QRS křivka neukáže, řekněte proto týmu, že po kalciu je QRS užší."
+          uk: "Коли завдання позначено, частота зростає; звуження QRS крива не показує, тож скажіть команді, що після кальцію QRS вужчий."
+        deadlineMs: 300000
+      - id: calcium-before-bradycardia-drugs
+        label:
+          en: Give the calcium before any treatment of the bradycardia; atropine or pacing come second
+          cs: Podat kalcium před jakoukoli léčbou bradykardie; atropin nebo stimulace jsou až na řadě
+          uk: "Ввести кальцій до будь-якого лікування брадикардії; атропін або стимуляція — лише потім"
+    transitions:
+      - source: task
+        to: calcium-given
+        label:
+          en: Calcium given
+          cs: Kalcium podáno
+          uk: "Кальцій введено"
+        condition:
+          tasks: [calcium]
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "6 minutes in this phase: arrest with PEA"
+          cs: "6 minut v této fázi: zástava s PEA"
+          uk: "6 хвилин у цій фазі: зупинка серця з ЕАБП"
+        condition:
+          afterMs: 360000
+      - source: instructor
+        to: calcium-given
+        label:
+          en: QRS narrowed after calcium
+          cs: QRS se po kalciu zúžilo
+          uk: "Після кальцію QRS звузився"
+  - id: calcium-given
+    title:
+      en: Calcium given, QRS narrowing
+      cs: Kalcium podáno, QRS se zužuje
+      uk: "Кальцій введено, QRS звужується"
+    description:
+      en: Calcium narrowed the QRS, rate 52, systolic 100; the protection lasts only a short time. Shift potassium into the cells with insulin-glucose and nebulised salbutamol; bicarbonate is not routine.
+      cs: Kalcium zúžilo QRS, frekvence 52, systolický tlak 100; srdce je chráněno jen krátce. Nyní přesunout draslík do buněk inzulinem s glukózou a salbutamolem v nebulizaci. Bikarbonát není rutinní.
+      uk: "Кальцій звузив QRS, ЧСС 52, систолічний тиск 100; захист короткочасний. Перемістити калій у клітини інсуліном із глюкозою та сальбутамолом через небулайзер; гідрокарбонат не рутинно."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 52
+      vitals:
+        spo2: 96
+        systolic: 100
+        diastolic: 60
+        rr: 16
+        etco2: 34
+    tasks:
+      - id: glucose-check
+        label:
+          en: Measure the blood glucose before the insulin; below 7 mmol/l plan a glucose infusion and repeated checks for late hypoglycaemia
+          cs: Změřit glykemii před inzulinem; pod 7 mmol/l naplánovat infuzi glukózy a opakované kontroly pro pozdní hypoglykemii
+          uk: "Виміряти глюкозу в крові до інсуліну; якщо нижче 7 ммоль/л, запланувати інфузію глюкози та повторні перевірки через ризик пізньої гіпоглікемії"
+      - id: insulin-glucose
+        label:
+          en: Soluble insulin 10 units with glucose 25 g IV
+          cs: Krátkodobý inzulin 10 jednotek s glukózou 25 g intravenózně
+          uk: "Розчинний інсулін 10 од. з глюкозою 25 г в/в"
+        note:
+          en: Insulin lowers the potassium for hours and can cause late hypoglycaemia; the glucose is checked again on the way.
+          cs: Inzulin snižuje draslík na hodiny a může způsobit pozdní hypoglykemii; glykemie se znovu kontroluje během cesty.
+          uk: "Інсулін знижує калій на кілька годин і може спричинити пізню гіпоглікемію; у дорозі глюкозу перевіряють знову."
+        deadlineMs: 300000
+      - id: salbutamol
+        label:
+          en: Nebulised salbutamol 10 to 20 mg as an adjunct to the insulin-glucose
+          cs: Salbutamol 10 až 20 mg v nebulizaci jako doplněk k inzulinu s glukózou
+          uk: "Сальбутамол 10–20 мг через небулайзер на додачу до інсуліну з глюкозою"
+      - id: bicarbonate-restraint
+        label:
+          en: No routine sodium bicarbonate while the patient has a pulse; consider it only with a confirmed severe acidosis
+          cs: Bez rutinního hydrogenuhličitanu sodného, dokud má pacient pulz; zvážit jen při potvrzené těžké acidóze
+          uk: "Не вводити натрію гідрокарбонат рутинно, поки в пацієнта є пульс; розглянути лише за підтвердженого тяжкого ацидозу"
+      - id: bradycardia-after-calcium
+        label:
+          en: Reassess the rhythm after the calcium; atropine or pacing only if the bradycardia with adverse signs persists
+          cs: Po kalciu znovu zhodnotit rytmus; atropin nebo stimulace jen tehdy, když bradykardie s varovnými známkami trvá
+          uk: "Після кальцію повторно оцінити ритм; атропін або стимуляція лише якщо брадикардія із загрозливими ознаками зберігається"
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Potassium-lowering treatment given
+          cs: Léčba snižující draslík podána
+          uk: "Лікування для зниження калію проведено"
+        condition:
+          tasks: [insulin-glucose, salbutamol]
+      - source: instructor
+        to: stabilised
+        label:
+          en: Patient stabilised
+          cs: Pacient stabilizován
+          uk: "Стан пацієнта стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised, way to dialysis
+      cs: Stabilizován, cesta na dialýzu
+      uk: "Стан стабілізовано, шлях на діаліз"
+    description:
+      en: Rate 72, pressure 112/70, QRS normal. The drugs only shifted the potassium; it must still be removed. Dialysis is definitive; pre-alert a hospital with dialysis, monitor, watch the glucose.
+      cs: Frekvence 72, tlak 112/70, QRS normální. Léky draslík jen přesunuly, je nutno jej odstranit. Definitivní léčbou je dialýza; avizovat nemocnici s dialýzou, sledovat nepřetržitě, hlídat glykemii.
+      uk: "ЧСС 72, тиск 112/70, QRS у нормі. Ліки лише перемістили калій, його ще треба вивести. Остаточне лікування — діаліз; сповістити лікарню з діалізом, моніторинг, стежити за глюкозою."
+    patient:
+      rhythmId: sinus
+      rateBpm: 72
+      vitals:
+        spo2: 97
+        systolic: 112
+        diastolic: 70
+        rr: 16
+        etco2: 36
+    tasks:
+      - id: dialysis-alert
+        label:
+          en: Pre-alert a hospital with dialysis and agree on the destination; dialysis removes the potassium
+          cs: Avizovat nemocnici s dialýzou a domluvit cílové pracoviště; dialýza draslík odstraní
+          uk: "Завчасно сповістити лікарню з діалізом і узгодити місце призначення; діаліз виводить калій"
+        deadlineMs: 600000
+      - id: continuous-monitoring
+        label:
+          en: Monitor the ECG continuously during the transport; the potassium can rise again when the drugs wear off
+          cs: Během transportu sledovat EKG nepřetržitě; po odeznění léků může draslík znovu stoupnout
+          uk: "Безперервно стежити за ЕКГ під час транспортування; коли дія ліків мине, калій може знову зрости"
+      - id: repeat-glucose
+        label:
+          en: Repeat the blood glucose on the way and treat a hypoglycaemia
+          cs: Během cesty znovu změřit glykemii a léčit hypoglykemii
+          uk: "У дорозі повторно виміряти глюкозу в крові та лікувати гіпоглікемію"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: pea-arrest
+    title:
+      en: PEA
+      cs: PEA
+      uk: "ЕАБП"
+    description:
+      en: Without calcium the wide complexes lost their output, PEA at 30/min. CPR, no shock, adrenaline at once, calcium with bicarbonate and insulin-glucose during CPR; consider dialysis during CPR or ECPR.
+      cs: Bez kalcia ztratily široké komplexy výdej, PEA 30/min. KPR, bez výboje, adrenalin ihned, kalcium s bikarbonátem a inzulin s glukózou během KPR; zvážit dialýzu při KPR nebo ECPR.
+      uk: "Без кальцію широкі комплекси втратили викид, ЕАБП 30/хв. СЛР, без розряду, адреналін негайно, під час СЛР кальцій з гідрокарбонатом та інсулін із глюкозою; розглянути діаліз під час СЛР або ECPR."
+    patient:
+      rhythmId: pea
+      rateBpm: 30
+    deterioration: true
+    tasks:
+      - id: start-cpr-pea
+        label:
+          en: Start CPR 30:2, no shock for PEA, adrenaline 1 mg IV or IO at once and every 3 to 5 minutes
+          cs: Zahájit KPR 30:2, bez výboje při PEA, adrenalin 1 mg intravenózně nebo intraoseálně ihned a každých 3 až 5 minut
+          uk: "Розпочати СЛР 30:2, за ЕАБП без розряду, адреналін 1 мг в/в або в/к негайно й кожні 3–5 хвилин"
+      - id: calcium-in-arrest
+        label:
+          en: Calcium chloride 10 ml of 10 % IV and sodium bicarbonate 50 mmol through separate lines or with a flush between
+          cs: Chlorid vápenatý 10 ml 10 % intravenózně a hydrogenuhličitan sodný 50 mmol do oddělených linek nebo s proplachem mezi nimi
+          uk: "Кальцію хлорид 10 мл 10 % в/в і натрію гідрокарбонат 50 ммоль через окремі лінії або з промиванням між ними"
+      - id: insulin-glucose-in-arrest
+        label:
+          en: Soluble insulin 10 units with glucose 25 g IV during CPR
+          cs: Krátkodobý inzulin 10 jednotek s glukózou 25 g intravenózně během KPR
+          uk: "Розчинний інсулін 10 од. з глюкозою 25 г в/в під час СЛР"
+      - id: arrest-destination
+        label:
+          en: Consider dialysis during CPR or ECPR at a capable centre according to the local protocol
+          cs: Zvážit dialýzu během KPR nebo ECPR v centru, které to umí, podle místního protokolu
+          uk: "Розглянути діаліз під час СЛР або ECPR у центрі, який має таку можливість, за місцевим протоколом"
+    transitions:
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 10 minutes in this phase without ROSC
+          cs: 10 minut v této fázi bez ROSC
+          uk: "10 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc-after-arrest
+    title:
+      en: ROSC, potassium still high
+      cs: ROSC, draslík stále vysoký
+      uk: "ВСК, калій досі високий"
+    description:
+      en: Calcium and the drugs during CPR restored a slow rhythm with a pulse. The patient is unstable and the potassium is still high. Continue the treatment and pre-alert intensive care with dialysis.
+      cs: Kalcium a léky během KPR obnovily pomalý rytmus s pulzem. Pacient je nestabilní a draslík je stále vysoký. Pokračovat v léčbě a avizovat intenzivní péči s dialýzou.
+      uk: "Кальцій і ліки під час СЛР відновили повільний ритм із пульсом. Пацієнт нестабільний, калій досі високий. Продовжити лікування та завчасно сповістити інтенсивну терапію з діалізом."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 55
+      vitals:
+        spo2: 94
+        etco2: 36
+        rr: 12
+        systolic: 92
+        diastolic: 56
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm pulse and signs of life, repeat the ECG and watch the QRS width
+          cs: Potvrdit pulz a známky života, zopakovat EKG a sledovat šířku QRS
+          uk: "Підтвердити пульс і ознаки життя, повторити ЕКГ і стежити за шириною QRS"
+      - id: continue-potassium-treatment
+        label:
+          en: Continue the potassium-lowering treatment, repeat the calcium if the QRS widens again, check the glucose
+          cs: Pokračovat v léčbě snižující draslík, zopakovat kalcium, pokud se QRS znovu rozšíří, zkontrolovat glykemii
+          uk: "Продовжити лікування для зниження калію, повторити кальцій, якщо QRS знову розшириться, перевірити глюкозу"
+      - id: icu-dialysis-alert
+        label:
+          en: Pre-alert an intensive care unit with dialysis
+          cs: Avizovat jednotku intenzivní péče s dialýzou
+          uk: "Завчасно сповістити відділення інтенсивної терапії з діалізом"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient has a rhythm with a pulse and is handed over to a hospital with dialysis with a structured report.
+      cs: Pacient má rytmus s pulzem a předává se do nemocnice s dialýzou se strukturovanou zprávou.
+      uk: "У пацієнта є ритм із пульсом; його передають до лікарні з діалізом зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus
+      rateBpm: 76
+      vitals:
+        spo2: 97
+        systolic: 118
+        diastolic: 72
+        rr: 16
+        etco2: 36
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the missed sessions, the ECG changes, the calcium, insulin-glucose and salbutamol with their times and the glucose values
+          cs: Předat ve strukturované podobě, s vynechanými dialýzami, změnami EKG, kalciem, inzulinem s glukózou a salbutamolem s časy podání a hodnotami glykemie
+          uk: "Передати пацієнта за структурованою формою: пропущені сеанси, зміни на ЕКГ, кальцій, інсулін із глюкозою та сальбутамол із часом уведення, показники глюкози"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: PEA has become asystole. Continue the non-shockable algorithm with calcium, bicarbonate and insulin-glucose; the potassium can only be removed by dialysis at a capable centre.
+      cs: PEA přešla v asystolii. Pokračovat podle algoritmu pro nedefibrilovatelný rytmus s kalciem, bikarbonátem a inzulinem s glukózou; draslík lze odstranit jen dialýzou v centru, které to umí.
+      uk: "ЕАБП перейшла в асистолію. Продовжувати алгоритм без дефібриляції з кальцієм, гідрокарбонатом та інсуліном із глюкозою; вивести калій може лише діаліз у центрі, який має таку можливість."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm and the treatment of the hyperkalaemia
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus a v léčbě hyperkalémie
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, і лікувати гіперкаліємію"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: suspicion-announced
+        label:
+          en: The leader announced the suspected hyperkalaemia and the order of the drugs to the team
+          cs: Vedoucí týmu oznámil týmu podezření na hyperkalémii a pořadí léků
+          uk: "Лідер повідомив команді про підозру на гіперкаліємію та порядок уведення ліків"
+      - id: patient-informed
+        label:
+          en: The patient and his wife were informed about the condition and the destination
+          cs: Pacient a manželka byli informováni o stavu a cílovém pracovišti
+          uk: "Пацієнта та його дружину поінформовано про стан і місце призначення"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene
+          cs: Zkontrolovat bezpečnost místa
+          uk: "Перевірити безпеку місця події"
+      - id: dialysis-history
+        label:
+          en: Find out the dialysis schedule, the last session, the medicines and the diet of the last days
+          cs: Zjistit dialyzační rozvrh, poslední dialýzu, léky a stravu posledních dnů
+          uk: "З’ясувати графік діалізу, останній сеанс, ліки та харчування за останні дні"
+      - id: shunt-protection
+        label:
+          en: Protect the dialysis access (no cuff or cannula on the shunt arm)
+          cs: Chránit dialyzační přístup (bez manžety a kanyly na paži se shuntem)
+          uk: "Захистити судинний доступ для діалізу (без манжети та канюлі на руці з шунтом)"

@@ -1,0 +1,83 @@
+/* The page scrolls inside the window, so the document itself never scrolls (LL-05). */
+.page {
+  height: 100%;
+  overflow: auto;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+/* The side margin is 16 px at 360 px and 24 px from 390 px: a fluid value, no new breakpoint
+   (LL-03). From --split it is 96 px. The frame is as wide as the page of the header plus the margins. */
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 87rem;
+  padding-inline: clamp(1rem, calc(100% * 4 / 15 - 5rem), 1.5rem);
+  margin-inline: auto;
+}
+
+/* The section "How it works" starts under the first screen with a hairline across the page (LL-20, LL-42). The hairline is
+   there from the start, before the content mounts, so the page can scroll by it and the scroll bar of a window that has a
+   classic one is there from the first paint: mounting the content then never narrows the first screen (LL-44). */
+.opened {
+  border-block-start: var(--border-width) solid var(--color-hairline);
+}
+
+/* The first screen is at least as high as the window below the header, so the header and the first
+   screen together fill the window (LL-05). On a phone it is one centred column of at most 440 px. */
+.first {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 27.5rem;
+  min-height: calc(100dvh - var(--header-height));
+  padding-bottom: var(--app-space-2);
+  margin-inline: auto;
+}
+
+/* The free space of a phone is above the actions (their margin-top: auto), and it shrinks first. */
+.band {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  max-width: 32.5rem;
+  margin-top: var(--app-space-5);
+  font-size: var(--font-size-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: break-word;
+}
+
+@media (--split) {
+  .frame {
+    padding-inline: 6rem;
+  }
+
+  .first {
+    max-width: none;
+    padding-bottom: 0;
+  }
+
+  .band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 6rem;
+    align-items: center;
+  }
+
+  .title {
+    margin-top: 0;
+    font-size: 3.5rem;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+}

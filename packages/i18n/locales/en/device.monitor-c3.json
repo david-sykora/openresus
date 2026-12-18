@@ -1,0 +1,728 @@
+{
+  "name": "MonitorC3",
+  "profileHint": "Items of the Simulation group apply at once; other settings apply at the next power-on.",
+  "frontPanel": {
+    "imageAlt": "Front panel of MonitorC3",
+    "screenAlt": "Screen of MonitorC3"
+  },
+  "control": {
+    "on": "On/Off",
+    "aed": "AED",
+    "manual": "Manual",
+    "analyse": "Analyse",
+    "charge": "Charge",
+    "shock": "Shock",
+    "jogDial": "Jog dial",
+    "monitor": "Monitor",
+    "pacer": "Pacer",
+    "browser": "Browser",
+    "back": "Back",
+    "home": "Home",
+    "alarm": "Alarm",
+    "event": "Event",
+    "softkey1": "Softkey 1",
+    "softkey2": "Softkey 2",
+    "softkey3": "Softkey 3",
+    "softkey4": "Softkey 4",
+    "softkey5": "Softkey 5",
+    "softkey6": "Softkey 6",
+    "softkey7": "Softkey 7"
+  },
+  "battery": {
+    "slot1": "Display module",
+    "slot2": "Patient module",
+    "slot3": "Therapy module"
+  },
+  "softkey": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "qrsPt": "QRS/PT",
+    "views": "Views",
+    "trend": "Trend",
+    "ltEcg": "LT-ECG",
+    "ecg12": "D-ECG",
+    "nibp": "NIBP",
+    "mode": "Mode",
+    "initial": "Initial",
+    "interval": "Interv.",
+    "auto": "Auto",
+    "view": "View",
+    "start": "Start",
+    "stop": "Stop",
+    "close": "Close",
+    "metronome": "Metronome",
+    "metrOff": "Metr. off",
+    "energy": "Energy",
+    "sync": "Sync",
+    "connect": "Connect",
+    "contCpr": "Cont.CPR",
+    "intens": "Intens.",
+    "freq": "Freq.",
+    "pause": "Pause",
+    "off": "Off",
+    "continuePacing": "Continue pacing",
+    "fix": "FIX",
+    "demand": "DEMAND",
+    "ovr": "OVR",
+    "amplUp": "Ampl+",
+    "amplDown": "Ampl-",
+    "filter": "Filter",
+    "config": "Config.",
+    "cont": "Cont.",
+    "send": "Send",
+    "print": "Print",
+    "lead22": "22-lead"
+  },
+  "field": {
+    "hr": "HR",
+    "spo2": "SpO2",
+    "pr": "PR",
+    "nibp": "NIBP",
+    "co2": "CO2"
+  },
+  "curve": {
+    "deAuto": "DEauto",
+    "iiAuto": "IIauto",
+    "iii": "III",
+    "pleth": "Pleth",
+    "co2": "CO2",
+    "calibration": "1mV",
+    "i": "I",
+    "ii": "II",
+    "aVR": "aVR",
+    "aVL": "aVL",
+    "aVF": "aVF",
+    "negAVR": "-aVR",
+    "v1": "V1",
+    "v2": "V2",
+    "v3": "V3",
+    "v4": "V4",
+    "v5": "V5",
+    "v6": "V6",
+    "de": "DE",
+    "calibrationHalf": "0.5mV",
+    "filterBox": "20Hz"
+  },
+  "unit": {
+    "perMin": "1/min",
+    "percent": "%",
+    "mmHg": "mmHg",
+    "kPa": "kPa",
+    "joule": "J",
+    "mA": "mA",
+    "panelPerMin": "/min"
+  },
+  "nibp": {
+    "last": "Last:",
+    "rWave": "R-wave"
+  },
+  "menu": {
+    "ecg": "ECG",
+    "lead": {
+      "auto": "Auto II/DE",
+      "de": "Lead DE",
+      "i": "Lead I",
+      "ii": "Lead II",
+      "iii": "Lead III",
+      "aVR": "Lead aVR",
+      "aVL": "Lead aVL",
+      "aVF": "Lead aVF",
+      "negAVR": "Lead -aVR",
+      "v1": "Lead V1",
+      "v2": "Lead V2",
+      "v3": "Lead V3",
+      "v4": "Lead V4",
+      "v5": "Lead V5",
+      "v6": "Lead V6"
+    },
+    "speed": {
+      "v3p13": "3.13 mm/s",
+      "v6p25": "6.25 mm/s",
+      "v12p5": "12.5 mm/s",
+      "v25": "25 mm/s",
+      "v50": "50 mm/s"
+    },
+    "gain": {
+      "auto": "Auto",
+      "x025": "x0.25",
+      "x05": "x0.5",
+      "x1": "x1",
+      "x2": "x2"
+    },
+    "scale": {
+      "s60": "0 - 60",
+      "s80": "0 - 80",
+      "s100": "0 - 100",
+      "k80": "0 - 8.0",
+      "k107": "0 - 10.7",
+      "k133": "0 - 13.3"
+    },
+    "qrs": {
+      "off": "Off",
+      "v4": "4",
+      "v6": "6",
+      "v8": "8",
+      "v10": "10"
+    },
+    "filterOn": "20 Hz filter on",
+    "filterOff": "20 Hz filter Off",
+    "alarmOn": "Alarm ON",
+    "autolimits": "Autolimits",
+    "vtVfAlarmOn": "VT/VF alarm ON",
+    "fastAveraging": "Fast averaging on",
+    "sensNormal": "Sens. Normal",
+    "main": {
+      "alarms": "Alarms",
+      "signals": "Signals",
+      "printer": "Printer",
+      "telemetry": "Telemetry",
+      "shortRange": "Short range",
+      "ecg": "ECG",
+      "oximetry": "Oximetry",
+      "co2": "CO2",
+      "nibp": "NIBP",
+      "ibp": "IBP",
+      "defib": "Defib",
+      "patient": "Patient",
+      "system": "System"
+    },
+    "entry": {
+      "settings": "Settings",
+      "limits": "Limits",
+      "autolimits": "Autolimits",
+      "curves": "Curves",
+      "parameters": "Parameters",
+      "views": "Views",
+      "editViews": "Edit Views",
+      "record": "Record",
+      "trend": "Trend",
+      "trendPage": "Trend page",
+      "ecg12": "D-ECG",
+      "cprSummary": "CPR summary",
+      "textMessage": "Text message",
+      "connect": "Connect",
+      "abortFax": "Abort Fax",
+      "services": "Services",
+      "networks": "Networks",
+      "connections": "Connections",
+      "missionUpload": "Mission upload",
+      "offlineMode": "Offline mode",
+      "discovery": "Discovery",
+      "disconnect": "Disconnect",
+      "calibrP1": "Calibr. P1",
+      "calibrP2": "Calibr. P2",
+      "calibrP3": "Calibr. P3",
+      "calibrP4": "Calibr. P4",
+      "cpr": "CPR",
+      "cprTest": "CPR test",
+      "editData": "Edit Data",
+      "eraseData": "Erase Data",
+      "login": "Login",
+      "info": "Info",
+      "events": "Events",
+      "demo": "Demo",
+      "startPairing": "Start Pairing"
+    }
+  },
+  "status": {
+    "runTime": "{n} min",
+    "charge": "{n} %"
+  },
+  "msg": {
+    "connectTherapyElectrodes": "Connect therapy electrodes",
+    "pressAnalyse": "Press Analyse",
+    "doNotTouchAnalysing": "Do not touch patient - Analysing heart rhythm",
+    "doNotTouch": "Do not touch patient",
+    "analysingHeartRhythm": "Analysing heart rhythm",
+    "performPreShockCpr": "Perform preShock CPR",
+    "metronomePreShock": "Metronome: preShock CPR",
+    "deliverShock": "Deliver shock",
+    "shockPerformedCpr": "Shock performed - Perform CPR",
+    "shockNotRecommended": "Shock not recommended",
+    "shockAbortedCpr": "Shock aborted - Perform CPR",
+    "performCpr": "Perform CPR",
+    "connectTherapyElectrAlarm": "Connect therapy electr.",
+    "therapyElectrodesLoose": "Therapy electrodes loose",
+    "selectChargeEnergy": "Select energy / Charge energy",
+    "charging": "Charging",
+    "readyForShock": "Ready for shock",
+    "assessHeartRhythm": "Assess heart rhythm",
+    "shockAbortedManual": "Shock aborted",
+    "metronomeOff": "Metronome: off",
+    "metronomeMode": "Metronome: {mode}",
+    "metronomeVolume": "Volume {n}",
+    "metronomeChildCont": "Child cont.",
+    "metronomeChild15": "Child 15:2",
+    "metronomeChild30": "Child 30:2",
+    "metronomeAdultCont": "Adult cont.",
+    "metronomeAdult30": "Adult 30:2",
+    "metronomeMenuOff": "Off",
+    "syncAsync": "Async.",
+    "syncSync": "Sync.",
+    "syncAuto": "Auto Sync.",
+    "syncBoxAsync": "ASYNC",
+    "syncBoxSync": "SYNC",
+    "labelDefibrillator": "Defibrillator",
+    "labelAed": "AED",
+    "labelManual": "Manual",
+    "labelAutoAnalyse": "Auto Analyse",
+    "labelImpedance": "Impedance",
+    "labelImpedanceLow": "LOW",
+    "labelImpedanceOk": "OK",
+    "labelImpedanceHigh": "HIGH",
+    "labelPacer": "Pacer",
+    "labelDemand": "DEMAND",
+    "labelFix": "FIX",
+    "labelOverdrive": "(OVERDRIVE)",
+    "labelIntensity": "Intensity",
+    "labelFrequency": "Frequency",
+    "recommendedPlacement": "Recommended electrode placement",
+    "selectIntensityFrequency": "Select intensity/frequency",
+    "selectIntensity": "Select intensity",
+    "selectFrequency": "Select frequency",
+    "selectMode": "Select mode",
+    "pacing": "Pacing",
+    "pause": "Pause",
+    "pausePacing": "Pause pacing?",
+    "continuePacing": "Continue pacing?",
+    "switchOffPacer": "Switch off pacer?",
+    "switchPacerFix": "Switch pacer to FIX mode?",
+    "noEcgCableDemand": "No ECG cable in DEMAND mode",
+    "connectPacerCable": "Connect pacer cable",
+    "circuitOpen": "Circuit open - Check pacer electrodes",
+    "stim": "STIM",
+    "noEcgCablePacerAlarm": "No ECG cable (Pacer)",
+    "pacerCircuitOpenAlarm": "Pacer circuit open",
+    "pacerOff": "Pacer off",
+    "ecgElectrodeLoose": "ECG electrode {x} loose",
+    "ecgElectrodesLoose": "ECG electrodes loose",
+    "ecgCable4Loose": "ECG cable (4-pole) loose",
+    "ecgCable6Loose": "ECG cable (6-pole) loose",
+    "oxiSensorLoose": "Oxi sensor loose",
+    "oxiLowPerfusion": "Oxi: Low perfusion",
+    "oxiCalibrating": "Oxi: Calibrating",
+    "co2SensorLoose": "CO2 sensor loose",
+    "co2NoSensorField": "No\nSensor",
+    "co2NoSensorCurve": "No Sensor",
+    "nibpWeakSignal": "NIBP weak signal",
+    "nibpNoisySignal": "NIBP noisy/erratic signal",
+    "nibpMeasurementFailed": "NIBP measurement failed",
+    "nibpCuffOverpressure": "NIBP cuff overpressure",
+    "nibpInflatingImpossible": "NIBP inflating impossible",
+    "nibpNoSignal": "NIBP no signal",
+    "nibpAutoFailed": "NIBP automeas. failed",
+    "batteryLow": "Battery low",
+    "noBatteryInserted": "No battery inserted",
+    "selftestFailed": "Selftest failed",
+    "systemPowerDown": "System Power-down in {n} sec",
+    "patIdNa": "Pat.ID n/a",
+    "splashStartingSystem": "Starting System",
+    "splashMonitorMode": "Monitor mode",
+    "splashAedMode": "AED mode",
+    "splashManualMode": "Manual mode",
+    "splashSelfTest": "Performing Self-Test...",
+    "shutdown": "Shutdown...",
+    "powerOff": "Power off?",
+    "switchOffPacerPowerOff": "Switch off pacer? - Power off?",
+    "enterCode": "Enter code: _ _ _ _",
+    "codeInvalid": "Code invalid - Retry?",
+    "notImplemented": "Not Implemented",
+    "pacerActiveEcg12": "Pacer active - D-ECG not available",
+    "ecg12Speed": "6.25 mm/s",
+    "ecg12FilterBand": "0.05 Hz - {n} Hz",
+    "ecg12Preview": "Preview...",
+    "ecg12Ready": "Ready for D-ECG",
+    "ecg12Measured": "D-ECG measured",
+    "ecg12PatientTitle": "Patient",
+    "ecg12Sex": "Sex",
+    "ecg12Age": "Age",
+    "ecg12Male": "Male",
+    "ecg12Female": "Female",
+    "ecg12Unset": "---",
+    "ecg12TransmissionFailed": "D-ECG transmission has failed",
+    "ecg12TransmissionSuccess": "D-ECG transmission was successful",
+    "ecg12DestinationTitle": "Telemetry - Select destination",
+    "ecg12DestinationName": "Name/destination",
+    "ecg12DestinationType": "Type",
+    "ecg12KindFax": "Fax",
+    "ecg12KindServer": "Server",
+    "ecg12KindServerAuto": "Server auto",
+    "ecg12KindEmail": "E-mail"
+  },
+  "setup": {
+    "group": {
+      "system": "System",
+      "display": "Display",
+      "ecg": "ECG",
+      "qrsPulseTone": "QRS/pulse tone",
+      "oximetry": "Oximetry",
+      "co2": "CO2",
+      "nibp": "NIBP",
+      "defib": "Defibrillation",
+      "metronome": "CPR metronome",
+      "voice": "Spoken prompts",
+      "access": "Authorisation",
+      "alarms": "Alarm limits",
+      "simulation": "Simulation",
+      "telemetry": "Telemetry"
+    },
+    "field": {
+      "system": {
+        "language": "Language"
+      },
+      "display": {
+        "colours": "Colours"
+      },
+      "ecg": {
+        "speedMmPerS": "ECG curve speed",
+        "amplitude": "ECG amplitude",
+        "qrsMarker": "QRS marker",
+        "autoCurve": "Auto curve",
+        "filter20Hz": "20 Hz filter",
+        "electrodeCode": "Electrode labels"
+      },
+      "qrsPulseTone": {
+        "enabled": "QRS/pulse tone enabled",
+        "dynamic": "Dynamic pitch",
+        "volume": "QRS/pulse tone volume",
+        "qrsTone": "QRS tone",
+        "pulseTone": "Pulse tone"
+      },
+      "oximetry": {
+        "speedMmPerS": "Pleth curve speed",
+        "autoCurve": "Auto curve",
+        "averaging": "Averaging"
+      },
+      "co2": {
+        "speedMmPerS": "CO2 curve speed",
+        "scaleMaxMmHg": "CO2 scale",
+        "autoCurve": "Auto curve",
+        "unit": "CO2 unit"
+      },
+      "nibp": {
+        "autoIntervalMin": "Automatic interval",
+        "autoEnabled": "Automatic measurement",
+        "initialPatient": "Initial patient mode",
+        "initialPressureAdultMmHg": "Initial pressure, adult",
+        "initialPressureChildMmHg": "Initial pressure, child",
+        "initialPressureNeonateMmHg": "Initial pressure, neonate",
+        "rWaveGating": "R-wave gating"
+      },
+      "defib": {
+        "autoEnergyManualAdultJ": "Energy at first manual entry, adult",
+        "reminderAnalyse": "Reminder: analyse",
+        "autoEnergyAedAdultJ": "AED energy, adult",
+        "aedEnergyLocked": "AED energy locked",
+        "preShockCprCompressions": "preShock CPR compressions",
+        "preShockCprMetronome": "preShock CPR metronome",
+        "aedAnalysisAutostart": "Analysis autostart",
+        "chargingToneAed": "Charging tone, AED",
+        "chargingToneManual": "Charging tone, manual"
+      },
+      "metronome": {
+        "adultCompressionRatePerMin": "Adult compression rate",
+        "adultVentilation30to2S": "Adult ventilation pause, 30:2",
+        "childCompressionRatePerMin": "Child compression rate",
+        "childVentilation15to2S": "Child ventilation pause, 15:2",
+        "childVentilation30to2S": "Child ventilation pause, 30:2",
+        "cprIntervalMin": "CPR interval",
+        "cprCycleShown": "CPR cycle shown",
+        "compressionToneVolume": "Compression tone volume",
+        "ventilationToneVolume": "Ventilation tone volume",
+        "autostartAed": "Metronome autostart, AED",
+        "autostartManual": "Metronome autostart, manual"
+      },
+      "voice": {
+        "aedPrompts": "Spoken prompts in AED mode",
+        "volume": "Voice volume"
+      },
+      "access": {
+        "manualDefibCodeRequired": "Manual mode needs a code",
+        "manualDefibCode": "Manual mode code"
+      },
+      "alarms": {
+        "hrLimitsPerMin": {
+          "low": "HR lower limit",
+          "high": "HR upper limit"
+        },
+        "spo2LimitsPercent": {
+          "low": "SpO2 lower limit",
+          "high": "SpO2 upper limit"
+        },
+        "prLimitsPerMin": {
+          "low": "PR lower limit",
+          "high": "PR upper limit"
+        },
+        "co2LimitsMmHg": {
+          "low": "CO2 lower limit",
+          "high": "CO2 upper limit"
+        },
+        "rrLimitsPerMin": {
+          "low": "RR lower limit",
+          "high": "RR upper limit"
+        },
+        "nibpLimitsMmHg": {
+          "systolicLow": "NIBP systolic lower limit",
+          "systolicHigh": "NIBP systolic upper limit",
+          "diastolicLow": "NIBP diastolic lower limit",
+          "diastolicHigh": "NIBP diastolic upper limit"
+        }
+      },
+      "simulation": {
+        "battery1": "Battery slot 1 (display module)",
+        "battery2": "Battery slot 2 (patient module)",
+        "battery3": "Battery slot 3 (therapy module)",
+        "mains": "External power",
+        "selfTestResult": "Self-test result",
+        "nibpDurationProfile": "NIBP measurement duration",
+        "startMode": "Power-on start",
+        "qrsToneAtSwitchOn": "QRS/pulse tone at switch-on"
+      },
+      "telemetry": {
+        "destinations": "Destinations",
+        "defaultDestination": "Default destination"
+      }
+    },
+    "hint": {
+      "display": {
+        "colours": "Dark palette (inverted) or light palette (default). Holding Monitor for 3 s toggles it for the mission."
+      },
+      "ecg": {
+        "autoCurve": "No visible effect: the monitoring view is fixed.",
+        "electrodeCode": "Colour code of the ECG cable."
+      },
+      "qrsPulseTone": {
+        "enabled": "When on, the QRS/pulse tone softkey works. The tone is off at every switch-on.",
+        "dynamic": "The pitch follows SpO2.",
+        "volume": "3 to 10. Not used: softkey 1 sets the volume of the tone."
+      },
+      "oximetry": {
+        "autoCurve": "No visible effect: the monitoring view is fixed."
+      },
+      "co2": {
+        "scaleMaxMmHg": "Upper end of the scale in mmHg."
+      },
+      "nibp": {
+        "autoEnabled": "When on, the interval measurement starts when Start is pressed in the NIBP menu.",
+        "initialPressureAdultMmHg": "120 to 280 mmHg in steps of 10.",
+        "initialPressureChildMmHg": "80 to 170 mmHg in steps of 10.",
+        "initialPressureNeonateMmHg": "60 to 140 mmHg in steps of 10.",
+        "rWaveGating": "Shows the R-wave indicator. No effect on the measurement."
+      },
+      "defib": {
+        "autoEnergyManualAdultJ": "Energy at the first manual entry of a mission. Off leaves the choice to the manual area.",
+        "reminderAnalyse": "Shows Assess heart rhythm 2 or 3 minutes after the last shock, as the CPR interval says.",
+        "aedEnergyLocked": "When off, the energy can be selected in AED mode as in manual mode.",
+        "preShockCprMetronome": "Greyed while the compressions are none.",
+        "aedAnalysisAutostart": "When on, the analysis starts after a 3 s warning.",
+        "chargingToneAed": "Rising-pitch charging tone in AED mode.",
+        "chargingToneManual": "Rising-pitch charging tone in manual mode."
+      },
+      "metronome": {
+        "adultCompressionRatePerMin": "80 to 120 per minute in steps of 5.",
+        "adultVentilation30to2S": "3 to 6 s.",
+        "childCompressionRatePerMin": "80 to 140 per minute in steps of 5.",
+        "childVentilation15to2S": "3 to 8 s.",
+        "childVentilation30to2S": "3 to 8 s.",
+        "cprIntervalMin": "Length of the resuscitation protocol: CPR timer and reminders.",
+        "cprCycleShown": "Shows the remaining CPR cycle as a pie chart.",
+        "compressionToneVolume": "3 to 10.",
+        "ventilationToneVolume": "Off, or 3 to 10.",
+        "autostartAed": "The metronome starts in this mode when AED mode is called up.",
+        "autostartManual": "The metronome starts in this mode when manual mode is entered."
+      },
+      "voice": {
+        "volume": "Off, or 3 to 10."
+      },
+      "access": {
+        "manualDefibCodeRequired": "When on, manual mode needs the manual defibrillation code.",
+        "manualDefibCode": "Four digits."
+      },
+      "alarms": {
+        "hrLimitsPerMin": {
+          "low": "25 to 150 per minute in steps of 5, or off.",
+          "high": "70 to 250 per minute in steps of 5, or off."
+        },
+        "spo2LimitsPercent": {
+          "low": "65 to 98 %, or off.",
+          "high": "90 to 99 %, or off."
+        },
+        "prLimitsPerMin": {
+          "low": "25 to 100 per minute in steps of 5, or off.",
+          "high": "70 to 235 per minute in steps of 5, or off."
+        },
+        "co2LimitsMmHg": {
+          "low": "10 to 80 mmHg, or off. Printed in kPa when the CO2 unit is kPa.",
+          "high": "15 to 100 mmHg, or off. Printed in kPa when the CO2 unit is kPa."
+        },
+        "rrLimitsPerMin": {
+          "low": "5 to 40 per minute, or off.",
+          "high": "15 to 80 per minute, or off."
+        },
+        "nibpLimitsMmHg": {
+          "systolicLow": "50 to 150 mmHg in steps of 5, or off.",
+          "systolicHigh": "100 to 250 mmHg in steps of 5, or off.",
+          "diastolicLow": "10 to 80 mmHg in steps of 5, or off.",
+          "diastolicHigh": "50 to 120 mmHg in steps of 5, or off."
+        }
+      },
+      "simulation": {
+        "mains": "Mains or 12 V DC.",
+        "selfTestResult": "Used at the next switch-on.",
+        "nibpDurationProfile": "Used from the next measurement.",
+        "startMode": "Instant: the monitor is ready at once after switch-on, the splash screen and the self-test are skipped. Realistic: the full start-up (21 s).",
+        "qrsToneAtSwitchOn": "The softkey step the QRS/pulse tone starts with (Off or 4 to 10). Needs QRS/Pulse tone Enabled; softkey 1 changes it for the mission."
+      },
+      "telemetry": {
+        "destinations": "The phone book of the 12-lead ECG Send dialog (up to 50 entries of a name and a kind). The settings form cannot edit this list yet; the built-in profiles hold it.",
+        "defaultDestination": "The destination the Send dialog highlights first; it must be the name of a destination."
+      }
+    },
+    "choice": {
+      "language": {
+        "en": "English",
+        "cs": "Czech",
+        "uk": "Ukrainian"
+      },
+      "colours": {
+        "default": "Default (light palette)",
+        "inverted": "Inverted (dark palette)"
+      },
+      "curveSpeed": {
+        "25": "25 mm/s",
+        "50": "50 mm/s",
+        "12p5": "12.5 mm/s"
+      },
+      "co2Speed": {
+        "25": "25 mm/s",
+        "3p13": "3.13 mm/s",
+        "6p25": "6.25 mm/s",
+        "12p5": "12.5 mm/s"
+      },
+      "amplitude": {
+        "1": "x1",
+        "2": "x2",
+        "auto": "Auto",
+        "0p25": "x0.25",
+        "0p5": "x0.5"
+      },
+      "electrodeCode": {
+        "code1": "Code 1 (R, L, F, N)",
+        "code2": "Code 2 (RA, LA, LL, RL)"
+      },
+      "tone": {
+        "tone1": "Tone 1",
+        "tone2": "Tone 2",
+        "tone3": "Tone 3",
+        "tone4": "Tone 4"
+      },
+      "averaging": {
+        "2to4s": "2 - 4 s",
+        "4to6s": "4 - 6 s",
+        "8s": "8 s",
+        "10s": "10 s",
+        "12s": "12 s",
+        "14s": "14 s",
+        "16s": "16 s"
+      },
+      "co2Scale": {
+        "60": "0 - 60",
+        "80": "0 - 80",
+        "100": "0 - 100"
+      },
+      "co2Unit": {
+        "mmHg": "mmHg",
+        "kPa": "kPa"
+      },
+      "minutes": {
+        "1": "1 min",
+        "2": "2 min",
+        "3": "3 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min"
+      },
+      "patient": {
+        "adult": "Adult",
+        "child": "Child",
+        "neonate": "Neonate"
+      },
+      "joules": {
+        "2": "2 J",
+        "3": "3 J",
+        "4": "4 J",
+        "5": "5 J",
+        "10": "10 J",
+        "15": "15 J",
+        "20": "20 J",
+        "25": "25 J",
+        "30": "30 J",
+        "35": "35 J",
+        "40": "40 J",
+        "45": "45 J",
+        "50": "50 J",
+        "55": "55 J",
+        "60": "60 J",
+        "65": "65 J",
+        "70": "70 J",
+        "75": "75 J",
+        "80": "80 J",
+        "85": "85 J",
+        "90": "90 J",
+        "95": "95 J",
+        "100": "100 J",
+        "105": "105 J",
+        "110": "110 J",
+        "115": "115 J",
+        "120": "120 J",
+        "125": "125 J",
+        "130": "130 J",
+        "135": "135 J",
+        "140": "140 J",
+        "145": "145 J",
+        "150": "150 J",
+        "155": "155 J",
+        "160": "160 J",
+        "165": "165 J",
+        "170": "170 J",
+        "175": "175 J",
+        "180": "180 J",
+        "185": "185 J",
+        "190": "190 J",
+        "195": "195 J",
+        "200": "200 J"
+      },
+      "metronomeMode": {
+        "adult30to2": "Adult 30:2",
+        "adultContinuous": "Adult cont.",
+        "child30to2": "Child 30:2",
+        "child15to2": "Child 15:2",
+        "childContinuous": "Child cont."
+      },
+      "selfTest": {
+        "pass": "Pass",
+        "fail": "Fail"
+      },
+      "nibpDuration": {
+        "realistic": "Realistic",
+        "demo": "Demonstration (short)"
+      },
+      "off": "Off",
+      "none": "None",
+      "startMode": {
+        "instant": "Instant",
+        "realistic": "Realistic"
+      },
+      "qrsStep": {
+        "4": "4",
+        "6": "6",
+        "8": "8",
+        "10": "10"
+      }
+    }
+  }
+}

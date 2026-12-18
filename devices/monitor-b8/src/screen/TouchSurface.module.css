@@ -1,0 +1,6 @@
+/* Device scene rules (UI-01, UI-02): px only. The touch layer covers the whole 1280 x 1024 surface. */
+.surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}

@@ -1,0 +1,54 @@
+/* The page scrolls inside the window, so the document itself never scrolls sideways (SX-71). */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+/* The side margin is 16 px at 360 px and 24 px from 390 px (a fluid value, no new breakpoint), and
+   48 px from --split, where the header and the content share one edge. */
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 87rem;
+  padding-inline: clamp(1rem, calc(100% * 4 / 15 - 5rem), 1.5rem);
+  margin-inline: auto;
+}
+
+@media (--split) {
+  .frame {
+    padding-inline: 3rem;
+  }
+}
+
+/* The body takes the rest of the window and is never shrunk, so a long page scrolls (SX-71). */
+.body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* One centred column: at most 440 px below --split, 720 px from it (SX-70). */
+.column {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+  max-width: 27.5rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+@media (--split) {
+  .column {
+    max-width: 45rem;
+  }
+}

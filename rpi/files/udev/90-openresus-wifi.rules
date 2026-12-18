@@ -1,0 +1,4 @@
+# The base image starts every radio blocked until a country is set (rfkill default_state=0). The
+# country is set on the kernel command line (rpi/provision/70-network.sh), so unblock the Wi-Fi
+# radio as soon as it appears; otherwise the access point would not start.
+ACTION=="add", SUBSYSTEM=="rfkill", ATTR{type}=="wlan", ATTR{soft}="0"

@@ -1,0 +1,20 @@
+/* Device scene rules (UI-01, UI-02): px only. The root fills the 1920 x 1080 stage; the rest is positioned in stage px from the generated layout (inline style). */
+.root {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.screen {
+  width: 320px;
+  height: 240px;
+}

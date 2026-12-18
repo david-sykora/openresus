@@ -1,0 +1,24 @@
+/* Paper inline alert (LK-08): an icon and a text; the text wraps under itself, not under the icon. */
+.alert {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: flex-start;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.error {
+  font-weight: 500;
+  color: var(--color-error);
+}
+
+.icon {
+  flex: none;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

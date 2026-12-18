@@ -1,0 +1,9 @@
+/* Device scene rules (UI-01, UI-02): px only, no media or container queries. */
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 480px;
+  overflow: hidden;
+}

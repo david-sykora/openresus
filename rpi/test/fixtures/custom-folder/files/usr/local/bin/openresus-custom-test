@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test program of the custom folder: proves that an executable file keeps its mode.
+echo "custom folder test file"

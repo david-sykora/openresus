@@ -1,0 +1,17 @@
+/* The turning arc of the setup (SX-57): one turn a second, still under prefers-reduced-motion. */
+.turn {
+  flex: none;
+  animation: setup-spin 1s linear infinite;
+}
+
+@keyframes setup-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn {
+    animation: none;
+  }
+}

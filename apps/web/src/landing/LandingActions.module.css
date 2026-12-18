@@ -1,0 +1,41 @@
+/* The action block: the code group, a hairline and the create group (LL-02). On a phone the free
+   space of the page is above it (margin-top: auto); from --split it is a column of at most 440 px,
+   right-aligned in the middle band (LL-03, LL-04). On a desktop its top is placed as if the idle
+   block (about 16 rem high) were centred in the band, and it grows downwards: an error line or the
+   busy state never moves the top of the code row (LL-12). */
+.actions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: auto;
+}
+
+.create {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  padding-top: var(--app-space-5);
+  margin-top: var(--app-space-5);
+  border-block-start: var(--border-width) solid var(--color-hairline);
+}
+
+.disclaimer {
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+@media (--split) {
+  .actions {
+    place-self: start end;
+    width: 100%;
+    max-width: 27.5rem;
+    margin-top: max(0rem, calc((100dvh - var(--header-height) - 4.5rem - 16rem) / 2));
+  }
+
+  .create {
+    gap: 0.875rem;
+    padding-top: 1.75rem;
+    margin-top: 1.75rem;
+  }
+}

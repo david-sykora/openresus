@@ -1,0 +1,215 @@
+/* The phase strip under the header (MX-10, MX-11): one card per phase in a row that scrolls
+   sideways inside itself, never the page. The card is 138 px wide, 158 px from 700 px. */
+.strip {
+  --card-width: 8.625rem;
+
+  box-sizing: border-box;
+  display: flex;
+  grid-area: strip;
+  gap: var(--app-space-3);
+  min-width: 0;
+  padding: var(--app-space-3) var(--shell-gap);
+  background-color: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+/* The slot of the "Tasks m/n" button (MX-20): the button keeps its 56 px, centred in the strip, and a hairline as high as the strip separates it from the cards. */
+.slot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-inline-end: var(--app-space-3);
+  border-inline-end: var(--border-width) solid var(--color-line);
+}
+
+/* The button: the word and the counts on two lines, on one line from 700 px. */
+.tasks {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-primary);
+  min-height: var(--target-primary);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+}
+
+.tasks:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.message {
+  font-size: var(--font-size-caption);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: var(--app-space-2);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.item {
+  display: flex;
+  flex: 0 0 var(--card-width);
+  min-width: 0;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  min-width: 0;
+  min-height: var(--target-primary);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+}
+
+.card:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.card:disabled {
+  cursor: default;
+}
+
+/* A past phase: the muted surface, the ✓ stays. */
+.card[data-state="past"] {
+  color: var(--color-muted);
+  background-color: var(--color-raised);
+}
+
+/* The current phase has the look of a selection: a 2 px ink edge (the hairline plus a ring, so
+   nothing moves) on the selected surface. */
+.card[data-state="current"] {
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 var(--border-width) var(--color-ink);
+}
+
+/* A deterioration phase: a dashed danger edge; the word on line 2 says it too (UI-32). */
+.card[data-deterioration="true"] {
+  border-color: var(--color-danger);
+  border-style: dashed;
+}
+
+.heading {
+  overflow: hidden;
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card[data-deterioration="true"] .heading {
+  color: var(--color-danger);
+}
+
+.sets {
+  display: flex;
+  min-width: 0;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+}
+
+.card[data-state="current"] .sets {
+  color: var(--color-text);
+}
+
+.setsText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flag {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-danger);
+  white-space: nowrap;
+}
+
+.flag::before {
+  content: "\00a0·\00a0";
+  color: var(--color-muted);
+}
+
+.sets > .flag:first-child::before {
+  content: none;
+}
+
+.tag {
+  display: flex;
+  gap: var(--app-space-1);
+  align-items: center;
+  min-width: 0;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.tagLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autoWord {
+  flex-shrink: 0;
+  padding: 0 var(--app-space-1);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: var(--color-warn);
+  background-color: var(--color-warn-tint);
+  border-radius: var(--radius-sm);
+}
+
+@container (min-width: 700px) {
+  .strip {
+    --card-width: 9.875rem;
+  }
+
+  .tasks {
+    flex-direction: row;
+    gap: var(--app-space-1);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    scroll-behavior: auto;
+  }
+}

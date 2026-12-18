@@ -1,0 +1,13 @@
+/* Device scene rules (UI-01, UI-02): px only. The screen fills the sub-stage surface (1280 x 1024 logical px). */
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+/* A layer of vector drawing over the whole surface; it takes no pointer input. */
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}

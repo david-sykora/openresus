@@ -1,0 +1,60 @@
+/* The grid cell of the header: the shared header fills it. */
+.area {
+  grid-area: header;
+  min-width: 0;
+}
+
+/* The scenario title in bold and the patient line under it, muted (MX-71). Both are cut with an ellipsis. */
+.title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.line {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-label);
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+
+/* The monitor chip keeps the words of a model name, "Monitor" on a phone and the full text from 700
+   px: the pacing chip gives way before it (its shrink factor is 1000, so the monitor chip loses a
+   fraction of a pixel at most before it is gone), and only a long instructor label (up to 40
+   characters) is cut with the ellipsis of the chip (MX-72). */
+.monitor {
+  display: inline-flex;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+/* The wrapper of the pacing chip (MX-34): the chip keeps its own look and is cut with an ellipsis. */
+.pacing {
+  display: inline-flex;
+  flex-shrink: 1000;
+  min-width: 0;
+  max-width: 12rem;
+}
+
+@container (min-width: 700px) {
+  .pacing {
+    max-width: 24rem;
+  }
+}
+
+/* The box that marks the code chip for a recording (AN-09, data-analytics-mask): it draws nothing and the chip keeps
+   its place in the header. */
+.code {
+  display: contents;
+}

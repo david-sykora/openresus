@@ -1,0 +1,108 @@
+{
+  "about": {
+    "title": "O aplikaci",
+    "close": "Zavřít",
+    "version": "Verze {version}",
+    "licence": "OpenResus je open source pod licencí GPL-3.0-only.",
+    "copyright": "Copyright (C) 2026 David Sykora",
+    "thirdParty": "Licence třetích stran",
+    "disclaimer": "OpenResus je nástroj na trénink akutních stavů. Není to zdravotnický prostředek a nesmí se nikdy použít k péči o pacienta.",
+    "analytics": "Tato instance měří návštěvnost a používání aplikace (bez cookies).",
+    "analyticsReplay": "Tato instance měří návštěvnost a používání aplikace a nahrává průběh obrazovky (bez cookies; obsah polí, do kterých píšete, se skrývá). Přepínač níže vypne jen nahrávání, ne měření.",
+    "replay": {
+      "label": "Nahrávání obrazovky",
+      "reload": "Projeví se po obnovení stránky."
+    }
+  },
+  "nav": {
+    "about": "O aplikaci"
+  },
+  "hero": {
+    "badge": "Open source · GPL-3.0",
+    "title": "Trénink akutních stavů na jakékoli obrazovce",
+    "lead": "Spusťte trénink na tomto zařízení a připojte tablet, telefon nebo druhou obrazovku jako monitor. Simulátory monitorů pacienta a defibrilátorů, zdarma a s otevřeným zdrojovým kódem."
+  },
+  "social": {
+    "github": "OpenResus na GitHubu",
+    "instagram": "Instagram",
+    "facebook": "Facebook"
+  },
+  "create": {
+    "action": "Nový trénink",
+    "busy": "Vytvářím trénink…",
+    "rateLimited": "Bylo vytvořeno příliš mnoho tréninků. Chvíli počkejte a zkuste to znovu.",
+    "network": "Server tréninků není dostupný.",
+    "rejected": "Trénink se nepodařilo vytvořit."
+  },
+  "join": {
+    "code": "Kód tréninku",
+    "action": "Připojit",
+    "invalidCode": "Toto není platný kód tréninku.",
+    "notFound": "Trénink s tímto kódem neexistuje.",
+    "ended": "Tento trénink skončil.",
+    "rateLimited": "Příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.",
+    "network": "Server tréninků není dostupný."
+  },
+  "steps": {
+    "title": "Jak to funguje",
+    "create": "Založte trénink a zvolte scénář.",
+    "connect": "Otevřete monitor na tabletu, telefonu nebo jakékoli druhé obrazovce: kódem, QR kódem nebo odkazem a zvolte model monitoru.",
+    "lead": "Na tomto zařízení řiďte pacienta v ovládacím panelu a zapisujte události.",
+    "debrief": "Po běhu projděte průběh v Debriefingu.",
+    "heading": {
+      "create": "Založte trénink",
+      "connect": "Připojte monitor",
+      "run": "Veďte scénář",
+      "debrief": "Debriefing"
+    },
+    "features": {
+      "create": {
+        "simulators": "Vyberte z několika věrných simulátorů monitoru",
+        "profile": "Zvolte profil nastavení a hotový scénář",
+        "scenarios": "Scénáře v angličtině, češtině a ukrajinštině"
+      },
+      "connect": {
+        "responsive": "Přizpůsobivé zobrazení, ideální pro tablety a telefony",
+        "touch": "Optimalizováno pro dotykové displeje",
+        "layout": "Nastavitelné rozložení",
+        "devices": "Ovládání z několika zařízení současně"
+      },
+      "run": {
+        "ecg": "EKG",
+        "nibp": "NIBP",
+        "pacing": "Kardiostimulace",
+        "cardioversion": "Kardioverze",
+        "modes": "Ruční režim a AED",
+        "co2": "CO₂",
+        "temperature": "Teplota",
+        "alarms": "Alarmy",
+        "rhythms": "Mnoho rytmů, patologií a artefaktů"
+      },
+      "debrief": {
+        "prepare": "Scénář si připravte předem",
+        "timeline": "Projděte časovou osu událostí včetně automatických",
+        "keyTimes": "Klíčové časy: do KPR, první výboj, adrenalin, ROSC",
+        "tasks": "Výsledky úkolů podle fází scénáře, včetně termínů"
+      }
+    },
+    "pictures": {
+      "session": "Stránka Příprava tréninku se zvoleným scénářem Anafylaxe a kódem pro monitory účastníků",
+      "deviceC3": "Simulovaný MonitorC3 s monitorovací obrazovkou pacienta po obnovení oběhu",
+      "deviceL15": "Simulovaný MonitorL15 s monitorovací obrazovkou pacienta po obnovení oběhu",
+      "deviceB8": "Simulovaný MonitorB8 s monitorovací obrazovkou pacienta po obnovení oběhu",
+      "deviceD3": "Simulovaný MonitorD3 s monitorovací obrazovkou pacienta po obnovení oběhu",
+      "deviceG1": "Simulovaný MonitorG1 s obrazovkou s křivkami EKG, SpO₂ a CO₂ pacienta po obnovení oběhu",
+      "panelPatient": "Ovládací panel, obrazovka běhu během resuscitace: fibrilace komor, probíhá KPR, rytmus a vitální funkce",
+      "panelDevices": "Ovládací panel, panel Monitor: připojený monitor během resuscitace",
+      "panelScenario": "Ovládací panel, panel Úkoly: fáze po třetím výboji s úkoly a přechody, o kterých rozhoduje instruktor",
+      "debriefing": "Stránka Debriefing po běhu: klíčové časy, výsledky úkolů podle fází a časová osa událostí",
+      "deviceSwitch": "Model monitoru",
+      "panelSwitch": "Část ovládacího panelu",
+      "tabPatient": "Pacient",
+      "tabDevices": "Monitor",
+      "tabScenario": "Scénář",
+      "enlarge": "Zvětšit obrázek",
+      "close": "Zavřít"
+    }
+  }
+}

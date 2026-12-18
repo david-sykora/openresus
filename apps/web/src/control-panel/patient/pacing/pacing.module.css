@@ -1,0 +1,139 @@
+/* The content of the Pacing dialog (MX-33): the readout, the capture line and the controls. */
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.readoutRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: baseline;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.muted {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.badge {
+  padding: 0 var(--app-space-2);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-warn);
+  border: var(--border-width) solid var(--color-warn);
+  border-radius: var(--radius-sm);
+}
+
+.nobody {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.capture {
+  margin: 0;
+  font-weight: 700;
+}
+
+.captured {
+  color: var(--color-ok);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.rowLabel {
+  min-width: 0;
+}
+
+.unit {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.subheading {
+  margin: var(--app-space-1) 0 0;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.actions {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* The row of "Advanced" that opens the Pacing dialog (MX-32): a flat row, at least --target-min high. */
+.summaryRow {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.summaryRow:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.summaryText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summaryChevron {
+  flex-shrink: 0;
+  font-size: var(--font-size-title);
+  color: var(--color-muted);
+}

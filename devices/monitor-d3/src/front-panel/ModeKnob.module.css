@@ -1,0 +1,20 @@
+/* Device scene rules (UI-01, UI-02): px only, no media or container queries. The box is placed by an inline style from the layout. */
+.body {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.body:focus-visible {
+  outline: 4px solid #ffc83d;
+  outline-offset: 2px;
+}

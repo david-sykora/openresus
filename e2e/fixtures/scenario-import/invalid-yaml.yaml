@@ -1,0 +1,3 @@
+# An invalid sample file for the import journeys: the same key twice, which the safe YAML loader refuses.
+schemaVersion: 1
+schemaVersion: 2

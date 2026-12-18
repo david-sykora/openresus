@@ -1,0 +1,70 @@
+/* The block "Custom scenario" at the end of the list (SI-60, SI-61): a hairline, the heading, the
+   hint or the error block and the upload button; from --split the button stands in a drop area. */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+  padding-top: var(--app-space-4);
+  margin-top: var(--app-space-2);
+  border-top: var(--border-width) solid var(--color-hairline);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+/* The drop area (SI-61), drawn from --split only: a 2 px dashed edge, solid ink while a file is dragged over it. The edge is an
+   outline drawn inside the box, because the border rule of the design system allows no dashed 2 px border. */
+.dropArea {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: center;
+  padding: var(--app-space-5) var(--app-space-4);
+  text-align: center;
+  outline: 0.125rem dashed var(--color-border);
+  outline-offset: -0.125rem;
+  border-radius: var(--radius-sm);
+}
+
+.dropArea[data-over] {
+  outline-style: solid;
+  outline-color: var(--color-ink);
+}
+
+.dropIcon {
+  flex: none;
+  color: var(--color-ink);
+}
+
+@media (--split) {
+  .title {
+    font-size: 1.125rem;
+  }
+
+  .hint {
+    font-size: 0.9375rem;
+  }
+}
+
+.dropTitle {
+  margin: 0;
+  font-weight: 700;
+}
+
+.dropOr {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-ink-muted);
+}

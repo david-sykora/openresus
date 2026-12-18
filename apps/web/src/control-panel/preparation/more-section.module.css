@@ -1,0 +1,49 @@
+/* A section of the page More: the heading, its parts and a hairline under it: 20 px above and 24 px
+   below on a phone, 24 px both ways from --split. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+  padding-block: 1.25rem var(--app-space-5);
+  border-block-end: var(--border-width) solid var(--color-hairline);
+}
+
+/* The control link section: 14 px between its parts, 16 px from --split. */
+.loose {
+  gap: 0.875rem;
+}
+
+/* The section whose toggle is its heading: 8 px above, the toggle is 56 px high. */
+.toggle {
+  gap: 0;
+  padding-block-start: var(--app-space-2);
+}
+
+.title {
+  margin: 0 0 0.125rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.loose .title {
+  margin: 0;
+}
+
+@media (--split) {
+  .section {
+    padding-block-start: var(--app-space-5);
+  }
+
+  .toggle {
+    padding-block-start: var(--app-space-2);
+  }
+
+  .loose {
+    gap: var(--app-space-4);
+  }
+
+  .title {
+    font-size: var(--font-size-heading);
+  }
+}

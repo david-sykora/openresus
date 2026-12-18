@@ -1,0 +1,23 @@
+/* The two bundled screen faces (G1-SCR-010, UI-06): byte copies of Noto Sans Regular and Bold; units are px only (UI-01). */
+
+@font-face {
+  font-family: "OpenResus G1";
+  src: url("../../assets/fonts/NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "OpenResus G1";
+  src: url("../../assets/fonts/NotoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+.face {
+  font-family: "OpenResus G1", "Noto Sans", sans-serif;
+  font-weight: 400;
+  text-rendering: geometricprecision;
+}

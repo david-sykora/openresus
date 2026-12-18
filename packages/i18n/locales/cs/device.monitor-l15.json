@@ -1,0 +1,638 @@
+{
+  "name": "MonitorL15",
+  "profileHint": "Křivky SpO2 a CO2 se přepnou hned, ostatní nastavení při příštím zapnutí.",
+  "frontPanel": {
+    "imageAlt": "Přední panel MonitorL15",
+    "screenAlt": "Obrazovka MonitorL15"
+  },
+  "control": {
+    "on": "ON (zapnout)",
+    "energyUp": "ENERGY SELECT nahoru",
+    "energyDown": "ENERGY SELECT dolů",
+    "charge": "CHARGE (nabít)",
+    "shock": "SHOCK (výboj)",
+    "cpr": "CPR",
+    "analyze": "ANALYZE (analýza)",
+    "lead": "LEAD (svod)",
+    "size": "SIZE (velikost)",
+    "sync": "SYNC",
+    "pacer": "PACER (stimulace)",
+    "rateUp": "RATE nahoru",
+    "rateDown": "RATE dolů",
+    "currentUp": "CURRENT nahoru",
+    "currentDown": "CURRENT dolů",
+    "pause": "PAUSE (pauza)",
+    "nibp": "NIBP",
+    "alarms": "ALARMS (alarmy)",
+    "options": "OPTIONS (volby)",
+    "event": "EVENT (událost)",
+    "home": "HOME SCREEN (domovská obrazovka)",
+    "brightness": "Režim zobrazení",
+    "twelveLead": "12-LEAD",
+    "transmit": "TRANSMIT (přenos)",
+    "eventSummary": "EVENT SUMMARY (souhrn událostí)",
+    "print": "PRINT (tisk)",
+    "speedDial": "Speed Dial (volič)"
+  },
+  "screen": {
+    "header": {
+      "hr": "HR",
+      "spo2": "SpO2",
+      "co2": "CO2",
+      "p1": "P1",
+      "p2": "P2",
+      "temp": "TEMP",
+      "nibp": "NIBP",
+      "prSpo2": "PR (SpO2)"
+    },
+    "unit": {
+      "percent": "%",
+      "mmHg": "mmHg",
+      "kPa": "kPa",
+      "volPercent": "Vol %",
+      "celsius": "°C",
+      "fahrenheit": "°F"
+    },
+    "leadSize": "{lead} x{size}",
+    "energy": "{energy}J",
+    "belowRange": "<50",
+    "rr": "RR",
+    "splash": {
+      "product": "MONITOR L15",
+      "subtitle": "MONITOR/DEFIBRILLATOR",
+      "selfTest": "Probíhá samotest...",
+      "version": "Software {version}"
+    },
+    "confirm": {
+      "footer": "Potvrďte stiskem Speed Dial",
+      "yes": "Ano",
+      "no": "Ne"
+    },
+    "passcode": {
+      "prompt": "Zadejte kód manuálního režimu"
+    },
+    "pacing": {
+      "rateLabel": "Frekvence",
+      "currentLabel": "Proud",
+      "ratePpm": "{rate} PPM",
+      "currentMa": "{current} mA"
+    }
+  },
+  "msg": {
+    "titleAedMode": "Režim AED",
+    "titleManualMode": "Manuální režim",
+    "pushAnalyze": "Stiskněte ANALYZE",
+    "analyzingStandClear": "Probíhá analýza--Odstupte",
+    "motionDetected": "Zjištěn pohyb!\nZastavte pohyb!",
+    "shockAdvised": "DOPORUČEN VÝBOJ!",
+    "chargingTo": "Nabíjení na {energy}J",
+    "availableEnergy": "{energy}J připraveno",
+    "standClearPushShock": "Odstupte!\nStiskněte tlačítko SHOCK!",
+    "pushShock": "Stiskněte tlačítko SHOCK!",
+    "toCancelPushSpeedDial": "Zrušíte stiskem Speed Dial",
+    "energyDelivered": "Energie dodána",
+    "noShockAdvised": "Výboj nedoporučen",
+    "startCpr": "Zahajte KPR",
+    "disarming": "Vybíjení...",
+    "selectEnergy": "Zvolte bifázickou energii",
+    "energyValue": "{energy} J",
+    "connectElectrodes": "Připojte elektrody",
+    "connectCable": "Připojte kabel",
+    "cannotCharge": "Nelze nabít",
+    "syncMode": "Režim Sync",
+    "cprRatio": "KPR: {setting} {ratio}",
+    "cprMetronomeTitle": "Metronom KPR",
+    "cprAdultNoAirway": "Dospělý - bez dýchací cesty",
+    "cprAdultAirway": "Dospělý - s dýchací cestou",
+    "cprYouthNoAirway": "Dítě - bez dýchací cesty",
+    "cprYouthAirway": "Dítě - s dýchací cestou",
+    "cprStopMetronome": "Zastavit metronom",
+    "checkForPulse": "Zkontrolujte puls",
+    "ifNoPulsePushAnalyze": "Při nepřítomnosti pulsu stiskněte ANALYZE",
+    "ifNoPulseStartCpr": "Při nepřítomnosti pulsu zahajte KPR",
+    "ifWitnessedPushAnalyze": "Pokud jste zástavu viděli, stiskněte ANALYZE",
+    "checkPatientIfNoPulse": "Zkontrolujte pacienta. Při nepřítomnosti pulsu stiskněte ANALYZE",
+    "advisoryMonitoring": "Poradní režim-Monitorování",
+    "enterManualMode": "Přejít do manuálního režimu?",
+    "manualModeDisabled": "Manuální režim zakázán",
+    "accessDenied": "Přístup odepřen",
+    "passcodeIncorrect": "Nesprávný kód--Zkuste znovu",
+    "paddlesLeadsOff": "Paddles odpojeny",
+    "leadOff": "{label} odpojen",
+    "ecgLeadsOff": "EKG svody odpojeny",
+    "connectEcgLeads": "Připojte EKG svody",
+    "switchingToLeadII": "Přepínání primárního na svod II",
+    "switchingToPaddles": "Přepínání primárního na Paddles",
+    "demand": "Na vyžádání",
+    "nonDemand": "Fixní",
+    "paused": "Pozastaveno",
+    "pacerLine": "{mode} {rate} PPM {current} mA",
+    "pacingStopped": "Stimulace zastavena",
+    "pacingInProgress": "Probíhá stimulace",
+    "spo2NoSensor": "SpO2: Senzor nezjištěn",
+    "spo2Searching": "SpO2: Hledání pulsu",
+    "spo2LowPerfusion": "SpO2: Nízká perfuze",
+    "advisoryCohb": "Upozornění: COHb > 10%",
+    "advisoryMethb": "Upozornění: MetHb > 3%",
+    "nibpInitializing": "NIBP se inicializuje",
+    "nibpCheckCuff": "NIBP Zkontrolujte manžetu",
+    "nibpWeakPulse": "NIBP Slabý puls",
+    "nibpMotion": "NIBP Pohyb",
+    "nibpTimeOut": "NIBP Časový limit",
+    "nibpOverpressure": "NIBP Přetlak",
+    "nibpAirLeak": "NIBP Únik vzduchu",
+    "autoNibpCancelled": "Automatické NIBP zrušeno",
+    "co2Initializing": "CO2 se inicializuje",
+    "co2Autozero": "CO2 Autonulování",
+    "co2LineOff": "CO2 Vzorkovací linka odpojena",
+    "acquiringTwelveLead": "Snímání 12 svodů",
+    "analyzingTwelveLead": "Analýza 12 svodů",
+    "noisyTwelveLead": "Rušená data! Stiskněte 12-LEAD pro přijetí",
+    "twelveLeadStopped": "12 svodů zastaveno",
+    "twelveLeadUnavailable": "12svodové EKG nedostupné",
+    "connectChestLeads": "Připojte hrudní svody",
+    "excessiveNoiseTwelveLead": "Nadměrný šum - 12 svodů zrušeno",
+    "batteryLow": "Baterie {battery} slabá",
+    "replaceBattery": "Vyměňte baterii {battery}",
+    "cannotChargeBattery": "Nelze nabít baterii {battery}",
+    "cannotChargeBatteries": "Nelze nabít baterie",
+    "selfTestPassed": "Autotest v pořádku",
+    "selfTestFailed": "Autotest selhal",
+    "attemptingToTransmit": "Pokus o přenos",
+    "connectingTo": "Připojování k {site}",
+    "transmittingTo": "Přenos na {site}",
+    "transmissionCompleted": "Přenos dokončen",
+    "transmissionCancelled": "Přenos zrušen",
+    "noSitesDefined": "Žádná místa nejsou definována",
+    "alarmNoBreath": "Alarm Apnoe {counter}",
+    "transmittedPercent": "Přeneseno {percent} %"
+  },
+  "menu": {
+    "notImplemented": {
+      "title": "Není implementováno"
+    },
+    "twelveLeadAge": {
+      "title": "12 svodů / Věk",
+      "line": "Zadejte věk pacienta"
+    },
+    "twelveLeadSex": {
+      "title": "12 svodů / Pohlaví",
+      "line": "Zadejte pohlaví pacienta"
+    },
+    "twelveLeadPrompt": {
+      "footer": "Vyberte otáčením Speed Dial",
+      "value": {
+        "female": "Žena",
+        "male": "Muž"
+      }
+    },
+    "lead": {
+      "title": "Svod",
+      "row": {
+        "paddles": "Paddles",
+        "i": "I",
+        "ii": "II",
+        "iii": "III",
+        "avr": "aVR",
+        "avl": "aVL",
+        "avf": "aVF",
+        "iiCo2": "II, ---, CO2"
+      }
+    },
+    "size": {
+      "title": "Velikost"
+    },
+    "hr": {
+      "title": "HR",
+      "row": {
+        "qrsVolume": "Hlasitost QRS"
+      }
+    },
+    "spo2": {
+      "title": "SpO2_COHb_MetHb",
+      "row": {
+        "parameter": "Parametr",
+        "spo2Volume": "Hlasitost SpO2",
+        "sensitivity": "Citlivost",
+        "averagingTime": "Doba průměrování"
+      },
+      "value": {
+        "spo2": "SpO2",
+        "cohb": "COHb",
+        "methb": "MetHb",
+        "normal": "Normální",
+        "high": "Vysoká",
+        "seconds": "{seconds} s"
+      }
+    },
+    "nibp": {
+      "title": "NIBP",
+      "row": {
+        "start": "Start",
+        "interval": "Interval",
+        "initialPressure": "Počáteční tlak"
+      },
+      "value": {
+        "off": "Vyp.",
+        "minutes": "{minutes} min",
+        "pressure": "{pressure} mmHg"
+      }
+    },
+    "co2": {
+      "title": "CO2",
+      "row": {
+        "scale": "Měřítko"
+      },
+      "value": {
+        "autoscale": "Automěřítko",
+        "range": "0-{max}"
+      }
+    },
+    "channel": {
+      "title": "Kanál {channel}",
+      "row": {
+        "waveform": "Křivka"
+      },
+      "waveform": {
+        "none": "Žádná",
+        "cascadingEcg": "Kaskádové EKG",
+        "ecg": "EKG",
+        "spo2": "SpO2",
+        "co2": "CO2",
+        "p1": "P1",
+        "p2": "P2",
+        "trend": "Trend"
+      }
+    },
+    "options": {
+      "title": "Možnosti",
+      "item": {
+        "patient": "Pacient...",
+        "pacing": "Stimulace...",
+        "dateTime": "Datum/čas...",
+        "alarmVolume": "Hlasitost alarmu...",
+        "archives": "Archiv...",
+        "print": "Tisk...",
+        "userTest": "Uživatelský test"
+      }
+    },
+    "events": {
+      "event": {
+        "generic": "Obecná",
+        "oxygen": "Kyslík",
+        "ivAccess": "IV vstup",
+        "nitroglycerin": "Nitroglycerin",
+        "morphine": "Morfin",
+        "cancelLast": "Zrušit poslední",
+        "intubation": "Intubace",
+        "cpr": "KPR",
+        "epinephrine": "Epinefrin",
+        "atropine": "Atropin",
+        "lidocaine": "Lidokain",
+        "asa": "ASA",
+        "heparin": "Heparin",
+        "thrombolytic": "Trombolytikum",
+        "glucose": "Glukóza",
+        "naloxone": "Naloxon",
+        "transport": "Transport",
+        "adenosine": "Adenosin",
+        "vasopressin": "Vasopresin",
+        "amiodarone": "Amiodaron",
+        "dopamine": "Dopamin",
+        "bicarb": "Bikarbonát"
+      }
+    },
+    "transmit": {
+      "title": "Přenos",
+      "row": {
+        "send": "Odeslat",
+        "report": "Zpráva",
+        "site": "Cíl",
+        "cancel": "Zrušit..."
+      },
+      "value": {
+        "twelveLead": "12svodové EKG",
+        "eventSummary": "Souhrn událostí",
+        "site": "{site}"
+      }
+    }
+  },
+  "setup": {
+    "group": {
+      "general": "Obecné",
+      "manual": "Manuální režim",
+      "aed": "AED",
+      "metronome": "Metronom",
+      "pacing": "Stimulace",
+      "monitoring": "Monitorování",
+      "twelveLead": "12svodové EKG",
+      "events": "Události",
+      "alarms": "Alarmy",
+      "eventSummary": "Shrnutí událostí",
+      "printer": "Tiskárna",
+      "transmission": "Přenos",
+      "co2": "CO2",
+      "simulation": "Simulace"
+    },
+    "derived": {
+      "startMode": "Režim startu",
+      "manual": "Manuální",
+      "aed": "AED",
+      "advisory": "Poradní"
+    },
+    "field": {
+      "general": {
+        "menuTimeoutS": "Prodleva nabídky",
+        "lineFilterHz": "Síťový filtr",
+        "clockMode": "Režim hodin",
+        "language": "Jazyk",
+        "siteNumber": "Číslo stanoviště",
+        "deviceId": "ID přístroje",
+        "autoLog": "Automatický záznam",
+        "trendSummaryInEventSummary": "Trend ve shrnutí událostí"
+      },
+      "manual": {
+        "internalPaddlesDefaultEnergyJ": "Výchozí energie vnitřních elektrod",
+        "syncAfterShock": "Synchronizace po výboji",
+        "padsDefaultEnergyJ": "Výchozí energie elektrod",
+        "energyProtocolJ": "Energetický protokol",
+        "voicePrompts": "Hlasové výzvy",
+        "shockTone": "Tón výboje",
+        "manualAccess": "Přístup k manuálnímu režimu"
+      },
+      "aed": {
+        "passcode": "Heslo",
+        "energyProtocolJ": "Energetický protokol",
+        "autoAnalyze": "Automatická analýza",
+        "motionDetection": "Detekce pohybu",
+        "pulseCheck": "Kontrola pulzu",
+        "stackedShocks": "Sériové výboje",
+        "cprTimeAfterShockS": "Doba KPR po výboji",
+        "cprTimeAfterNoShockS": "Doba KPR bez výboje",
+        "initialCpr": "Úvodní KPR",
+        "initialCprTimeS": "Doba úvodní KPR",
+        "preShockCprS": "KPR před výbojem"
+      },
+      "metronome": {
+        "metronome": "Metronom",
+        "adultNoAirwayRatio": "Dospělý, bez zajištění dýchacích cest",
+        "adultAirwayRatio": "Dospělý, se zajištěním dýchacích cest",
+        "youthNoAirwayRatio": "Dítě, bez zajištění dýchacích cest",
+        "youthAirwayRatio": "Dítě, se zajištěním dýchacích cest"
+      },
+      "pacing": {
+        "ratePpm": "Frekvence",
+        "currentMa": "Proud",
+        "mode": "Režim",
+        "internalPacerDetection": "Detekce vnitřního kardiostimulátoru"
+      },
+      "monitoring": {
+        "channel1Default": "Výchozí kanál 1",
+        "channel2": "Kanál 2",
+        "channel3": "Kanál 3",
+        "spo2Tone": "Tón SpO2",
+        "co2Units": "Jednotky CO2",
+        "nibpInitialPressureMmHg": "Počáteční tlak NIBP",
+        "nibpIntervalMin": "Interval NIBP",
+        "temperatureUnit": "Jednotky teploty",
+        "trends": "Trendy"
+      },
+      "twelveLead": {
+        "autoTransmit": "Automatické odeslání",
+        "interpretation": "Interpretace",
+        "format": {
+          "channelCount": "Formát, kanály",
+          "arrangement": "Formát, uspořádání"
+        },
+        "autoPrint": "Automatický tisk"
+      },
+      "events": {
+        "eventKeys": "Seznam událostí"
+      },
+      "alarms": {
+        "alarmVolume": "Hlasitost",
+        "alarmsAtPowerOn": "Alarmy po zapnutí",
+        "vfVtAlarmAtPowerOn": "Alarm VF/VT po zapnutí"
+      },
+      "eventSummary": {
+        "format": "Formát"
+      },
+      "printer": {
+        "autoPrintOnDefibrillation": "Automatický tisk při defibrilaci",
+        "autoPrintOnPacing": "Automatický tisk při stimulaci",
+        "autoPrintOnCheckPatient": "Automatický tisk při kontrole pacienta",
+        "autoPrintOnShockAdvisory": "Automatický tisk při doporučení výboje",
+        "autoPrintOnPatientAlarms": "Automatický tisk při alarmech pacienta",
+        "autoPrintOnEvents": "Automatický tisk při událostech",
+        "autoPrintOnInitialRhythm": "Automatický tisk počátečního rytmu",
+        "ecgMode": "Režim EKG",
+        "alarmWaveformsInEventSummary": "Křivky alarmů ve shrnutí událostí",
+        "eventWaveformsInEventSummary": "Křivky událostí ve shrnutí událostí",
+        "vitalsWaveformsInEventSummary": "Křivky vitálních funkcí ve shrnutí událostí"
+      },
+      "transmission": {
+        "defaultReport": "Výchozí zpráva",
+        "sites": "Stanoviště",
+        "defaultSite": "Výchozí stanoviště",
+        "wireless": "Bezdrátové spojení"
+      },
+      "co2": {
+        "btpsCorrection": "Korekce BTPS"
+      },
+      "simulation": {
+        "battery1": "Baterie 1",
+        "battery2": "Baterie 2",
+        "auxiliaryPower": "Pomocné napájení",
+        "selfTestResult": "Výsledek samotestu",
+        "startMode": "Start po zapnutí",
+        "qrsVolumeAtPowerOn": "Hlasitost QRS po zapnutí"
+      }
+    },
+    "hint": {
+      "general": {
+        "menuTimeoutS": "Nabídky stimulace, věku pro 12 svodů a přenosu mají vždy 30 s.",
+        "lineFilterHz": "Bez viditelného účinku.",
+        "siteNumber": "Nejvýše 14 znaků.",
+        "deviceId": "Nejvýše 14 znaků."
+      },
+      "manual": {
+        "internalPaddlesDefaultEnergyJ": "Vnitřní elektrody se nesimulují.",
+        "padsDefaultEnergyJ": "Seznam vynechává 20 a 30 J.",
+        "energyProtocolJ": "Neaktivní, nebo seznam hladin."
+      },
+      "aed": {
+        "passcode": "Čtyři číslice.",
+        "energyProtocolJ": "Tři vzestupné hladiny od 150 do 360 J."
+      },
+      "co2": {
+        "btpsCorrection": "Bez viditelného účinku."
+      },
+      "simulation": {
+        "startMode": "Okamžitý: po zapnutí je monitor hned připravený, úvodní obrazovka a autotest se přeskočí, zazní jen tón zapnutí. Realistický: celý start (8 s).",
+        "qrsVolumeAtPowerOn": "Pípání QRS, se kterým monitor startuje (0 = vypnuto). Menu oblasti HR ho pro trénink změní; tón SpO2 má vlastní přepínač (Monitorování)."
+      }
+    },
+    "choice": {
+      "seconds": {
+        "5": "5 s",
+        "10": "10 s",
+        "15": "15 s",
+        "30": "30 s",
+        "45": "45 s",
+        "60": "60 s",
+        "90": "90 s",
+        "120": "120 s",
+        "180": "180 s",
+        "1800": "30 min"
+      },
+      "hertz": {
+        "50": "50 Hz",
+        "60": "60 Hz"
+      },
+      "joules": {
+        "2": "2 J",
+        "3": "3 J",
+        "4": "4 J",
+        "5": "5 J",
+        "6": "6 J",
+        "7": "7 J",
+        "8": "8 J",
+        "9": "9 J",
+        "10": "10 J",
+        "15": "15 J",
+        "20": "20 J",
+        "30": "30 J",
+        "50": "50 J",
+        "70": "70 J",
+        "100": "100 J",
+        "125": "125 J",
+        "150": "150 J",
+        "175": "175 J",
+        "200": "200 J",
+        "225": "225 J",
+        "250": "250 J",
+        "275": "275 J",
+        "300": "300 J",
+        "325": "325 J",
+        "360": "360 J"
+      },
+      "mmHg": {
+        "80": "80 mmHg",
+        "100": "100 mmHg",
+        "120": "120 mmHg",
+        "140": "140 mmHg",
+        "160": "160 mmHg",
+        "180": "180 mmHg"
+      },
+      "minutes": {
+        "2": "2 min",
+        "3": "3 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min"
+      },
+      "off": {
+        "off": "Vypnuto"
+      },
+      "clockMode": {
+        "realTime": "Reálný čas",
+        "elapsed": "Od zapnutí"
+      },
+      "language": {
+        "en": "Angličtina",
+        "cs": "Čeština",
+        "uk": "Ukrajinština"
+      },
+      "manualAccess": {
+        "manualDirect": "Manuální, přímo",
+        "aedDirect": "AED, přímo",
+        "aedConfirmOnce": "AED, potvrdit jednou",
+        "aedConfirmAlways": "AED, potvrzovat vždy",
+        "aedPasscodeOnce": "AED, heslo jednou",
+        "aedPasscodeAlways": "AED, heslo vždy",
+        "aedRestricted": "AED, omezeno"
+      },
+      "autoAnalyze": {
+        "afterFirstShock": "Po prvním výboji"
+      },
+      "pulseCheck": {
+        "always": "Vždy",
+        "afterSecondNsa": "Po druhém doporučení bez výboje",
+        "afterEveryNsa": "Po každém doporučení bez výboje",
+        "never": "Nikdy"
+      },
+      "initialCpr": {
+        "analyzeFirst": "Nejdřív analýza",
+        "cprFirst": "Nejdřív KPR"
+      },
+      "channel": {
+        "paddles": "Elektrody",
+        "none": "Žádný",
+        "cascade": "Kaskáda",
+        "spo2": "SpO2",
+        "co2": "CO2",
+        "p1": "P1",
+        "p2": "P2",
+        "trend": "Trend",
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V1": "V1",
+        "V2": "V2",
+        "V3": "V3",
+        "V4": "V4",
+        "V5": "V5",
+        "V6": "V6"
+      },
+      "co2Units": {
+        "mmHg": "mmHg",
+        "kPa": "kPa",
+        "volPercent": "obj. %"
+      },
+      "temperatureUnit": {
+        "celsius": "Celsia",
+        "fahrenheit": "Fahrenheita"
+      },
+      "channelCount": {
+        "3": "3 kanály",
+        "4": "4 kanály"
+      },
+      "arrangement": {
+        "standard": "Standardní",
+        "cabrera": "Cabrera"
+      },
+      "summaryFormat": {
+        "short": "Krátký",
+        "medium": "Střední",
+        "long": "Dlouhý"
+      },
+      "ecgMode": {
+        "monitor": "Monitor",
+        "diagnostic": "Diagnostický"
+      },
+      "report": {
+        "twelveLead": "12 svodů",
+        "eventSummary": "Shrnutí událostí",
+        "vitalSigns": "Vitální funkce",
+        "snapshot": "Snímek"
+      },
+      "pacingMode": {
+        "demand": "Demand",
+        "nonDemand": "Non-demand"
+      },
+      "selfTest": {
+        "pass": "Vyhověl",
+        "fail": "Nevyhověl"
+      },
+      "startMode": {
+        "instant": "Okamžitý",
+        "realistic": "Realistický"
+      }
+    }
+  }
+}

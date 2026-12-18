@@ -1,0 +1,51 @@
+/* The bar of the unsent drafts under the header of the desk (MX-56): the warn tint with a warn dot,
+   the count (cut with an ellipsis on the phone), "Discard changes" and "Send" at the end. */
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  grid-row: 3;
+  gap: var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--app-space-2) var(--app-space-3);
+  margin-bottom: var(--app-space-2);
+  color: var(--color-text);
+  background-color: var(--color-warn-tint);
+  border: var(--border-width) solid var(--color-warn);
+  border-radius: var(--radius-md);
+}
+
+.dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: var(--color-warn);
+  border-radius: 50%;
+}
+
+.count {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "Discard changes" is the quiet button before "Send". Its accent text has a contrast of 4.21 on
+   the dark warn tint (WCAG 2.2 AA wants 4.5, UI-23); the text colour with an underline reads as an
+   action on both tints and in both themes (MX-56, MX-105). The wrapper has no box of its own. */
+.discard {
+  display: contents;
+}
+
+.discard > button {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+@container (min-width: 700px) {
+  .bar {
+    margin-bottom: var(--app-space-1);
+  }
+}

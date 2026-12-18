@@ -1,0 +1,471 @@
+# Seriously ill child: an infant in compensated shock from dehydration, the structured ABCDE with a weight
+# estimate, oxygen, IV or IO access, crystalloid boluses of 10 ml/kg with reassessment, glucose, antibiotics
+# and the pre-alert; the red branch is the decompensation without fluids (bradycardia, PEA, asystole).
+# In our own words after the ERC 2025 guidelines (paediatric life support); the clinical values are a teaching aid.
+schemaVersion: 1
+id: sick-child-abcde
+version: 2
+title:
+  en: Seriously ill child
+  cs: Závažně nemocné dítě
+  uk: "Тяжкохвора дитина"
+summary:
+  en: Boy (18 months, 11 kg) after 2 days of vomiting and diarrhoea, now lethargic, in compensated shock. ABCDE with a weight estimate, oxygen, IV or IO access, boluses of 10 ml/kg, glucose, antibiotics.
+  cs: Chlapec (18 měsíců, 11 kg) po 2 dnech zvracení a průjmu, nyní apatický, v kompenzovaném šoku. ABCDE s odhadem váhy, kyslík, žilní nebo intraoseální přístup, bolusy 10 ml/kg, glykemie, antibiotika.
+  uk: "Хлопчик (18 місяців, 11 кг), 2 дні блювання й діареї, млявий, компенсований шок. ABCDE з оцінкою маси тіла, кисень, в/в або в/к доступ, болюси 10 мл/кг, глюкоза, антибіотики."
+briefing:
+  en: Parents call for a boy of 18 months with vomiting and diarrhoea for 2 days; he drinks little and is now hard to wake. You find a pale, mottled child breathing fast and have paediatric equipment.
+  cs: Rodiče volají k chlapci (18 měsíců), který 2 dny zvrací a má průjem, málo pije a nyní se špatně probouzí. Nacházíte bledé, mramorované dítě s rychlým dechem a máte dětskou výbavu.
+  uk: "Батьки викликають до хлопчика 18 місяців: 2 дні блювання й діарея, мало п’є, його важко розбудити. Ви бачите бліду дитину з мармуровою шкірою та частим диханням; дитяче оснащення у вас є."
+category: child
+patientGroup: child
+patient:
+  sex: male
+  ageYears: 1.5
+  weightKg: 11
+  history:
+    en: Previously healthy, vaccinated, no medication. Vomiting and diarrhoea for 2 days, fewer wet nappies since yesterday, fever since the morning.
+    cs: Dosud zdravý, očkovaný, bez léků. Zvracení a průjem 2 dny, od včera méně mokrých plen, od rána horečka.
+    uk: "Раніше здоровий, щеплений, ліків не приймає. Блювання та діарея 2 дні, від учора менше мокрих підгузків, зранку гарячка."
+clock:
+  en: since arrival at the child
+  cs: od příjezdu k dítěti
+  uk: "від прибуття до дитини"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [weight-estimate, access, fluid-bolus, glucose]
+phases:
+  - id: first-assessment
+    title:
+      en: First assessment, shock
+      cs: První vyšetření, šok
+      uk: "Первинна оцінка, шок"
+    description:
+      en: Lethargic, mottled boy, capillary refill 4 s, heart rate 170/min; shock from dehydration. Weight, ABCDE, oxygen, access, bolus 10 ml/kg, glucose. Without fluids lower the pressure by hand.
+      cs: Apatický, mramorovaný chlapec, kapilární návrat 4 s, tepová frekvence 170/min; šok z dehydratace. Váha, ABCDE, kyslík, přístup, bolus 10 ml/kg, glykemie. Bez tekutin snižte tlak ručně.
+      uk: "Млявий хлопчик, мармурова шкіра, капілярне наповнення 4 с, ЧСС 170/хв; шок через зневоднення. Маса тіла, ABCDE, кисень, доступ, болюс 10 мл/кг, глюкоза. Без рідин знижуйте тиск вручну."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 170
+      vitals:
+        spo2: 94
+        rr: 45
+        systolic: 72
+        diastolic: 40
+        temperatureC: 38.4
+        etco2: 28
+    tasks:
+      - id: weight-estimate
+        label:
+          en: Estimate the weight (ask the parents or use a length-based tape), about 11 kg; doses and energies by weight
+          cs: Odhadnout váhu (dotaz rodičům nebo délková páska), asi 11 kg; dávky a energie podle váhy
+          uk: "Оцінити масу тіла (запитати батьків або скористатися стрічкою за зростом), близько 11 кг; дози та енергія за масою тіла"
+        deadlineMs: 120000
+      - id: abcde-assessment
+        label:
+          en: Structured ABCDE; recognise the circulatory failure (heart rate 170/min, capillary refill 4 s, mottling, lethargy; a low pressure is a late sign)
+          cs: Strukturované ABCDE; rozpoznat oběhové selhání (tepová frekvence 170/min, kapilární návrat 4 s, mramorování, apatie; nízký tlak je pozdní známka)
+          uk: "Структуровано за ABCDE; розпізнати недостатність кровообігу (ЧСС 170/хв, капілярне наповнення 4 с, мармурова шкіра, млявість; низький тиск — пізня ознака)"
+      - id: oxygen
+        label:
+          en: Give high-flow oxygen, then titrate to SpO2 94 to 98 %
+          cs: Podat kyslík vysokým průtokem, poté titrovat na saturaci 94 až 98 %
+          uk: "Дати кисень із високим потоком, потім титрувати до SpO2 94–98 %"
+        note:
+          en: After the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po podání kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: access
+        label:
+          en: Vascular access, IV with at most 2 attempts or 5 minutes, then IO (proximal tibia)
+          cs: Cévní přístup, intravenózně nejvýše 2 pokusy nebo 5 minut, poté intraoseálně (proximální tibie)
+          uk: "Судинний доступ: в/в щонайбільше 2 спроби або 5 хвилин, потім в/к (проксимальний відділ великогомілкової кістки)"
+        deadlineMs: 300000
+      - id: fluid-bolus
+        label:
+          en: First bolus of balanced crystalloid 10 ml/kg (110 ml at 11 kg) by push or pressure bag, then reassess
+          cs: První bolus balancovaného krystaloidu 10 ml/kg (110 ml při 11 kg) tlakem nebo přetlakovou manžetou, poté přehodnotit
+          uk: "Перший болюс збалансованого кристалоїду 10 мл/кг (110 мл за маси тіла 11 кг) шприцом або під тиском із манжетою, потім повторна оцінка"
+        note:
+          en: The transition after the bolus sets the improved vitals of the next phase.
+          cs: Přechod po bolusu nastaví zlepšené hodnoty další fáze.
+          uk: "Перехід після болюсу встановлює покращені показники наступної фази."
+        deadlineMs: 600000
+      - id: glucose
+        label:
+          en: Measure the blood glucose; if low, 10 % glucose 2 ml/kg (22 ml at 11 kg) IV or IO and recheck after 5 to 10 minutes
+          cs: Změřit glykemii; při nízké hodnotě 10 % glukóza 2 ml/kg (22 ml při 11 kg) intravenózně nebo intraoseálně a za 5 až 10 minut přeměřit
+          uk: "Виміряти рівень глюкози в крові; якщо низький, 10 % глюкоза 2 мл/кг (22 мл за маси тіла 11 кг) в/в або в/к і повторне вимірювання через 5–10 хвилин"
+        note:
+          en: The glucose reads 2.4 mmol/l.
+          cs: Glykemie je 2,4 mmol/l.
+          uk: "Глюкоза 2,4 ммоль/л."
+        deadlineMs: 600000
+      - id: temperature
+        label:
+          en: Check the temperature (38.4 °C) and keep the undressed child warm
+          cs: Zkontrolovat teplotu (38,4 °C) a svlečené dítě udržovat v teple
+          uk: "Виміряти температуру (38,4 °C) і зігрівати роздягнену дитину"
+    transitions:
+      - source: task
+        to: after-first-bolus
+        label:
+          en: Access and first bolus
+          cs: Přístup a první bolus
+          uk: "Доступ і перший болюс"
+        condition:
+          tasks: [access, fluid-bolus]
+      - source: patient
+        to: bradycardia
+        deterioration: true
+        label:
+          en: Systolic pressure below 65 mmHg for 4 minutes
+          cs: Systolický tlak pod 65 mmHg 4 minuty
+          uk: "Систолічний тиск нижче 65 мм рт. ст. протягом 4 хвилин"
+        condition:
+          vital: systolic
+          below: 65
+          forMs: 240000
+      - source: instructor
+        to: after-first-bolus
+        label:
+          en: Bolus given, reassessment
+          cs: Bolus podán, přehodnocení
+          uk: "Болюс уведено, повторна оцінка"
+  - id: after-first-bolus
+    title:
+      en: After the first bolus
+      cs: Po prvním bolusu
+      uk: "Після першого болюсу"
+    description:
+      en: The heart rate fell to 150/min, capillary refill 3 s, systolic 78 mmHg; the child responds to fluid. Reassess after each bolus, repeat the bolus, antibiotics for the suspected sepsis.
+      cs: Tepová frekvence klesla na 150/min, kapilární návrat 3 s, systolický tlak 78 mmHg; dítě na tekutiny reaguje. Po každém bolusu přehodnotit, bolus zopakovat, antibiotika při podezření na sepsi.
+      uk: "ЧСС знизилася до 150/хв, капілярне наповнення 3 с, систолічний тиск 78 мм рт. ст.; дитина відповідає на рідину. Оцінювати після кожного болюсу, повторити болюс, антибіотики через підозру на сепсис."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 150
+      vitals:
+        spo2: 97
+        rr: 38
+        systolic: 78
+        diastolic: 44
+        temperatureC: 38.4
+        etco2: 32
+    tasks:
+      - id: reassess
+        label:
+          en: Reassess ABCDE after the bolus, heart rate, capillary refill, consciousness, and the signs of fluid overload (crepitations, enlarged liver)
+          cs: Po bolusu přehodnotit ABCDE, tepovou frekvenci, kapilární návrat, vědomí a známky přetížení tekutinami (chrůpky, zvětšená játra)
+          uk: "Після болюсу повторно оцінити ABCDE, ЧСС, капілярне наповнення, свідомість та ознаки перевантаження рідиною (вологі хрипи, збільшена печінка)"
+      - id: second-bolus
+        label:
+          en: Second bolus 10 ml/kg (110 ml) while the signs of shock persist, then reassess again; 40 to 60 ml/kg may be needed in the first hour
+          cs: Druhý bolus 10 ml/kg (110 ml), dokud známky šoku trvají, poté znovu přehodnotit; v první hodině může být třeba 40 až 60 ml/kg
+          uk: "Другий болюс 10 мл/кг (110 мл), поки є ознаки шоку, потім знову оцінити; за першу годину може знадобитися 40–60 мл/кг"
+      - id: antibiotics
+        label:
+          en: Suspect sepsis (fever and shock), broad-spectrum antibiotic according to the local protocol within the first hour; blood culture first if it causes no delay
+          cs: Myslet na sepsi (horečka a šok), širokospektré antibiotikum podle místního protokolu do první hodiny; hemokultura předem, pokud nezdrží
+          uk: "Запідозрити сепсис (гарячка та шок), антибіотик широкого спектра за місцевим протоколом протягом першої години; спершу посів крові, якщо це не затримує"
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Second bolus given and reassessed
+          cs: Druhý bolus podán a přehodnocen
+          uk: "Другий болюс уведено, повторно оцінено"
+        condition:
+          tasks: [reassess, second-bolus]
+      - source: patient
+        to: bradycardia
+        deterioration: true
+        label:
+          en: Systolic pressure below 65 mmHg for 4 minutes
+          cs: Systolický tlak pod 65 mmHg 4 minuty
+          uk: "Систолічний тиск нижче 65 мм рт. ст. протягом 4 хвилин"
+        condition:
+          vital: systolic
+          below: 65
+          forMs: 240000
+      - source: instructor
+        to: stabilised
+        label:
+          en: Child stabilised
+          cs: Dítě stabilizováno
+          uk: "Стан дитини стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised
+      cs: Stabilizované dítě
+      uk: "Стабілізовано"
+    description:
+      en: After 20 ml/kg the heart rate is 130/min, capillary refill 2 s, the child is awake and crying; the shock is receding. Maintenance fluids, pre-alert, warmth, monitoring during the transport.
+      cs: Po 20 ml/kg je tepová frekvence 130/min, kapilární návrat 2 s, dítě je při vědomí a pláče; šok ustupuje. Udržovací tekutiny, avízo, teplo, monitorace během transportu.
+      uk: "Після 20 мл/кг ЧСС 130/хв, капілярне наповнення 2 с, дитина притомна й плаче; шок відступає. Підтримувальні рідини, попереднє сповіщення, тепло, моніторинг під час транспортування."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 130
+      vitals:
+        spo2: 97
+        rr: 32
+        systolic: 88
+        diastolic: 52
+        temperatureC: 38
+        etco2: 34
+    tasks:
+      - id: fluid-plan
+        label:
+          en: Signs of shock receding, continue with maintenance fluids and rehydration at a slower pace; a further bolus only after reassessment
+          cs: Známky šoku ustupují, pokračovat udržovacími tekutinami a rehydratací pomaleji; další bolus jen po přehodnocení
+          uk: "Ознаки шоку відступають, далі підтримувальні рідини та повільніша регідратація; наступний болюс лише після повторної оцінки"
+      - id: paediatric-unit-alert
+        label:
+          en: Pre-alert the paediatric intensive care unit, age, weight, suspected sepsis with shock, fluids and drugs given
+          cs: Avízo dětské jednotce intenzivní péče, věk, váha, podezření na sepsi se šokem, podané tekutiny a léky
+          uk: "Завчасно сповістити дитяче відділення інтенсивної терапії: вік, маса тіла, підозра на сепсис із шоком, уведені рідини та ліки"
+        deadlineMs: 600000
+      - id: temperature-care
+        label:
+          en: Keep the child warm during the transport and avoid both cooling and overheating
+          cs: Během transportu udržovat dítě v teple a vyhnout se podchlazení i přehřátí
+          uk: "Під час транспортування тримати дитину в теплі, не допускати ні охолодження, ні перегрівання"
+      - id: monitoring
+        label:
+          en: Monitor continuously during the transport (ECG, SpO2, pressure) and repeat the ABCDE
+          cs: Během transportu nepřetržitě monitorovat (EKG, saturaci, tlak) a opakovat ABCDE
+          uk: "Під час транспортування безперервний моніторинг (ЕКГ, SpO2, тиск) і повторні оцінки ABCDE"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the child
+          cs: Předání dítěte
+          uk: "Передача дитини"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The child is warm, monitored and perfused, and is handed over to the paediatric unit with a structured report; the parents are informed.
+      cs: Dítě je v teple, monitorované a prokrvené, předává se dětskému pracovišti se strukturovanou zprávou; rodiče jsou informováni.
+      uk: "Дитина зігріта, під моніторингом, перфузія добра; її передають до дитячого відділення зі структурованою доповіддю; батьків поінформовано."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 125
+      vitals:
+        spo2: 98
+        rr: 30
+        systolic: 90
+        diastolic: 54
+        temperatureC: 38
+        etco2: 35
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over the child in a structured form, with the weight, the fluids, the glucose and the antibiotic given
+          cs: Předat dítě ve strukturované podobě, s váhou, tekutinami, glykemií a podaným antibiotikem
+          uk: "Передати дитину за структурованою формою: маса тіла, рідини, глюкоза та введений антибіотик"
+    transitions: []
+  - id: bradycardia
+    title:
+      en: Bradycardia, pre-arrest
+      cs: Bradykardie, hrozící zástava
+      uk: "Брадикардія, загроза зупинки серця"
+    description:
+      en: The pressure stayed low without fluids and the shock decompensated; heart rate 45/min, grey, barely responsive. Bradycardia with poor perfusion means imminent arrest; oxygen, ventilation, fluid now.
+      cs: Tlak zůstal bez tekutin nízký a šok dekompenzoval; tepová frekvence 45/min, šedé, téměř nereaguje. Bradykardie se špatnou perfuzí znamená hrozící zástavu; kyslík, ventilace, tekutiny ihned.
+      uk: "Без рідин тиск лишався низьким, шок декомпенсувався; ЧСС 45/хв, сіра шкіра, майже не реагує. Брадикардія з поганою перфузією — загроза зупинки серця; негайно кисень, вентиляція, рідина."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 45
+      vitals:
+        spo2: 86
+        rr: 20
+        systolic: 55
+        diastolic: 30
+        temperatureC: 38
+        etco2: 24
+    deterioration: true
+    tasks:
+      - id: recognise-pre-arrest
+        label:
+          en: Recognise the bradycardia with poor perfusion as imminent arrest; oxygenate and ventilate with bag and mask first
+          cs: Rozpoznat bradykardii se špatnou perfuzí jako hrozící zástavu; nejdříve okysličit a ventilovat vakem a maskou
+          uk: "Розпізнати брадикардію з поганою перфузією як загрозу зупинки серця; спершу оксигенувати та вентилювати мішком і маскою"
+      - id: cpr-under-60
+        label:
+          en: Start chest compressions 15:2 when the heart rate stays below 60/min with poor perfusion despite oxygenation and ventilation
+          cs: Zahájit stlačování hrudníku 15:2, pokud tepová frekvence zůstává pod 60/min se špatnou perfuzí přes okysličení a ventilaci
+          uk: "Розпочати компресії грудної клітки 15:2, якщо ЧСС лишається нижче 60/хв із поганою перфузією попри оксигенацію та вентиляцію"
+      - id: rescue-bolus
+        label:
+          en: Bolus 10 ml/kg (110 ml) by IO if there is no access yet; consider adrenaline IV or IO according to the local protocol
+          cs: Bolus 10 ml/kg (110 ml) intraoseálně, pokud přístup dosud není; zvážit adrenalin intravenózně nebo intraoseálně podle místního protokolu
+          uk: "Болюс 10 мл/кг (110 мл) в/к, якщо доступу ще немає; розглянути адреналін в/в або в/к за місцевим протоколом"
+    transitions:
+      - source: task
+        to: recovered
+        label:
+          en: Oxygen, ventilation and the bolus given, the heart rate recovers
+          cs: Kyslík, ventilace a bolus podány, frekvence se upravuje
+          uk: "Кисень, вентиляція та болюс, ЧСС відновлюється"
+        condition:
+          tasks: [recognise-pre-arrest, rescue-bolus]
+      - source: time
+        to: pea
+        deterioration: true
+        label:
+          en: "3 minutes in this phase: arrest with PEA"
+          cs: "3 minuty v této fázi: zástava s PEA"
+          uk: "3 хвилини у цій фазі: зупинка серця з ЕАБП"
+        condition:
+          afterMs: 180000
+      - source: instructor
+        to: recovered
+        label:
+          en: Heart rate recovers after oxygen and fluid
+          cs: Tepová frekvence se po kyslíku a tekutinách zlepšuje
+          uk: "Після кисню та рідини ЧСС відновлюється"
+  - id: pea
+    title:
+      en: PEA
+      cs: PEA
+      uk: "ЕАБП"
+    description:
+      en: The child has no pulse, the monitor shows a slow organised rhythm, PEA. CPR 15:2 with oxygen, adrenaline 10 µg/kg every 4 minutes, hypovolaemia and hypoglycaemia as the reversible causes.
+      cs: Dítě nemá pulz, na monitoru pomalý organizovaný rytmus, PEA. KPR 15:2 s kyslíkem, adrenalin 10 µg/kg každé 4 minuty, hypovolemie a hypoglykemie jako reverzibilní příčiny.
+      uk: "Пульсу немає, на моніторі повільний організований ритм, ЕАБП. СЛР 15:2 з киснем, адреналін 10 мкг/кг кожні 4 хвилини, гіповолемія та гіпоглікемія як оборотні причини."
+    patient:
+      rhythmId: pea
+      rateBpm: 50
+    deterioration: true
+    tasks:
+      - id: cpr-15-2
+        label:
+          en: Chest compressions and ventilation 15:2 with oxygen, rhythm check every 2 minutes, change the person compressing
+          cs: Stlačování hrudníku a ventilace 15:2 s kyslíkem, kontrola rytmu každé 2 minuty, střídat prováděče
+          uk: "Компресії грудної клітки та вентиляція 15:2 з киснем, перевірка ритму кожні 2 хвилини, чергувати людей, які виконують компресії"
+      - id: adrenaline
+        label:
+          en: Adrenaline 10 µg/kg (110 µg at 11 kg) IV or IO as soon as possible, repeated every 4 minutes
+          cs: Adrenalin 10 µg/kg (110 µg při 11 kg) intravenózně nebo intraoseálně co nejdříve, opakovat každé 4 minuty
+          uk: "Адреналін 10 мкг/кг (110 мкг за маси тіла 11 кг) в/в або в/к якомога швидше, повторювати кожні 4 хвилини"
+        deadlineMs: 180000
+      - id: reversible-causes
+        label:
+          en: Treat the reversible causes, hypovolaemia (bolus 10 ml/kg), hypoglycaemia (10 % glucose 2 ml/kg), hypoxia
+          cs: Léčit reverzibilní příčiny, hypovolemii (bolus 10 ml/kg), hypoglykemii (10 % glukóza 2 ml/kg), hypoxii
+          uk: "Усувати оборотні причини: гіповолемія (болюс 10 мл/кг), гіпоглікемія (10 % глюкоза 2 мл/кг), гіпоксія"
+      - id: secure-airway
+        label:
+          en: Secure the airway (supraglottic airway or tube by a competent provider), continuous compressions once it is secured
+          cs: Zajistit dýchací cesty (supraglotická pomůcka nebo intubace zkušeným), po zajištění nepřetržité stlačování hrudníku
+          uk: "Забезпечити прохідність дихальних шляхів (надгортанний засіб або трубка силами підготовленого фахівця), після цього компресії без перерв"
+    transitions:
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: recovered
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: PEA has deteriorated into asystole. Continue the non-shockable algorithm with adrenaline every 4 minutes and the reversible causes; in a child hypovolaemia and hypoxia come first.
+      cs: PEA přešla do asystolie. Pokračovat podle algoritmu pro nedefibrilovatelný rytmus s adrenalinem každé 4 minuty a reverzibilními příčinami; u dítěte jsou na prvním místě hypovolemie a hypoxie.
+      uk: "ЕАБП перейшла в асистолію. Продовжувати алгоритм без дефібриляції з адреналіном кожні 4 хвилини та усувати оборотні причини; у дитини насамперед гіповолемія та гіпоксія."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+  - id: recovered
+    title:
+      en: Circulation recovered
+      cs: Oběh obnoven
+      uk: "Кровообіг відновлено"
+    description:
+      en: The circulation recovered after the rescue treatment, fast sinus rhythm, a weak palpable pulse. Back to the ABCDE and boluses with reassessment; the instructor may jump back to the main story.
+      cs: Oběh se po záchranné léčbě obnovil, rychlý sinusový rytmus, slabý hmatný pulz. Zpět k ABCDE a bolusům s přehodnocením; instruktor může přeskočit zpět do hlavního příběhu.
+      uk: "Після рятувального лікування кровообіг відновився: частий синусовий ритм, слабкий пульс. Знову ABCDE та болюси з повторною оцінкою; інструктор може повернутися до основного сюжету."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 160
+      vitals:
+        spo2: 93
+        rr: 40
+        systolic: 70
+        diastolic: 40
+        temperatureC: 38
+        etco2: 30
+    tasks:
+      - id: continue-abcde
+        label:
+          en: Reassess ABCDE, continue the boluses 10 ml/kg with reassessment and prepare the handover
+          cs: Přehodnotit ABCDE, pokračovat bolusy 10 ml/kg s přehodnocením a připravit předání
+          uk: "Повторно оцінити ABCDE, продовжувати болюси 10 мл/кг із повторною оцінкою та готувати передачу"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: parents
+        label:
+          en: A parent stays with the child and is informed at every step
+          cs: Rodič zůstává s dítětem a je informován při každém kroku
+          uk: "Хтось із батьків лишається з дитиною та отримує інформацію на кожному кроці"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene
+          cs: Zkontrolovat bezpečnost místa
+          uk: "Перевірити безпеку місця події"
+      - id: history-from-parents
+        label:
+          en: Take the history from the parents, duration of vomiting and diarrhoea, fluid intake, wet nappies, fever, rash
+          cs: Odebrat anamnézu od rodičů, trvání zvracení a průjmu, příjem tekutin, mokré pleny, horečka, vyrážka
+          uk: "Зібрати анамнез у батьків: тривалість блювання та діареї, вживання рідини, мокрі підгузки, гарячка, висип"

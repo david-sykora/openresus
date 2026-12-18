@@ -1,0 +1,2 @@
+pnpm exec lint-staged
+pnpm brand-guard staged

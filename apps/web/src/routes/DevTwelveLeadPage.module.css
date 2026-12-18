@@ -1,0 +1,12 @@
+/* The page is the positioned ancestor the fixed stage fills. */
+.page {
+  position: fixed;
+  inset: 0;
+}
+
+/* A plain stand-in for the device art: the 12-lead view is mounted over it. */
+.art {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-surface);
+}

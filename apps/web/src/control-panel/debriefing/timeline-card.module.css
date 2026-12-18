@@ -1,0 +1,115 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.svg {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.laneLine,
+.tick {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.laneLabel,
+.axisText,
+.markText {
+  fill: var(--color-muted);
+}
+
+.laneLabel {
+  font-weight: 700;
+}
+
+/* A halo in the card colour keeps a label readable where the line of ROSC or a bar passes it. */
+.markText,
+.roscText {
+  stroke: var(--color-surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.axisText {
+  font-family: var(--font-mono);
+}
+
+.spanText {
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
+.rhythmOk {
+  fill: var(--color-ok-tint);
+  stroke: var(--color-ok);
+}
+
+.rhythmNo {
+  fill: var(--color-danger-tint);
+  stroke: var(--color-danger);
+}
+
+.cprBar {
+  fill: var(--color-accent-tint);
+  stroke: var(--color-accent);
+}
+
+.bolt {
+  fill: var(--color-warn);
+}
+
+.dot {
+  fill: var(--color-vital-co2);
+}
+
+.rosc {
+  stroke: var(--color-ok);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.roscText {
+  font-weight: 700;
+  fill: var(--color-ok);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.phaseNormal {
+  fill: var(--color-raised);
+  stroke: var(--color-border);
+}
+
+.phaseDeterioration {
+  fill: var(--color-danger-tint);
+  stroke: var(--color-danger);
+}
+
+.phaseEnd {
+  fill: var(--color-ok-tint);
+  stroke: var(--color-ok);
+}
+
+/* A manual change of the patient: a small warn tick with a halo in the card colour. */
+.overrideTick {
+  fill: var(--color-warn);
+  stroke: var(--color-surface);
+  stroke-width: 1;
+}
+
+.course {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}

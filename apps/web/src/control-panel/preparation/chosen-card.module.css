@@ -1,0 +1,85 @@
+/* The card "Chosen scenario" (SX-65): a 2 px ink frame, the 8 px corner token, 16 px of padding (20
+   px from --split) and 16 px between its parts. It takes the focus once after a pick, without a
+   ring of its own. */
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  min-width: 0;
+  padding: var(--app-space-4);
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+
+.card:focus {
+  outline: none;
+}
+
+/* The label, the title and the meta on the left, "Change" on the right. */
+.top {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-ink-muted);
+}
+
+.change {
+  flex: none;
+}
+
+.start {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* "Transitions between phases" over the choice, 320 px wide from --split. */
+.transitions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+@media (--split) {
+  .card {
+    gap: var(--app-space-4);
+    padding: 1.25rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .transitions {
+    max-width: 20rem;
+  }
+}

@@ -1,0 +1,118 @@
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* A transition: a box of at least 48 px with a hairline edge; the button covers the whole box and
+   the source badge stands above it. */
+.row {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--app-space-1) var(--app-space-2);
+  align-items: baseline;
+  min-height: 3rem;
+  padding: var(--app-space-2) var(--app-space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.row[data-deterioration="true"] {
+  border-color: var(--color-danger);
+  background-color: var(--color-surface);
+  background-image: linear-gradient(
+    to right,
+    var(--color-danger-tint) var(--fill),
+    transparent var(--fill)
+  );
+}
+
+.row[data-proposed="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--border-width) var(--color-accent);
+}
+
+.row[data-deterioration="true"][data-proposed="true"] {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 var(--border-width) var(--color-danger);
+}
+
+.row[data-suppressed="true"] {
+  color: var(--color-muted);
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 0;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.hit:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.hit:disabled {
+  cursor: default;
+}
+
+.target {
+  min-width: 0;
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.row[data-deterioration="true"] .target,
+.prefix {
+  color: var(--color-danger);
+}
+
+.countdown {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  pointer-events: none;
+}
+
+.detail {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: baseline;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.source {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  pointer-events: auto;
+}
+
+.source:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

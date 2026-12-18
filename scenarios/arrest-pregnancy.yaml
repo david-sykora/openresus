@@ -1,0 +1,454 @@
+# Cardiac arrest in pregnancy: a woman in the 34th week collapses after sudden dyspnoea and chest pain. PEA with the
+# obstetric modifications of ALS (early call for obstetric and neonatal help, manual left uterine displacement from the
+# start, standard compressions, early intubation by an experienced provider, access above the diaphragm, the 4 Hs and 4 Ts
+# plus the pregnancy-specific causes), a resuscitative hysterotomy prepared from the start and performed as soon as possible
+# (at the scene by a qualified team or after a rapid transport with CPR), then ROSC with the displacement kept and the obstetric handover. An instructor
+# branch lets VF appear and a shock of unchanged energy leads to the same ROSC.
+# In our own words after the ERC 2025 guidelines (special circumstances: cardiac arrest in pregnancy); the clinical values are a teaching aid.
+schemaVersion: 1
+id: arrest-pregnancy
+version: 2
+title:
+  en: Cardiac arrest in pregnancy
+  cs: Zástava v těhotenství
+  uk: "Зупинка серця під час вагітності"
+summary:
+  en: Woman (31), 34 weeks pregnant, collapsed after sudden dyspnoea and chest pain. PEA, left uterine displacement, early obstetric and neonatal help, the hysterotomy as soon as possible, ROSC.
+  cs: Žena (31), 34. týden těhotenství, zkolabovala po náhlé dušnosti a bolesti na hrudi. PEA, posun dělohy doleva, včasná porodnická a novorozenecká pomoc, hysterotomie co nejdříve, ROSC.
+  uk: "Жінка (31), 34 тижні вагітності, знепритомніла після раптової задишки й болю в грудях. ЕАБП, зміщення матки вліво, рання допомога акушерів і неонатологів, гістеротомія якнайшвидше, ВСК."
+briefing:
+  en: "A partner calls: his pregnant wife suddenly could not breathe, held her chest and collapsed. She is unresponsive and not breathing normally; he compresses on the floor. You arrive with the monitor."
+  cs: "Partner volá: jeho těhotná žena náhle nemohla dýchat, chytila se za hrudník a zkolabovala. Nereaguje a nedýchá normálně; na podlaze stlačuje hrudník. Přijíždíte s monitorem."
+  uk: "Телефонує чоловік: його вагітна дружина раптом не могла дихати, схопилася за груди й знепритомніла. Не реагує, не дихає нормально; він виконує компресії на підлозі. Ви прибуваєте з монітором."
+category: arrest
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 31
+  weightKg: 85
+  history:
+    en: First pregnancy, 34 weeks, so far uncomplicated; no medication apart from iron. A swollen left leg for a few days. No known heart disease.
+    cs: První těhotenství, 34. týden, dosud bez komplikací; bez léků kromě železa. Několik dní oteklá levá noha. Bez známého srdečního onemocnění.
+    uk: "Перша вагітність, 34 тижні, досі без ускладнень; ліків, крім заліза, не приймає. Кілька днів набрякла ліва нога. Захворювань серця не відомо."
+clock:
+  en: since the collapse
+  cs: od kolapsu
+  uk: "від моменту колапсу"
+transitionMode: auto
+estimatedMinutes: 25
+keyTasks: [uterine-displacement, call-obstetric-neonatal, adrenaline, hysterotomy-decision]
+phases:
+  - id: collapse-pea
+    title:
+      en: Collapse, PEA
+      cs: Kolaps, PEA
+      uk: "Колапс, ЕАБП"
+    description:
+      en: Woman 34 weeks pregnant, collapsed after sudden dyspnoea and chest pain; the partner compresses. Standard CPR, left uterine displacement from the start, early call for obstetric and neonatal help.
+      cs: Žena ve 34. týdnu těhotenství zkolabovala po náhlé dušnosti a bolesti na hrudi; partner stlačuje hrudník. Standardní KPR, posun dělohy doleva od začátku, včas volat porodnickou a novorozeneckou pomoc.
+      uk: "Жінка, 34 тижні вагітності, знепритомніла після раптової задишки й болю в грудях; чоловік виконує компресії. Стандартна СЛР, від початку зміщення матки вліво, рано викликати акушерів і неонатологів."
+    patient:
+      rhythmId: pea
+      rateBpm: 100
+    tasks:
+      - id: start-cpr
+        label:
+          en: Take over CPR 30:2 with the standard hand position and compression depth
+          cs: Převzít resuscitaci 30:2 se standardní polohou rukou a hloubkou stlačení
+          uk: "Перейняти СЛР 30:2, стандартне положення рук і стандартна глибина компресій"
+      - id: uterine-displacement
+        label:
+          en: Manual left uterine displacement from the start by a second team member; left lateral tilt only where displacement is impossible
+          cs: Manuální posun dělohy doleva od začátku druhým členem týmu; náklon na levý bok jen tam, kde posun není možný
+          uk: "Ручне зміщення матки вліво від самого початку силами другого члена команди; нахил на лівий бік лише тоді, коли змістити матку неможливо"
+        deadlineMs: 120000
+      - id: call-obstetric-neonatal
+        label:
+          en: Call early for obstetric and neonatal help and for a team that can perform a resuscitative hysterotomy
+          cs: Včas volat porodnickou a novorozeneckou pomoc a tým, který zvládne resuscitační hysterotomii
+          uk: "Рано викликати акушерську та неонатальну допомогу й команду, здатну виконати реанімаційну гістеротомію"
+        deadlineMs: 180000
+      - id: prepare-hysterotomy
+        label:
+          en: "Start preparing a resuscitative hysterotomy at once: the kit, the qualified team or the unit that can perform it, and the way there"
+          cs: "Ihned začít připravovat resuscitační hysterotomii: pomůcky, kvalifikovaný tým nebo pracoviště, které ji provede, a cestu tam"
+          uk: "Одразу почати підготовку до реанімаційної гістеротомії: набір, кваліфікована команда або заклад, що може її виконати, і шлях туди"
+      - id: analyse-rhythm
+        label:
+          en: Apply the pads below the breast tissue and start rhythm analysis
+          cs: Přiložit elektrody pod prsní tkáň a spustit analýzu rytmu
+          uk: "Накласти електроди нижче від тканини молочних залоз і запустити аналіз ритму"
+        auto:
+          type: analysisStarted
+      - id: oxygen-ventilation
+        label:
+          en: Ventilate with high-concentration oxygen by bag and mask, ready for aspiration and a difficult airway
+          cs: Ventilovat kyslíkem s vysokou koncentrací maskou a vakem, počítat s aspirací a obtížnými dýchacími cestami
+          uk: "Вентилювати мішком і маскою киснем у високій концентрації, бути готовими до аспірації та складних дихальних шляхів"
+    transitions:
+      - source: task
+        to: als-causes
+        label:
+          en: CPR with displacement running, help called
+          cs: Resuscitace s posunem dělohy běží, pomoc volána
+          uk: "СЛР зі зміщенням матки триває, допомогу викликано"
+        condition:
+          tasks: [start-cpr, uterine-displacement, call-obstetric-neonatal]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: als-causes
+        label:
+          en: PEA confirmed on the monitor
+          cs: PEA potvrzena na monitoru
+          uk: "ЕАБП підтверджено на моніторі"
+  - id: als-causes
+    title:
+      en: ALS and the causes
+      cs: ALS a příčiny
+      uk: "ALS і причини"
+    description:
+      en: PEA persists. Adrenaline, early tracheal intubation by an experienced provider, access above the diaphragm; the 4 Hs and 4 Ts and the pregnancy-specific causes. The story points to an embolism.
+      cs: PEA trvá. Adrenalin, včasná tracheální intubace zkušeným členem týmu, přístup nad bránicí; 4 H a 4 T a příčiny specifické pro těhotenství. Příběh ukazuje na embolii.
+      uk: "ЕАБП триває. Адреналін, рання інтубація трахеї досвідченим фахівцем, доступ вище від діафрагми; 4Г і 4Т та причини, пов’язані з вагітністю. Обставини вказують на емболію."
+    patient:
+      rhythmId: pea
+      rateBpm: 100
+    tasks:
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as access is secured, then every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně hned po zajištění přístupu, poté každé 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к, щойно забезпечено доступ, потім кожні 3–5 хвилин"
+        deadlineMs: 180000
+      - id: access-above-diaphragm
+        label:
+          en: Secure IV or IO access above the diaphragm (arm, humerus)
+          cs: Zajistit intravenózní nebo intraoseální přístup nad bránicí (paže, humerus)
+          uk: "Забезпечити в/в або в/к доступ вище від діафрагми (рука, плечова кістка)"
+      - id: early-intubation
+        label:
+          en: Early tracheal intubation by the most experienced provider, aspiration and a difficult airway expected; a supraglottic airway if it fails
+          cs: Včasná tracheální intubace nejzkušenějším členem týmu, počítat s aspirací a obtížnými dýchacími cestami; při neúspěchu supraglotická pomůcka
+          uk: "Рання інтубація трахеї найдосвідченішим фахівцем, очікувати аспірації та складних дихальних шляхів; у разі невдачі — надгортанний засіб"
+      - id: reversible-causes
+        label:
+          en: "Review the 4 Hs and 4 Ts and the pregnancy-specific causes: haemorrhage, embolism, eclampsia, cardiac disease, sepsis"
+          cs: "Probrat 4 H a 4 T a příčiny specifické pro těhotenství: krvácení, embolie, eklampsie, srdeční onemocnění, sepse"
+          uk: "Розглянути 4Г і 4Т та причини, пов’язані з вагітністю: кровотеча, емболія, еклампсія, хвороба серця, сепсис"
+      - id: magnesium-calcium
+        label:
+          en: Ask about pre-eclampsia and a magnesium infusion; with magnesium toxicity stop it and give calcium chloride 10 %, 10 ml IV
+          cs: Zjistit preeklampsii a infuzi magnezia; při toxicitě magnezia ji zastavit a podat kalcium chlorid 10 %, 10 ml intravenózně
+          uk: "Запитати про прееклампсію та інфузію магнію; у разі токсичної дії магнію припинити її та ввести кальцію хлорид 10 %, 10 мл в/в"
+      - id: continue-displacement
+        label:
+          en: Keep the manual left uterine displacement throughout and the compressions uninterrupted
+          cs: Udržovat manuální posun dělohy doleva po celou dobu a stlačovat hrudník bez přerušení
+          uk: "Постійно утримувати ручне зміщення матки вліво та не переривати компресії"
+      - id: hysterotomy-decision
+        label:
+          en: "Decide as soon as possible: resuscitative hysterotomy at the scene by a qualified team, or rapid transport with CPR to a unit that can perform it"
+          cs: "Rozhodnout co nejdříve: resuscitační hysterotomie na místě kvalifikovaným týmem, nebo rychlý transport s resuscitací na pracoviště, které ji provede"
+          uk: "Вирішити якнайшвидше: реанімаційна гістеротомія на місці кваліфікованою командою або швидке транспортування зі СЛР до закладу, який може її виконати"
+        note:
+          en: Earlier guidelines named 4 minutes for the decision and 5 for the delivery; ERC 2025 asks for the hysterotomy as soon as possible.
+          cs: Dřívější doporučení uváděla rozhodnutí do 4 minut a porod do 5 minut; ERC 2025 žádá hysterotomii co nejdříve.
+          uk: "Попередні настанови називали 4 хвилини для рішення та 5 для народження; ERC 2025 вимагає гістеротомії якнайшвидше."
+    transitions:
+      - source: task
+        to: hysterotomy
+        label:
+          en: Hysterotomy decided
+          cs: O hysterotomii rozhodnuto
+          uk: "Рішення про гістеротомію прийнято"
+        condition:
+          tasks: [hysterotomy-decision]
+      - source: time
+        to: hysterotomy
+        label:
+          en: "4 minutes in this phase: the hysterotomy cannot wait"
+          cs: "4 minuty v této fázi: hysterotomie nemůže čekat"
+          uk: "4 хвилини у цій фазі: гістеротомія не може чекати"
+        condition:
+          afterMs: 240000
+      - source: instructor
+        to: hysterotomy
+        label:
+          en: Hysterotomy or transport
+          cs: Hysterotomie nebo transport
+          uk: "Гістеротомія або транспортування"
+  - id: hysterotomy
+    title:
+      en: Hysterotomy as soon as possible
+      cs: Hysterotomie co nejdříve
+      uk: "Гістеротомія якнайшвидше"
+    description:
+      en: "No ROSC, the uterus above the umbilicus. Delivery as soon as possible relieves the aortocaval compression: at the scene by a qualified team, otherwise transport with CPR to a unit that can."
+      cs: "Bez ROSC, děloha nad pupkem. Porod co nejdříve uvolní aortokavální kompresi: na místě kvalifikovaným týmem, jinak transport s resuscitací na pracoviště, které ho zvládne."
+      uk: "ВСК немає, матка вище пупка. Якнайшвидше народження дитини усуває аортокавальну компресію: на місці — кваліфікована команда, інакше перевезення зі СЛР туди, де це виконають."
+    patient:
+      rhythmId: pea
+      rateBpm: 100
+    tasks:
+      - id: hysterotomy-scene
+        label:
+          en: "Option A, qualified team at the scene: the kit ready (scalpel, cord clamps), deliver as soon as possible; the uterus stays displaced until the delivery"
+          cs: "Varianta A, kvalifikovaný tým na místě: pomůcky připravené (skalpel, svorky na pupečník), porodit co nejdříve; děloha zůstává posunutá až do porodu"
+          uk: "Варіант А, на місці є кваліфікована команда: набір готовий (скальпель, затискачі для пуповини), вийняти дитину якнайшвидше; матку утримують зміщеною до народження"
+      - id: transport-cpr
+        label:
+          en: "Option B, no qualified team: load within minutes and transport with continuous CPR, a mechanical device if available, to the pre-alerted unit"
+          cs: "Varianta B, bez kvalifikovaného týmu: naložit během několika minut a transportovat s nepřetržitou resuscitací, pokud lze s mechanickým přístrojem, na avizované pracoviště"
+          uk: "Варіант Б, кваліфікованої команди немає: завантажити за лічені хвилини й транспортувати з безперервною СЛР, за наявності з механічним пристроєм, до завчасно сповіщеного закладу"
+      - id: pre-alert-maternal
+        label:
+          en: Pre-alert the receiving unit so that the obstetric, anaesthetic and neonatal teams wait with a hysterotomy kit on arrival
+          cs: Avizovat přijímající pracoviště, aby porodnický, anesteziologický a novorozenecký tým čekaly s pomůckami k hysterotomii při příjezdu
+          uk: "Завчасно сповістити відділення, що приймає, щоб на прибуття чекали акушерська, анестезіологічна та неонатальна команди з набором для гістеротомії"
+    transitions:
+      - source: task
+        to: rosc
+        label:
+          en: Delivered at the scene, circulation returns
+          cs: Porod na místě, oběh se obnovuje
+          uk: "Дитину вийнято на місці, кровообіг відновлюється"
+        condition:
+          tasks: [hysterotomy-scene]
+      - source: task
+        to: rosc
+        label:
+          en: Transported to the alerted unit and delivered there, circulation returns
+          cs: Transport na avizované pracoviště a porod tam, oběh se obnovuje
+          uk: "Перевезено до сповіщеного закладу, дитину вийнято там, кровообіг відновлюється"
+        condition:
+          tasks: [transport-cpr, pre-alert-maternal]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 8 minutes in this phase without ROSC
+          cs: 8 minut v této fázi bez ROSC
+          uk: "8 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: vf
+        label:
+          en: A shockable rhythm appears (VF)
+          cs: Objevuje se defibrilovatelný rytmus (VF)
+          uk: "З’являється ритм, що підлягає дефібриляції (ФШ)"
+  - id: vf
+    title:
+      en: VF
+      cs: VF
+      uk: "ФШ"
+    description:
+      en: The rhythm changed to coarse VF. Shock energies are unchanged in pregnancy, the pads sit below the breast tissue, fetal monitors are removed; compressions and the uterine displacement continue.
+      cs: Rytmus se změnil na hrubovlnnou VF. Energie výbojů se v těhotenství nemění, elektrody jsou pod prsní tkání, monitory plodu se odstraní; stlačování hrudníku a posun dělohy pokračují.
+      uk: "Ритм змінився на крупнохвильову ФШ. Енергія розрядів під час вагітності така сама, електроди нижче від молочних залоз, фетальні монітори знімають; компресії та зміщення матки тривають."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: first-shock
+        label:
+          en: First shock (at least 150 J, unchanged in pregnancy)
+          cs: První výboj (alespoň 150 J, v těhotenství beze změny)
+          uk: "Перший розряд (щонайменше 150 Дж, під час вагітності без змін)"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 120000
+      - id: continue-cpr-displacement
+        label:
+          en: Compressions at once after the shock with the uterine displacement kept; amiodarone 300 mg IV or IO as in ALS
+          cs: Hned po výboji stlačování hrudníku se zachovaným posunem dělohy; amiodaron 300 mg intravenózně nebo intraoseálně jako v ALS
+          uk: "Компресії одразу після розряду зі збереженим зміщенням матки; аміодарон 300 мг в/в або в/к, як в ALS"
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Shock
+          cs: Výboj
+          uk: "Розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC, unstable
+      cs: ROSC, nestabilní
+      uk: "ВСК, стан нестабільний"
+    description:
+      en: A pulse returned. The mother is tachycardic and hypotensive, the uterus still gravid unless emptied. Displacement continues, oxygen is titrated, the pressure supported, the obstetric team takes over.
+      cs: Pulz se obnovil. Matka je tachykardická a hypotenzní, děloha je stále těhotná, pokud nebyla vyprázdněna. Posun doleva pokračuje, kyslík se titruje, tlak se podporuje, přebírá porodnický tým.
+      uk: "Пульс відновився. У матері тахікардія та гіпотензія; плід ще в матці, якщо гістеротомії не було. Зміщення матки триває, кисень титрують, тиск підтримують, пацієнтку приймає акушерська команда."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 120
+      vitals:
+        spo2: 90
+        etco2: 36
+        rr: 18
+        systolic: 90
+        diastolic: 55
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm pulse and signs of life, measure the blood pressure
+          cs: Potvrdit pulz a známky života, změřit krevní tlak
+          uk: "Підтвердити пульс і ознаки життя, виміряти артеріальний тиск"
+      - id: keep-displacement
+        label:
+          en: Keep the left uterine displacement after ROSC as long as the uterus is gravid
+          cs: Po ROSC udržovat posun dělohy doleva, dokud je děloha těhotná
+          uk: "Після ВСК зберігати зміщення матки вліво, доки триває вагітність"
+      - id: oxygen-titration
+        label:
+          en: Titrate oxygen to SpO2 94 to 98 % and ventilate to normocapnia
+          cs: Titrovat kyslík na SpO2 94 až 98 % a ventilovat k normokapnii
+          uk: "Титрувати кисень до SpO2 94–98 % і вентилювати до нормокапнії"
+        note:
+          en: After adjusting the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po úpravě kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після зміни подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: pressure-support
+        label:
+          en: Support the pressure with fluids or a vasopressor and prepare for major obstetric haemorrhage
+          cs: Podpořit tlak tekutinami nebo vazopresorem a připravit se na velké porodnické krvácení
+          uk: "Підтримувати тиск рідинами або вазопресором і бути готовими до масивної акушерської кровотечі"
+        note:
+          en: After fluids or a vasopressor, raise the pressure by hand in the patient card.
+          cs: Po podání tekutin nebo vazopresoru zvyšte tlak ručně v kartě pacienta.
+          uk: "Після рідин або вазопресора підвищте тиск вручну в картці пацієнта."
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The mother has a pulse and is handed over to the obstetric, anaesthetic and neonatal teams with a structured report; the fetus or the newborn is cared for by the neonatal team.
+      cs: Matka má pulz a předává se porodnickému, anesteziologickému a novorozeneckému týmu se strukturovanou zprávou; o plod nebo novorozence se stará novorozenecký tým.
+      uk: "У матері є пульс; її передають акушерській, анестезіологічній та неонатальній командам зі структурованою доповіддю; про плід або новонародженого дбає неонатальна команда."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 110
+      vitals:
+        spo2: 95
+        systolic: 100
+        diastolic: 60
+        rr: 16
+        etco2: 34
+    tasks:
+      - id: structured-handover
+        label:
+          en: "Hand over in a structured form: gestation, time of the collapse, rhythms, drugs, the displacement and the hysterotomy decision"
+          cs: "Předat ve strukturované podobě: týden těhotenství, čas kolapsu, rytmy, léky, posun dělohy a rozhodnutí o hysterotomii"
+          uk: "Передати пацієнтку за структурованою формою: термін вагітності, час колапсу, ритми, ліки, зміщення матки та рішення про гістеротомію"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Without effective CPR and relief of the aortocaval compression the heart lost its electrical activity. The non-shockable algorithm continues; the hysterotomy decision stands even now.
+      cs: Bez účinné resuscitace a uvolnění aortokavální komprese srdce ztratilo elektrickou aktivitu. Algoritmus pro nedefibrilovatelný rytmus pokračuje; rozhodnutí o hysterotomii platí i teď.
+      uk: "Без ефективної СЛР та усунення аортокавальної компресії серце втратило електричну активність. Алгоритм для ритму, що не підлягає дефібриляції, триває; рішення про гістеротомію чинне й тепер."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm, the uterine displacement kept
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus se zachovaným posunem dělohy
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, зі збереженим зміщенням матки"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: pregnancy-announced
+        label:
+          en: The leader announced the pregnancy and the modified ALS to the team
+          cs: Vedoucí týmu oznámil týmu těhotenství a upravený postup ALS
+          uk: "Лідер повідомив команді про вагітність і модифіковану ALS"
+      - id: partner-informed
+        label:
+          en: The partner was informed about the condition and the next steps
+          cs: Partner byl informován o stavu a dalším postupu
+          uk: "Чоловіка пацієнтки поінформовано про її стан і наступні кроки"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene and make room around the patient on the floor
+          cs: Zkontrolovat bezpečnost místa a udělat prostor kolem pacientky na podlaze
+          uk: "Перевірити безпеку місця події та звільнити простір навколо пацієнтки на підлозі"
+      - id: pregnancy-history
+        label:
+          en: "Obtain the history from the partner: gestation, complications, pre-eclampsia, medication and the symptoms before the collapse"
+          cs: "Získat anamnézu od partnera: týden těhotenství, komplikace, preeklampsie, léky a příznaky před kolapsem"
+          uk: "Зібрати анамнез у чоловіка: термін вагітності, ускладнення, прееклампсія, ліки та симптоми перед колапсом"

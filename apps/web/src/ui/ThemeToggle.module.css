@@ -1,0 +1,41 @@
+.toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-md);
+  min-width: var(--control-md);
+  height: var(--control-md);
+  min-height: var(--control-md);
+  padding: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition-duration: var(--motion-duration);
+  transition-property: background-color, color, border-color;
+}
+
+.toggle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.icon {
+  width: var(--font-size-heading);
+  height: var(--font-size-heading);
+}
+
+/* The plain icon button of the paper header (LK-05): 44 x 44 px, no surface, no border. */
+.iconOnly {
+  color: var(--color-ink);
+  background-color: transparent;
+  border: 0;
+}
+
+.iconOnly:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}

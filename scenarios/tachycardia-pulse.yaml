@@ -1,0 +1,378 @@
+# Tachycardia with a pulse: an unstable patient and synchronised cardioversion.
+# In our own words after the ERC 2025 guidelines; the clinical values are a teaching aid.
+schemaVersion: 1
+id: tachycardia-pulse
+version: 2
+title:
+  en: Tachycardia with a pulse
+  cs: Tachykardie s pulzem
+  uk: "Тахікардія з пульсом"
+summary:
+  en: Man (58) with chest pain, a fast regular tachycardia, hypotension and a worsening condition. The unstable patient needs synchronised cardioversion. An unsynchronised shock is a trap.
+  cs: Muž (58) s bolestí na hrudi a rychlou pravidelnou tachykardií, hypotenzí a zhoršující se kondicí. Nestabilní pacient vyžaduje synchronizovanou kardioverzi. Nesynchronizovaný výboj je past.
+  uk: "Чоловік (58) із болем у грудях, частою регулярною тахікардією, гіпотензією та погіршенням стану. Нестабільний пацієнт потребує синхронізованої кардіоверсії. Несинхронізований розряд — пастка."
+briefing:
+  en: The crew is called to a man who has had palpitations since the morning and new pressure in the chest. He is pale, sweating and breathing fast. You arrive with a monitor and a defibrillator.
+  cs: Posádka je volána k muži, který má od rána bušení srdce a nově tlak na hrudi. Je bledý, zpocený, dýchá rychle. Přijíždíte s monitorem a defibrilátorem.
+  uk: "Бригаду викликали до чоловіка, у якого зранку серцебиття, а тепер і тиск у грудях. Він блідий, спітнілий, часто дихає. Ви прибуваєте з монітором і дефібрилятором."
+category: rhythm
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 58
+  weightKg: 85
+  history:
+    en: Hypertension, earlier episodes of palpitations never investigated. Today chest pain, weakness and transiently blurred vision.
+    cs: Hypertenze, dříve záchvaty bušení srdce bez vyšetření. Dnes bolest na hrudi, slabost a přechodně rozmazané vidění.
+    uk: "Гіпертензія, раніше були напади серцебиття, які не обстежували. Сьогодні біль у грудях, слабкість і тимчасово нечіткий зір."
+clock:
+  en: since arrival
+  cs: od příjezdu
+  uk: "від моменту прибуття"
+transitionMode: auto
+estimatedMinutes: 15
+keyTasks: [sync-on, sync-shock, twelve-lead]
+phases:
+  - id: unstable-tachycardia
+    title:
+      en: Unstable tachycardia
+      cs: Nestabilní tachykardie
+      uk: "Нестабільна тахікардія"
+    description:
+      en: The patient is conscious, has a palpable fast pulse, hypotension and chest pain. This is unstable tachycardia with a pulse. The correct approach is synchronised cardioversion once sedation is secured.
+      cs: Pacient je při vědomí, má hmatný rychlý pulz, hypotenzi a bolest na hrudi. Jde o nestabilní tachykardii s pulzem. Správný postup je synchronizovaná kardioverze po zajištění sedace.
+      uk: "Пацієнт притомний, пульс відчутний, частий, гіпотензія та біль у грудях. Це нестабільна тахікардія з пульсом. Правильно: синхронізована кардіоверсія після забезпечення седації."
+    patient:
+      rhythmId: svt
+      rateBpm: 190
+      vitals:
+        spo2: 93
+        systolic: 78
+        diastolic: 46
+        rr: 24
+        etco2: 32
+    tasks:
+      - id: assess-instability
+        label:
+          en: Recognise the instability (hypotension, chest pain, impaired consciousness)
+          cs: Rozpoznat nestabilitu (hypotenze, bolest na hrudi, zhoršené vědomí)
+          uk: "Розпізнати нестабільність (гіпотензія, біль у грудях, порушення свідомості)"
+      - id: oxygen-access
+        label:
+          en: Oxygen and IV access
+          cs: Kyslík a žilní přístup
+          uk: "Кисень і в/в доступ"
+      - id: sedation
+        label:
+          en: Secure sedation or analgesia before cardioversion
+          cs: Zajistit sedaci nebo analgezii před kardioverzí
+          uk: "Забезпечити седацію або знеболення перед кардіоверсією"
+        note:
+          en: After giving sedation, adjust the patient's consciousness and pressure by hand.
+          cs: Po podání sedace upravte vědomí a tlak pacienta ručně.
+          uk: "Після седації змініть рівень свідомості та тиск пацієнта вручну."
+      - id: sync-on
+        label:
+          en: Switch on synchronisation (SYNC)
+          cs: Zapnout synchronizaci (SYNC)
+          uk: "Увімкнути синхронізацію (SYNC)"
+        auto:
+          type: syncChanged
+          on: true
+      - id: sync-shock
+        label:
+          en: Synchronised shock (at least 70 J)
+          cs: Synchronizovaný výboj (alespoň 70 J)
+          uk: "Синхронізований розряд (щонайменше 70 Дж)"
+        auto:
+          type: defibrillate
+          synchronized: true
+          minEnergyJ: 70
+        deadlineMs: 300000
+    transitions:
+      - source: monitor
+        to: persistent-tachycardia
+        label:
+          en: Synchronised shock
+          cs: Synchronizovaný výboj
+          uk: "Синхронізований розряд"
+        condition:
+          type: defibrillate
+          synchronized: true
+          minEnergyJ: 70
+      - source: monitor
+        to: vf-deterioration
+        deterioration: true
+        label:
+          en: Unsynchronised shock
+          cs: Nesynchronizovaný výboj
+          uk: "Несинхронізований розряд"
+        condition:
+          type: defibrillate
+          synchronized: false
+      - source: instructor
+        to: sinus-rhythm
+        label:
+          en: Return of sinus rhythm
+          cs: Návrat sinusového rytmu
+          uk: "Відновлення синусового ритму"
+  - id: persistent-tachycardia
+    title:
+      en: Tachycardia persists
+      cs: Tachykardie přetrvává
+      uk: "Тахікардія триває"
+    description:
+      en: The first cardioversion did not terminate the rhythm; still unstable. Repeat with a higher energy; amiodarone only after 3 failed shocks. Sync may switch off after a shock; check it.
+      cs: První kardioverze rytmus nepřerušila, pacient je stále nestabilní. Opakovat s vyšší energií; amiodaron až po 3 neúspěšných výbojích. Synchronizace se po výboji může vypnout, zkontrolovat ji.
+      uk: "Перша кардіоверсія не припинила аритмію; стан досі нестабільний. Повторити з вищою енергією; аміодарон лише після 3 невдалих розрядів. Синхронізація може вимкнутися, перевірити її."
+    patient:
+      rhythmId: svt
+      rateBpm: 175
+      hemodynamics: unstable
+      vitals:
+        spo2: 93
+        systolic: 80
+        diastolic: 48
+        rr: 24
+        etco2: 32
+    tasks:
+      - id: sync-shock-again
+        label:
+          en: Repeat the synchronised shock with a higher energy (at least 120 J)
+          cs: Opakovat synchronizovaný výboj s vyšší energií (alespoň 120 J)
+          uk: "Повторити синхронізований розряд із вищою енергією (щонайменше 120 Дж)"
+      - id: amiodarone-option
+        label:
+          en: After 3 failed synchronised shocks, amiodarone 300 mg IV over 10 to 20 minutes, then another shock
+          cs: Po 3 neúspěšných synchronizovaných výbojích amiodaron 300 mg intravenózně během 10 až 20 minut, pak další výboj
+          uk: "Після 3 невдалих синхронізованих розрядів аміодарон 300 мг в/в протягом 10–20 хвилин, потім ще один розряд"
+      - id: reassess
+        label:
+          en: Reassess the patient after the shock
+          cs: Znovu zhodnotit stav pacienta po výboji
+          uk: "Повторно оцінити стан пацієнта після розряду"
+    transitions:
+      - source: monitor
+        to: sinus-rhythm
+        label:
+          en: Second synchronised shock
+          cs: Druhý synchronizovaný výboj
+          uk: "Другий синхронізований розряд"
+        condition:
+          type: defibrillate
+          synchronized: true
+          minEnergyJ: 120
+      - source: monitor
+        to: vf-deterioration
+        deterioration: true
+        label:
+          en: Unsynchronised shock
+          cs: Nesynchronizovaný výboj
+          uk: "Несинхронізований розряд"
+        condition:
+          type: defibrillate
+          synchronized: false
+      - source: instructor
+        to: sinus-rhythm
+        label:
+          en: Return of sinus rhythm
+          cs: Návrat sinusového rytmu
+          uk: "Відновлення синусового ритму"
+  - id: sinus-rhythm
+    title:
+      en: Sinus rhythm
+      cs: Sinusový rytmus
+      uk: "Синусовий ритм"
+    description:
+      en: The rhythm has changed to sinus, the pressure is rising and the pain is easing. The team acquires a 12-lead ECG and examines the patient again.
+      cs: Rytmus se upravil na sinusový, tlak stoupá a bolest ustupuje. Tým pořídí 12svodové EKG a pacienta znovu vyšetří.
+      uk: "Ритм змінився на синусовий, тиск зростає, біль слабшає. Команда знімає ЕКГ у 12 відведеннях і знову оглядає пацієнта."
+    patient:
+      rhythmId: sinus
+      rateBpm: 88
+      vitals:
+        spo2: 97
+        systolic: 118
+        diastolic: 72
+        rr: 16
+        etco2: 38
+      hemodynamics: stable
+    tasks:
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+      - id: reassess-stable
+        label:
+          en: Reassess the patient and monitor the rhythm
+          cs: Znovu zhodnotit pacienta a sledovat rytmus
+          uk: "Повторно оцінити пацієнта та стежити за ритмом"
+      - id: cause-search
+        label:
+          en: Look for the cause (electrolytes, ischaemia, drugs)
+          cs: Pátrat po příčině (elektrolyty, ischemie, léky)
+          uk: "Шукати причину (електроліти, ішемія, ліки)"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is stable and ready for handover to the hospital.
+      cs: Pacient je stabilní a připraven k předání do nemocnice.
+      uk: "Пацієнт стабільний і готовий до передачі в лікарню."
+    patient:
+      rhythmId: sinus
+      rateBpm: 80
+      vitals:
+        spo2: 97
+        systolic: 122
+        diastolic: 76
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over the patient in a structured form
+          cs: Předat pacienta ve strukturované podobě
+          uk: "Передати пацієнта за структурованою формою"
+    transitions: []
+  - id: vf-deterioration
+    title:
+      en: Ventricular fibrillation
+      cs: Fibrilace komor
+      uk: "Фібриляція шлуночків"
+    description:
+      en: The unsynchronised shock fell outside the safe window of the cardiac cycle and caused ventricular fibrillation. The patient is in cardiac arrest; this is a different scenario.
+      cs: Nesynchronizovaný výboj dopadl mimo bezpečné okno cyklu a vyvolal fibrilaci komor. Pacient je v zástavě, jde o jiný scénář.
+      uk: "Несинхронізований розряд припав поза безпечним вікном серцевого циклу й спричинив фібриляцію шлуночків. У пацієнта зупинка серця; це вже інший сценарій."
+    patient:
+      rhythmId: vf-coarse
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start chest compressions and defibrillate unsynchronised
+          cs: Zahájit stlačování hrudníku a defibrilovat nesynchronizovaně
+          uk: "Розпочати компресії грудної клітки та провести несинхронізовану дефібриляцію"
+    transitions:
+      - source: monitor
+        to: vf-recovered
+        label:
+          en: Defibrillation (at least 150 J)
+          cs: Defibrilace (alespoň 150 J)
+          uk: "Дефібриляція (щонайменше 150 Дж)"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: vf-recovered
+        label:
+          en: Return of circulation after defibrillation
+          cs: Obnovení oběhu po defibrilaci
+          uk: "Відновлення кровообігу після дефібриляції"
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Untreated ventricular fibrillation has deteriorated into asystole.
+      cs: Neléčená fibrilace komor přešla do asystolie.
+      uk: "Нелікована фібриляція шлуночків перейшла в асистолію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+  - id: vf-recovered
+    title:
+      en: ROSC after defibrillation
+      cs: ROSC po defibrilaci
+      uk: "ВСК після дефібриляції"
+    description:
+      en: The team started resuscitation, defibrillation terminated the ventricular fibrillation and circulation returned. The patient is unstable and needs post-ROSC care.
+      cs: Tým zahájil resuscitaci, defibrilace fibrilaci komor přerušila a oběh se obnovil. Pacient je nestabilní a čeká ho péče po ROSC.
+      uk: "Команда розпочала реанімацію, дефібриляція припинила фібриляцію шлуночків, кровообіг відновився. Стан пацієнта нестабільний, потрібна допомога після ВСК."
+    patient:
+      rhythmId: sinus
+      rateBpm: 100
+      hemodynamics: unstable
+      vitals:
+        spo2: 92
+        systolic: 90
+        diastolic: 60
+        rr: 20
+        etco2: 35
+    tasks:
+      - id: post-rosc-care
+        label:
+          en: Continue with post-ROSC care (ABCDE, 12-lead ECG)
+          cs: Pokračovat péčí po ROSC (ABCDE, 12svodové EKG)
+          uk: "Перейти до допомоги після ВСК (ABCDE, ЕКГ у 12 відведеннях)"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: explain-patient
+        label:
+          en: The patient was informed about the cardioversion and sedation
+          cs: Pacient byl informován o kardioverzi a sedaci
+          uk: "Пацієнту повідомили про кардіоверсію та седацію"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene
+          cs: Zkontrolovat bezpečnost místa
+          uk: "Перевірити безпеку місця події"
+      - id: history-medication
+        label:
+          en: Obtain the history and a list of medicines
+          cs: Získat anamnézu a seznam léků
+          uk: "Зібрати анамнез і список ліків"

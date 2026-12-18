@@ -1,0 +1,345 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-5);
+  min-height: 100%;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* The plain header has no side padding: the page gives it the padding of the content below it. */
+.top {
+  padding: 0 var(--app-space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-body);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-5);
+  padding: 0 var(--app-space-4) var(--app-space-4);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  align-items: flex-start;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-3);
+  align-items: center;
+}
+
+/* A containing block for the fixed bar and toast, so a full-page capture
+   does not paint them over the other samples. */
+.chrome {
+  position: relative;
+  height: calc(var(--bar-height) + var(--target-min) + 2 * var(--app-space-4));
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  transform: translate(0);
+}
+
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-bar);
+  display: flex;
+  align-items: center;
+  height: var(--bar-height);
+  padding: 0 var(--app-space-4);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+/* The sample header spans the section like the real header spans the window. */
+.headerSample {
+  align-self: stretch;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+/* The title and the patient line of the sample run header (MX-71): bold over muted. */
+.runSampleTitle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.runSampleTitle > span {
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  align-self: stretch;
+  max-width: 24rem;
+}
+
+.subheading {
+  margin: 0;
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.swatchPair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-5);
+  align-self: stretch;
+}
+
+.swatchSet {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--app-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: grid;
+  grid-template-columns: var(--control-sm) 1fr;
+  column-gap: var(--app-space-2);
+  align-items: center;
+  font-size: var(--font-size-caption);
+}
+
+.swatchColour {
+  grid-row: span 2;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.swatchName {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.swatchValue {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
+.radiusBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5rem;
+  min-height: var(--control-lg);
+  padding: var(--app-space-2) var(--app-space-4);
+  font-size: var(--font-size-label);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.radiusSm {
+  border-radius: var(--radius-sm);
+}
+
+.radiusMd {
+  border-radius: var(--radius-md);
+}
+
+.radiusCard {
+  border-radius: var(--radius-card);
+}
+
+.radiusPill {
+  border-radius: var(--radius-pill);
+}
+
+.typeScale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+}
+
+.typeDisplay {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.typeHeading {
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+}
+
+.typeLabel {
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+.typeCaption {
+  font-size: var(--font-size-caption);
+  letter-spacing: var(--tracking-caps);
+  color: var(--color-muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--app-space-4);
+  align-self: stretch;
+}
+
+.tabsRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-self: stretch;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-self: stretch;
+  max-width: 40rem;
+}
+
+.itemName {
+  flex: 1 1 8rem;
+  font-weight: 700;
+}
+
+/* The paper samples sit on the paper surface, so the ink, the hairlines and the error colour are seen
+   against the colour they are made for (LK-10). */
+.paperPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-5);
+  align-self: stretch;
+  padding: var(--app-space-4) var(--app-space-3);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.paperBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  max-width: 27.5rem;
+}
+
+/* Four options in a row need more room than the phone column from --split. */
+@media (--split) {
+  .paperBlockWide {
+    max-width: 40rem;
+  }
+}
+
+.paperPanel .subheading {
+  color: var(--color-ink-muted);
+}
+
+.paperNote {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+/* The run-screen samples (MX-08): faders in boxes of a given size, sensor switches in a row of equal
+   columns, chips and toasts. The short box is 60 px high: its fader keeps a track of 80 px. */
+.faderRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-4);
+  align-items: flex-start;
+}
+
+.faderBox {
+  box-sizing: border-box;
+  width: 4.5rem;
+  height: 11rem;
+}
+
+.faderBoxShort {
+  box-sizing: border-box;
+  width: 4.5rem;
+  height: 3.75rem;
+}
+
+.faderColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+}
+
+.sensorRow {
+  display: grid;
+  grid-template-columns: repeat(3, 7.5rem);
+  gap: var(--app-space-2);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-3);
+  align-items: center;
+}
+
+.chipBox {
+  display: flex;
+  width: 12rem;
+}
+
+.toastColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  align-items: flex-start;
+}
+
+/* A containing block for the fixed toast host, so it does not paint over the page (as `chrome`). */
+.toastStage {
+  position: relative;
+  height: 6rem;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  transform: translate(0);
+}

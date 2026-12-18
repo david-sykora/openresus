@@ -1,0 +1,99 @@
+/* One row of the device menu (DM-05): the look of the picker row, 56 px at least. */
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+/* The row that cannot be undone with one tap stands 8 px further from the others (DM-05). */
+.gap {
+  margin-top: var(--app-space-2);
+}
+
+.row {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  gap: var(--app-space-3);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-lg);
+  padding: 0.625rem var(--app-space-4);
+  font: inherit;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-paper);
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+
+.row:hover {
+  background-color: var(--color-soft);
+}
+
+.row:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.danger {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* The state word and the track of the sound switch (DM-06); the word is the sign that is not colour (UI-32). */
+.state {
+  flex: none;
+  font-size: var(--font-size-small);
+  color: var(--color-ink-muted);
+}
+
+/* The track is 36 x 20 px with a 16 px knob 2 px from its edges, as the sensor switch. */
+.track {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 1.25rem;
+  background-color: var(--color-field-border);
+  border-radius: var(--radius-pill);
+}
+
+.knob {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--color-paper);
+  border-radius: var(--radius-pill);
+  transition-duration: var(--motion-duration);
+  transition-property: transform;
+}
+
+.row[aria-checked="true"] .track {
+  background-color: var(--color-ok);
+}
+
+.row[aria-checked="true"] .knob {
+  transform: translateX(1rem);
+}
+
+.chevron {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-ink-muted);
+}

@@ -1,0 +1,41 @@
+name: Device behaviour that differs
+description: A simulated device does not behave as it should.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Device behaviour comes from the specifications in `docs/devices/<id>/`. Describe the
+        behaviour **in your own words**. Do not name a manufacturer or a product, and do not paste
+        text or pictures made by others: use the names of the glossary in
+        `docs/standards/naming-and-legal.md`.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - monitor-l15
+        - monitor-c3
+        - monitor-b8
+        - monitor-d3
+        - monitor-g1
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement id
+      description: The id in `docs/devices/<id>/` that describes the behaviour (for example L15-AED-031), if you found it.
+  - type: textarea
+    id: simulator
+    attributes:
+      label: What the simulator does
+      description: Steps and the result you see.
+    validations:
+      required: true
+  - type: textarea
+    id: real
+    attributes:
+      label: What it should do
+      description: In your own words.
+    validations:
+      required: true

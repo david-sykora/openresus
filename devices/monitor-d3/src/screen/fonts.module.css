@@ -1,0 +1,186 @@
+/* The three bundled screen faces (D3-SCR-116, UI-06) and the 29 type classes of D3-SCR-089 to D3-SCR-115, D3-SCR-126 and D3-SCR-127: units are px only (UI-01). The font size of a class is its em (the height / 0.714); line heights belong to the parts that use the classes. */
+
+@font-face {
+  font-family: "OpenResus D3 Value";
+  src: url("../../assets/fonts/NotoSans-ExtraCondensedBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "OpenResus D3 Text";
+  src: url("../../assets/fonts/NotoSans-CondensedBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "OpenResus D3 Message";
+  src: url("../../assets/fonts/NotoSans-CondensedMedium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+.valueXL,
+.valueL,
+.valueM,
+.valueS,
+.valueXS,
+.runtime,
+.energyLarge,
+.cprCountdown,
+.pacerValue {
+  font-family: "OpenResus D3 Value", "Noto Sans", sans-serif;
+  font-weight: 700;
+  text-rendering: geometricprecision;
+  font-feature-settings: "tnum" 1;
+}
+
+.therapyPrompt,
+.topLabel,
+.menuTitle,
+.dialogText,
+.splashWordmark,
+.shutdownText,
+.shutdownCount {
+  font-family: "OpenResus D3 Text", "Noto Sans", sans-serif;
+  font-weight: 700;
+  text-rendering: geometricprecision;
+}
+
+.therapyMode,
+.therapySubPrompt,
+.therapyInfo,
+.therapyInfoValue,
+.windowLabel,
+.windowStatus,
+.dateTime,
+.topMessage,
+.waveLabel,
+.blockLabel,
+.prompt,
+.softKey,
+.menuItem {
+  font-family: "OpenResus D3 Message", "Noto Sans", sans-serif;
+  font-weight: 500;
+  text-rendering: geometricprecision;
+}
+
+.valueXL {
+  font-size: 98px;
+}
+
+.valueL {
+  font-size: 70px;
+}
+
+.valueM {
+  font-size: 57px;
+}
+
+.valueS {
+  font-size: 36px;
+}
+
+.valueXS {
+  font-size: 22px;
+}
+
+.runtime {
+  font-size: 52px;
+}
+
+.energyLarge {
+  font-size: 97px;
+}
+
+.pacerValue {
+  font-size: 78px;
+}
+
+.therapyPrompt {
+  font-size: 38px;
+}
+
+.therapyMode {
+  font-size: 34px;
+}
+
+.therapyInfo {
+  font-size: 25px;
+}
+
+.therapyInfoValue {
+  font-size: 34px;
+}
+
+.windowLabel {
+  font-size: 20px;
+}
+
+.windowStatus {
+  font-size: 24px;
+}
+
+.topLabel {
+  font-size: 17px;
+}
+
+.dateTime {
+  font-size: 20px;
+}
+
+.topMessage {
+  font-size: 20px;
+}
+
+.waveLabel {
+  font-size: 17px;
+}
+
+.blockLabel {
+  font-size: 17px;
+}
+
+.prompt {
+  font-size: 17px;
+}
+
+.softKey {
+  font-size: 20px;
+}
+
+.menuTitle {
+  font-size: 18px;
+}
+
+.menuItem {
+  font-size: 20px;
+}
+
+.dialogText {
+  font-size: 31px;
+}
+
+.splashWordmark {
+  font-size: 40px;
+}
+
+.shutdownText {
+  font-size: 24px;
+}
+
+.shutdownCount {
+  font-size: 36px;
+}
+
+.cprCountdown {
+  font-size: 84px;
+}
+
+.therapySubPrompt {
+  font-size: 31px;
+}

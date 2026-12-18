@@ -1,0 +1,37 @@
+# Build context of docker/Dockerfile (the repository root). The image is built from the
+# committed sources only: nothing local, secret or generated goes into the context (DK-02).
+
+# Dependencies and build output (the image installs and builds its own)
+**/node_modules
+**/dist
+**/coverage
+**/test-results
+**/playwright-report
+**/blob-report
+*.tsbuildinfo
+
+# Version control, agent and editor files
+.git
+.worktrees
+.claude
+.cursor
+.idea
+.verify-gate
+
+# Local working folders, local brand-guard list
+reference/
+assets-src/
+.brandguard
+
+# Secrets and local data
+# `data/` is the dev server's folder at the root; the others match at any depth, because a
+# pattern here (unlike in .gitignore) without `**/` matches only at the root.
+**/.env*
+!**/.env.example
+data/
+**/*.sqlite*
+**/*.db
+
+# The Raspberry Pi image build: local.env with the Wi-Fi password, the custom folder, the cache and
+# the output. The container image needs nothing from rpi/.
+rpi/

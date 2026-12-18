@@ -1,0 +1,8 @@
+/* The hidden field that holds a text for a moment while the browser copies its selection.
+   It stays in the layout so that the browser accepts the selection, and out of sight. */
+.hiddenField {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+  opacity: 0;
+}

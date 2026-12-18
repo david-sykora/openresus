@@ -1,0 +1,460 @@
+/* The dock (MX-80): three places that never move, `--bar-height` high (RS-04); on a phone the time
+   card is two cards, so the grid has four columns. */
+.dock {
+  grid-area: dock;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.25rem 6rem 4.75rem;
+  gap: var(--app-space-1);
+  box-sizing: border-box;
+  height: var(--bar-height);
+  padding: var(--app-space-1);
+  background-color: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.dock[data-enabled="false"] {
+  opacity: 0.5;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slot {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--app-space-1) var(--app-space-2);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+button.slot {
+  cursor: pointer;
+}
+
+button.slot:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.slot:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+/* CPR slot. */
+.cprTop {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.slotTitle {
+  font-size: var(--font-size-heading);
+  font-weight: 800;
+}
+
+.slotHint {
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.cprTime {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+}
+
+.cpr[data-state="need"] {
+  background-color: var(--color-danger-tint);
+  border-color: var(--color-danger);
+}
+
+.cpr[data-state="need"] .slotHint {
+  color: var(--color-danger);
+}
+
+.cpr[data-state="on"] {
+  background-color: var(--color-ok-tint);
+  border-color: var(--color-ok);
+}
+
+.cpr[data-state="on"] .slotHint {
+  color: var(--color-ok);
+}
+
+.pulse {
+  display: none;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: var(--color-ok);
+  border-radius: var(--radius-pill);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+/* The time card (MX-81): from 700 px one card with the analysis tile on the left, a hairline and the
+   run side on the right; below 700 px the card dissolves into two cards of the dock's grid. */
+.timeCard {
+  --time-tint: var(--color-raised);
+
+  display: contents;
+}
+
+.timeCard[data-state="paused"] {
+  --time-tint: var(--color-warn-tint);
+}
+
+.analysis,
+.runSide {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.analysis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  justify-content: center;
+  padding: var(--app-space-1) var(--app-space-2);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+}
+
+.analysis:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.analysis:disabled {
+  cursor: default;
+}
+
+.analysisCaption {
+  overflow: hidden;
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.analysis[data-phase="due"] .analysisCaption {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.analysisTime {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.analysis[data-phase="off"] .analysisTime {
+  color: var(--color-muted);
+}
+
+.analysis[data-phase="warn"] .analysisTime {
+  color: var(--color-warn);
+}
+
+.analysis[data-phase="due"] .analysisTime {
+  color: var(--color-danger);
+}
+
+.bar {
+  display: block;
+  height: 0.25rem;
+  overflow: hidden;
+  background-color: var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-accent);
+}
+
+.analysis[data-phase="warn"] .barFill {
+  background-color: var(--color-warn);
+}
+
+.analysis[data-phase="due"] .barFill {
+  background-color: var(--color-danger);
+}
+
+.hairline {
+  display: none;
+}
+
+/* On a phone the label stands over the time and the button, so a long word of the label ("paused")
+   has the whole width of the card; from 500 px the label and the time stand beside the button. */
+.runSide {
+  display: grid;
+  grid-template:
+    "caption caption" auto
+    "time button" auto
+    / minmax(0, 1fr) auto;
+  gap: var(--app-space-1);
+  align-content: center;
+  align-items: center;
+  padding: var(--app-space-1) var(--app-space-2);
+  background-color: var(--time-tint);
+}
+
+.runText {
+  display: contents;
+}
+
+.runCaption {
+  grid-area: caption;
+  overflow: hidden;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.runSide[data-state="paused"] .runCaption {
+  font-weight: 700;
+  color: var(--color-warn);
+}
+
+.runTime {
+  grid-area: time;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* From one hour the time reads "h:mm:ss", seven characters, which do not fit beside the 44 px button in the card of a phone
+   (about 30 px are left): the time gets a row of its own between the caption and the button (MX-81, MX-104). */
+@container (max-width: 499.98px) {
+  .runSide[data-hours] {
+    grid-template:
+      "caption caption" auto
+      "time time" auto
+      "button button" auto
+      / minmax(0, 1fr) auto;
+  }
+
+  .runSide[data-hours] .runButton {
+    justify-self: end;
+  }
+}
+
+.runButton {
+  display: flex;
+  grid-area: button;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.runButton:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.runButton:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.runSide[data-state="paused"] .runButton {
+  border-color: var(--color-ok);
+}
+
+.runIcon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* "+ Record an event" with the hint under it (MX-80). */
+.eventSlot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* The label stays on one line with room on both sides, also in the 76 px of a phone: it is set one
+   size smaller there. */
+.eventSlot > button {
+  padding-inline: var(--app-space-1);
+  font-size: var(--font-size-label);
+  white-space: nowrap;
+}
+
+.eventHint {
+  display: none;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: var(--focus-width);
+  height: var(--focus-width);
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+/* Below 500 px: CPR, the analysis card, the run card and "+ Event" share the width. */
+@container (min-width: 500px) {
+  .pulse {
+    display: block;
+  }
+
+  .dock {
+    grid-template-columns: minmax(0, 1fr) 8rem 8.5rem minmax(0, 1fr);
+    gap: var(--app-space-2);
+    padding-inline: var(--shell-gap);
+  }
+
+  .slot {
+    padding-inline: var(--app-space-3);
+  }
+
+  .analysis,
+  .runSide {
+    padding-inline: var(--app-space-2);
+  }
+
+  .eventSlot > button {
+    font-size: var(--font-size-body);
+  }
+
+  .runSide {
+    display: flex;
+    gap: var(--app-space-1);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .runText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    line-height: 1.1;
+  }
+
+  .runTime {
+    font-size: var(--font-size-heading);
+  }
+
+  .analysisTime {
+    font-size: var(--font-size-heading);
+  }
+}
+
+/* From 700 px the two cards are one (MX-81). */
+@container (min-width: 700px) {
+  .dock {
+    grid-template-columns: minmax(0, 1fr) 19.5rem minmax(0, 1.5fr);
+  }
+
+  .timeCard {
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    background-color: var(--time-tint);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .analysis,
+  .runSide {
+    background-color: transparent;
+    border: 0;
+  }
+
+  .analysis {
+    flex: 1 1 0;
+    padding-inline: var(--app-space-3);
+  }
+
+  .hairline {
+    display: block;
+    flex-shrink: 0;
+    width: var(--border-width);
+    margin-block: var(--app-space-2);
+    background-color: var(--color-line);
+  }
+
+  .runSide {
+    flex: 1 1 0;
+    padding-inline: var(--app-space-3) var(--app-space-2);
+  }
+}
+
+@media (--split) {
+  .eventHint {
+    display: block;
+  }
+}

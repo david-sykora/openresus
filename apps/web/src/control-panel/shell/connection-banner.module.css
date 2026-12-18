@@ -1,0 +1,26 @@
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-bar);
+  padding: var(--app-space-2) var(--app-space-3);
+  margin: 0;
+  color: var(--color-text);
+  background-color: var(--color-warn-tint);
+  border-bottom: var(--border-width) solid var(--color-warn);
+}
+
+/* A connection that is over for good: the text and "Reload" on one line, wrapping on a phone (MX-85). */
+.banner[data-kind="lost"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

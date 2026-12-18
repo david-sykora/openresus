@@ -1,0 +1,148 @@
+/* Rows of tasks and the category note (SV-03). The view that holds them is
+   scenario-view.module.css. */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.noteText {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.noteField {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.noteField:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.noteActions,
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+}
+
+.row + .row {
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.rowButton {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--app-space-3);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-md);
+  padding: var(--app-space-2) 0;
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.rowButton:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.rowButton:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.rowButton[data-state="notMet"] .line {
+  color: var(--color-danger);
+}
+
+/* The right end of a row: a deadline note, or "late by m:ss". */
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--font-size-caption);
+}
+
+.deadline {
+  color: var(--color-muted);
+  text-align: end;
+}
+
+.overdue,
+.late {
+  color: var(--color-warn);
+}
+
+.late {
+  font-weight: 700;
+}
+
+/* The yellow note under the name of a task. */
+.rowNote {
+  font-size: var(--font-size-caption);
+  color: var(--color-warn);
+  overflow-wrap: anywhere;
+}
+
+/* The task is named by a transition of the phase. */
+.condition {
+  font-size: var(--font-size-caption);
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.noteInline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: flex-start;
+  min-width: 0;
+}

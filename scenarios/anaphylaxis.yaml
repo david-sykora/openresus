@@ -1,0 +1,484 @@
+# Anaphylaxis after a wasp sting: intramuscular adrenaline at once, the repeat dose, lying with the legs raised,
+# oxygen and fluids; refractory anaphylaxis with an adrenaline infusion; the anaphylactic arrest (mostly PEA)
+# when the adrenaline comes too late.
+# In our own words after the ERC 2025 guidelines (special circumstances: anaphylaxis); the clinical values are a teaching aid.
+schemaVersion: 1
+id: anaphylaxis
+version: 1
+title:
+  en: Anaphylaxis
+  cs: Anafylaxe
+  uk: "Анафілаксія"
+summary:
+  en: Woman (34) stung by a wasp 15 minutes ago, urticaria, swollen lips, wheeze, hypotension. Adrenaline 0.5 mg IM at once, a repeat dose, legs raised, oxygen and fluids; delay ends in an arrest with PEA.
+  cs: Žena (34) bodnutá vosou před 15 minutami, kopřivka, oteklé rty, pískoty, hypotenze. Adrenalin 0,5 mg intramuskulárně ihned, další dávka, zvednuté nohy, kyslík, tekutiny; prodlení končí zástavou s PEA.
+  uk: "Жінку (34) 15 хвилин тому вжалила оса: кропив’янка, набряк губ, свистяче дихання, гіпотензія. Адреналін 0,5 мг в/м негайно, повторна доза, підняті ноги, кисень, рідини; зволікання — зупинка з ЕАБП."
+briefing:
+  en: A woman in a garden was stung by a wasp on the neck about 15 minutes ago. She is covered in a rash, her lips are swollen, she is hoarse and wheezing and feels faint. The family wants to sit her up.
+  cs: Ženu na zahradě před asi 15 minutami bodla vosa do krku. Má po těle vyrážku, oteklé rty, chraptí, píská a je jí na omdlení. Rodina ji chce posadit.
+  uk: "Близько 15 хвилин тому в саду жінку вжалила в шию оса. Вона вкрита висипом, губи набрякли, голос хрипкий, дихання свистяче, паморочиться в голові. Родина хоче її посадити."
+category: breathing
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 34
+  weightKg: 70
+  history:
+    en: Hay fever, otherwise healthy, no regular medication. A wasp sting in childhood caused only local swelling; she has no auto-injector.
+    cs: Senná rýma, jinak zdravá, bez pravidelných léků. Bodnutí vosou v dětství způsobilo jen místní otok; autoinjektor nemá.
+    uk: "Сінна гарячка, в іншому здорова, регулярних ліків не приймає. Ужалення осою в дитинстві спричинило лише місцевий набряк; автоінжектора не має."
+clock:
+  en: since the sting
+  cs: od bodnutí
+  uk: "від моменту вжалення"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [adrenaline-im, adrenaline-repeat, fluids, position]
+phases:
+  - id: anaphylaxis
+    title:
+      en: Anaphylaxis
+      cs: Anafylaxe
+      uk: "Анафілаксія"
+    description:
+      en: Skin, airway, breathing and circulation are involved, this is anaphylaxis. Remove the trigger, call for help, adrenaline 0.5 mg IM into the thigh at once, lay her down with the legs raised, oxygen.
+      cs: Postižena je kůže, dýchací cesty, dýchání i oběh, jde o anafylaxi. Odstranit spouštěč, přivolat pomoc, adrenalin 0,5 mg ihned intramuskulárně do stehna, uložit vleže se zvednutými nohami, kyslík.
+      uk: "Уражені шкіра, дихальні шляхи, дихання та кровообіг — це анафілаксія. Усунути тригер, покликати на допомогу, негайно адреналін 0,5 мг в/м у стегно, покласти з піднятими ногами, кисень."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 128
+      vitals:
+        spo2: 91
+        rr: 28
+        systolic: 78
+        diastolic: 45
+        etco2: 30
+    tasks:
+      - id: remove-trigger
+        label:
+          en: Remove the trigger, scrape out the sting and move the patient away from the wasps; do not delay the adrenaline for it
+          cs: Odstranit spouštěč, vyškrábnout žihadlo a odnést pacientku od vos; adrenalin se kvůli tomu neodkládá
+          uk: "Усунути тригер, зішкребти жало та відвести пацієнтку подалі від ос; не зволікати через це з адреналіном"
+      - id: call-for-help
+        label:
+          en: Call for help early, a second crew or a physician, as the airway may close
+          cs: Včas přivolat pomoc, druhou posádku nebo lékaře, dýchací cesty se mohou uzavřít
+          uk: "Рано викликати допомогу — другу бригаду або лікаря, бо дихальні шляхи можуть закритися"
+      - id: adrenaline-im
+        label:
+          en: Adrenaline 0.5 mg (500 micrograms) IM into the anterolateral thigh at once
+          cs: Adrenalin 0,5 mg (500 mikrogramů) intramuskulárně do anterolaterální strany stehna ihned
+          uk: "Негайно адреналін 0,5 мг (500 мкг) в/м у передньобокову поверхню стегна"
+        note:
+          en: Note the time of the dose; the response is judged after 5 minutes.
+          cs: Zapsat čas dávky; odpověď se hodnotí po 5 minutách.
+          uk: "Запишіть час уведення дози; відповідь оцінюють через 5 хвилин."
+        deadlineMs: 180000
+      - id: position
+        label:
+          en: Lay her flat with the legs raised; sit her up only for breathing difficulty, never let her stand or walk
+          cs: Uložit vleže se zvednutými nohami; posadit jen při dechových potížích, nikdy ji nenechat vstát ani chodit
+          uk: "Покласти горизонтально з піднятими ногами; саджати лише в разі утрудненого дихання, ніколи не дозволяти вставати чи ходити"
+      - id: oxygen
+        label:
+          en: High-flow oxygen 15 L/min through a mask with a reservoir, titrated to SpO2 94 to 98 %
+          cs: Kyslík vysokým průtokem 15 l/min maskou s rezervoárem, titrovat na SpO2 94 až 98 %
+          uk: "Кисень із високим потоком 15 л/хв через маску з резервуаром, титрувати до SpO2 94–98 %"
+        note:
+          en: After the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po podání kyslíku zvyšte SpO2 ručně v kartě pacienta.
+          uk: "Після подачі кисню підвищте SpO2 вручну в картці пацієнта."
+    transitions:
+      - source: task
+        to: persistent
+        label:
+          en: First dose of adrenaline given
+          cs: První dávka adrenalinu podána
+          uk: "Першу дозу адреналіну введено"
+        condition:
+          tasks: [adrenaline-im]
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "6 minutes in this phase: arrest with PEA"
+          cs: "6 minut v této fázi: zástava s PEA"
+          uk: "6 хвилин у цій фазі: зупинка серця з ЕАБП"
+        condition:
+          afterMs: 360000
+      - source: patient
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 3 minutes
+          cs: Systolický tlak pod 60 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 180000
+      - source: instructor
+        to: persistent
+        label:
+          en: Adrenaline given, symptoms persist
+          cs: Adrenalin podán, příznaky trvají
+          uk: "Адреналін введено, симптоми зберігаються"
+  - id: persistent
+    title:
+      en: Persistent after the first dose
+      cs: Trvá po první dávce
+      uk: "Зберігається після першої дози"
+    description:
+      en: The first dose is in. If the wheeze and the low pressure do not improve within 5 minutes, the dose is repeated; meanwhile IV or IO access, a crystalloid bolus and nebulised salbutamol for the wheeze.
+      cs: První dávka je podána. Pokud se pískoty a nízký tlak do 5 minut nezlepší, dávka se opakuje; mezitím intravenózní nebo intraoseální přístup, bolus krystaloidu a nebulizovaný salbutamol na pískoty.
+      uk: "Першу дозу введено. Якщо свистяче дихання та низький тиск за 5 хвилин не покращаться, дозу повторюють; тим часом в/в або в/к доступ, болюс кристалоїду, сальбутамол через небулайзер."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 118
+      vitals:
+        spo2: 93
+        rr: 26
+        systolic: 85
+        diastolic: 50
+        etco2: 32
+    tasks:
+      - id: adrenaline-repeat
+        label:
+          en: Repeat adrenaline 0.5 mg IM after 5 minutes if there is no improvement
+          cs: Opakovat adrenalin 0,5 mg intramuskulárně po 5 minutách, pokud se stav nezlepšil
+          uk: "Повторити адреналін 0,5 мг в/м через 5 хвилин, якщо покращення немає"
+        note:
+          en: After the second dose, raise the pressure by hand in the patient card.
+          cs: Po druhé dávce zvyšte tlak ručně v kartě pacienta.
+          uk: "Після другої дози підвищте тиск вручну в картці пацієнта."
+        deadlineMs: 420000
+      - id: fluids
+        label:
+          en: IV or IO access and a crystalloid bolus of 10 to 20 mL/kg, repeated by the response
+          cs: Intravenózní nebo intraoseální přístup a bolus krystaloidu 10 až 20 ml/kg, opakovat podle odpovědi
+          uk: "В/в або в/к доступ і болюс кристалоїду 10–20 мл/кг, повторювати залежно від відповіді"
+        note:
+          en: After the fluids, raise the pressure by hand in the patient card.
+          cs: Po tekutinách zvyšte tlak ručně v kartě pacienta.
+          uk: "Після введення рідини підвищте тиск вручну в картці пацієнта."
+        deadlineMs: 300000
+      - id: salbutamol
+        label:
+          en: Nebulised salbutamol for the persistent wheeze, in addition to the adrenaline, not instead of it
+          cs: Nebulizovaný salbutamol na trvající pískoty, navíc k adrenalinu, nikoli místo něj
+          uk: "Сальбутамол через небулайзер, якщо свистяче дихання зберігається, — на додачу до адреналіну, а не замість нього"
+      - id: reassess
+        label:
+          en: Reassess airway, breathing, circulation and skin after each dose and tell the team the response
+          cs: Po každé dávce znovu zhodnotit dýchací cesty, dýchání, oběh a kůži a sdělit týmu odpověď
+          uk: "Після кожної дози повторно оцінити дихальні шляхи, дихання, кровообіг і шкіру та повідомити команді про відповідь"
+    transitions:
+      - source: task
+        to: improving
+        label:
+          en: Second dose and fluids given
+          cs: Druhá dávka a tekutiny podány
+          uk: "Другу дозу та рідини введено"
+        condition:
+          tasks: [adrenaline-repeat, fluids]
+      - source: patient
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 3 minutes
+          cs: Systolický tlak pod 60 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 180000
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "10 minutes in this phase: arrest with PEA"
+          cs: "10 minut v této fázi: zástava s PEA"
+          uk: "10 хвилин у цій фазі: зупинка серця з ЕАБП"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: refractory
+        label:
+          en: No improvement after 2 IM doses
+          cs: Bez zlepšení po 2 dávkách intramuskulárně
+          uk: "Без покращення після 2 доз в/м"
+  - id: refractory
+    title:
+      en: Refractory anaphylaxis
+      cs: Refrakterní anafylaxe
+      uk: "Рефрактерна анафілаксія"
+    description:
+      en: 2 IM doses have not restored the pressure or eased the breathing. An adrenaline infusion by the local protocol, further fluid boluses and expert help; a second vasopressor is considered.
+      cs: 2 dávky intramuskulárně tlak neobnovily ani neulevily dýchání. Infuze adrenalinu podle místního protokolu, další bolusy tekutin a odborná pomoc; zvažuje se druhý vazopresor.
+      uk: "2 дози в/м не відновили тиск і не полегшили дихання. Інфузія адреналіну за місцевим протоколом, подальші болюси рідини та допомога фахівців; розглядають другий вазопресор."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 124
+      vitals:
+        spo2: 90
+        rr: 28
+        systolic: 72
+        diastolic: 40
+        etco2: 28
+    tasks:
+      - id: adrenaline-infusion
+        label:
+          en: Start an adrenaline infusion by the local protocol, titrated to the pressure, with continuous monitoring
+          cs: Zahájit infuzi adrenalinu podle místního protokolu, titrovat podle tlaku, za nepřetržitého monitorování
+          uk: "Розпочати інфузію адреналіну за місцевим протоколом, титрувати за тиском, під безперервним моніторингом"
+        note:
+          en: Once the infusion takes effect, raise the pressure by hand in the patient card.
+          cs: Až infuze zabere, zvyšte tlak ručně v kartě pacienta.
+          uk: "Коли інфузія подіє, підвищте тиск вручну в картці пацієнта."
+      - id: expert-help
+        label:
+          en: Get expert help, a physician crew or the intensive care unit, and plan the airway early
+          cs: Přivolat odbornou pomoc, lékařskou posádku nebo jednotku intenzivní péče, a včas plánovat dýchací cesty
+          uk: "Залучити фахівців — лікарську бригаду або відділення інтенсивної терапії — і рано спланувати забезпечення прохідності дихальних шляхів"
+      - id: more-fluids
+        label:
+          en: Repeat the crystalloid bolus; large volumes may be needed
+          cs: Opakovat bolus krystaloidu; může být potřeba velký objem
+          uk: "Повторити болюс кристалоїду; можуть знадобитися великі об’єми"
+    transitions:
+      - source: task
+        to: improving
+        label:
+          en: Infusion running, pressure recovering
+          cs: Infuze běží, tlak se zotavuje
+          uk: "Інфузія триває, тиск відновлюється"
+        condition:
+          tasks: all
+      - source: patient
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 3 minutes
+          cs: Systolický tlak pod 60 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 180000
+      - source: instructor
+        to: improving
+        label:
+          en: Patient improving
+          cs: Pacientka se zlepšuje
+          uk: "Стан пацієнтки покращується"
+  - id: improving
+    title:
+      en: Improving
+      cs: Zlepšuje se
+      uk: "Покращення"
+    description:
+      en: Pressure rising, wheeze easing, rash fading. She stays lying down. Antihistamines only now, no routine steroids; the team plans the observation for a biphasic reaction and the transport.
+      cs: Tlak stoupá, pískoty slábnou a vyrážka bledne. Pacientka zůstává vleže. Antihistaminikum přichází až teď, kortikosteroid ne rutinně; tým plánuje sledování pro bifázickou reakci a transport.
+      uk: "Тиск зростає, свистяче дихання слабшає, висип блідне. Пацієнтка й далі лежить. Антигістамінні лише тепер, стероїди не рутинно; планують спостереження через ризик двофазної реакції та транспортування."
+    patient:
+      rhythmId: sinus
+      rateBpm: 100
+      vitals:
+        spo2: 96
+        rr: 20
+        systolic: 105
+        diastolic: 65
+        etco2: 36
+    tasks:
+      - id: keep-lying
+        label:
+          en: Keep her lying with the legs raised; no standing up even when she feels better
+          cs: Ponechat vleže se zvednutými nohami; nevstávat, i když se cítí lépe
+          uk: "Залишити лежати з піднятими ногами; не вставати, навіть коли стане краще"
+      - id: antihistamine
+        label:
+          en: Antihistamine for the skin symptoms only now, after the adrenaline; no routine corticosteroid
+          cs: Antihistaminikum na kožní příznaky až teď, po adrenalinu; kortikosteroid ne rutinně
+          uk: "Антигістамінний засіб проти шкірних симптомів лише тепер, після адреналіну; кортикостероїд не рутинно"
+      - id: observation-plan
+        label:
+          en: Plan the observation in hospital for a biphasic reaction and the transport with the monitor on
+          cs: Naplánovat sledování v nemocnici pro bifázickou reakci a transport se zapnutým monitorem
+          uk: "Спланувати спостереження в лікарні через ризик двофазної реакції та транспортування під моніторингом"
+      - id: document
+        label:
+          en: Record the trigger, the times and doses of adrenaline, the fluids given and the response
+          cs: Zapsat spouštěč, časy a dávky adrenalinu, podané tekutiny a odpověď
+          uk: "Записати тригер, час і дози адреналіну, введені рідини та відповідь"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Ready for transport
+          cs: Připravena k transportu
+          uk: "Готова до транспортування"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: She is stable, lying down and monitored. Handover to the emergency department with a structured report; she needs observation for a biphasic reaction and a referral to an allergist.
+      cs: Je stabilní, leží a je monitorována. Předání na urgentní příjem se strukturovanou zprávou; potřebuje sledování pro bifázickou reakci a doporučení k alergologovi.
+      uk: "Стан стабільний, пацієнтка лежить під моніторингом. Передача до відділення екстреної медичної допомоги зі структурованою доповіддю; потрібні нагляд (ризик двофазної реакції) і консультація алерголога."
+    patient:
+      rhythmId: sinus
+      rateBpm: 92
+      vitals:
+        spo2: 97
+        rr: 18
+        systolic: 112
+        diastolic: 70
+        etco2: 37
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the trigger, the doses of adrenaline, the fluids and the response
+          cs: Předat ve strukturované podobě, se spouštěčem, dávkami adrenalinu, tekutinami a odpovědí
+          uk: "Передати пацієнтку за структурованою формою: тригер, дози адреналіну, рідини та відповідь"
+    transitions: []
+  - id: pea-arrest
+    title:
+      en: Anaphylactic arrest (PEA)
+      cs: Anafylaktická zástava (PEA)
+      uk: "Анафілактична зупинка серця (ЕАБП)"
+    description:
+      en: An arrest with electrical activity but no pulse after airway swelling and vasodilation. Standard ALS, CPR, adrenaline 1 mg IV or IO, large fluid volumes, an early airway and a prolonged resuscitation.
+      cs: Zástava s elektrickou aktivitou bez pulzu po otoku dýchacích cest a vazodilataci. ALS, KPR, adrenalin 1 mg intravenózně nebo intraoseálně, velké objemy tekutin, včas dýchací cesty, delší resuscitace.
+      uk: "Зупинка серця з електричною активністю без пульсу через набряк дихальних шляхів і вазодилатацію. Стандартна ALS, СЛР, адреналін 1 мг в/в або в/к, багато рідини, рано дихальні шляхи, довга реанімація."
+    patient:
+      rhythmId: pea
+      rateBpm: 90
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start CPR 30:2 and follow the non-shockable rhythm algorithm
+          cs: Zahájit KPR 30:2 a postupovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Розпочати СЛР 30:2 і діяти за алгоритмом для ритму, що не підлягає дефібриляції"
+      - id: adrenaline-iv
+        label:
+          en: Adrenaline 1 mg IV or IO at once, repeated every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně ihned, opakovat každé 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к негайно, повторювати кожні 3–5 хвилин"
+      - id: large-fluids
+        label:
+          en: Large volumes of crystalloid in repeated boluses to fill the dilated circulation
+          cs: Velké objemy krystaloidu v opakovaných bolusech k naplnění rozšířeného řečiště
+          uk: "Великі об’єми кристалоїду повторними болюсами, щоб заповнити розширене судинне русло"
+      - id: early-airway
+        label:
+          en: Secure the airway early, the swelling makes it harder with every minute; consider a prolonged resuscitation
+          cs: Včas zajistit dýchací cesty, otok je každou minutou ztěžuje; zvážit prodlouženou resuscitaci
+          uk: "Рано забезпечити прохідність дихальних шляхів: через набряк це щохвилини важче; розглянути тривалу реанімацію"
+    transitions:
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 8 minutes in this phase without ROSC
+          cs: 8 minut v této fázi bez ROSC
+          uk: "8 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC after anaphylactic arrest
+      cs: ROSC po anafylaktické zástavě
+      uk: "ВСК після анафілактичної зупинки серця"
+    description:
+      en: Circulation returned after adrenaline and fluids. She is unconscious and ventilated, the pressure is low. An adrenaline infusion by the local protocol, the post-ROSC targets and intensive care.
+      cs: Oběh se obnovil po adrenalinu a tekutinách. Je v bezvědomí, ventilovaná, tlak je nízký. Infuze adrenalinu podle místního protokolu, cíle po ROSC a intenzivní péče.
+      uk: "Після адреналіну та рідин кровообіг відновився. Пацієнтка непритомна, її вентилюють, тиск низький. Інфузія адреналіну за місцевим протоколом, цільові показники після ВСК та інтенсивна терапія."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 112
+      vitals:
+        spo2: 94
+        etco2: 38
+        rr: 14
+        systolic: 92
+        diastolic: 55
+    tasks:
+      - id: post-rosc-care
+        label:
+          en: Post-ROSC care, oxygen to SpO2 94 to 98 %, an adrenaline infusion by the local protocol, transport to intensive care
+          cs: Péče po ROSC, kyslík na SpO2 94 až 98 %, infuze adrenalinu podle místního protokolu, transport na intenzivní péči
+          uk: "Допомога після ВСК: кисень до SpO2 94–98 %, інфузія адреналіну за місцевим протоколом, транспортування до інтенсивної терапії"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The arrest with PEA has deteriorated into asystole. The team continues the non-shockable rhythm algorithm with fluids and adrenaline.
+      cs: Zástava s PEA přešla v asystolii. Tým pokračuje podle algoritmu pro nedefibrilovatelný rytmus s tekutinami a adrenalinem.
+      uk: "Зупинка серця з ЕАБП перейшла в асистолію. Команда продовжує алгоритм для ритму, що не підлягає дефібриляції, з рідинами та адреналіном."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: patient-informed
+        label:
+          en: The patient is told what is happening and why she must stay lying down
+          cs: Pacientka ví, co se děje a proč musí zůstat ležet
+          uk: "Пацієнтці пояснюють, що відбувається і чому вона має лежати"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the scene for further wasps and move the patient away from the nest
+          cs: Zkontrolovat místo kvůli dalším vosám a odnést pacientku od hnízda
+          uk: "Перевірити місце події на наявність інших ос і відвести пацієнтку подалі від гнізда"
+      - id: allergy-history
+        label:
+          en: Ask about earlier allergic reactions, an own auto-injector and the regular medication
+          cs: Zeptat se na dřívější alergické reakce, vlastní autoinjektor a pravidelné léky
+          uk: "Запитати про попередні алергічні реакції, власний автоінжектор і регулярні ліки"

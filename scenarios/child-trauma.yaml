@@ -1,0 +1,456 @@
+# Paediatric trauma: a school-age pedestrian hit by a car in haemorrhagic shock, the XABCDE with catastrophic
+# bleeding first, cervical spine, oxygen, chest, IO after failed IV, tranexamic acid, warmed boluses of 10 ml/kg,
+# pelvic binder, splinting, analgesia, warmth, a short scene time and an ATMIST pre-alert; the red branch is the
+# traumatic cardiac arrest with its four reversible causes.
+# In our own words after the ERC 2025 guidelines (paediatric life support, haemorrhagic shock and traumatic cardiac
+# arrest; special circumstances, traumatic cardiac arrest) and general prehospital trauma practice; the clinical
+# values are a teaching aid.
+schemaVersion: 1
+id: child-trauma
+version: 1
+title:
+  en: Paediatric trauma
+  cs: Dětské trauma
+  uk: "Травма в дитини"
+summary:
+  en: Boy (8 years, 26 kg), pedestrian hit by a car, GCS 12, haemorrhagic shock, open fracture of the left thigh, bruised abdomen. XABCDE, tranexamic acid, boluses of 10 ml/kg, splinting, warmth, pre-alert.
+  cs: Chlapec (8 let, 26 kg), chodec sražený autem, GCS 12, hemoragický šok, otevřená zlomenina levého stehna, pohmožděné břicho. XABCDE, kyselina tranexamová, bolusy 10 ml/kg, dlahování, teplo, avízo.
+  uk: "Хлопчик (8 років, 26 кг), пішохід, збитий автомобілем, ШКГ 12, геморагічний шок, відкритий перелом лівого стегна, забій живота. XABCDE, транексамова кислота, болюси 10 мл/кг, шина, тепло, сповіщення."
+briefing:
+  en: A boy of about 8 was hit by a car at a crossing and lies on the road. He is pale, moans, holds his belly and his left thigh is bent and bleeding. Police stop the traffic; you arrive with the monitor.
+  cs: Chlapce asi 8 let srazilo na přechodu auto, leží na vozovce. Je bledý, naříká, drží si břicho, levé stehno je ohnuté a krvácí. Policie zastavuje provoz; přijíždíte s monitorem.
+  uk: "Хлопчика близько 8 років збив автомобіль на переході; він лежить на дорозі. Блідий, стогне, тримається за живіт, ліве стегно викривлене й кровоточить. Поліція зупиняє рух; ви прибуваєте з монітором."
+category: trauma
+patientGroup: child
+patient:
+  sex: male
+  ageYears: 8
+  weightKg: 26
+  history:
+    en: "Healthy, no medication. Mechanism: pedestrian hit by a car at about 50 km/h at a crossing, thrown about 5 m onto the road; the driver and a passer-by are on the scene."
+    cs: "Zdravý, bez léků. Mechanismus: chodec sražený autem rychlostí asi 50 km/h na přechodu, odhozen asi 5 m na vozovku; řidič a svědek jsou na místě."
+    uk: "Здоровий, ліків не приймає. Механізм: пішохід, збитий автомобілем на переході зі швидкістю близько 50 км/год, відкинутий приблизно на 5 м; водій і перехожий на місці."
+clock:
+  en: since the accident
+  cs: od nehody
+  uk: "від моменту аварії"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [catastrophic-bleeding, tranexamic-acid, fluid-bolus, trauma-centre-alert]
+phases:
+  - id: primary-survey
+    title:
+      en: Primary survey, shock
+      cs: Primární vyšetření, šok
+      uk: "Первинний огляд, шок"
+    description:
+      en: "Pale boy, GCS 12, heart rate 150/min, capillary refill 4 s; the thigh wound bleeds heavily. XABCDE: bleeding first, cervical spine, oxygen, chest, access, tranexamic acid, bolus 10 ml/kg."
+      cs: "Bledý chlapec, GCS 12, tepová frekvence 150/min, kapilární návrat 4 s; rána na stehně silně krvácí. XABCDE: krvácení, krční páteř, kyslík, hrudník, přístup, kyselina tranexamová, bolus 10 ml/kg."
+      uk: "Блідий хлопчик, ШКГ 12, ЧСС 150/хв, капілярне наповнення 4 с; рана стегна сильно кровоточить. XABCDE: спершу кровотеча, шийний відділ, кисень, груди, доступ, транексамова кислота, болюс 10 мл/кг."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 150
+      vitals:
+        spo2: 93
+        rr: 30
+        systolic: 85
+        diastolic: 50
+        temperatureC: 35.6
+        etco2: 30
+    tasks:
+      - id: catastrophic-bleeding
+        label:
+          en: Stop the catastrophic bleeding first (direct pressure, haemostatic dressing, tourniquet high on the thigh if pressure fails)
+          cs: Nejdříve zastavit masivní krvácení (přímý tlak, hemostatické krytí, turniket vysoko na stehně, pokud tlak nestačí)
+          uk: "Спершу зупинити катастрофічну кровотечу (прямий тиск, гемостатична пов’язка, турнікет високо на стегні, якщо тиск не допомагає)"
+        deadlineMs: 120000
+      - id: cervical-spine
+        label:
+          en: Manual in-line stabilisation of the cervical spine, airway opened with a jaw thrust
+          cs: Manuální stabilizace krční páteře v ose, dýchací cesty otevřít předsunutím čelisti
+          uk: "Ручна стабілізація шийного відділу хребта по осі, відкрити дихальні шляхи виведенням нижньої щелепи"
+      - id: airway-oxygen
+        label:
+          en: Airway clear, high-flow oxygen through a mask with reservoir; bag-mask ventilation if the breathing is inadequate
+          cs: Dýchací cesty volné, kyslík vysokým průtokem maskou s rezervoárem; při nedostatečném dýchání ventilace vakem a maskou
+          uk: "Дихальні шляхи вільні, кисень із високим потоком через маску з резервуаром; якщо дихання недостатнє — вентиляція мішком і маскою"
+        note:
+          en: After the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po podání kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: chest-check
+        label:
+          en: Examine the chest; with signs of a tension pneumothorax (absent breath sounds, distended neck veins, worsening shock) decompress with a needle
+          cs: Vyšetřit hrudník; při známkách tenzního pneumotoraxu (neslyšné dýchání, náplň krčních žil, prohlubující se šok) dekomprimovat jehlou
+          uk: "Оглянути грудну клітку; за ознак напруженого пневмотораксу (немає дихальних шумів, розширені шийні вени, шок поглиблюється) виконати декомпресію голкою"
+        note:
+          en: Breath sounds are equal on both sides, no tension pneumothorax.
+          cs: Dýchání je oboustranně stejné, bez tenzního pneumotoraxu.
+          uk: "Дихальні шуми однакові з обох боків, напруженого пневмотораксу немає."
+      - id: shock-recognition
+        label:
+          en: Recognise the haemorrhagic shock (heart rate 150/min, capillary refill 4 s, cold limbs, GCS 12); sources thigh, abdomen, pelvis
+          cs: Rozpoznat hemoragický šok (tepová frekvence 150/min, kapilární návrat 4 s, chladné končetiny, GCS 12); zdroje stehno, břicho, pánev
+          uk: "Розпізнати геморагічний шок (ЧСС 150/хв, капілярне наповнення 4 с, холодні кінцівки, ШКГ 12); джерела — стегно, живіт, таз"
+      - id: access
+        label:
+          en: Vascular access, IV with at most 2 attempts, then IO (proximal tibia of the uninjured leg or humerus)
+          cs: Cévní přístup, intravenózně nejvýše 2 pokusy, poté intraoseálně (proximální tibie nezraněné nohy nebo humerus)
+          uk: "Судинний доступ: в/в не більше 2 спроб, потім в/к (проксимальний відділ великогомілкової кістки неушкодженої ноги або плечова кістка)"
+        deadlineMs: 300000
+      - id: tranexamic-acid
+        label:
+          en: Tranexamic acid 15 mg/kg (390 mg at 26 kg, max 1 g) IV or IO over 10 minutes, within 3 hours of the injury
+          cs: Kyselina tranexamová 15 mg/kg (390 mg při 26 kg, max 1 g) intravenózně nebo intraoseálně během 10 minut, do 3 hodin od úrazu
+          uk: "Транексамова кислота 15 мг/кг (390 мг за маси тіла 26 кг, максимум 1 г) в/в або в/к протягом 10 хвилин, у межах 3 годин від травми"
+        deadlineMs: 600000
+      - id: fluid-bolus
+        label:
+          en: Warmed crystalloid 10 ml/kg (260 ml at 26 kg), blood as soon as available; reassess the central pulse and consciousness after each bolus, no more than 20 ml/kg crystalloid
+          cs: Ohřátý krystaloid 10 ml/kg (260 ml při 26 kg), krev co nejdříve; po každém bolusu zhodnotit centrální pulz a vědomí, nejvýše 20 ml/kg krystaloidu
+          uk: "Підігрітий кристалоїд 10 мл/кг (260 мл за маси тіла 26 кг), кров, щойно є; після кожного болюсу оцінити центральний пульс і свідомість, кристалоїду не більше 20 мл/кг"
+        note:
+          en: The transition after the bolus sets the vitals of the next phase.
+          cs: Přechod po bolusu nastaví hodnoty další fáze.
+          uk: "Перехід після болюсу встановлює показники наступної фази."
+        deadlineMs: 600000
+    transitions:
+      - source: task
+        to: bleeding-controlled
+        label:
+          en: Bleeding controlled, access, tranexamic acid and bolus
+          cs: Krvácení zastaveno, přístup, kyselina tranexamová a bolus
+          uk: "Кровотечу зупинено, доступ, транексамова кислота та болюс"
+        condition:
+          tasks: [catastrophic-bleeding, access, tranexamic-acid, fluid-bolus]
+      - source: patient
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 70 mmHg for 3 minutes
+          cs: Systolický tlak pod 70 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 70 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 70
+          forMs: 180000
+      - source: instructor
+        to: bleeding-controlled
+        label:
+          en: Bleeding controlled
+          cs: Krvácení zastaveno
+          uk: "Кровотечу зупинено"
+  - id: bleeding-controlled
+    title:
+      en: Bleeding and access controlled
+      cs: Krvácení a přístup zajištěny
+      uk: "Кровотечу зупинено, доступ забезпечено"
+    description:
+      en: The dressing holds, the bolus runs, heart rate 135/min, systolic 90 mmHg. Now the pelvis, the femur, analgesia, disability and exposure; keep the child warm and the scene time short.
+      cs: Krytí drží, bolus běží, tepová frekvence 135/min, systolický tlak 90 mmHg. Nyní pánev, femur, analgezie, vědomí a odhalení; udržet dítě v teple a krátký čas na místě.
+      uk: "Пов’язка тримає, болюс іде, ЧСС 135/хв, систолічний тиск 90 мм рт. ст. Тепер таз, стегно, знеболення, неврологічний статус і повний огляд; зігрівати дитину, не затримуватися на місці."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 135
+      vitals:
+        spo2: 96
+        rr: 26
+        systolic: 90
+        diastolic: 55
+        temperatureC: 35.6
+        etco2: 33
+    tasks:
+      - id: pelvic-binder
+        label:
+          en: Pelvic binder only when a pelvic injury is suspected; here the high-energy mechanism and the shock beyond the thigh justify it
+          cs: Pánevní pás jen při podezření na poranění pánve; zde ho odůvodňuje vysokoenergetický mechanismus a šok nevysvětlený stehnem
+          uk: "Тазовий пояс лише за підозри на травму таза; тут його виправдовують високоенергетичний механізм і шок, який не пояснюється самим стегном"
+        note:
+          en: The pelvis is painful on gentle palpation; do not rock it.
+          cs: Pánev je při šetrné palpaci bolestivá; nekývat s ní.
+          uk: "Таз болючий під час обережної пальпації; не розхитувати його."
+      - id: femur-splint
+        label:
+          en: Vacuum splint for the deformed left thigh, no traction splint while a pelvic injury is not excluded; check the distal pulse and sensation before and after
+          cs: Vakuová dlaha na deformované levé stehno, trakční dlaha ne, dokud není vyloučeno poranění pánve; před i po zkontrolovat periferní pulz a čití
+          uk: "Вакуумна шина на деформоване ліве стегно, без тракційної шини, доки травму таза не виключено; до і після перевірити периферичний пульс і чутливість"
+      - id: analgesia
+        label:
+          en: Analgesia, intranasal fentanyl or ketamine by weight according to the local protocol; reassess the pain and the breathing
+          cs: Analgezie, intranazální fentanyl nebo ketamin podle váhy a místního protokolu; přehodnotit bolest a dýchání
+          uk: "Знеболення: інтраназальний фентаніл або кетамін за масою тіла, за місцевим протоколом; повторно оцінити біль і дихання"
+      - id: disability
+        label:
+          en: Disability, GCS (now 12), pupils, movement of the limbs and blood glucose
+          cs: Vědomí, GCS (nyní 12), zornice, hybnost končetin a glykemie
+          uk: "Неврологічний статус: ШКГ (зараз 12), зіниці, рухи кінцівок і рівень глюкози в крові"
+      - id: exposure-warmth
+        label:
+          en: Expose briefly with a log roll to check the back, then cover; warm blankets, heated ambulance and warmed fluids, temperature 35.6 °C
+          cs: Krátce odhalit s otočením v ose pro kontrolu zad, poté přikrýt; teplé přikrývky, vyhřátý vůz a ohřáté tekutiny, teplota 35,6 °C
+          uk: "Коротко оголити, повернути «колодою» для огляду спини, потім укрити; теплі ковдри, прогрітий автомобіль і підігріті рідини, температура 35,6 °C"
+    transitions:
+      - source: task
+        to: packaged
+        label:
+          en: Secondary tasks completed
+          cs: Další úkoly splněny
+          uk: "Подальші завдання виконано"
+        condition:
+          tasks: all
+      - source: patient
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 70 mmHg for 3 minutes
+          cs: Systolický tlak pod 70 mmHg 3 minuty
+          uk: "Систолічний тиск нижче 70 мм рт. ст. протягом 3 хвилин"
+        condition:
+          vital: systolic
+          below: 70
+          forMs: 180000
+      - source: instructor
+        to: packaged
+        label:
+          en: Packaged for the transport
+          cs: Připraven k transportu
+          uk: "Підготовлено до транспортування"
+  - id: packaged
+    title:
+      en: Packaged and moving
+      cs: Zabalen a na cestě
+      uk: "Підготовлено до транспортування, у дорозі"
+    description:
+      en: The child is packaged and warm, heart rate 125/min, systolic 95 mmHg. Leave the scene within 10 minutes, pre-alert the paediatric trauma centre with ATMIST, reassess en route.
+      cs: Dítě je zabalené a v teple, tepová frekvence 125/min, systolický tlak 95 mmHg. Opustit místo do 10 minut, avízo dětskému traumacentru podle ATMIST, cestou přehodnocovat.
+      uk: "Дитину зафіксовано й зігріто, ЧСС 125/хв, систолічний тиск 95 мм рт. ст. Залишити місце події за 10 хвилин, сповістити дитячий травмоцентр за ATMIST, у дорозі повторно оцінювати."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 125
+      vitals:
+        spo2: 97
+        rr: 24
+        systolic: 95
+        diastolic: 58
+        temperatureC: 36
+        etco2: 35
+    tasks:
+      - id: spinal-motion-restriction
+        label:
+          en: Spinal motion restriction on a vacuum mattress or scoop stretcher with the head secured, the child wrapped warm
+          cs: Omezení pohybu páteře na vakuové matraci nebo scoop rámu s fixací hlavy, dítě zabalené v teple
+          uk: "Обмеження рухів хребта на вакуумному матраці або ковшових ношах із фіксацією голови, дитину тепло загорнуто"
+      - id: scene-time
+        label:
+          en: Leave the scene within 10 minutes of arrival; what is not life-saving is done en route
+          cs: Opustit místo do 10 minut od příjezdu; co nezachraňuje život, se dělá cestou
+          uk: "Залишити місце події протягом 10 хвилин від прибуття; усе, що не рятує життя, робити в дорозі"
+      - id: trauma-centre-alert
+        label:
+          en: Pre-alert the paediatric trauma centre with ATMIST (age, time, mechanism, injuries, signs, treatment)
+          cs: Avízo dětskému traumacentru podle ATMIST (věk, čas, mechanismus, poranění, známky, léčba)
+          uk: "Завчасно сповістити дитячий травмоцентр за ATMIST (вік, час, механізм, травми, ознаки, лікування)"
+        deadlineMs: 300000
+      - id: reassess-en-route
+        label:
+          en: Reassess ABCDE en route every 5 minutes, airway, chest (a tension pneumothorax can develop), pulse, pressure, GCS, temperature
+          cs: Cestou každých 5 minut přehodnotit ABCDE, dýchací cesty, hrudník (tenzní pneumotorax může vzniknout), pulz, tlak, GCS, teplotu
+          uk: "У дорозі кожні 5 хвилин повторно оцінювати ABCDE: дихальні шляхи, груди (може розвинутися напружений пневмоторакс), пульс, тиск, ШКГ, температуру"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover at the trauma centre
+          cs: Předání v traumacentru
+          uk: "Передача в травмоцентрі"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The child arrives at the paediatric trauma centre warm, splinted and with a stable pressure; the trauma team takes over after an ATMIST handover.
+      cs: Dítě přijíždí do dětského traumacentra v teple, dlahované a se stabilním tlakem; traumatým ho přebírá po předání podle ATMIST.
+      uk: "Дитина прибуває до дитячого травмоцентру зігріта, з шиною та стабільним тиском; травматологічна команда приймає її після доповіді за ATMIST."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 120
+      vitals:
+        spo2: 97
+        rr: 22
+        systolic: 98
+        diastolic: 60
+        temperatureC: 36.2
+        etco2: 36
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over with ATMIST, with the times of the tranexamic acid and the boluses and the amount of fluid given
+          cs: Předat podle ATMIST, s časy kyseliny tranexamové a bolusů a množstvím podaných tekutin
+          uk: "Передати дитину за ATMIST: час уведення транексамової кислоти та болюсів і кількість уведеної рідини"
+    transitions: []
+  - id: traumatic-arrest
+    title:
+      en: Traumatic arrest
+      cs: Traumatická zástava
+      uk: "Травматична зупинка серця"
+    description:
+      en: The pressure stayed below 70 mmHg and the child arrested, electrical activity without a pulse. Treat the 4 reversible causes at once, bleeding, airway, chest, volume; compressions come second.
+      cs: Tlak zůstal pod 70 mmHg a dítě upadlo do zástavy, elektrická aktivita bez pulzu. Řešit 4 reverzibilní příčiny současně, krvácení, dýchací cesty, hrudník, objem; stlačování hrudníku je až druhé.
+      uk: "Тиск лишався нижче 70 мм рт. ст., настала зупинка серця: електрична активність без пульсу. Негайно усунути 4 оборотні причини: кровотеча, дихальні шляхи, груди, об’єм; лише потім компресії."
+    patient:
+      rhythmId: pea
+      rateBpm: 70
+    deterioration: true
+    tasks:
+      - id: arrest-bleeding
+        label:
+          en: Control all external bleeding (tourniquet high on the thigh) and apply the pelvic binder
+          cs: Zastavit veškeré zevní krvácení (turniket vysoko na stehně) a přiložit pánevní pás
+          uk: "Зупинити всі зовнішні кровотечі (турнікет високо на стегні) та накласти тазовий пояс"
+      - id: arrest-airway
+        label:
+          en: Open the airway and ventilate with 100 % oxygen, airway secured by a competent provider
+          cs: Otevřít dýchací cesty a ventilovat 100 % kyslíkem, zajištění dýchacích cest zkušeným
+          uk: "Відкрити дихальні шляхи та вентилювати 100 % киснем, прохідність дихальних шляхів забезпечує підготовлений фахівець"
+      - id: arrest-decompress
+        label:
+          en: Decompress the chest on both sides (needle thoracocentesis, thoracostomy by a competent provider)
+          cs: Oboustranně dekomprimovat hrudník (punkce jehlou, torakostomie zkušeným)
+          uk: "Декомпресія грудної клітки з обох боків (пункція голкою, торакостомія підготовленим фахівцем)"
+      - id: arrest-volume
+        label:
+          en: Rapid volume by IO, blood if available, otherwise warmed crystalloid 20 ml/kg (520 ml at 26 kg)
+          cs: Rychlý objem intraoseálně, krev pokud je, jinak ohřátý krystaloid 20 ml/kg (520 ml při 26 kg)
+          uk: "Швидко вводити об’єм в/к: кров, якщо є, інакше підігрітий кристалоїд 20 мл/кг (520 мл за маси тіла 26 кг)"
+    transitions:
+      - source: task
+        to: rosc
+        label:
+          en: Causes treated, circulation returns
+          cs: Příčiny léčeny, oběh se obnovuje
+          uk: "Причини усунуто, кровообіг відновлюється"
+        condition:
+          tasks: all
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 10 minutes in this phase without ROSC
+          cs: 10 minut v této fázi bez ROSC
+          uk: "10 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Without treatment of the reversible causes the heart stopped showing electrical activity; in exsanguination the chance of survival is now very small.
+      cs: Bez léčby reverzibilních příčin srdce přestalo vykazovat elektrickou aktivitu; při vykrvácení je naděje na přežití nyní velmi malá.
+      uk: "Без усунення оборотних причин електрична активність серця зникла; за знекровлення шанс вижити тепер дуже малий."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm while the causes are treated
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus, zatímco se léčí příčiny
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, поки усувають причини"
+    transitions: []
+  - id: rosc
+    title:
+      en: ROSC after traumatic arrest
+      cs: ROSC po traumatické zástavě
+      uk: "ВСК після травматичної зупинки серця"
+    description:
+      en: A central pulse returned after the causes were treated; the child is tachycardic and hypotensive. Keep the causes treated, give volume and leave at once with a pre-alert for massive transfusion.
+      cs: Po léčbě příčin se obnovil centrální pulz; dítě je tachykardické a hypotenzní. Udržet léčbu příčin, podávat objem a ihned odjet s avízem pro masivní transfuzi.
+      uk: "Після усунення причин повернувся центральний пульс; у дитини тахікардія та гіпотензія. Не допускати повернення причин, вводити об’єм і негайно вирушати зі сповіщенням про масивну трансфузію."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 140
+      vitals:
+        spo2: 92
+        rr: 24
+        systolic: 75
+        diastolic: 45
+        temperatureC: 35.4
+        etco2: 30
+    tasks:
+      - id: post-rosc-trauma
+        label:
+          en: Volume to a palpable central pulse, bleeding control and warmth kept up; immediate transport with a pre-alert that activates the massive transfusion protocol
+          cs: Objem do hmatného centrálního pulzu, kontrola krvácení a teplo; okamžitý transport s avízem, které aktivuje protokol masivní transfuze
+          uk: "Об’єм до відчутного центрального пульсу, далі контролювати кровотечу й зігрівати; негайне транспортування з попереднім сповіщенням, яке запускає протокол масивної трансфузії"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles and the tasks run in parallel
+          cs: Vedoucí týmu přidělil role a úkoly běží souběžně
+          uk: "Лідер команди розподілив ролі, завдання виконують паралельно"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: child-and-parent
+        label:
+          en: The child is spoken to calmly and the parent is informed and kept close
+          cs: S dítětem se mluví klidně, rodič je informován a zůstává nablízku
+          uk: "З дитиною розмовляють спокійно, когось із батьків інформують і залишають поруч"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Secure the safety of the scene and the traffic
+          cs: Zajistit bezpečnost místa a provoz
+          uk: "Убезпечити місце події та дорожній рух"
+      - id: mechanism
+        label:
+          en: Find out the mechanism from witnesses, speed of the car, distance thrown, impact of the head
+          cs: Zjistit mechanismus od svědků, rychlost auta, vzdálenost odhození, náraz hlavy
+          uk: "З’ясувати у свідків механізм: швидкість автомобіля, відстань відкидання, удар головою"
+  - id: handover-report
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    tasks:
+      - id: atmist-handover
+        label:
+          en: The handover follows ATMIST, age, time, mechanism, injuries, signs, treatment, in under a minute
+          cs: Předání podle ATMIST, věk, čas, mechanismus, poranění, známky, léčba, do minuty
+          uk: "Передача за ATMIST: вік, час, механізм, травми, ознаки, лікування — менш ніж за хвилину"
+      - id: handover-times
+        label:
+          en: The times of the injury, the tranexamic acid and the boluses are handed over in writing
+          cs: Časy úrazu, kyseliny tranexamové a bolusů se předávají písemně
+          uk: "Час травми, уведення транексамової кислоти та болюсів передають письмово"

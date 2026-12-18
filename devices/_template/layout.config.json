@@ -1,0 +1,11 @@
+{
+  "svg": "assets/layout.svg",
+  "output": "src/layout.generated.ts",
+  "stage": {
+    "x": 0,
+    "y": 0,
+    "width": 1920
+  },
+  "imageElementId": "image1",
+  "elements": ["display_area", "power_button_outline"]
+}

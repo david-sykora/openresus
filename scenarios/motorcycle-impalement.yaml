@@ -1,0 +1,889 @@
+# Motorcyclist with multiple trauma and an impaled object: a doctor and paramedic crew first on scene, a gurgling
+# airway with spinal motion restriction, breathing with a pneumothorax excluded, shock with a cuff that measures
+# nothing, a stick impaled from behind that the fire brigade cuts, an unstable femur, a pelvis that cannot be
+# examined, the HEMS decision with the times worked out, a gentle transfer and every point of an ATMIST pre-alert;
+# the red branch is a worsening shock with noradrenaline and, untreated, a traumatic arrest.
+# In our own words after general prehospital trauma practice (PHTLS principles: XABCDE, impaled objects left in
+# place, permissive hypotension, early air transport decision) and the ERC 2025 guidelines (traumatic cardiac
+# arrest); the clinical values are a teaching aid.
+schemaVersion: 1
+id: motorcycle-impalement
+version: 2
+title:
+  en: "Motorcyclist: multiple trauma with an impaled object"
+  cs: "Motocyklista: polytrauma s nabodnutím"
+  uk: "Мотоцикліст: політравма з настромленням на гілку"
+summary:
+  en: "Man (21, 50 kg) thrown off his motorcycle into bushes: gurgling airway, shock with no measurable pressure, a stick impaled from behind, unstable femur. Fire brigade, HEMS decision, ATMIST."
+  cs: "Muž (21, 50 kg) vymrštěný z motocyklu do křoví: chrčení, šok s neměřitelným tlakem, zezadu nabodnutý klacek, nestabilní femur. Hasiči, rozhodnutí o LZS, avízo ATMIST."
+  uk: "Чоловік (21, 50 кг) вилетів із мотоцикла в кущі: булькання в дихальних шляхах, шок із невимірюваним тиском, гілка ввійшла ззаду, нестабільне стегно. Рятувальники, рішення про гелікоптер, ATMIST."
+briefing:
+  en: "A doctor and paramedic crew goes to a motorcyclist down in a bend of a country road. You are first on scene. A group of riders waves at you; they speak Hungarian. Trauma centre: 35 min by road."
+  cs: "Posádka lékaře a záchranáře vyjíždí k pádu motocyklisty v zatáčce okresní silnice. Jste na místě první. Skupina motorkářů na vás mává, mluví maďarsky. Traumacentrum: 35 min po silnici."
+  uk: "Бригада з лікарем і парамедиком їде до мотоцикліста, який упав на повороті сільської дороги. Ви на місці першими. Вам махає група мотоциклістів, вони говорять угорською. До травмоцентру дорогою 35 хв."
+category: trauma
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 21
+  weightKg: 50
+  history:
+    en: "Unknown at first: the group speaks Hungarian and a little English. Mechanism: missed the bend, thrown off into bushes at speed, helmet on. Healthy, no medication, no allergies."
+    cs: "Zpočátku neznámá: skupina mluví maďarsky a trochu anglicky. Mechanismus: nezvládl zatáčku, ve vysoké rychlosti vymrštěn do křoví, s přilbou. Zdravý, bez léků, bez alergií."
+    uk: "Спершу невідомий: група говорить угорською та трохи англійською. Механізм: не вписався в поворот, на швидкості вилетів у кущі, у шоломі. Здоровий, ліків не приймає, алергії немає."
+clock:
+  en: since arrival at the scene
+  cs: od příjezdu na místo
+  uk: "від прибуття на місце події"
+transitionMode: auto
+estimatedMinutes: 30
+keyTasks: [jaw-thrust, call-fire-brigade, hems-decision, tranexamic-acid]
+phases:
+  - id: scene-arrival
+    title:
+      en: "Arrival: scene and resources"
+      cs: "Příjezd: místo zásahu a síly"
+      uk: "Прибуття: місце події та сили"
+    description:
+      en: "Bend of a country road, motorcycle in the ditch. The rider lies twisted in bushes 5 m off the road, helmet on, gurgling. Hungarian riders around. No other crew is on the way yet."
+      cs: "Zatáčka okresní silnice, motocykl v příkopu. Jezdec leží zkroucený v křoví 5 m od silnice, s přilbou, chrčí. Kolem maďarští motorkáři. Žádná další posádka zatím nejede."
+      uk: "Поворот сільської дороги, мотоцикл у кюветі. Водій лежить скручений у кущах за 5 м від дороги, у шоломі, чути булькання. Навколо угорські мотоциклісти. Інша бригада ще не виїхала."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 124
+      vitals:
+        spo2: 88
+        rr: 26
+        systolic: 76
+        diastolic: 48
+        temperatureC: 35.9
+        etco2: 30
+    tasks:
+      - id: scene-safety
+        label:
+          en: "Scene safety: ambulance shields the bend, warning lights, high-visibility vests, gloves; a safe way into the bushes"
+          cs: "Bezpečnost: sanitka kryje zatáčku, výstražná světla, reflexní vesty, rukavice; bezpečný přístup do křoví"
+          uk: "Безпека місця події: автомобіль прикриває поворот, попереджувальні вогні, світловідбивні жилети, рукавички; безпечний підхід у кущі"
+      - id: mechanism
+        label:
+          en: "High-energy mechanism named: thrown off at speed in a bend; treated as multiple trauma until proven otherwise"
+          cs: "Vysokoenergetický mechanismus pojmenován: vymrštění ve vysoké rychlosti v zatáčce; do vyloučení jde o polytrauma"
+          uk: "Названо високоенергетичний механізм: вилетів на швидкості на повороті; вважати політравмою, доки не доведено протилежне"
+      - id: call-fire-brigade
+        label:
+          en: "Fire brigade requested through the dispatch at once: first crew on scene, traffic in the bend, technical help in the bushes"
+          cs: "Hasiči vyžádáni přes operační středisko hned: první posádka na místě, provoz v zatáčce, technická pomoc v křoví"
+          uk: "Рятувальників одразу викликано через диспетчера: перша бригада на місці, рух на повороті, технічна допомога в кущах"
+        deadlineMs: 180000
+      - id: call-police
+        label:
+          en: "Police requested through the dispatch: traffic accident, foreign riders, traffic control"
+          cs: "Policie vyžádána přes operační středisko: dopravní nehoda, zahraniční motorkáři, řízení provozu"
+          uk: "Поліцію викликано через диспетчера: дорожньо-транспортна пригода, іноземні мотоциклісти, регулювання руху"
+      - id: hems-decision
+        label:
+          en: "HEMS decision within minutes, with the times worked out: wait for the helicopter or go by road; request or reason said"
+          cs: "Rozhodnutí o LZS během pár minut s propočtem časů: čekat na vrtulník, nebo jet po silnici; vyžádání nebo důvod nahlas"
+          uk: "Рішення про гелікоптер за лічені хвилини, з розрахунком часу: чекати на гелікоптер чи їхати дорогою; виклик або причину відмови озвучено"
+        note:
+          en: "On request: HEMS on scene 8 min after the request, flight to the trauma centre 12 min; by road 35 min."
+          cs: "Na dotaz: LZS na místě 8 min od vyžádání, let do traumacentra 12 min; po silnici 35 min."
+          uk: "На запит: гелікоптер на місці через 8 хв після виклику, політ до травмоцентру 12 хв; дорогою 35 хв."
+        deadlineMs: 180000
+      - id: bystander-information
+        label:
+          en: "Information from the group: time of the crash, speed, loss of consciousness, how he landed, illnesses and drugs"
+          cs: "Informace od skupiny: čas nehody, rychlost, bezvědomí, jak dopadl, nemoci a léky"
+          uk: "Відомості від групи: час аварії, швидкість, втрата свідомості, як упав, хвороби та ліки"
+      - id: mils-first-contact
+        label:
+          en: "Approach in his line of sight, speak to him, manual in-line stabilisation of the head from the first contact"
+          cs: "Přístup v jeho zorném poli, oslovení, manuální stabilizace hlavy v ose od prvního kontaktu"
+          uk: "Підійти в полі його зору, заговорити до нього, ручна стабілізація голови по осі від першого контакту"
+      - id: general-impression
+        label:
+          en: "First impression said out loud: critical trauma, noisy airway, signs of shock; plan for a short scene time"
+          cs: "První dojem nahlas: kritické trauma, hlučné dýchací cesty, známky šoku; plán krátkého času na místě"
+          uk: "Перше враження озвучено: критична травма, шумне дихання, ознаки шоку; план короткого часу на місці події"
+    transitions:
+      - source: task
+        to: airway
+        label:
+          en: Patient reached, first impression
+          cs: U pacienta, první dojem
+          uk: "Біля пацієнта, перше враження"
+        condition:
+          tasks: [mils-first-contact, general-impression]
+      - source: instructor
+        to: airway
+        label:
+          en: Primary survey begins
+          cs: Začíná primární vyšetření
+          uk: "Починається первинний огляд"
+  - id: airway
+    title:
+      en: "X and A: bleeding, airway, spine"
+      cs: "X a A: krvácení, dýchací cesty, páteř"
+      uk: "X і A: кровотеча, дихальні шляхи, хребет"
+    description:
+      en: "No catastrophic external bleeding. Gurgling from blood and saliva with the head flexed; it stops after the helmet is off, suction and a jaw thrust. SpO2 88 % until then."
+      cs: "Bez masivního zevního krvácení. Chrčení z krve a slin při předklonu hlavy; ustane po sejmutí přilby, odsátí a předsunutí čelisti. Do té doby SpO2 88 %."
+      uk: "Масивної зовнішньої кровотечі немає. Булькання від крові та слини за зігнутої голови; зникає після зняття шолома, відсмоктування та виведення нижньої щелепи. До того SpO2 88 %."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 124
+      vitals:
+        spo2: 88
+        rr: 26
+        systolic: 76
+        diastolic: 48
+        temperatureC: 35.9
+        etco2: 30
+    tasks:
+      - id: bleeding-sweep
+        label:
+          en: "Rapid sweep for catastrophic bleeding, under the patient too: none found, said out loud"
+          cs: "Rychlá kontrola masivního krvácení, i pod pacientem: nenalezeno, řečeno nahlas"
+          uk: "Швидкий пошук масивної кровотечі, також під пацієнтом: не виявлено, озвучено"
+      - id: helmet-removal
+        label:
+          en: "Helmet removed by 2 rescuers: 1 holds the head in line, the other takes the helmet off; helmet checked for damage"
+          cs: "Přilba sejmuta 2 záchranáři: 1 drží hlavu v ose, druhý přilbu snímá; přilba zkontrolována na poškození"
+          uk: "Шолом знято силами 2 медиків: 1 тримає голову по осі, інший знімає шолом; шолом оглянуто на пошкодження"
+      - id: suction
+        label:
+          en: Mouth inspected and suctioned (blood, saliva) without tilting the head
+          cs: Dutina ústní zkontrolována a odsáta (krev, sliny) bez záklonu hlavy
+          uk: "Порожнину рота оглянуто та відсмоктано вміст (кров, слина) без закидання голови"
+      - id: jaw-thrust
+        label:
+          en: "Jaw thrust until the gurgling stops; airway reassessed by look, listen and feel"
+          cs: "Předsunutí čelisti, dokud chrčení neustane; dýchací cesty znovu zhodnoceny pohledem, poslechem a pocitem"
+          uk: "Виведення нижньої щелепи, доки булькання не зникне; дихальні шляхи повторно оцінено: дивитися, слухати, відчувати"
+        deadlineMs: 120000
+      - id: spinal-motion-restriction
+        label:
+          en: "Spinal motion restriction from the start: manual stabilisation kept, sized cervical collar, no move before the back is checked"
+          cs: "Omezení pohybu páteře od začátku: manuální stabilizace trvá, změřený krční límec, žádný přesun před kontrolou zad"
+          uk: "Обмеження рухів хребта від початку: ручна стабілізація триває, шийний комір за розміром, не рухати до огляду спини"
+      - id: oxygen
+        label:
+          en: High-flow oxygen 15 l/min by a non-rebreather mask, target SpO2 94 to 98 %
+          cs: Kyslík vysokým průtokem 15 l/min maskou s rezervoárem, cíl SpO2 94 až 98 %
+          uk: "Кисень із високим потоком 15 л/хв через маску з резервуаром, цільова SpO2 94–98 %"
+    transitions:
+      - source: task
+        to: breathing
+        label:
+          en: Airway open, spine protected, oxygen on
+          cs: Dýchací cesty průchodné, páteř chráněna, kyslík
+          uk: "Дихальні шляхи відкрито, хребет захищено, кисень подається"
+        condition:
+          tasks: [jaw-thrust, spinal-motion-restriction, oxygen]
+      - source: instructor
+        to: breathing
+        label:
+          en: Airway secured
+          cs: Dýchací cesty zajištěny
+          uk: "Прохідність дихальних шляхів забезпечено"
+  - id: breathing
+    title:
+      en: "B: breathing, pneumothorax excluded"
+      cs: "B: dýchání, vyloučení pneumotoraxu"
+      uk: "B: дихання, пневмоторакс виключено"
+    description:
+      en: "Airway open, SpO2 95 % on oxygen, RR 24. The chest moves symmetrically, no wounds, crepitus or emphysema, breath sounds equal, trachea midline, neck veins flat."
+      cs: "Dýchací cesty průchodné, SpO2 95 % s kyslíkem, DF 24. Hrudník se pohybuje symetricky, bez ran, krepitu a emfyzému, dýchání oboustranně stejné, trachea ve středu, krční žíly splasklé."
+      uk: "Дихальні шляхи відкриті, SpO2 95 % на кисні, ЧД 24. Грудна клітка рухається симетрично, без ран, крепітації та емфіземи, дихальні шуми однакові, трахея посередині, шийні вени спалі."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 126
+      vitals:
+        spo2: 95
+        rr: 24
+        systolic: 76
+        diastolic: 46
+        temperatureC: 35.9
+        etco2: 30
+    tasks:
+      - id: chest-inspection
+        label:
+          en: "Chest exposed and inspected: symmetry of movement, wounds, bruises, paradoxical movement; rate counted"
+          cs: "Hrudník obnažen a prohlédnut: symetrie pohybů, rány, hematomy, paradoxní pohyb; dechová frekvence spočítána"
+          uk: "Грудну клітку оголено та оглянуто: симетрія рухів, рани, синці, парадоксальні рухи; частоту дихання пораховано"
+      - id: chest-palpation
+        label:
+          en: "Chest palpated: tenderness, rib instability, crepitus, subcutaneous emphysema"
+          cs: "Hrudník vyšetřen pohmatem: bolestivost, nestabilita žeber, krepitus, podkožní emfyzém"
+          uk: "Грудну клітку пропальповано: болючість, нестабільність ребер, крепітація, підшкірна емфізема"
+      - id: chest-auscultation
+        label:
+          en: "Auscultation on both sides at the front and in the axillae: breath sounds equal"
+          cs: "Poslech po obou stranách vpředu a v axilách: dýchání oboustranně stejné"
+          uk: "Аускультація з обох боків спереду та в пахвових ділянках: дихальні шуми однакові"
+      - id: chest-percussion
+        label:
+          en: "Percussion on both sides: no hyperresonance, no dullness"
+          cs: "Poklep po obou stranách: bez hypersonoru, bez zkrácení"
+          uk: "Перкусія з обох боків: без коробкового звуку, без притуплення"
+      - id: neck-check
+        label:
+          en: "Neck: trachea midline, neck veins flat (a sign of hypovolaemia, not of tension)"
+          cs: "Krk: trachea ve středu, krční žíly splasklé (známka hypovolemie, ne tenze)"
+          uk: "Шия: трахея посередині, шийні вени спалі (ознака гіповолемії, а не напруження)"
+      - id: tension-excluded
+        label:
+          en: Tension pneumothorax and massive haemothorax excluded out loud; checked again after every move
+          cs: Tenzní pneumotorax a masivní hemotorax nahlas vyloučeny; znovu zkontrolovány po každém přesunu
+          uk: "Озвучено, що напружений пневмоторакс і масивний гемоторакс виключено; перевіряти знову після кожного переміщення"
+      - id: monitoring
+        label:
+          en: "Monitor attached: SpO2, ECG and NIBP; the first values said out loud"
+          cs: "Monitor připojen: SpO2, EKG a NIBP; první hodnoty řečeny nahlas"
+          uk: "Монітор підключено: SpO2, ЕКГ і NIBP; перші показники озвучено"
+    transitions:
+      - source: task
+        to: circulation
+        label:
+          en: Breathing assessed
+          cs: Dýchání zhodnoceno
+          uk: "Дихання оцінено"
+        condition:
+          tasks: [chest-auscultation, tension-excluded]
+      - source: instructor
+        to: circulation
+        label:
+          en: Circulation next
+          cs: Přechod na oběh
+          uk: "Далі — кровообіг"
+  - id: circulation
+    title:
+      en: "C: shock, impaled object, long bones"
+      cs: "C: šok, nabodnutí, dlouhé kosti"
+      uk: "C: шок, стороннє тіло, довгі кістки"
+    description:
+      en: "Radial pulse barely felt, carotid fast; pale, cold, CRT 4 s. The cuff measures nothing. Abdomen mildly guarded, a stick impaled from behind in the right lower quadrant. Right femur unstable."
+      cs: "Radiální pulz sotva hmatný, karotický rychlý; bledý, chladný, CRT 4 s. Manžeta nic nenaměří. Břicho mírně rezistentní, zezadu v pravém dolním kvadrantu nabodnutý klacek. Pravý femur nestabilní."
+      uk: "Пульс на променевій артерії ледь відчутний, на сонній частий; блідий, холодний; капілярне наповнення 4 с. Манжета не міряє. Живіт дещо напружений, гілка ззаду справа внизу. Праве стегно нестабільне."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 132
+      vitals:
+        spo2: 95
+        rr: 26
+        systolic: 72
+        diastolic: 44
+        temperatureC: 35.8
+        etco2: 28
+    tasks:
+      - id: pulse-skin
+        label:
+          en: "Radial and carotid pulse, skin colour, temperature and moisture, capillary refill: shock recognised out loud"
+          cs: "Radiální a karotický pulz, barva, teplota a vlhkost kůže, kapilární návrat: šok rozpoznán nahlas"
+          uk: "Пульс на променевій і сонній артеріях, колір, температура й вологість шкіри, капілярне наповнення: шок розпізнано, озвучено"
+      - id: nibp-failed
+        label:
+          en: "The failed cuff read as severe shock, not repeated over and over; the radial pulse and the mental state guide"
+          cs: "Selhání manžety vyloženo jako těžký šok, neměří se pořád dokola; vodítkem je radiální pulz a stav vědomí"
+          uk: "Невдале вимірювання манжетою розцінено як тяжкий шок, без безкінечних повторів; орієнтири — пульс на променевій артерії та свідомість"
+        note:
+          en: "Before each measurement set the NIBP failure Weak pulse in the NIBP channel › Advanced, until the radial pulse returns."
+          cs: "Před každým měřením nastavte v kanálu TK › Pokročilé selhání NIBP Slabý pulz, dokud se nevrátí radiální pulz."
+          uk: "Перед кожним вимірюванням установлюйте в каналі АТ › Додатково помилку NIBP «Слабкий пульс», доки не повернеться пульс на променевій артерії."
+      - id: abdomen-exam
+        label:
+          en: "Abdomen inspected and gently palpated in all 4 quadrants: mild guarding; no more palpation once the object is found"
+          cs: "Břicho prohlédnuto a šetrně prohmatáno ve všech 4 kvadrantech: mírná rezistence; po nálezu předmětu už nepalpovat"
+          uk: "Живіт оглянуто й обережно пропальповано в усіх 4 квадрантах: легке напруження; коли стороннє тіло знайдено, більше не пальпувати"
+      - id: back-check
+        label:
+          en: "Back and flanks felt by hand before any move: the stick impaled from behind in the right lower quadrant found"
+          cs: "Záda a boky prohmatány rukou před jakýmkoli přesunem: nalezen klacek nabodnutý zezadu v pravém dolním kvadrantu"
+          uk: "Спину та боки обмацано рукою до будь-якого переміщення: знайдено гілку, що ввійшла ззаду в правий нижній квадрант"
+      - id: pelvis-decision
+        label:
+          en: "Pelvis examined gently and only once, no springing; binder decision said and justified (energy, shock, object near the pelvis)"
+          cs: "Pánev vyšetřena šetrně a jen jednou, bez pružení; rozhodnutí o pánevním pásu nahlas a zdůvodněno (energie, šok, předmět u pánve)"
+          uk: "Таз обстежено обережно й лише один раз, без розхитування; рішення про тазовий пояс озвучено й обґрунтовано (енергія, шок, стороннє тіло біля таза)"
+      - id: long-bones
+        label:
+          en: "All long bones checked: humeri and left femur stable, right femur unstable; distal pulse, movement and sensation"
+          cs: "Všechny dlouhé kosti zkontrolovány: humery a levý femur stabilní, pravý femur nestabilní; periferní pulz, hybnost a čití"
+          uk: "Перевірено всі довгі кістки: плечові та ліва стегнова стабільні, права стегнова нестабільна; пульс, рухи та чутливість дистальніше"
+      - id: vascular-access
+        label:
+          en: "2 large-bore IV lines (IO if IV fails), placed while waiting for the fire brigade, never delaying the transport"
+          cs: "2 žilní vstupy velkého průsvitu (při selhání intraoseální), zavedené při čekání na hasiče, nikdy na úkor transportu"
+          uk: "2 в/в катетери великого діаметра (в/к, якщо в/в не вдається), встановлені під час очікування рятувальників, без затримки транспортування"
+      - id: working-diagnosis
+        label:
+          en: "Working diagnosis said: haemorrhagic shock from internal bleeding (impaled object, femur, maybe pelvis)"
+          cs: "Pracovní diagnóza nahlas: hemoragický šok z vnitřního krvácení (nabodnutí, femur, možná pánev)"
+          uk: "Робочий діагноз озвучено: геморагічний шок від внутрішньої кровотечі (стороннє тіло, стегно, можливо таз)"
+    transitions:
+      - source: task
+        to: shock-care
+        label:
+          en: Object found, access in place
+          cs: Předmět nalezen, vstup zajištěn
+          uk: "Стороннє тіло знайдено, доступ забезпечено"
+        condition:
+          tasks: [back-check, vascular-access]
+      - source: patient
+        to: shock-worsening
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 2 minutes
+          cs: Systolický tlak pod 60 mmHg 2 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 2 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 120000
+      - source: instructor
+        to: shock-care
+        label:
+          en: Treatment of the shock
+          cs: Léčba šoku
+          uk: "Лікування шоку"
+  - id: shock-care
+    title:
+      en: "C: impaled object, fluids, analgesia"
+      cs: "C: nabodnutí, tekutiny, analgezie"
+      uk: "C: стороннє тіло, рідини, знеболення"
+    description:
+      en: "The stick is fixed in the bush, so the patient cannot be moved until it is cut. The fire brigade arrives about 4 min after the call. No signs of head injury: permissive hypotension applies."
+      cs: "Klacek je pevně v keři, pacienta nelze přesunout, dokud se neustřihne. Hasiči dorazí asi 4 min po výzvě. Bez známek poranění hlavy: platí permisivní hypotenze."
+      uk: "Гілка міцно тримається в кущі, тому пацієнта не можна рухати, доки її не відріжуть. Рятувальники прибувають приблизно через 4 хв після виклику. Ознак травми голови немає: діє пермісивна гіпотензія."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 128
+      vitals:
+        spo2: 96
+        rr: 24
+        systolic: 74
+        diastolic: 46
+        temperatureC: 35.7
+        etco2: 29
+    tasks:
+      - id: object-stabilised
+        label:
+          en: "Impaled object left in place and stabilised with bulky dressings; pressure around it, never on it, no pulling"
+          cs: "Nabodnutý předmět ponechán a stabilizován objemným krytím; tlak kolem něj, nikdy na něj, bez tahání"
+          uk: "Стороннє тіло залишено на місці та стабілізовано об’ємними пов’язками; тиснути навколо нього, ніколи на нього, не витягати"
+      - id: fire-brigade-cut
+        label:
+          en: "Fire brigade asked to cut the stick off the bush while the team holds it still; the stump left long enough to hold"
+          cs: "Hasiči požádáni o ustřižení klacku od keře, tým jej při tom drží v klidu; pahýl ponechán dost dlouhý k uchopení"
+          uk: "Рятувальників попросили відрізати гілку від куща, поки команда тримає її нерухомо; залишок гілки достатньо довгий, щоб його тримати"
+      - id: permissive-fluids
+        label:
+          en: "Warmed balanced crystalloid in 250 ml boluses to a radial pulse, systolic 80 to 90 mmHg; about 1 l in total at most"
+          cs: "Ohřátý balancovaný krystaloid v bolusech 250 ml k hmatnému radiálnímu pulzu, systolický tlak 80 až 90 mmHg; celkem nejvýše asi 1 l"
+          uk: "Підігрітий збалансований кристалоїд болюсами 250 мл до появи пульсу на променевій артерії, систолічний тиск 80–90 мм рт. ст.; загалом щонайбільше близько 1 л"
+        note:
+          en: After each bolus raise the systolic pressure by 5 mmHg by hand in the patient card.
+          cs: Po každém bolusu zvyšte systolický tlak ručně o 5 mmHg v kartě pacienta.
+          uk: "Після кожного болюсу підвищуйте систолічний тиск на 5 мм рт. ст. вручну в картці пацієнта."
+      - id: tranexamic-acid
+        label:
+          en: Tranexamic acid 1 g IV over 10 min within 3 hours of the injury (PHTLS also allows a single dose of 2 g)
+          cs: Kyselina tranexamová 1 g intravenózně během 10 min do 3 hodin od úrazu (PHTLS uvádí i jednorázovou dávku 2 g)
+          uk: "Транексамова кислота 1 г в/в протягом 10 хв у межах 3 годин від травми (PHTLS допускає також разову дозу 2 г)"
+        deadlineMs: 600000
+      - id: analgesia
+        label:
+          en: "Analgesia before any move or traction: ketamine titrated (preferred in shock) or fentanyl, by the local protocol"
+          cs: "Analgezie před jakýmkoli přesunem či tahem: ketamin titračně (v šoku přednostně) nebo fentanyl podle místního protokolu"
+          uk: "Знеболення до будь-якого переміщення чи витягання: титрований кетамін (за шоку має перевагу) або фентаніл за місцевим протоколом"
+      - id: femur-splint
+        label:
+          en: "Right femur: in-line traction by hand and splinting; no traction splint while the pelvis is in doubt; distal check after"
+          cs: "Pravý femur: ruční tah v ose a dlahování; bez trakční dlahy, dokud je pánev nejistá; poté kontrola periferie"
+          uk: "Праве стегно: ручне витягання по осі та шина; без тракційної шини, доки є сумнів щодо таза; потім перевірка дистальніше"
+      - id: prevent-hypothermia
+        label:
+          en: "Prevent hypothermia: wet clothing cut off, blankets and a thermal foil, the ambulance heated"
+          cs: "Prevence hypotermie: mokré oblečení rozstřiženo a odstraněno, deky a izotermická fólie, vytopená sanitka"
+          uk: "Запобігати гіпотермії: мокрий одяг зрізано, ковдри та термофольга, автомобіль прогріто"
+    transitions:
+      - source: task
+        to: disability-exposure
+        label:
+          en: Object secured, fluids and analgesia running
+          cs: Předmět zajištěn, tekutiny a analgezie běží
+          uk: "Стороннє тіло зафіксовано, рідини та знеболення вводять"
+        condition:
+          tasks: [object-stabilised, fire-brigade-cut, permissive-fluids, analgesia]
+      - source: patient
+        to: shock-worsening
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 2 minutes
+          cs: Systolický tlak pod 60 mmHg 2 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 2 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 120000
+      - source: time
+        to: shock-worsening
+        deterioration: true
+        label:
+          en: "10 minutes in this phase: the shock worsens"
+          cs: "10 minut v této fázi: šok se prohlubuje"
+          uk: "10 хвилин у цій фазі: шок поглиблюється"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: disability-exposure
+        label:
+          en: Neurology and exposure
+          cs: Neurologie a celkové vyšetření
+          uk: "Неврологічний статус і повний огляд"
+  - id: disability-exposure
+    title:
+      en: "D and E: neurology, exposure"
+      cs: "D a E: neurologie, celkové vyšetření"
+      uk: "D та E: неврологічний статус, повний огляд"
+    description:
+      en: "GCS 13 (E3 V4 M6), pupils equal and reactive, moves all 4 limbs, sensation intact, no lateral signs, no head wound. Glucose 6.2 mmol/l, temperature 35.6 °C."
+      cs: "GCS 13 (E3 V4 M6), zornice izokorické, reagují, hýbe všemi 4 končetinami, čití zachováno, bez lateralizace, bez poranění hlavy. Glykemie 6,2 mmol/l, teplota 35,6 °C."
+      uk: "ШКГ 13 (E3 V4 M6), зіниці однакові, реагують, рухає всіма 4 кінцівками, чутливість збережена, без латералізації, без ран голови. Глюкоза 6,2 ммоль/л, температура 35,6 °C."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 122
+      vitals:
+        spo2: 96
+        rr: 22
+        systolic: 78
+        diastolic: 48
+        temperatureC: 35.6
+        etco2: 30
+    tasks:
+      - id: gcs
+        label:
+          en: GCS with its parts said and recorded (E3 V4 M6 = 13), repeated after resuscitation
+          cs: GCS po složkách řečeno a zapsáno (E3 V4 M6 = 13), po resuscitaci zopakováno
+          uk: "ШКГ за складовими озвучено й записано (E3 V4 M6 = 13), повторено після стабілізації кровообігу"
+        note:
+          en: "No sign of head injury: the confusion comes from shock, so permissive hypotension still applies."
+          cs: "Bez známek poranění hlavy: zmatenost je ze šoku, permisivní hypotenze proto platí."
+          uk: "Ознак травми голови немає: сплутаність спричинена шоком, тому пермісивна гіпотензія й далі діє."
+      - id: pupils
+        label:
+          en: "Pupils: size, symmetry and reaction to light"
+          cs: "Zornice: velikost, symetrie a reakce na osvit"
+          uk: "Зіниці: розмір, симетричність і реакція на світло"
+      - id: motor-sensory
+        label:
+          en: Movement and sensation of all 4 limbs and lateral signs checked (spinal cord injury screen)
+          cs: Hybnost a čití všech 4 končetin a lateralizace zkontrolovány (screening míšní léze)
+          uk: "Перевірено рухи та чутливість усіх 4 кінцівок і ознаки латералізації (пошук травми спинного мозку)"
+      - id: glucose
+        label:
+          en: Blood glucose measured
+          cs: Glykemie změřena
+          uk: "Рівень глюкози в крові виміряно"
+      - id: head-face
+        label:
+          en: "Head, face, ears and nose checked once the helmet is off: wounds, bleeding, fluid from the ears or nose"
+          cs: "Hlava, obličej, uši a nos zkontrolovány po sejmutí přilby: rány, krvácení, výtok z uší či nosu"
+          uk: "Голову, обличчя, вуха та ніс оглянуто після зняття шолома: рани, кровотеча, рідина з вух або носа"
+      - id: exposure
+        label:
+          en: "Full exposure: clothing cut, the whole body and the back as far as the object allows, then covered at once"
+          cs: "Celkové vyšetření: oblečení rozstřiženo, celé tělo a záda, kam předmět dovolí, poté hned přikryt"
+          uk: "Повне оголення: одяг розрізано, оглянуто все тіло та спину, наскільки дозволяє стороннє тіло, потім одразу вкрито"
+      - id: sample-history
+        label:
+          en: "SAMPLE history from the patient and the group as far as possible: allergies, drugs, illnesses, last meal, events"
+          cs: "Anamnéza SAMPLE od pacienta a skupiny, jak to jde: alergie, léky, nemoci, poslední jídlo, události"
+          uk: "Анамнез SAMPLE від пацієнта та групи, наскільки можливо: алергії, ліки, хвороби, останній прийом їжі, події"
+    transitions:
+      - source: task
+        to: packaging
+        label:
+          en: Neurology done
+          cs: Neurologie hotova
+          uk: "Неврологічний статус оцінено"
+        condition:
+          tasks: [gcs, pupils, motor-sensory]
+      - source: patient
+        to: shock-worsening
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 2 minutes
+          cs: Systolický tlak pod 60 mmHg 2 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 2 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 120000
+      - source: instructor
+        to: packaging
+        label:
+          en: Stick cut, ready to move
+          cs: Klacek ustřižen, připraven k přesunu
+          uk: "Гілку відрізано, готовий до переміщення"
+  - id: packaging
+    title:
+      en: Release, transfer and packaging
+      cs: Uvolnění, přesun a fixace
+      uk: "Вивільнення, перекладання та фіксація"
+    description:
+      en: "The stick is cut, the stump padded. HR 118, systolic 82 mmHg, radial pulse back; the cuff measures again. HEMS lands about 8 min after the request."
+      cs: "Klacek je ustřižen, pahýl obložen. TF 118, systolický tlak 82 mmHg, radiální pulz zpět; manžeta už měří. LZS přistane asi 8 min po vyžádání."
+      uk: "Гілку відрізано, залишок обкладено. ЧСС 118, систолічний тиск 82 мм рт. ст., пульс на променевій артерії повернувся; манжета знову вимірює. Гелікоптер сідає приблизно через 8 хв після виклику."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 118
+      vitals:
+        spo2: 97
+        rr: 22
+        systolic: 82
+        diastolic: 52
+        temperatureC: 35.6
+        etco2: 32
+    tasks:
+      - id: scoop-transfer
+        label:
+          en: "Gentle transfer: scoop stretcher, a minimal log roll to the left, 1 leader counts, the stump supported"
+          cs: "Šetrný přesun: scoop rám, minimální otočení na levý bok, 1 vedoucí počítá, pahýl podepřen"
+          uk: "Обережне перекладання: ковшові ноші, мінімальний поворот «колодою» вліво, 1 керівник рахує, залишок гілки підтримують"
+      - id: vacuum-mattress
+        label:
+          en: "Vacuum mattress shaped around the patient and the stump, head secured, femur in line; distal check after"
+          cs: "Vakuová matrace vytvarovaná kolem pacienta a pahýlu, hlava fixována, femur v ose; poté kontrola periferie"
+          uk: "Вакуумний матрац сформовано навколо пацієнта та залишку гілки, голову зафіксовано, стегно по осі; потім перевірка дистальніше"
+      - id: reassess-after-move
+        label:
+          en: "A, B and C reassessed after the move: airway, breath sounds, pulse, the object and its dressing"
+          cs: "A, B a C po přesunu znovu zhodnoceny: dýchací cesty, poslech, pulz, předmět a jeho krytí"
+          uk: "A, B і C повторно оцінено після переміщення: дихальні шляхи, дихальні шуми, пульс, стороннє тіло та його пов’язка"
+      - id: transport-plan
+        label:
+          en: "Destination and mode said: trauma centre by HEMS or by road, with the expected time to the centre"
+          cs: "Cíl a způsob transportu nahlas: traumacentrum letecky, nebo po silnici, s očekávaným časem do centra"
+          uk: "Місце призначення та спосіб озвучено: травмоцентр гелікоптером або дорогою, з очікуваним часом прибуття"
+      - id: landing-site
+        label:
+          en: Landing site agreed with the fire brigade and the dispatch, the way to the helicopter planned
+          cs: Místo přistání domluveno s hasiči a operačním střediskem, cesta k vrtulníku naplánována
+          uk: "Місце посадки узгоджено з рятувальниками та диспетчером, шлях до гелікоптера сплановано"
+      - id: no-delay
+        label:
+          en: Whatever can wait is done on the way; no extra procedures delay the departure
+          cs: Co může počkat, se dělá cestou; žádné další výkony nezdržují odjezd
+          uk: "Усе, що може почекати, роблять у дорозі; жодні додаткові процедури не затримують виїзд"
+    transitions:
+      - source: task
+        to: departure
+        label:
+          en: Packaged, plan said
+          cs: Zabalen, plán řečen
+          uk: "Підготовлено до транспортування, план озвучено"
+        condition:
+          tasks: [scoop-transfer, vacuum-mattress, reassess-after-move, transport-plan]
+      - source: patient
+        to: shock-worsening
+        deterioration: true
+        label:
+          en: Systolic pressure below 60 mmHg for 2 minutes
+          cs: Systolický tlak pod 60 mmHg 2 minuty
+          uk: "Систолічний тиск нижче 60 мм рт. ст. протягом 2 хвилин"
+        condition:
+          vital: systolic
+          below: 60
+          forMs: 120000
+      - source: instructor
+        to: departure
+        label:
+          en: Handover or departure
+          cs: Předání nebo odjezd
+          uk: "Передача або виїзд"
+  - id: shock-worsening
+    title:
+      en: "Deterioration: shock worsens"
+      cs: "Zhoršení: prohlubující se šok"
+      uk: "Погіршення: шок поглиблюється"
+    description:
+      en: "Radial pulse lost, HR 142, systolic 58 mmHg, RR 32, GCS falls to 10. Reassess at once, give more volume and start noradrenaline; the departure is not delayed."
+      cs: "Radiální pulz vymizel, TF 142, systolický tlak 58 mmHg, DF 32, GCS klesá na 10. Ihned znovu zhodnotit, další objem a noradrenalin; odjezd se nezdržuje."
+      uk: "Пульс на променевій артерії зник, ЧСС 142, систолічний тиск 58 мм рт. ст., ЧД 32, ШКГ падає до 10. Негайно повторно оцінити, додати об’єм і розпочати норадреналін; виїзд не затримують."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 142
+      vitals:
+        spo2: 92
+        rr: 32
+        systolic: 58
+        diastolic: 36
+        temperatureC: 35.5
+        etco2: 24
+    deterioration: true
+    tasks:
+      - id: worsening-reassess
+        label:
+          en: "Immediate XABCDE again: airway, breath sounds on both sides (tension?), bleeding at the object, the pelvis"
+          cs: "Ihned znovu XABCDE: dýchací cesty, poslech oboustranně (tenze?), krvácení u předmětu, pánev"
+          uk: "Негайно знову XABCDE: дихальні шляхи, дихальні шуми з обох боків (напруження?), кровотеча біля стороннього тіла, таз"
+      - id: worsening-bolus
+        label:
+          en: Another warmed 250 ml bolus; blood products as soon as the HEMS crew brings them
+          cs: Další ohřátý bolus 250 ml; krevní deriváty, jakmile je přiveze posádka LZS
+          uk: "Ще один підігрітий болюс 250 мл; препарати крові, щойно їх привезе аеромедична бригада"
+      - id: noradrenaline
+        label:
+          en: "Noradrenaline infusion alongside volume, never instead of it, titrated to a radial pulse, systolic 80 to 90 mmHg"
+          cs: "Infuze noradrenalinu vedle objemu, nikdy místo něj, titrovaná k radiálnímu pulzu, systolický tlak 80 až 90 mmHg"
+          uk: "Інфузія норадреналіну разом з об’ємом, ніколи не замість нього, титрована до пульсу на променевій артерії, систолічний тиск 80–90 мм рт. ст."
+        note:
+          en: Dose by the local protocol. After the start raise the systolic pressure to 80 mmHg by hand.
+          cs: Dávka podle místního protokolu. Po zahájení zvyšte systolický tlak ručně na 80 mmHg.
+          uk: "Доза за місцевим протоколом. Після початку інфузії підвищте систолічний тиск до 80 мм рт. ст. вручну."
+      - id: worsening-binder
+        label:
+          en: Pelvic binder applied now if not yet on and the object allows it
+          cs: Pánevní pás přiložen nyní, pokud ještě není a předmět to dovolí
+          uk: "Тазовий пояс накласти тепер, якщо його ще немає і стороннє тіло це дозволяє"
+      - id: airway-plan
+        label:
+          en: "Airway plan for GCS 8 or less: RSI with doses adapted to shock, by the most experienced, after volume"
+          cs: "Plán zajištění dýchacích cest při GCS 8 a méně: RSI s dávkami upravenými pro šok, nejzkušenější, po objemu"
+          uk: "План забезпечення дихальних шляхів за ШКГ 8 або менше: RSI з дозами, зміненими з огляду на шок, найдосвідченіший фахівець, після введення об’єму"
+      - id: worsening-report
+        label:
+          en: Dispatch and the receiving team told about the deterioration; leave without delay
+          cs: Operační středisko a přijímající tým informováni o zhoršení; odjezd bez prodlení
+          uk: "Диспетчера та команду, що приймає, повідомлено про погіршення; виїжджати без затримки"
+    transitions:
+      - source: task
+        to: departure
+        label:
+          en: Volume and noradrenaline running
+          cs: Objem a noradrenalin běží
+          uk: "Об’єм і норадреналін уводять"
+        condition:
+          tasks: [worsening-reassess, worsening-bolus, noradrenaline]
+      - source: patient
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 50 mmHg for 1 minute
+          cs: Systolický tlak pod 50 mmHg 1 minutu
+          uk: "Систолічний тиск нижче 50 мм рт. ст. протягом 1 хвилини"
+        condition:
+          vital: systolic
+          below: 50
+          forMs: 60000
+      - source: time
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: "10 minutes in this phase: traumatic arrest"
+          cs: "10 minut v této fázi: traumatická zástava"
+          uk: "10 хвилин у цій фазі: травматична зупинка серця"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: departure
+        label:
+          en: Stable enough to leave
+          cs: Stabilizován k odjezdu
+          uk: "Достатньо стабільний для виїзду"
+  - id: departure
+    title:
+      en: Handover to HEMS or departure by road
+      cs: Předání LZS nebo odjezd po silnici
+      uk: "Передача аеромедичній бригаді або виїзд дорогою"
+    description:
+      en: "HEMS lands on the meadow and takes over for a 12 min flight, or the team leaves by road for 35 min. The handover follows ATMIST; the team keeps reassessing."
+      cs: "LZS přistává na louce a přebírá pacienta na 12 min letu, nebo tým odjíždí po silnici na 35 min. Předání se řídí ATMIST; tým dál průběžně hodnotí."
+      uk: "Гелікоптер сідає на луці, бригада приймає пацієнта на 12 хв польоту, або команда їде дорогою 35 хв. Передача за ATMIST; команда продовжує повторно оцінювати пацієнта."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 116
+      vitals:
+        spo2: 97
+        rr: 22
+        systolic: 84
+        diastolic: 54
+        temperatureC: 35.7
+        etco2: 33
+    tasks:
+      - id: handover-atmist
+        label:
+          en: Handover face to face (HEMS crew) or pre-alert through the dispatch (by road), in ATMIST order
+          cs: Předání tváří v tvář (posádce LZS) nebo avízo přes operační středisko (po silnici), v pořadí ATMIST
+          uk: "Передача віч-на-віч (аеромедичній бригаді) або попереднє сповіщення через диспетчера (дорогою), у порядку ATMIST"
+      - id: handover-times
+        label:
+          en: "Times handed over: injury, TXA, analgesia; fluids in ml and the drugs with doses"
+          cs: "Předány časy: úrazu, TXA, analgezie; tekutiny v ml a léky s dávkami"
+          uk: "Передано час травми, TXA та знеболення; рідини в мл і ліки з дозами"
+      - id: belongings
+        label:
+          en: Documents and belongings handed over; the group told where he goes and how to reach the hospital
+          cs: Doklady a věci předány; skupině řečeno, kam jede a jak kontaktovat nemocnici
+          uk: "Документи та речі передано; групі сказано, куди його везуть і як зв’язатися з лікарнею"
+      - id: en-route-reassessment
+        label:
+          en: "By road: vitals and the object every 5 min, heated ambulance, smooth driving"
+          cs: "Po silnici: vitální funkce a předmět každých 5 min, vytopená sanitka, plynulá jízda"
+          uk: "Дорогою: життєві показники та стороннє тіло кожні 5 хв, автомобіль прогріто, їхати плавно"
+    transitions: []
+  - id: traumatic-arrest
+    title:
+      en: Traumatic arrest
+      cs: Traumatická zástava
+      uk: "Травматична зупинка серця"
+    description:
+      en: "The patient lost his pulse: PEA from blood loss. Treat the causes at once: volume, chest decompression on both sides, airway; compressions must not delay them."
+      cs: "Pacient ztratil pulz: PEA z krevní ztráty. Ihned léčit příčiny: objem, oboustranná dekomprese hrudníku, dýchací cesty; stlačování hrudníku je nesmí zdržet."
+      uk: "Пацієнт втратив пульс: ЕАБП через крововтрату. Негайно усувати причини: об’єм, декомпресія грудної клітки з обох боків, дихальні шляхи; компресії не мають їх затримувати."
+    patient:
+      rhythmId: pea
+      rateBpm: 100
+    deterioration: true
+    tasks:
+      - id: arrest-recognised
+        label:
+          en: Arrest recognised (no carotid pulse), PEA on the monitor, the team told
+          cs: Zástava rozpoznána (bez karotického pulzu), PEA na monitoru, tým informován
+          uk: "Зупинку серця розпізнано (немає пульсу на сонній артерії), на моніторі ЕАБП, команду повідомлено"
+      - id: arrest-volume
+        label:
+          en: Volume as fast as possible, blood if available, through IV or IO access
+          cs: Objem co nejrychleji, krev, je-li k dispozici, intravenózně nebo intraoseálně
+          uk: "Об’єм якомога швидше, кров, якщо є, через в/в або в/к доступ"
+      - id: arrest-decompression
+        label:
+          en: Decompression of the chest on both sides
+          cs: Dekomprese hrudníku na obou stranách
+          uk: "Декомпресія грудної клітки з обох боків"
+      - id: arrest-airway
+        label:
+          en: Airway secured, ventilation with oxygen and low tidal volumes
+          cs: Dýchací cesty zajištěny, ventilace kyslíkem s malými dechovými objemy
+          uk: "Прохідність дихальних шляхів забезпечено, вентиляція киснем малими дихальними об’ємами"
+    transitions: []
+extraTasks:
+  - id: atmist-report
+    title:
+      en: ATMIST pre-alert and handover
+      cs: Avízo a předání ATMIST
+      uk: "Попереднє сповіщення та передача за ATMIST"
+    tasks:
+      - id: atmist-age
+        label:
+          en: "A, age: man of about 21, about 50 kg; name if known"
+          cs: "A, věk: muž kolem 21 let, asi 50 kg; jméno, je-li známo"
+          uk: "A, вік: чоловік приблизно 21 року, близько 50 кг; ім’я, якщо відоме"
+      - id: atmist-time
+        label:
+          en: "T, time: time of the injury and the expected time of arrival"
+          cs: "T, čas: čas úrazu a předpokládaný čas příjezdu"
+          uk: "T, час: час травми та очікуваний час прибуття"
+      - id: atmist-mechanism
+        label:
+          en: "M, mechanism: motorcyclist thrown off in a bend into bushes at speed, helmet on"
+          cs: "M, mechanismus: motocyklista vymrštěný v zatáčce ve vysoké rychlosti do křoví, s přilbou"
+          uk: "M, механізм: мотоцикліст, на повороті на швидкості вилетів у кущі, у шоломі"
+      - id: atmist-injuries
+        label:
+          en: "I, injuries: stick impaled from behind in the right lower quadrant, unstable right femur, pelvis unclear"
+          cs: "I, poranění: klacek nabodnutý zezadu v pravém dolním kvadrantu, nestabilní pravý femur, pánev nejasná"
+          uk: "I, травми: гілка ввійшла ззаду в правий нижній квадрант, нестабільне праве стегно, стан таза неясний"
+      - id: atmist-signs
+        label:
+          en: "S, signs: airway, SpO2, RR, HR, pressure (cuff failed at first), GCS, temperature, with the trend"
+          cs: "S, známky: dýchací cesty, SpO2, DF, TF, tlak (zpočátku neměřitelný), GCS, teplota, s vývojem"
+          uk: "S, ознаки: дихальні шляхи, SpO2, ЧД, ЧСС, тиск (спершу манжета не вимірювала), ШКГ, температура, з динамікою"
+      - id: atmist-treatment
+        label:
+          en: "T, treatment: spine, oxygen, IV lines, TXA with its time, fluids in ml, analgesia, splint, binder or not"
+          cs: "T, léčba: páteř, kyslík, žilní vstupy, TXA s časem, tekutiny v ml, analgezie, dlaha, pánevní pás ano či ne"
+          uk: "T, лікування: хребет, кисень, в/в катетери, TXA з часом уведення, рідини в мл, знеболення, шина, тазовий пояс: так чи ні"
+      - id: atmist-requests
+        label:
+          en: "Requests: trauma team, blood ready, CT; the language barrier and a contact in the group named"
+          cs: "Požadavky: traumatým, připravená krev, CT; zmíněna jazyková bariéra a kontakt ve skupině"
+          uk: "Запити: травматологічна команда, готова кров, КТ; названо мовний бар’єр і контактну особу в групі"
+      - id: atmist-form
+        label:
+          en: Short and in order, under 1 minute; the receiver reads back the key points
+          cs: Stručně a po pořadí, do 1 minuty; příjemce zopakuje klíčové body
+          uk: "Коротко й по порядку, менш ніж за 1 хвилину; той, хто приймає, повторює головне"
+  - id: continuous-reassessment
+    title:
+      en: Continuous reassessment
+      cs: Průběžné hodnocení vitálních funkcí
+      uk: "Безперервна повторна оцінка"
+    tasks:
+      - id: monitor-continuous
+        label:
+          en: ECG and SpO2 on the monitor from the first minutes, alarm limits set
+          cs: EKG a SpO2 na monitoru od prvních minut, nastavené alarmy
+          uk: "ЕКГ і SpO2 на моніторі з перших хвилин, межі тривог установлено"
+      - id: vitals-repeat
+        label:
+          en: Pulse, skin, capillary refill, RR and SpO2 reassessed every 3 to 5 min and said out loud
+          cs: Pulz, kůže, kapilární návrat, DF a SpO2 znovu každé 3 až 5 min a nahlas
+          uk: "Пульс, шкіру, капілярне наповнення, ЧД і SpO2 повторно оцінюють кожні 3–5 хв і озвучують"
+      - id: after-intervention
+        label:
+          en: "Reassessment after every intervention: a bolus, the analgesia, the cutting and every move"
+          cs: "Přehodnocení po každém zásahu: bolus, analgezie, stříhání a každý přesun"
+          uk: "Повторна оцінка після кожного втручання: болюс, знеболення, відрізання гілки та кожне переміщення"
+      - id: gcs-repeat
+        label:
+          en: GCS and pupils repeated; a fall is told to the team at once
+          cs: GCS a zornice opakovaně; pokles je hned hlášen týmu
+          uk: "ШКГ і зіниці перевіряють повторно; про зниження одразу повідомляють команді"
+      - id: etco2-trend
+        label:
+          en: EtCO2 by a nasal sampling line as a trend of perfusion, if available
+          cs: EtCO2 nosní kanylou jako trend perfuze, je-li k dispozici
+          uk: "EtCO2 через назальну лінію забору як показник динаміки перфузії, якщо є"
+      - id: temperature-kept
+        label:
+          en: Temperature measured and the patient kept warm the whole time
+          cs: Teplota změřena a pacient v teple po celou dobu
+          uk: "Температуру виміряно, пацієнта весь час зігрівають"
+  - id: team-communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: "The physician leads; the paramedic and the fire brigade get clear tasks that run in parallel"
+          cs: "Lékař vede; záchranář i hasiči dostávají jasné úkoly, které běží souběžně"
+          uk: "Керує лікар; парамедик і рятувальники отримують чіткі завдання, які виконують паралельно"
+      - id: closed-loop
+        label:
+          en: Orders repeated back and confirmed (closed loop)
+          cs: Příkazy se opakují a potvrzují (uzavřená smyčka)
+          uk: "Вказівки повторюють і підтверджують (замкнений цикл)"
+      - id: patient-informed
+        label:
+          en: The patient is told what is done, above all about the stick and the cutting
+          cs: Pacient je informován, co se děje, hlavně o klacku a stříhání
+          uk: "Пацієнту кажуть, що роблять, насамперед про гілку та її відрізання"
+      - id: language-barrier
+        label:
+          en: "Language barrier handled: simple English, gestures, a translation app or an interpreter through the dispatch"
+          cs: "Jazyková bariéra zvládnuta: jednoduchá angličtina, gesta, překladač v telefonu nebo tlumočník přes operační středisko"
+          uk: "Мовний бар’єр подолано: проста англійська, жести, застосунок-перекладач або перекладач через диспетчера"
+      - id: group-managed
+        label:
+          en: The riders kept safe off the road; a calm rider used as a helper and contact
+          cs: Motorkáři v bezpečí mimo silnici; klidný jezdec využit jako pomocník a kontakt
+          uk: "Мотоциклісти в безпеці поза дорогою; спокійного мотоцикліста залучено як помічника та контактну особу"
+      - id: dispatch-updates
+        label:
+          en: "Dispatch kept informed: situation, resources, landing site, destination"
+          cs: "Operační středisko průběžně informováno: situace, síly, místo přistání, cíl"
+          uk: "Диспетчера постійно інформують: ситуація, сили, місце посадки, місце призначення"

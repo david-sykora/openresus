@@ -1,0 +1,169 @@
+/* The device section (SX-57..SX-60): one column; from --split the details lay out beside each other. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+  padding-top: var(--app-space-4);
+  margin-top: var(--app-space-3);
+  border-top: var(--border-width) solid var(--color-hairline);
+}
+
+.head {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+/* Waiting, phone: the code, the QR code with its caption and the link row under each other, centred. */
+.phoneDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.statuses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.connected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+/* The label "Training code" over the code (UI-33): the mono font with 0.18 em of letter spacing;
+   the padding keeps a centred code centred, because the spacing is also added after the last
+   character. */
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.codeLabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.codeValue {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  align-items: center;
+}
+
+.hero .codeValue {
+  padding-inline-start: 0.18em;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+}
+
+.line .codeValue {
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+}
+
+/* Connected: the code on one line with "QR and link" beside it. */
+.codeRow {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.chevron {
+  transition: transform var(--motion-duration);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.deskDetails {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.deskText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  min-width: 0;
+}
+
+@media (--split) {
+  .section {
+    gap: 1.25rem;
+    padding-top: var(--app-space-5);
+    margin-top: var(--app-space-4);
+  }
+
+  .title {
+    font-size: 1.375rem;
+  }
+
+  .hero {
+    gap: var(--app-space-1);
+    align-items: flex-start;
+  }
+
+  .hero .codeValue {
+    padding-inline-start: 0;
+    font-size: 4rem;
+    line-height: 1.05;
+    letter-spacing: 0.16em;
+  }
+
+  .line .codeValue {
+    letter-spacing: 0.16em;
+  }
+
+  /* Connected, desktop: the blocks on the left, the code box on the right, stretched to one height (SX-60). */
+  .connected {
+    flex-direction: row;
+    gap: var(--app-space-4);
+    align-items: stretch;
+  }
+
+  .statuses {
+    flex: 1;
+  }
+
+  .codeRow {
+    box-sizing: border-box;
+    flex: none;
+    gap: var(--app-space-4);
+    padding: var(--app-space-3) var(--app-space-3) var(--app-space-3) 1.25rem;
+    border: var(--border-width) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+  }
+}

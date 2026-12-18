@@ -1,0 +1,27 @@
+/* Device scene rules (UI-01, UI-02): px only. Positioned in stage px from the generated layout (inline style). */
+.root {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.root:focus {
+  outline: none;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lamp {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lamp[data-lit="true"] {
+  opacity: 1;
+}

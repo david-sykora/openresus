@@ -1,0 +1,784 @@
+{
+  "name": "MonitorD3",
+  "profileHint": "Items of the Simulation group apply at once; other settings apply at the next power-on.",
+  "screen": {
+    "systemWillShutDown": "System will shut down",
+    "shutdownCount": "{seconds} s",
+    "shuttingDown": "Shutting down...",
+    "category": {
+      "adult": "Adu",
+      "pediatric": "Ped"
+    },
+    "block": {
+      "ecg": "ECG",
+      "spo2": "SpO2",
+      "pr": "PR",
+      "co2": "CO2",
+      "nibp": "NIBP",
+      "pvcs": "PVCs",
+      "awrr": "awRR",
+      "fi": "Fi",
+      "cuff": "Cuff"
+    },
+    "unit": {
+      "bpm": "bpm",
+      "percent": "%"
+    },
+    "notch": "Notch {hz} Hz",
+    "calibration": {
+      "oneMv": "1mV",
+      "halfMv": "0.5mV"
+    },
+    "mode": {
+      "manual": "Manual",
+      "aed": "AED"
+    },
+    "prompt": "Prompt",
+    "enterPassword": "Enter Password",
+    "passwordDel": "DEL",
+    "passwordOk": "OK",
+    "passwordCancel": "Cancel",
+    "leadPads": "Pads",
+    "filterDiagnostic": "Diagnostic",
+    "nibpMode": {
+      "manual": "Manual",
+      "auto": "Auto",
+      "stat": "STAT"
+    },
+    "energy": "Energy:",
+    "shocks": "Shocks:",
+    "sync": "SYNC",
+    "pacer": {
+      "demandMode": "Demand Mode",
+      "fixedMode": "Fixed Mode",
+      "rateLabel": "Pacer Rate",
+      "outputLabel": "Pacer Output",
+      "rateUnit": "ppm",
+      "outputUnit": "mA"
+    }
+  },
+  "msg": {
+    "notImplemented": "Not Implemented",
+    "lowBattery": "Low Battery",
+    "noBattery": "No Battery",
+    "batteryDepleted": "Battery Depleted! System will shut down immediately. Connect to AC mains or replace battery.",
+    "areYouSureEnterManualDefib": "Are you sure to enter [Manual Defib]?",
+    "areYouSureEnterPacer": "Are you sure to enter [Pacer]?",
+    "eventGeneric": "Generic",
+    "eventAdrenalin": "Adrenalin",
+    "eventLidocaine": "Lidocaine",
+    "eventAtropine": "Atropine",
+    "eventNitroglycerin": "Nitroglycerin",
+    "eventMorphine": "Morphine",
+    "learningEcg": "Learning ECG",
+    "ecgLeadOff": "ECG Lead Off",
+    "ecgLlLeadOff": "ECG LL Lead Off",
+    "ecgLaLeadOff": "ECG LA Lead Off",
+    "ecgRaLeadOff": "ECG RA Lead Off",
+    "ecgVLeadOff": "ECG V Lead Off",
+    "padsPaddlesOff": "Pads/Paddles Off",
+    "co2Zeroing": "CO2 Zeroing",
+    "co2Startup": "CO2 Startup",
+    "nibpLooseCuff": "NIBP Loose Cuff",
+    "nibpAirLeak": "NIBP Air Leak",
+    "nibpWeakSignal": "NIBP Weak Signal",
+    "nibpExcessiveMotion": "NIBP Excessive Motion",
+    "nibpTimeOut": "NIBP Time Out",
+    "nibpResetForErr": "NIBP Reset For Err",
+    "nibpMeasureFailed": "NIBP Measure Failed",
+    "pressTheNibpButton": "Press the NIBP Button",
+    "selectEnergy": "Select Energy: (J)",
+    "chargingTo": "Charging to {n} J",
+    "doNotTouchPatient": "Do Not Touch Patient!",
+    "pressShockButton": "Press Shock Button",
+    "chargeRemoved": "Charge Removed",
+    "energyChangedRecharge": "Energy Changed. Please Recharge.",
+    "shockDelivered": "Shock Delivered",
+    "energyDelivered": "{n} J Delivered",
+    "impedanceTooHigh": "Impedance Too High, Shock Not Delivered",
+    "rWaveNotDetected": "R-Wave Not Detected",
+    "areYouSureEnterSync": "Are you sure to enter [SYNC]?",
+    "selectSyncMode": "Select Sync Mode",
+    "connectPadsCable": "Connect Pads Cable",
+    "applyPads": "Apply Pads",
+    "analyzing": "Analyzing,",
+    "shockAdvised": "Shock Advised!",
+    "noShockAdvised": "No Shock Advised!",
+    "monitoring": "Monitoring",
+    "paused": "Paused,",
+    "ifNeededBeginCpr": "If Needed, Begin CPR",
+    "pacing": "Pacing",
+    "fourToOnePacing": "4:1 Pacing",
+    "applyEcgElectrodes": "Apply ECG Electrodes",
+    "hrTooHigh": "HR Too High",
+    "hrTooLow": "HR Too Low",
+    "prTooHigh": "PR Too High",
+    "prTooLow": "PR Too Low",
+    "spo2TooHigh": "SpO2 Too High",
+    "spo2TooLow": "SpO2 Too Low",
+    "nibpSysTooHigh": "NIBP Sys Too High",
+    "nibpSysTooLow": "NIBP Sys Too Low",
+    "nibpMeanTooHigh": "NIBP Mean Too High",
+    "nibpMeanTooLow": "NIBP Mean Too Low",
+    "nibpDiaTooHigh": "NIBP Dia Too High",
+    "nibpDiaTooLow": "NIBP Dia Too Low",
+    "etco2TooHigh": "EtCO2 Too High",
+    "etco2TooLow": "EtCO2 Too Low",
+    "fico2TooHigh": "FiCO2 Too High",
+    "awrrTooHigh": "awRR Too High",
+    "awrrTooLow": "awRR Too Low",
+    "asystole": "Asystole",
+    "vFibVTach": "V-Fib/V-Tach",
+    "vTach": "V-Tach",
+    "ventBrady": "Vent. Brady",
+    "extremeTachy": "Extreme Tachy",
+    "extremeBrady": "Extreme Brady",
+    "spo2Desat": "SpO2 Desat",
+    "noPulse": "No Pulse",
+    "co2Apnea": "CO2 Apnea",
+    "ecgNoise": "ECG Noise",
+    "spo2SensorOff": "SpO2 Sensor Off",
+    "padsCableOff": "Pads Cable Off",
+    "padsOff": "Pads Off",
+    "pacerStoppedAbnormally": "Pacer Stopped Abnormally",
+    "alarmOff": "Alarm Off",
+    "alarmPauseMin": "Alarm Pause {n} min"
+  },
+  "softkey": {
+    "freeze": "Freeze",
+    "trends": "Trends",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "disarm": "Disarm",
+    "enterSync": "Enter Sync",
+    "exitSync": "Exit Sync",
+    "alarmReset": "Alarm Reset",
+    "pauseForCpr": "Pause for\nCPR",
+    "resumeAnalyzing": "Resume\nAnalyzing",
+    "highContrast": "High\nContrast",
+    "fullColor": "Full\nColor",
+    "voiceVolume": "Voice volume",
+    "startPacing": "Start Pacing",
+    "stopPacing": "Stop Pacing",
+    "fourToOne": "4:1"
+  },
+  "frontPanel": {
+    "imageAlt": "Front face of MonitorD3",
+    "lead": "Lead Select",
+    "gain": "Gain",
+    "nibp": "NIBP",
+    "alarmPause": "Alarm Pause",
+    "event": "Event",
+    "menu": "Menu",
+    "navKnob": "Navigation knob",
+    "modeKnob": "Mode Select knob",
+    "modeKnobManual": "Manual Defib",
+    "modeKnobMonitor": "Monitor",
+    "modeKnobOff": "Off",
+    "modeKnobPacer": "Pacer",
+    "modeKnobAed": "AED",
+    "energyDown": "Energy down",
+    "energyUp": "Energy up",
+    "charge": "Charge",
+    "shock": "Shock",
+    "soft1": "Soft key 1",
+    "soft2": "Soft key 2",
+    "soft3": "Soft key 3"
+  },
+  "battery": {
+    "slot1": "Battery"
+  },
+  "setup": {
+    "groups": {
+      "general": "General",
+      "display": "Display",
+      "ecg": "ECG",
+      "spo2": "SpO2",
+      "nibp": "NIBP",
+      "co2": "CO2",
+      "alarms": "Alarms",
+      "sounds": "Sounds",
+      "manual": "Manual Defib",
+      "aed": "AED",
+      "pacer": "Pacer",
+      "cpr": "CPR",
+      "simulation": "Simulation"
+    },
+    "general": {
+      "language": "Language",
+      "patientCategory": "Patient Cat.",
+      "profileName": "Profile name",
+      "dateFormat": "Date Format"
+    },
+    "display": {
+      "highContrast": "High Contrast",
+      "brightness": "Brightness",
+      "wave2ThreeLead": "Wave 2 (3-Lead)",
+      "wave3ThreeLead": "Wave 3 (3-Lead)",
+      "wave2FiveLead": "Wave 2 (5-Lead)",
+      "wave3FiveLead": "Wave 3 (5-Lead)"
+    },
+    "ecg": {
+      "leadSet": "Lead Set",
+      "ecg1Lead": "ECG1",
+      "ecg2Lead": "ECG2",
+      "gain": "ECG1 gain",
+      "sweepMmPerS": "Sweep (ECG)",
+      "bandwidth": "ECG Bandwidth",
+      "notchHz": "Notch Filter (Hz)",
+      "qrsVolume": "QRS Volume",
+      "paced": "Paced",
+      "arrhythmia": "Arrhythmia",
+      "asystoleDelayS": "Asystole Delay (s)",
+      "vtachRateBpm": "V-Tach Rate",
+      "vbrdRateBpm": "Vbrd Rate",
+      "extremeTachyAduBpm": "Extreme Tachy (Adu)",
+      "extremeTachyPedBpm": "Extreme Tachy (Ped)",
+      "extremeBradyAduBpm": "Extreme Brady (Adu)",
+      "extremeBradyPedBpm": "Extreme Brady (Ped)"
+    },
+    "spo2": {
+      "sweepMmPerS": "Sweep (SpO2)",
+      "sensitivity": "Sensitivity",
+      "nibpSimul": "NIBP Simul"
+    },
+    "nibp": {
+      "interval": "Interval"
+    },
+    "co2": {
+      "unit": "Press. Unit (CO2)",
+      "sweepMmPerS": "Sweep (CO2)",
+      "scaleMmHg": "Scale (mmHg)",
+      "scaleKpa": "Scale (kPa)",
+      "apneaTimeS": "Apnea Time",
+      "waveType": "Wave Type"
+    },
+    "alarms": {
+      "noBatteryStatusIndicator": "No Battery: status indicator",
+      "hr": {
+        "enabled": "HR: alarm",
+        "level": "HR: level",
+        "adu": {
+          "high": "HR: Adu upper limit",
+          "low": "HR: Adu lower limit"
+        },
+        "ped": {
+          "high": "HR: Ped upper limit",
+          "low": "HR: Ped lower limit"
+        }
+      },
+      "pr": {
+        "enabled": "PR: alarm",
+        "level": "PR: level",
+        "adu": {
+          "high": "PR: Adu upper limit",
+          "low": "PR: Adu lower limit"
+        },
+        "ped": {
+          "high": "PR: Ped upper limit",
+          "low": "PR: Ped lower limit"
+        }
+      },
+      "spo2": {
+        "enabled": "SpO2: alarm",
+        "level": "SpO2: level",
+        "adu": {
+          "high": "SpO2: Adu upper limit",
+          "low": "SpO2: Adu lower limit"
+        },
+        "ped": {
+          "high": "SpO2: Ped upper limit",
+          "low": "SpO2: Ped lower limit"
+        }
+      },
+      "spo2Desat": {
+        "adu": "Desat limit (Adu)",
+        "ped": "Desat limit (Ped)"
+      },
+      "nibpSys": {
+        "enabled": "NIBP-Sys: alarm",
+        "level": "NIBP-Sys: level",
+        "adu": {
+          "high": "NIBP-Sys: Adu upper limit",
+          "low": "NIBP-Sys: Adu lower limit"
+        },
+        "ped": {
+          "high": "NIBP-Sys: Ped upper limit",
+          "low": "NIBP-Sys: Ped lower limit"
+        }
+      },
+      "nibpMean": {
+        "enabled": "NIBP-Mean: alarm",
+        "level": "NIBP-Mean: level",
+        "adu": {
+          "high": "NIBP-Mean: Adu upper limit",
+          "low": "NIBP-Mean: Adu lower limit"
+        },
+        "ped": {
+          "high": "NIBP-Mean: Ped upper limit",
+          "low": "NIBP-Mean: Ped lower limit"
+        }
+      },
+      "nibpDia": {
+        "enabled": "NIBP-Dia: alarm",
+        "level": "NIBP-Dia: level",
+        "adu": {
+          "high": "NIBP-Dia: Adu upper limit",
+          "low": "NIBP-Dia: Adu lower limit"
+        },
+        "ped": {
+          "high": "NIBP-Dia: Ped upper limit",
+          "low": "NIBP-Dia: Ped lower limit"
+        }
+      },
+      "etco2": {
+        "enabled": "EtCO2: alarm",
+        "level": "EtCO2: level",
+        "adu": {
+          "high": "EtCO2: Adu upper limit",
+          "low": "EtCO2: Adu lower limit"
+        },
+        "ped": {
+          "high": "EtCO2: Ped upper limit",
+          "low": "EtCO2: Ped lower limit"
+        }
+      },
+      "fico2": {
+        "enabled": "FiCO2: alarm",
+        "level": "FiCO2: level",
+        "adu": {
+          "high": "FiCO2: Adu upper limit"
+        },
+        "ped": {
+          "high": "FiCO2: Ped upper limit"
+        }
+      },
+      "awrr": {
+        "enabled": "awRR: alarm",
+        "level": "awRR: level",
+        "adu": {
+          "high": "awRR: Adu upper limit",
+          "low": "awRR: Adu lower limit"
+        },
+        "ped": {
+          "high": "awRR: Ped upper limit",
+          "low": "awRR: Ped lower limit"
+        }
+      },
+      "pauseTime": "Alarm pause time",
+      "audioOff": "Audio off",
+      "volume": "Alm Volume",
+      "reminderTone": "Reminder tone",
+      "reminderVolume": "Reminder volume",
+      "latching": "Latching alarms",
+      "showLimits": "Show limits",
+      "ecgLeadOffLevel": "ECGLeadOff Lev.",
+      "spo2SensorOffLevel": "SpO2SensorOff Lev.",
+      "toneIntervalHighS": "Tone interval, high (s)",
+      "toneIntervalMediumS": "Tone interval, medium (s)",
+      "toneIntervalLowS": "Tone interval, low (s)"
+    },
+    "sounds": {
+      "keyVolume": "Key Volume"
+    },
+    "manual": {
+      "therapyAccess": "Manual Therapy Access",
+      "therapyPassword": "Set Password",
+      "defaultEnergyAdu": "Default Energy for Adult",
+      "defaultEnergyPed": "Default Energy for Pediatric",
+      "autoDisarmS": "Time to Auto Disarm",
+      "monitorPara": "Monitor Para.",
+      "chargeToneVolume": "Charge Tone Vol",
+      "impedanceIndicator": "Contact Impedance Indicator",
+      "maxEnergy": "Maximum Defib. Energy",
+      "syncAfterShock": "Sync After Shock",
+      "remoteSync": "Remote Sync"
+    },
+    "aed": {
+      "shockSeries": "Shock Series",
+      "energyAdu1": "Energy 1 (Adu)",
+      "energyAdu2": "Energy 2 (Adu)",
+      "energyAdu3": "Energy 3 (Adu)",
+      "energyPed1": "Energy 1 (Ped)",
+      "energyPed2": "Energy 2 (Ped)",
+      "energyPed3": "Energy 3 (Ped)",
+      "autoDisarmS": "Time to Auto Disarm",
+      "cprTimeS": "CPR Time",
+      "nsaAction": "NSA Action",
+      "voicePrompts": "Voice Prompts",
+      "voiceVolume": "Voice Volume",
+      "voicePromptIntervalS": "Voice Prompt Interval",
+      "initialCprTimeS": "Initial CPR Time"
+    },
+    "pacer": {
+      "rate": "Pacer Rate",
+      "output": "Pacer Output",
+      "outputStep": "Pacer Output Step",
+      "defaultMode": "Default Pacer Mode",
+      "pulseWidth": "Pacer Pulse"
+    },
+    "cpr": {
+      "metronome": "CPR Metronome",
+      "modeAdu": "CPR Mode (Adu)",
+      "modePed": "CPR Mode (Ped)"
+    },
+    "simulation": {
+      "battery1": "Battery",
+      "mains": "AC mains",
+      "therapyCable": "Pads cable plugged in",
+      "padImpedanceOhm": "Pad contact impedance (ohm)"
+    },
+    "choices": {
+      "language": {
+        "en": "English",
+        "cs": "Czech",
+        "uk": "Ukrainian"
+      },
+      "category": {
+        "adult": "Adu",
+        "pediatric": "Ped"
+      },
+      "dateFormat": {
+        "yyyy_mm_dd": "yyyy-mm-dd",
+        "mm_dd_yyyy": "mm-dd-yyyy",
+        "dd_mm_yyyy": "dd-mm-yyyy"
+      },
+      "leadSet": {
+        "threeLead": "3-Lead",
+        "fiveLead": "5-Lead"
+      },
+      "lead": {
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V": "V"
+      },
+      "gain": {
+        "x0p25": "X 0.25",
+        "x0p5": "X 0.5",
+        "x1": "X 1",
+        "x2": "X 2",
+        "x4": "X 4",
+        "auto": "Auto"
+      },
+      "wave": {
+        "ecg2": "ECG2",
+        "pleth": "Pleth",
+        "co2": "CO2"
+      },
+      "sweep": {
+        "6p25": "6.25 mm/s",
+        "12p5": "12.5 mm/s",
+        "25": "25 mm/s",
+        "50": "50 mm/s"
+      },
+      "bandwidth": {
+        "monitor": "Monitor",
+        "therapy": "Therapy"
+      },
+      "notch": {
+        "50": "50 Hz",
+        "60": "60 Hz"
+      },
+      "level": {
+        "high": "High",
+        "med": "Med",
+        "medium": "Med",
+        "low": "Low"
+      },
+      "interval": {
+        "manual": "Manual",
+        "permanent": "Permanent",
+        "1": "1 min",
+        "2": "2 min",
+        "2p5": "2.5 min",
+        "3": "3 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "20": "20 min",
+        "30": "30 min",
+        "60": "1 h",
+        "90": "1.5 h",
+        "120": "2 h",
+        "180": "3 h",
+        "240": "4 h",
+        "480": "8 h"
+      },
+      "seconds": {
+        "10": "10 s",
+        "15": "15 s",
+        "20": "20 s",
+        "25": "25 s",
+        "30": "30 s",
+        "35": "35 s",
+        "40": "40 s",
+        "60": "60 s",
+        "90": "90 s",
+        "120": "120 s",
+        "150": "150 s",
+        "180": "180 s"
+      },
+      "scale": {
+        "15": "15",
+        "20": "20",
+        "25": "25",
+        "40": "40",
+        "50": "50",
+        "60": "60",
+        "80": "80",
+        "kpa2": "2.0",
+        "kpa2p5": "2.5",
+        "kpa3p5": "3.5",
+        "kpa5": "5.0",
+        "kpa7": "7.0",
+        "kpa8": "8.0",
+        "kpa10": "10.0"
+      },
+      "energy": {
+        "1": "1 J",
+        "2": "2 J",
+        "3": "3 J",
+        "4": "4 J",
+        "5": "5 J",
+        "6": "6 J",
+        "7": "7 J",
+        "8": "8 J",
+        "9": "9 J",
+        "10": "10 J",
+        "15": "15 J",
+        "20": "20 J",
+        "30": "30 J",
+        "50": "50 J",
+        "70": "70 J",
+        "100": "100 J",
+        "150": "150 J",
+        "170": "170 J",
+        "200": "200 J",
+        "300": "300 J",
+        "360": "360 J"
+      },
+      "monitorPara": {
+        "spo2": "SpO2",
+        "nibp": "NIBP",
+        "co2": "CO2"
+      },
+      "therapyAccess": {
+        "direct": "Direct",
+        "confirmed": "Confirmed",
+        "password": "Password"
+      },
+      "audioOff": {
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      },
+      "count": {
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      },
+      "nsaAction": {
+        "monitor": "Monitor",
+        "cpr": "CPR"
+      },
+      "milliamps": {
+        "1": "1 mA",
+        "2": "2 mA",
+        "5": "5 mA"
+      },
+      "milliseconds": {
+        "20": "20 ms",
+        "40": "40 ms"
+      },
+      "pacerMode": {
+        "demand": "Demand Mode",
+        "fixed": "Fixed Mode"
+      },
+      "cprMode": {
+        "ratio30to2": "30:2",
+        "ratio15to2": "15:2",
+        "compressionOnly": "Compression only"
+      },
+      "pressureUnit": {
+        "mmHg": "mmHg",
+        "kPa": "kPa"
+      },
+      "waveType": {
+        "draw": "Draw",
+        "fill": "Fill"
+      },
+      "shared": {
+        "off": "Off"
+      }
+    }
+  },
+  "menu": {
+    "common": {
+      "exit": "Exit",
+      "previousMenu": "Previous Menu",
+      "on": "On",
+      "off": "Off",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "main": {
+      "title": "Main Menu",
+      "alarmSetup": "Alarm Setup >>",
+      "patientDemographics": "Patient Demographics >>",
+      "review": "Review >>",
+      "userTest": "User Test >>",
+      "others": "Others >>",
+      "highContrast": "High Contrast",
+      "fullColor": "Full Color"
+    },
+    "review": {
+      "title": "Review",
+      "reviewEvents": "Review Events >>",
+      "trends": "Trends >>",
+      "cprEventReview": "CPR Event Review >>"
+    },
+    "others": {
+      "title": "Others",
+      "configuration": "Configuration >>",
+      "archives": "Archives >>",
+      "recordSetup": "Record Setup >>",
+      "maintenance": "Maintenance >>",
+      "waves": "Waves >>",
+      "networkConnection": "Network Connection >>",
+      "eventSummary": "Event Summary",
+      "brightness": "Brightness",
+      "keyVolume": "Key Volume"
+    },
+    "markEvent": {
+      "title": "Mark Event",
+      "a": "A Generic",
+      "b": "B Adrenalin",
+      "c": "C Lidocaine",
+      "d": "D Atropine",
+      "e": "E Nitroglycerin",
+      "f": "F Morphine"
+    },
+    "ecgSetup": {
+      "title": "ECG Setup",
+      "sweep": "Sweep",
+      "cascade": "Cascade",
+      "leadSet": "Lead Set",
+      "arrhythmia": "Arrhythmia >>",
+      "paraAlarm": "Para. Alarm >>",
+      "others": "Others >>"
+    },
+    "spo2Setup": {
+      "title": "SpO2 Setup",
+      "sweep": "Sweep",
+      "sensitivity": "Sensitivity",
+      "nibpSimul": "NIBP Simul",
+      "paraAlarm": "Para. Alarm >>"
+    },
+    "prSetup": {
+      "title": "PR Setup",
+      "paraAlarm": "Para. Alarm >>",
+      "qrsVolume": "QRS Volume"
+    },
+    "co2Setup": {
+      "title": "CO2 Setup",
+      "sweep": "Sweep",
+      "scale": "Scale",
+      "operatingMode": "Operating Mode",
+      "apneaTime": "Apnea Time",
+      "paraAlarm": "Para. Alarm >>",
+      "others": "Others >>",
+      "measure": "Measure",
+      "standby": "Standby"
+    },
+    "nibpSetup": {
+      "title": "NIBP Setup",
+      "initialPressure": "Initial Pressure",
+      "interval": "Interval",
+      "stat": "NIBP STAT",
+      "paraAlarm": "Para. Alarm >>"
+    },
+    "alarmSetup": {
+      "title": "Alarm Setup",
+      "almVolume": "Alm Volume",
+      "ecgLeadOffLev": "ECGLeadOff Lev.",
+      "spo2SensorOffLev": "SpO2SensorOff Lev.",
+      "paraAlarm": "Para. Alarm >>",
+      "arrhAlarm": "Arrh. Alarm >>",
+      "arrhThreshold": "Arrh. Threshold >>"
+    },
+    "paraAlarm": {
+      "title": "Para. Alarm",
+      "parameter": "Parameter",
+      "onOff": "On/Off",
+      "level": "Level",
+      "record": "Record",
+      "high": "High",
+      "low": "Low",
+      "prevNext": "Prev/Next",
+      "autoLimits": "Auto Limits",
+      "defaults": "Defaults",
+      "none": "---",
+      "rowHr": "HR",
+      "rowPr": "PR",
+      "rowSpo2": "SpO2",
+      "rowDesat": "Desat",
+      "rowNibpSys": "NIBP-Sys",
+      "rowNibpMean": "NIBP-Mean",
+      "rowNibpDia": "NIBP-Dia",
+      "rowEtco2": "EtCO2",
+      "rowFico2": "FiCO2",
+      "rowAwrr": "awRR",
+      "pageUp": "Previous page",
+      "pageDown": "Next page"
+    },
+    "arrhythmia": {
+      "title": "Arrhythmia",
+      "arrhythmia": "Arrhythmia",
+      "relearn": "Relearn Arrh.",
+      "arrhAlarm": "Arrh. Alarm >>",
+      "arrhThreshold": "Arrh. Threshold >>"
+    },
+    "arrhThreshold": {
+      "title": "Arrh. Threshold",
+      "pvcsHigh": "PVCs High",
+      "asystoleDelay": "Asystole Delay",
+      "tachy": "Tachy",
+      "extremeTachy": "Extreme Tachy",
+      "brady": "Brady",
+      "extremeBrady": "Extreme Brady",
+      "multifWindow": "Multif. PVCs Window",
+      "vtachRate": "V-Tach Rate",
+      "vtachPvcs": "V-Tach PVCs",
+      "pauseTime": "Pause Time",
+      "vbrdRate": "Vbrd Rate",
+      "vbrdPvcs": "Vbrd PVCs",
+      "pause15": "1.5",
+      "pause20": "2.0",
+      "pause25": "2.5"
+    },
+    "ecgOthers": {
+      "title": "Others",
+      "paced": "Paced",
+      "qrsVolume": "QRS Volume",
+      "notchFilter": "Notch Filter",
+      "calibrate": "Calibrate"
+    },
+    "co2Others": {
+      "title": "Others",
+      "waveType": "Wave Type",
+      "autoStandby": "Auto Standby",
+      "o2Compen": "O2 Compen",
+      "n2oCompen": "N2O Compen",
+      "aaCompen": "AA Compen",
+      "btpsCompensation": "BTPS Compensation"
+    },
+    "syncSource": {
+      "local": "Local",
+      "remote": "Remote",
+      "exit": "Exit"
+    }
+  }
+}

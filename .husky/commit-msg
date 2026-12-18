@@ -1,0 +1,2 @@
+pnpm exec commitlint --edit "$1"
+pnpm brand-guard commit-msg "$1"

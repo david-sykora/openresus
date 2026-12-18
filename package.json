@@ -1,0 +1,119 @@
+{
+  "name": "openresus",
+  "version": "1.3.1",
+  "private": true,
+  "description": "Open-source resuscitation training simulator with simulated medical devices",
+  "keywords": [
+    "resuscitation",
+    "training",
+    "simulator",
+    "patient-monitor",
+    "defibrillator",
+    "medical-education",
+    "open-source"
+  ],
+  "author": "David Sykora",
+  "homepage": "https://github.com/david-sykora/openresus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/david-sykora/openresus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/david-sykora/openresus/issues"
+  },
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "dev": "pnpm --filter @openresus/web dev",
+    "dev:server": "tsx watch --env-file-if-exists=.env apps/server/src/main.ts",
+    "build": "pnpm --filter @openresus/web build",
+    "build:server": "tsx apps/server/src/bundle/main.ts",
+    "start": "node --env-file-if-exists=.env dist/server/bin/main.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check --cache --cache-strategy content --cache-location node_modules/.cache/prettier/format-check.cache .",
+    "lint": "tsx tools/verify-runner/src/lint-main.ts",
+    "lint:css": "stylelint \"**/*.css\" --allow-empty-input --max-warnings 0 --cache --cache-strategy content --cache-location node_modules/.cache/stylelint/",
+    "lint:disables": "tsx tools/lint-disable-check/src/main.ts",
+    "playwright:check": "tsx tools/playwright-image-check/src/main.ts",
+    "i18n:gen": "tsx tools/i18n-codegen/src/main.ts gen",
+    "i18n:check": "tsx tools/i18n-codegen/src/main.ts check",
+    "layout:gen": "tsx tools/layout-codegen/src/main.ts gen",
+    "layout:check": "tsx tools/layout-codegen/src/main.ts check",
+    "data:gen": "tsx tools/data-codegen/src/main.ts gen",
+    "data:check": "tsx tools/data-codegen/src/main.ts check",
+    "typecheck": "tsc -p tsconfig.json && pnpm -r --if-present typecheck",
+    "test": "vitest run --allowOnly=false",
+    "test:coverage": "vitest run --coverage --allowOnly=false",
+    "e2e": "playwright test e2e/journeys",
+    "e2e:visual": "bash e2e/docker/visual.sh",
+    "e2e:visual:update": "bash e2e/docker/visual.sh --update-snapshots=all",
+    "e2e:visual:in-container": "playwright test e2e/visual",
+    "e2e:visual:stability": "E2E_VISUAL_MODE=stability bash e2e/docker/visual.sh",
+    "brand-guard": "tsx tools/brand-guard/src/main.ts",
+    "conformance:check": "tsx tools/conformance-check/src/main.ts",
+    "links:check": "tsx tools/link-check/src/main.ts",
+    "licenses:check": "tsx tools/license-check/src/main.ts",
+    "waveforms:render": "tsx tools/waveform-render/src/main.ts render",
+    "waveforms:figures": "tsx tools/waveform-render/src/main.ts figures",
+    "waveforms:golden": "tsx tools/waveform-render/src/main.ts golden",
+    "waveforms:check": "tsx tools/waveform-render/src/main.ts golden-check",
+    "deps:check": "depcruise --config .dependency-cruiser.cjs apps packages devices tools",
+    "verify": "tsx tools/verify-runner/src/main.ts",
+    "gate": "tsx tools/verify-gate/src/main.ts run",
+    "gate:check": "tsx tools/verify-gate/src/main.ts check",
+    "landing:pictures": "playwright test -c tools/landing-pictures/playwright.config.ts"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write",
+      "eslint --max-warnings 0 --no-warn-ignored"
+    ],
+    "*.css": [
+      "prettier --write",
+      "stylelint --max-warnings 0"
+    ],
+    "*.{json,md,yaml,yml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "@openresus/kernel": "workspace:*",
+    "@openresus/protocol": "workspace:*",
+    "@playwright/test": "1.64.0",
+    "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^5.0.3",
+    "dependency-cruiser": "^18.8.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-i18next": "^6.1.5",
+    "eslint-plugin-import-x": "^4.18.1",
+    "eslint-plugin-security": "^4.2.0",
+    "eslint-plugin-solid": "^0.18.1",
+    "eslint-plugin-unicorn": "^77.0.0",
+    "fast-check": "^4.10.2",
+    "globals": "^17.13.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10",
+    "socket.io-client": "^4.8.4",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-declaration-strict-value": "^1.12.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.0.3",
+    "zod": "^4.6.7"
+  }
+}

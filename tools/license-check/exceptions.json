@@ -1,0 +1,4 @@
+{
+  "$comment": "Per-package exceptions. An exception that matches no installed package fails the check.",
+  "exceptions": []
+}

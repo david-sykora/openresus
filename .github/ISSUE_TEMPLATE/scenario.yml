@@ -1,0 +1,38 @@
+name: Scenario
+description: Propose a scenario or report a problem in one.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The scenarios are teaching material and have had no clinical review. Write from a guideline
+        or a course you can name; do not copy the text of a guideline or of a case. How a scenario is
+        written is in `docs/architecture/scenarios.md` and `scenarios/README.md`.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it
+      options:
+        - A new scenario
+        - A problem in a built-in scenario
+        - A clinical remark on a built-in scenario
+    validations:
+      required: true
+  - type: input
+    id: scenario
+    attributes:
+      label: Scenario id or title
+      description: For an existing scenario, its id or title.
+  - type: textarea
+    id: story
+    attributes:
+      label: The patient and the story
+      description: Who the patient is, the phases, what the team should do, what ends it.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: The guideline, course or experience this is based on, and the place in it.
+    validations:
+      required: true

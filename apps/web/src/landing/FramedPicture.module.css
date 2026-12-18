@@ -1,0 +1,13 @@
+/* The paper plain frame (LL-24): the 16:10 ratio of the pictures, a 1 px hairline, 8 px corners and the
+   soft surface; the picture and the magnifier badge sit inside. It follows the theme through tokens.
+   There is no window bar and no lamp. */
+.frame {
+  box-sizing: border-box;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-soft);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+}

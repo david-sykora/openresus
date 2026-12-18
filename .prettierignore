@@ -1,0 +1,6 @@
+# Prettier also reads .gitignore; list here only what git tracks but Prettier
+# must not format.
+pnpm-lock.yaml
+**/*.generated.ts
+**/assets/**/*.svg
+LICENSE

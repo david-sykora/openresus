@@ -1,0 +1,5 @@
+/* Device scene rules (UI-01, UI-02): px only. The overlay is placed over the art in stage px by an inline style from the layout; it takes no pointer input. */
+.overlay {
+  position: absolute;
+  pointer-events: none;
+}

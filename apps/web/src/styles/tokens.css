@@ -1,0 +1,175 @@
+/* Design tokens (UI-21).
+   Device-host tokens stay in px so the device pages do not move.
+   App spacing, type and targets are rem at a 16 px root; the root font size is 100 % at every
+   width (ADR 0021). */
+:root {
+  --color-page-background: #0e1013;
+  --color-text: #f1f3f5;
+  --color-overlay-background: #000c;
+  --color-modal-scrim: #00000080;
+  --color-checker-light: #f1f3f5;
+  --color-checker-dark: #14161a;
+  --space-2: 8px;
+  --space-3: 12px;
+
+  /* App surfaces. */
+  --color-bg: #111417;
+  --color-surface: #1b2025;
+  --color-raised: #262c33;
+  --color-border: #76808b;
+  --color-line: #3a424b;
+  --color-muted: #aab2bb;
+  --color-selected-bg: #263252;
+  --color-selected-text: #c9d7ff;
+  --color-danger: #ff8a80;
+  --color-warn: #ffcc66;
+  --color-ok: #7ad9a0;
+  --color-focus: #ffd166;
+
+  /* Paper look (LK-01): black on white, inverted in the dark set. */
+  --color-paper: #0e1013;
+  --color-ink: #f1f3f5;
+  --color-on-ink: #111111;
+  --color-ink-muted: #c4cad1;
+  --color-hairline: #3a424b;
+  --color-field-border: #8b949e;
+  --color-error: #ff8a80;
+  --color-disabled-surface: #1b2025;
+
+  /* Accent, soft surface and card shadow (ADR 0020). */
+  --color-accent: #7aa2ff;
+  --color-accent-text: #0f1215;
+  --color-soft: #20252b;
+  --shadow-card: 0 20px 40px -24px #000a;
+
+  /* State tints: each state colour mixed 18 % into --color-surface (precomputed, DS-01). */
+  --color-accent-tint: #2c374c;
+  --color-ok-tint: #2c413b;
+  --color-warn-tint: #443f31;
+  --color-danger-tint: #443335;
+
+  /* QR symbol: dark modules on a light square in both themes. */
+  --color-qr-ink: #111417;
+  --color-qr-paper: #f1f3f5;
+
+  /* Vital parameter colours follow the monitor's L15-SCR-110 value colours;
+     tints are each colour mixed 18 % into --color-surface (precomputed). */
+  --color-vital-hr: #74c62c;
+  --color-vital-spo2: #95c0e8;
+  --color-vital-co2: #f69b39;
+  --color-vital-hr-tint: #2b3e26;
+  --color-vital-spo2-tint: #313d48;
+  --color-vital-co2-tint: #423629;
+
+  /* ECG electrode colours, IEC */
+  --color-electrode-red: #e5484d;
+  --color-electrode-yellow: #f5d90a;
+  --color-electrode-green: #46a758;
+  --color-electrode-black: #16181b;
+  --color-electrode-white: #f1f3f5;
+  --color-electrode-brown: #8d5a3b;
+  --color-electrode-violet: #8e4ec6;
+
+  /* 4, 8, 12, 16, 24 px at a 16 px root. */
+  --app-space-1: 0.25rem;
+  --app-space-2: 0.5rem;
+  --app-space-3: 0.75rem;
+  --app-space-4: 1rem;
+  --app-space-5: 1.5rem;
+  --radius: 0.5rem;
+
+  /* Shape, control heights, type scale (DS-01, ADR 0021). */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 62.5rem;
+  --border-width: 1px;
+  --control-sm: 2.25rem;
+  --control-md: 2.75rem;
+  --control-lg: 3.5rem;
+  --font-size-caption: 0.75rem;
+  --font-size-label: 0.875rem;
+  --font-size-heading: 1.125rem;
+  --font-size-display: 2rem;
+  --font-weight-display: 800;
+  --tracking-tight: -0.02em;
+  --tracking-caps: 0.08em;
+  --target-min: 2.75rem;
+  --target-primary: 3.5rem;
+  --header-height: 3.75rem;
+  --bar-height: 6.75rem;
+  --focus-width: 0.125rem;
+  --focus-offset: 0.125rem;
+  --focus-ring-width: 0.1875rem;
+  --focus-ring-offset: 0.125rem;
+  --font-ui: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-title: 1.25rem;
+  --vital-icon-lg: 1.625rem;
+  --line-height-body: 1.5;
+  --z-bar: 10;
+  --z-sheet: 20;
+  --z-popover: 30;
+  --z-toast: 40;
+  --motion-duration: 150ms;
+
+  /* Overlay sizes. */
+  --sheet-max-width: 60rem;
+}
+
+/* Light colour set (ADR 0020). Only colour tokens differ from the dark set above. Every app
+   route follows the viewer's theme; the device routes set data-theme="dark" (ADR 0021). */
+:root[data-theme="light"] {
+  --color-page-background: #f3f5f7;
+  --color-text: #14181c;
+  --color-overlay-background: #14181c99;
+  --color-modal-scrim: #14181c80;
+  --color-bg: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-raised: #eef1f4;
+  --color-border: #76808b;
+  --color-line: #d3d9df;
+  --color-muted: #4a545e;
+  --color-selected-bg: #e3ebfb;
+  --color-selected-text: #1d4aa8;
+  --color-danger: #b3261e;
+  --color-warn: #8a5a00;
+  --color-ok: #1b6b3a;
+  --color-focus: #2457c5;
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-on-ink: #ffffff;
+  --color-ink-muted: #374151;
+  --color-hairline: #d1d5db;
+  --color-field-border: #6b7280;
+  --color-error: #b42318;
+  --color-disabled-surface: #f3f4f6;
+  --color-accent: #2457c5;
+  --color-accent-text: #ffffff;
+  --color-soft: #eef1f4;
+  --shadow-card: 0 20px 40px -24px #14181c33;
+  --color-accent-tint: #d8e1f5;
+  --color-ok-tint: #d6e4db;
+  --color-warn-tint: #eae1d1;
+  --color-danger-tint: #f1d8d7;
+  --color-vital-hr: #3d7a10;
+  --color-vital-spo2: #2a6aa8;
+  --color-vital-co2: #b0560a;
+  --color-vital-hr-tint: #dce7d4;
+  --color-vital-spo2-tint: #d9e4ef;
+  --color-vital-co2-tint: #f1e1d3;
+  --color-qr-ink: #14181c;
+  --color-qr-paper: #ffffff;
+}
+
+@custom-media --split (min-width: 1100px);
+@custom-media --wide (min-width: 1360px);
+@custom-media --large (min-width: 1600px);
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}

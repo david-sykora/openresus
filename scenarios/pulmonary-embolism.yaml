@@ -1,0 +1,433 @@
+# Cardiac arrest from pulmonary embolism: PEA after a long flight, the non-shockable algorithm with early adrenaline,
+# the 4 Hs and 4 Ts with a history pointing to thrombosis, fibrinolysis with 60 to 90 minutes of CPR, ECPR or
+# thrombectomy as options, ROSC with a failing right ventricle; a VF branch fired by the instructor and asystole by time.
+# In our own words after the ERC 2025 guidelines (adult ALS, special circumstances: pulmonary embolism); the clinical values are a teaching aid.
+schemaVersion: 1
+id: pulmonary-embolism
+version: 1
+title:
+  en: Cardiac arrest from pulmonary embolism
+  cs: Zástava při plicní embolii
+  uk: "Зупинка серця через легеневу емболію"
+summary:
+  en: Woman (48) collapsed at the airport after a 12-hour flight; contraception, swollen calf. PEA, very low EtCO2, adrenaline, embolism suspected, fibrinolysis, CPR 60 to 90 minutes, ROSC with hypoxia.
+  cs: Žena (48) se zhroutila na letišti po 12 hodinách letu; antikoncepce, oteklé lýtko. PEA, velmi nízké EtCO2, adrenalin, podezření na embolii, fibrinolýza, KPR 60 až 90 minut, ROSC s hypoxií.
+  uk: "Жінка (48) знепритомніла в аеропорту після 12-годинного польоту; контрацепція, набрякла литка. ЕАБП, дуже низький EtCO2, адреналін, підозра на емболію, фібриноліз, СЛР 60–90 хвилин, ВСК з гіпоксією."
+briefing:
+  en: A woman collapsed at the baggage claim after a long flight. Airport staff compress, a public defibrillator advised no shock. Her friend mentions the pill and a swollen left calf for 2 days.
+  cs: Žena se zhroutila u výdeje zavazadel po dlouhém letu. Personál letiště stlačuje hrudník a veřejný defibrilátor výboj nedoporučil. Kamarádka uvádí hormonální antikoncepci a 2 dny oteklé levé lýtko.
+  uk: "Жінка знепритомніла біля видачі багажу після тривалого польоту. Працівники аеропорту виконують компресії, АЗД розряду не радив. Подруга згадує контрацептиви та набряклу 2 дні ліву литку."
+category: arrest
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 48
+  weightKg: 72
+  history:
+    en: Healthy, oral contraception, smoker. Flight of 12 hours the night before with little movement, swollen and painful left calf for 2 days.
+    cs: Zdravá, hormonální antikoncepce, kuřačka. Noc předtím let trvající 12 hodin s málo pohybu, 2 dny oteklé a bolestivé levé lýtko.
+    uk: "Здорова, пероральна контрацепція, курить. Минулої ночі політ 12 годин майже без руху, 2 дні набрякла й болюча ліва литка."
+clock:
+  en: since the collapse
+  cs: od kolapsu
+  uk: "від моменту колапсу"
+transitionMode: auto
+estimatedMinutes: 30
+keyTasks: [adrenaline, no-shock-pea, suspect-pe, fibrinolysis]
+phases:
+  - id: pea-first-cycles
+    title:
+      en: PEA – first cycles
+      cs: PEA – první cykly
+      uk: "ЕАБП – перші цикли"
+    description:
+      en: Unresponsive, pulseless, organised narrow complexes at 110/min. CPR 30:2 and pads, the rhythm is not shockable. Adrenaline at once, airway and capnography; EtCO2 is 10 mmHg despite good compressions.
+      cs: Bez vědomí, bez pulzu, organizované úzké komplexy 110/min. KPR 30:2, elektrody, rytmus není defibrilovatelný. Adrenalin ihned, dýchací cesty, kapnografie; EtCO2 10 mmHg přes dobré stlačování hrudníku.
+      uk: "Не реагує, пульсу немає, організовані вузькі комплекси 110/хв. СЛР 30:2, електроди, ритм не для дефібриляції. Адреналін негайно, дихальні шляхи, капнографія; EtCO2 10 мм рт. ст. за якісних компресій."
+    patient:
+      rhythmId: pea
+      rateBpm: 110
+      vitals:
+        etco2: 10
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start chest compressions and ventilation 30:2, apply the pads
+          cs: Zahájit stlačování hrudníku a ventilaci 30:2, přiložit elektrody
+          uk: "Розпочати компресії грудної клітки та вентиляцію 30:2, накласти електроди"
+      - id: analyse-rhythm
+        label:
+          en: Start rhythm analysis
+          cs: Spustit analýzu rytmu
+          uk: "Запустити аналіз ритму"
+        auto:
+          type: analysisStarted
+      - id: no-shock-pea
+        label:
+          en: Recognise PEA as a non-shockable rhythm; no shock, compressions continue
+          cs: Rozpoznat PEA jako nedefibrilovatelný rytmus; bez výboje, stlačování hrudníku pokračuje
+          uk: "Розпізнати ЕАБП як ритм, що не підлягає дефібриляції; без розряду, компресії тривають"
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as possible, then every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně co nejdříve, poté každých 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к якомога швидше, потім кожні 3–5 хвилин"
+        deadlineMs: 180000
+      - id: airway-capnography
+        label:
+          en: Secure the airway and connect waveform capnography
+          cs: Zajistit dýchací cesty a připojit kapnografii s křivkou
+          uk: "Забезпечити прохідність дихальних шляхів і підключити капнографію з кривою"
+        note:
+          en: EtCO2 stays around 10 mmHg with good compressions; a very low value supports a pulmonary embolism but does not prove it.
+          cs: EtCO2 zůstává kolem 10 mmHg při dobrém stlačování hrudníku; velmi nízká hodnota podporuje podezření na plicní embolii, nedokazuje ji.
+          uk: "EtCO2 тримається близько 10 мм рт. ст. за якісних компресій; дуже низьке значення свідчить на користь легеневої емболії, але не доводить її."
+    transitions:
+      - source: task
+        to: pea-cause-search
+        label:
+          en: Adrenaline given, no shock
+          cs: Adrenalin podán, bez výboje
+          uk: "Адреналін введено, без розряду"
+        condition:
+          tasks: [adrenaline, no-shock-pea]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 10 minutes in this phase without ROSC
+          cs: 10 minut v této fázi bez ROSC
+          uk: "10 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: pea-cause-search
+        label:
+          en: PEA persists after 2 cycles
+          cs: PEA trvá po 2 cyklech
+          uk: "ЕАБП триває після 2 циклів"
+  - id: pea-cause-search
+    title:
+      en: PEA persists, cause search
+      cs: PEA trvá, hledání příčiny
+      uk: "ЕАБП триває, пошук причини"
+    description:
+      en: PEA persists, the rate falls to 80/min. The team works through the 4 Hs and 4 Ts; the flight, the contraception and the swollen calf point to thrombosis. Ultrasound only by a skilled operator.
+      cs: PEA trvá, frekvence klesá na 80/min. Tým probírá 4 H a 4 T; let, antikoncepce a oteklé lýtko ukazují na trombózu. Ultrazvuk zkušeným vyšetřujícím bez dlouhých pauz.
+      uk: "ЕАБП триває, частота падає до 80/хв. Команда проходить 4Г і 4Т; політ, контрацепція та набрякла литка вказують на тромбоз. Ультразвук лише силами досвідченого фахівця."
+    patient:
+      rhythmId: pea
+      rateBpm: 80
+      vitals:
+        etco2: 10
+    tasks:
+      - id: reversible-causes
+        label:
+          en: Review the 4 Hs and 4 Ts against the history (long flight, contraception, swollen calf)
+          cs: Probrat 4 H a 4 T s anamnézou (dlouhý let, antikoncepce, oteklé lýtko)
+          uk: "Розглянути 4Г і 4Т з огляду на анамнез (тривалий політ, контрацепція, набрякла литка)"
+      - id: suspect-pe
+        label:
+          en: Name pulmonary embolism as the probable cause of the arrest
+          cs: Označit plicní embolii za pravděpodobnou příčinu zástavy
+          uk: "Назвати легеневу емболію ймовірною причиною зупинки серця"
+        deadlineMs: 300000
+      - id: pocus
+        label:
+          en: Point-of-care ultrasound if available, without prolonging the pauses; a dilated right ventricle supports the suspicion but alone does not prove it
+          cs: Ultrazvuk na místě, pokud je dostupný, bez prodlužování pauz; dilatovaná pravá komora podezření podporuje, sama ho ale nedokazuje
+          uk: "Ультразвук на місці, якщо є, без подовження пауз; розширений правий шлуночок підтримує підозру, але сам її не доводить"
+      - id: repeat-adrenaline
+        label:
+          en: Repeat adrenaline 1 mg every 3 to 5 minutes, keep the compressions continuous and swap the person doing them
+          cs: Opakovat adrenalin 1 mg každých 3 až 5 minut, stlačování hrudníku nepřerušovat a střídat prováděče
+          uk: "Повторювати адреналін 1 мг кожні 3–5 хвилин, не переривати компресії та чергувати людей, які їх виконують"
+    transitions:
+      - source: task
+        to: fibrinolysis-given
+        label:
+          en: Embolism suspected
+          cs: Podezření na embolii
+          uk: "Підозра на емболію"
+        condition:
+          tasks: [suspect-pe]
+      - source: instructor
+        to: fibrinolysis-given
+        label:
+          en: Pulmonary embolism suspected
+          cs: Podezření na plicní embolii
+          uk: "Підозра на легеневу емболію"
+  - id: fibrinolysis-given
+    title:
+      en: Fibrinolysis, prolonged CPR
+      cs: Fibrinolýza, prodloužená KPR
+      uk: "Фібриноліз, тривала СЛР"
+    description:
+      en: The embolism is the working diagnosis. The fibrinolytic is given per the local protocol and CPR continues for 60 to 90 minutes before termination is considered; a centre with ECPR or thrombectomy.
+      cs: Pracovní diagnózou je embolie. Fibrinolytikum se podává podle místního protokolu a KPR pokračuje 60 až 90 minut, než se uvažuje o ukončení; volí se centrum s ECPR nebo trombektomií.
+      uk: "Робочий діагноз — емболія. Фібринолітик уводять за місцевим протоколом, СЛР триває 60–90 хвилин, перш ніж розглядати припинення; центр, де є ECPR або тромбектомія."
+    patient:
+      rhythmId: pea
+      rateBpm: 70
+      vitals:
+        etco2: 12
+    tasks:
+      - id: fibrinolysis
+        label:
+          en: Give the fibrinolytic drug for the suspected pulmonary embolism according to the local protocol
+          cs: Podat fibrinolytikum pro podezření na plicní embolii podle místního protokolu
+          uk: "Увести фібринолітик через підозру на легеневу емболію за місцевим протоколом"
+        note:
+          en: No single drug and dose is agreed for fibrinolysis during CPR; follow the local protocol.
+          cs: Pro fibrinolýzu během KPR není dohodnut jediný lék a dávka; postupujte podle místního protokolu.
+          uk: "Єдиного узгодженого препарату та дози для фібринолізу під час СЛР немає; дотримуйтеся місцевого протоколу."
+        deadlineMs: 180000
+      - id: prolonged-cpr
+        label:
+          en: After the fibrinolytic continue CPR for 60 to 90 minutes before considering termination, with a mechanical device if available
+          cs: Po fibrinolytiku pokračovat v KPR 60 až 90 minut, než se zváží ukončení, pokud lze s mechanickým přístrojem
+          uk: "Після фібринолітика продовжувати СЛР 60–90 хвилин, перш ніж розглядати припинення, за наявності з механічним пристроєм"
+      - id: ecpr-thrombectomy
+        label:
+          en: Consider ECPR or mechanical thrombectomy at a capable centre; ECPR needs flow within 60 minutes of the collapse
+          cs: Zvážit ECPR nebo mechanickou trombektomii v centru, které to umí; ECPR potřebuje průtok do 60 minut od kolapsu
+          uk: "Розглянути ECPR або механічну тромбектомію в центрі, який має таку можливість; для ECPR потік потрібно забезпечити протягом 60 хвилин від колапсу"
+      - id: transport-decision
+        label:
+          en: Decide on the transport with ongoing CPR and pre-alert the centre (collapse time, PEA, drugs, fibrinolytic)
+          cs: Rozhodnout o transportu za běžící KPR a avizovat centrum (čas kolapsu, PEA, léky, fibrinolytikum)
+          uk: "Вирішити щодо транспортування з безперервною СЛР і завчасно сповістити центр (час колапсу, ЕАБП, ліки, фібринолітик)"
+    transitions:
+      - source: task
+        to: rosc
+        label:
+          en: Fibrinolysis given, CPR continued, circulation returns
+          cs: Fibrinolýza podána, KPR pokračuje, oběh se vrací
+          uk: "Фібриноліз проведено, СЛР триває, кровообіг відновлюється"
+        condition:
+          tasks: all
+      - source: instructor
+        to: vf
+        deterioration: true
+        label:
+          en: Ventricular fibrillation
+          cs: Fibrilace komor
+          uk: "Фібриляція шлуночків"
+  - id: vf
+    title:
+      en: Ventricular fibrillation
+      cs: Fibrilace komor
+      uk: "Фібриляція шлуночків"
+    description:
+      en: The rhythm has changed to coarse VF; the arrest is now shockable. Charge during compressions, shock at 150 J or more, resume compressions at once, amiodarone after 3 shocks.
+      cs: Rytmus se změnil na hrubovlnnou VF; zástava je nyní defibrilovatelná. Nabíjet během stlačování hrudníku, výboj 150 J nebo více, ihned pokračovat ve stlačování, amiodaron po 3 výbojích.
+      uk: "Ритм змінився на крупнохвильову ФШ; тепер зупинка підлягає дефібриляції. Заряджати під час компресій, розряд 150 Дж або більше, одразу відновити компресії, аміодарон після 3 розрядів."
+    patient:
+      rhythmId: vf-coarse
+    deterioration: true
+    tasks:
+      - id: first-shock
+        label:
+          en: Shock of at least 150 J, then compressions at once
+          cs: Výboj alespoň 150 J, poté ihned stlačování hrudníku
+          uk: "Розряд щонайменше 150 Дж, потім одразу компресії"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 60000
+      - id: shock-safety
+        label:
+          en: Check the safety before the shock and keep the pause in compressions short
+          cs: Před výbojem zkontrolovat bezpečnost a pauzu ve stlačování hrudníku udržet krátkou
+          uk: "Перед розрядом перевірити безпеку, паузу в компресіях тримати короткою"
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Shock
+          cs: Výboj
+          uk: "Розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC, hypotension and hypoxia
+      cs: ROSC, hypotenze a hypoxie
+      uk: "ВСК, гіпотензія та гіпоксія"
+    description:
+      en: A pulse is back. Tachycardia 115/min, pressure 85/55, SpO2 86 %; the right ventricle still fails. Oxygen, cautious fluids, a 12-lead ECG, anticoagulation agreed with the centre with CT angiography.
+      cs: Pulz je zpět. Tachykardie 115/min, tlak 85/55, SpO2 86 %; pravá komora stále selhává. Kyslík, opatrně tekutiny, 12svodové EKG, antikoagulace domluvená s centrem s CT angiografií.
+      uk: "Пульс повернувся. Тахікардія 115/хв, тиск 85/55, SpO2 86 %; правий шлуночок досі не справляється. Кисень, обережно рідини, ЕКГ у 12 відведеннях, антикоагуляція за згодою центру з КТ-ангіографією."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 115
+      vitals:
+        spo2: 86
+        etco2: 32
+        rr: 24
+        systolic: 85
+        diastolic: 55
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm pulse and signs of life, continue the ventilation
+          cs: Potvrdit pulz a známky života, pokračovat ve ventilaci
+          uk: "Підтвердити пульс і ознаки життя, продовжувати вентиляцію"
+      - id: oxygen-titration
+        label:
+          en: Oxygen to SpO2 94 to 98 %
+          cs: Kyslík na saturaci 94 až 98 %
+          uk: "Кисень до SpO2 94–98 %"
+        note:
+          en: After adjusting the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po úpravě kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після зміни подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: careful-fluids
+        label:
+          en: Cautious fluids only (a small bolus); a large volume worsens the failing right ventricle, a vasopressor if the pressure stays low
+          cs: Tekutiny jen opatrně (malý bolus); velký objem zhoršuje selhávající pravou komoru, při trvale nízkém tlaku vazopresor
+          uk: "Рідини лише обережно (малий болюс); великий об’єм погіршує недостатність правого шлуночка; якщо тиск лишається низьким — вазопресор"
+        note:
+          en: After fluids or a vasopressor, raise the pressure by hand in the patient card.
+          cs: Po tekutinách nebo vazopresoru zvyšte tlak ručně v kartě pacienta.
+          uk: "Після рідин або вазопресора підвищте тиск вручну в картці пацієнта."
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG (right ventricular strain, exclude an acute coronary syndrome)
+          cs: Pořídit 12svodové EKG (přetížení pravé komory, vyloučit akutní koronární syndrom)
+          uk: "Зняти ЕКГ у 12 відведеннях (перевантаження правого шлуночка, виключити гострий коронарний синдром)"
+        auto:
+          type: twelveLeadAcquired
+      - id: anticoagulation-decision
+        label:
+          en: Agree the anticoagulation (heparin) with the receiving centre; after the fibrinolytic the timing is their decision
+          cs: Domluvit antikoagulaci (heparin) s přijímajícím centrem; po fibrinolytiku je načasování na jejich rozhodnutí
+          uk: "Узгодити антикоагуляцію (гепарин) із центром, що приймає; після фібринолітика час уведення визначає центр"
+      - id: ct-centre-alert
+        label:
+          en: Pre-alert a centre with CT pulmonary angiography, thrombectomy and intensive care
+          cs: Avizovat centrum s CT plicní angiografií, trombektomií a intenzivní péčí
+          uk: "Завчасно сповістити центр із КТ-ангіографією легеневих артерій, тромбектомією та інтенсивною терапією"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient has a pulse and is handed over at the centre with a structured report.
+      cs: Pacientka má pulz a předává se v centru se strukturovanou zprávou.
+      uk: "У пацієнтки є пульс; у центрі її передають зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 108
+      vitals:
+        spo2: 93
+        etco2: 36
+        rr: 20
+        systolic: 96
+        diastolic: 60
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the collapse time, the PEA, the adrenaline doses, the fibrinolytic and its time and the duration of CPR
+          cs: Předat ve strukturované podobě, s časem kolapsu, PEA, dávkami adrenalinu, fibrinolytikem a jeho časem a délkou KPR
+          uk: "Передати за структурованою формою: час колапсу, ЕАБП, дози адреналіну, фібринолітик і час його введення, тривалість СЛР"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: PEA has become asystole. Continue the non-shockable algorithm with adrenaline; fibrinolysis remains an option when the embolism is suspected, and CPR then continues for 60 to 90 minutes.
+      cs: PEA přešla v asystolii. Pokračovat podle algoritmu pro nedefibrilovatelný rytmus s adrenalinem; při podezření na embolii zůstává fibrinolýza možností a KPR pak pokračuje 60 až 90 minut.
+      uk: "ЕАБП перейшла в асистолію. Продовжувати алгоритм без дефібриляції з адреналіном; за підозри на емболію фібриноліз лишається можливим, і тоді СЛР триває 60–90 хвилин."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm and the search for the cause
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus a v hledání příčiny
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, та шукати причину"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: plan-announced
+        label:
+          en: The leader announced the suspected embolism and the plan of prolonged CPR to the team
+          cs: Vedoucí týmu oznámil týmu podezření na embolii a plán prodloužené KPR
+          uk: "Лідер повідомив команді про підозру на емболію та план тривалої СЛР"
+      - id: friend-informed
+        label:
+          en: The friend was informed about the condition and the destination
+          cs: Kamarádka byla informována o stavu a cílovém pracovišti
+          uk: "Подругу поінформовано про стан і місце призначення"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene and make room in the crowd
+          cs: Zkontrolovat bezpečnost místa a vytvořit prostor v davu
+          uk: "Перевірити безпеку місця події та звільнити простір серед натовпу"
+      - id: takeover-cpr
+        label:
+          en: Take over the compressions from the bystanders without a gap
+          cs: Převzít stlačování hrudníku od svědků bez přerušení
+          uk: "Перейняти компресії у свідків без перерви"
+      - id: scene-history
+        label:
+          en: Obtain the history from the friend and the staff (the flight, medicines, the calf, the time of the collapse)
+          cs: Získat anamnézu od kamarádky a personálu (let, léky, lýtko, čas kolapsu)
+          uk: "Зібрати анамнез у подруги та персоналу (політ, ліки, литка, час колапсу)"

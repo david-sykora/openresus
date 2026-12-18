@@ -1,0 +1,36 @@
+# A valid sample file for the import journeys and the visual tests: the second phase cannot be reached
+# from the first one, so the import carries the warning "unreachablePhase" and the card shows its note.
+schemaVersion: 1
+id: with-warning
+version: 1
+title: { cs: "Scénář s upozorněním" }
+summary: { cs: "Dvě fáze, z první se do druhé nedá přejít." }
+briefing: { cs: "Pacient sedí na lavičce a stěžuje si na slabost. Tým je u něj první." }
+category: rhythm
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 48
+  weightKg: 65
+clock: { cs: "od příjezdu" }
+estimatedMinutes: 10
+keyTasks: []
+phases:
+  - id: first
+    title: { cs: "První fáze" }
+    description: { cs: "Pacientka je při vědomí a mluví." }
+    patient:
+      rhythmId: sinus
+      rateBpm: 76
+    tasks:
+      - id: assess
+        label: { cs: "Vyšetřit pacientku postupem ABCDE" }
+    transitions: []
+  - id: unreachable
+    title: { cs: "Nedostupná fáze" }
+    description: { cs: "Sem se nelze dostat." }
+    patient:
+      rhythmId: sinus
+    tasks: []
+    transitions: []
+extraTasks: []

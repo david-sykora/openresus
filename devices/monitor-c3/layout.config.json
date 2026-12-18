@@ -1,0 +1,38 @@
+{
+  "svg": "assets/layout.svg",
+  "output": "src/layout.generated.ts",
+  "stage": {
+    "x": 0,
+    "y": 0,
+    "width": 1521.35
+  },
+  "centredInWidth": 1920,
+  "imageElementId": "image1",
+  "elements": [
+    "button_a1",
+    "button_a2",
+    "button_a3",
+    "button_a4",
+    "button_a5",
+    "button_a6",
+    "button_a7",
+    "button_aed",
+    "button_analyse",
+    "button_back",
+    "button_bell",
+    "button_browser",
+    "button_charge",
+    "button_enter",
+    "button_event",
+    "button_home",
+    "button_manual",
+    "button_monitor",
+    "button_on",
+    "button_pacer",
+    "button_shock",
+    "led_jogdial",
+    "led_operating",
+    "led_power",
+    "monitor_area"
+  ]
+}

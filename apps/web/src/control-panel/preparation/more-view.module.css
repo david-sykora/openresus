@@ -1,0 +1,20 @@
+.more {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The end block (SX-80): after the hairline under "Advanced", 20 px above and 24 px below. */
+.end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding-block: 1.25rem var(--app-space-5);
+}
+
+/* The link button has 4 px of side padding; its text stands on the edge of the column. */
+.about {
+  display: flex;
+  margin-inline: calc(var(--app-space-1) * -1);
+  align-items: flex-start;
+}

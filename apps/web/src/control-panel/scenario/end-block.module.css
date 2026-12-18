@@ -1,0 +1,23 @@
+.block {
+  --end-edge: var(--color-ok);
+  --end-tint: var(--color-ok-tint);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding: var(--app-space-3);
+  background-color: var(--end-tint);
+  border: var(--border-width) solid var(--end-edge);
+  border-radius: var(--radius-sm);
+}
+
+.block[data-kind="branchEnd"] {
+  --end-edge: var(--color-danger);
+  --end-tint: var(--color-danger-tint);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-label);
+}

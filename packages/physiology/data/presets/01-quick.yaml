@@ -1,0 +1,43 @@
+# Quick presets of the control panel.
+#
+#   Normal: sinus 80, SpO2 98, EtCO2 38, RR 16, 120/80
+#   PEA:    organised rhythm 80, everything else 0
+#   pVT:    pulseless VT, all 0
+#   VF:     all 0
+#   Asystole: all 0
+#   ROSC:   sinus 100, SpO2 92, EtCO2 35, RR 20, 90/60
+# "All 0" means HR, SpO2, EtCO2, RR, systolic and diastolic pressure; the mean pressure is
+# derived by the model. The rhythm of pVT and VF is the default entry of the catalogue
+# (vt-pulseless, vf). Temperature and the other vitals are left as they are.
+- id: normal
+  labelKey: physiology.preset.normal
+  rhythmId: sinus
+  rateBpm: 80
+  vitals: { hr: 80, spo2: 98, etco2: 38, rr: 16, systolic: 120, diastolic: 80 }
+
+- id: pea
+  labelKey: physiology.preset.pea
+  rhythmId: pea
+  rateBpm: 80
+  vitals: { hr: 80, spo2: 0, etco2: 0, rr: 0, systolic: 0, diastolic: 0 }
+
+- id: pvt
+  labelKey: physiology.preset.pvt
+  rhythmId: vt-pulseless
+  vitals: { hr: 0, spo2: 0, etco2: 0, rr: 0, systolic: 0, diastolic: 0 }
+
+- id: vf
+  labelKey: physiology.preset.vf
+  rhythmId: vf
+  vitals: { hr: 0, spo2: 0, etco2: 0, rr: 0, systolic: 0, diastolic: 0 }
+
+- id: asystole
+  labelKey: physiology.preset.asystole
+  rhythmId: asystole
+  vitals: { hr: 0, spo2: 0, etco2: 0, rr: 0, systolic: 0, diastolic: 0 }
+
+- id: rosc
+  labelKey: physiology.preset.rosc
+  rhythmId: sinus
+  rateBpm: 100
+  vitals: { hr: 100, spo2: 92, etco2: 35, rr: 20, systolic: 90, diastolic: 60 }

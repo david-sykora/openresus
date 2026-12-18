@@ -1,0 +1,11 @@
+# Default sound output of the OpenResus image (rpi/provision/92-sound-output.sh, SOUND_CARD in
+# local.env). The card is named by its ALSA id, never by number. Do not write "defaults.pcm.card
+# <id>": ALSA rejects a string there and breaks.
+pcm.!default {
+  type plug
+  slave.pcm "dmix:CARD=@CARD@,DEV=0"
+}
+ctl.!default {
+  type hw
+  card "@CARD@"
+}

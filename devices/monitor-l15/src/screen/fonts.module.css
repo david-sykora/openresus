@@ -1,0 +1,42 @@
+/* The two bundled screen faces (L15-SCR-062, UI-06): units are px only (UI-01). */
+@font-face {
+  font-family: "Noto Sans ExtraCondensed";
+  src: url("../../assets/fonts/NotoSans-ExtraCondensedBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Noto Sans Condensed";
+  src: url("../../assets/fonts/NotoSans-CondensedMedium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Slashed zero and tabular figures in every number (L15-SCR-100 to L15-SCR-105). */
+.bold {
+  font-family: "Noto Sans ExtraCondensed", "Roboto Condensed", sans-serif;
+  font-weight: 700;
+  font-feature-settings:
+    "zero" 1,
+    "tnum" 1;
+}
+
+.medium {
+  font-family: "Noto Sans Condensed", "Roboto Condensed", sans-serif;
+  font-weight: 500;
+  font-feature-settings:
+    "zero" 1,
+    "tnum" 1;
+}
+
+.screen {
+  /* Over the canvases of the channel layer, which show through the holes of the background. */
+  position: relative;
+  z-index: 1;
+  display: block;
+  user-select: none;
+  shape-rendering: crispedges;
+}

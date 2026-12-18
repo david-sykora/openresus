@@ -1,0 +1,30 @@
+/* The check box is 30 px with a 2 px border. */
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  font-weight: 700;
+  line-height: 1;
+  background-color: var(--color-bg);
+  border: calc(var(--border-width) * 2) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.box[data-dashed] {
+  border-style: dashed;
+}
+
+.box[data-state="met"] {
+  color: var(--color-selected-text);
+  background-color: var(--color-accent-tint);
+  border-color: var(--color-accent);
+}
+
+.box[data-state="notMet"] {
+  color: var(--color-danger);
+  background-color: var(--color-danger-tint);
+  border-color: var(--color-danger);
+}

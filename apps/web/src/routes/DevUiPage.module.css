@@ -1,0 +1,5 @@
+.page {
+  min-height: 100%;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}

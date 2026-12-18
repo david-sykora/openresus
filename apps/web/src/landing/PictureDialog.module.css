@@ -1,0 +1,16 @@
+/* The large picture: the dialog is as wide as the picture, at most the window, and the picture is
+   at most as high as the window leaves room for under the heading (LN-24). */
+dialog.surface {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 9rem);
+  margin: 0 auto;
+  object-fit: contain;
+}

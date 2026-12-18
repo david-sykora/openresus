@@ -1,0 +1,118 @@
+/* The mixing desk, "Vital signs" (MX-38, MX-46): the header row, the panel "Advanced" and the
+   channel area. From 700 px the desk is as high as its column and gives the channel area the height
+   that is left (never below its own content: the sensor card, the labels and the steps around a
+   fader track of 80 px, 24.5 rem; then the column scrolls, MX-93); below it the desk is as high as
+   its content. */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.head {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  grid-row: 1;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 2rem;
+  margin-bottom: var(--app-space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  line-height: var(--line-height-body);
+}
+
+.headControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+/* The select's own label is visually hidden with an absolute box; this box is its containing block, so the
+   hidden label never adds to the scroll height of the document. */
+.changeTime {
+  position: relative;
+  display: inline-flex;
+  gap: var(--app-space-2);
+  align-items: center;
+}
+
+.changeTimeLabel {
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+/* The mode "Immediate | Prepare and send" is a choice group of two options, as wide as its labels
+   need and no wider than the row, so a long label wraps (MX-53). The hidden label of the group is
+   an absolute box; this box is its containing block, so it never adds to the scroll height of the
+   document. */
+.mode {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.advancedSlot {
+  grid-row: 2;
+  min-width: 0;
+}
+
+/* The channel area: the channels one under the other below 700 px, side by side from it, NIBP twice
+   as wide as one of the others (MX-46, MX-51). */
+.channels {
+  display: flex;
+  flex-direction: column;
+  grid-row: 4;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+@container (min-width: 700px) {
+  .channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 1fr 1fr 1fr;
+    grid-template-rows: minmax(min-content, 1fr);
+    gap: var(--app-space-1);
+  }
+}
+
+/* The pads card is one more column, a little narrower than one of the single channels, and the gap between the columns is
+   halved, so that the − and + of a channel (44 px each, side by side) still fit into a single channel beside the rail at
+   1180 px (MX-66, MX-51). */
+@container (min-width: 700px) {
+  .channels[data-pads] {
+    grid-template-columns: 1fr 1fr 2fr 1fr 1fr 1fr 0.9fr;
+    column-gap: calc(var(--app-space-1) / 2);
+  }
+}
+
+/* The rows above the channels are `max-content`, not `auto`: with `auto` a row whose content wraps
+   (the header of the desk in Ukrainian at 1180 px) keeps the height of its first line when the rows
+   do not fit the column, and the wrapped header lies over the bar and the channels. With
+   `max-content` the rows keep their whole content and the vitals section scrolls (MX-93, MX-104).
+   The channel area has no fixed floor: its floor is the content of a channel with the faders row at
+   9 rem, which is 24.5 rem, 15 px lower than the fixed 25.5 rem, and the header and the bar of
+   drafts keep 8 px and 4 px under them from 700 px, so that the whole desk with the bar of drafts
+   fits 512 px at 1180 x 820. */
+@container (min-width: 700px) {
+  .desk {
+    grid-template-rows: max-content max-content max-content minmax(min-content, 1fr);
+    height: 100%;
+  }
+
+  .head {
+    margin-bottom: var(--app-space-2);
+  }
+}

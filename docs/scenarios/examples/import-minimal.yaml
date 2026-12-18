@@ -1,0 +1,37 @@
+# The smallest scenario that can be imported into a training: Czech only, one phase, no tasks of
+# the patient's own. Import it in the setup of a training (see "Import into a training" in
+# docs/architecture/scenarios.md). The `id` is ignored; the server gives the import its own id.
+schemaVersion: 1
+id: minimal-example
+version: 1
+title: { cs: "Ukázkový scénář" }
+summary: { cs: "Jedna fáze, jeden pacient a dva úkoly. Slouží jako vzor souboru pro import." }
+briefing:
+  { cs: "Muž kolem 60 let sedí na lavičce a stěžuje si na tlak na hrudi. Tým je u něj první." }
+category: rhythm
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 60
+  weightKg: 80
+clock: { cs: "od příjezdu" }
+estimatedMinutes: 10
+keyTasks: []
+phases:
+  - id: assessment
+    title: { cs: "Vyšetření pacienta" }
+    description:
+      {
+        cs: "Pacient je při vědomí, dýchá a má hmatný pulz. Instruktor nechá tým pacienta vyšetřit postupem ABCDE.",
+      }
+    patient:
+      rhythmId: sinus
+      rateBpm: 80
+      vitals: { spo2: 97, systolic: 125, diastolic: 80, rr: 14, etco2: 38 }
+    tasks:
+      - id: abcde
+        label: { cs: "Vyšetřit pacienta postupem ABCDE" }
+      - id: ecg
+        label: { cs: "Připojit monitor a zhodnotit rytmus" }
+    transitions: []
+extraTasks: []

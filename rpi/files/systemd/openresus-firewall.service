@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenResus firewall: no forwarding from the access point
+# Before the network comes up, so the rule is in place before the hotspot (and its forwarding) is.
+DefaultDependencies=no
+Before=network-pre.target NetworkManager.service
+Wants=network-pre.target
+After=local-fs.target
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Loads only this table; other tables are never touched. A restart first removes it (ExecStop).
+ExecStart=/usr/sbin/nft -f /etc/openresus/openresus-ap.nft
+ExecStop=-/usr/sbin/nft delete table inet openresus_ap
+
+[Install]
+WantedBy=sysinit.target

@@ -1,0 +1,634 @@
+{
+  "name": "MonitorB8",
+  "profileHint": "Пункти групи Симуляція діють одразу, інші налаштування - після наступного ввімкнення.",
+  "frontPanel": {
+    "imageAlt": "Дисплейний блок MonitorB8"
+  },
+  "control": {
+    "powerButton": "Кнопка ввімкнення та очікування",
+    "knob": "Поворотна ручка"
+  },
+  "screen": {
+    "welcomeWordmark": "MonitorB8",
+    "welcomeSubtitle": "Інтенсивна терапія",
+    "poweringDownTitle": "Вимкнення",
+    "windowHr": "HR",
+    "windowSpo2": "SpO2",
+    "windowCo2": "CO2",
+    "windowNibp": "NIBP",
+    "unitPerMin": "/min",
+    "unitPercent": "%",
+    "unitMmHg": "mmHg",
+    "unitCelsius": "°C",
+    "limitOff": "ВИМК",
+    "prefixSys": "SYS",
+    "prefixDia": "DIA",
+    "prefixMean": "M",
+    "labelEt": "Et",
+    "linePr": "PR {value} /min",
+    "lineFi": "Fi {value}",
+    "lineRr": "RR {value} /min",
+    "wavePleth": "Pleth",
+    "waveCo2": "CO2",
+    "waveFilter": "Моніт. фільтр",
+    "waveCalibration": "1 mV",
+    "sourceEcg": "ECG",
+    "sourcePleth": "Pleth",
+    "nibpCuffSize": "Дорослий",
+    "lineCuff": "Манжета {value}",
+    "nibpModeManual": "Вручну",
+    "nibpModeAuto": "Auto",
+    "nibpModeStat": "STAT",
+    "tempOff": "Вимк",
+    "audioOffApnea": "АПН",
+    "audioOffEcg": "ЕКГ",
+    "audioOffApneaEcg": "АПН ЕКГ",
+    "audioOffAll": "УСІ"
+  },
+  "menuBar": {
+    "alarmsSetup": "Налашт.\nтривог",
+    "monitorSetup": "Налашт.\nмонітора",
+    "procedures": "Процедури",
+    "dataPages": "Дані та\nсторінки",
+    "trends": "Тренди",
+    "printWaveforms": "Друк\nкривих",
+    "freezeSnapshot": "Фіксація/\nЗнімок",
+    "nibpStart": "NIBP\nСтарт",
+    "nibpCancel": "NIBP\nСкасувати",
+    "nibpAutoStart": "NIBP Auto\nСтарт",
+    "nibpAutoStop": "NIBP Auto\nСтоп",
+    "zeroAll": "Обнулити\nтиски"
+  },
+  "menu": {
+    "title": {
+      "monitorSetup": "Налаштування монітора",
+      "procedures": "Процедури",
+      "alarmsSetup": "Налаштування тривог",
+      "ecg": "ЕКГ",
+      "spo2": "SpO2",
+      "nibp": "Неінвазивний артеріальний тиск",
+      "co2": "Гази дихальних шляхів",
+      "temperature": "Температура"
+    },
+    "tab": {
+      "mainSetup": "Основні\nналаштування",
+      "defaultsService": "Типові\nта сервіс",
+      "alarmLimits": "Межі\nтривог",
+      "alarmPriorities": "Пріоритети\nтривог",
+      "arrhythmia": "Аритмія",
+      "audibleVisual": "Звук і\nсвітло",
+      "pauseMonitoring": "Пауза\nмоніторингу",
+      "ecg": "ЕКГ",
+      "st": "ST",
+      "qt": "QT",
+      "setup": "Налаштування",
+      "advanced": "Додатково",
+      "hrPrAlarms": "Тривоги HR/PR",
+      "pvcSvcAlarms": "Тривоги PVC/SVC",
+      "spo2": "SpO2",
+      "spo2Second": "SpO2(2)",
+      "alarms": "Тривоги",
+      "co2": "CO2",
+      "t1": "T1",
+      "t2": "T2"
+    },
+    "button": {
+      "screenSetup": "Налаштування екрана",
+      "colors": "Кольори",
+      "soundVolumes": "Гучність\nзвуків",
+      "parameterSetup": "Налаштування\nпараметрів",
+      "touchscreenOff": "Сенсорний\nекран ВИМК",
+      "batteryStatus": "Стан батареї",
+      "admitDischarge": "Прийом/\nВиписка",
+      "standby": "Очікування",
+      "printing": "Друк",
+      "defaultSetup": "Типові налаштування",
+      "ipCalibration": "IP калібрування",
+      "serviceCalibrations": "Сервісні калібрування",
+      "service": "Сервіс",
+      "cardiacOutput": "Серцевий\nвикид",
+      "catheterInsertion": "Введення\nкатетера",
+      "wedge": "Заклинювання",
+      "twelveLeadAnalysis": "12 відведень,\nаналіз",
+      "stTrends": "Тренди ST",
+      "spirometryLoops": "Спірометричні\nпетлі",
+      "timers": "Таймери",
+      "updateLeadSet": "Оновити набір\nвідведень",
+      "ecgSource": "Джерело ECG",
+      "ecgTwelveLeadAnalysis": "Аналіз\n12 відведень",
+      "allEcgWaveforms": "Усі\nкриві ECG",
+      "startManualNibp": "Старт\nручного NIBP",
+      "cancelNibp": "Скасувати NIBP",
+      "startCycling": "Старт циклу",
+      "stopCycling": "Стоп циклу",
+      "startStat": "Старт STAT",
+      "stopStat": "Стоп STAT",
+      "autoLimits": "Авто межі",
+      "defaultLimits": "Типові межі",
+      "undoSettings": "Скасувати зміни",
+      "delaysInfo": "Інфо про затримки",
+      "groupEcg": "ЕКГ",
+      "groupInvasive": "Інвазивні тиски",
+      "groupOther": "Інші параметри",
+      "activateAllAudible": "Активувати всі\nзвукові тривоги",
+      "pauseAll5": "Призупинити весь\nзвук на 5 хв"
+    },
+    "exit": {
+      "close": "Закрити",
+      "previousMenu": "Попереднє меню"
+    },
+    "field": {
+      "ecg1Lead": "Відведення\nECG 1",
+      "ecg2Lead": "Відведення\nECG 2",
+      "ecg3Lead": "Відведення\nECG 3",
+      "vaLeadPosition": "Позиція\nвідведення Va",
+      "beatVolume": "Гучність\nударів",
+      "beatSource": "Джерело\nударів",
+      "size": "Розмір",
+      "hemoSweepSpeed": "Hemo швидкість\nрозгортки",
+      "primaryHrSource": "Основне\nджерело HR",
+      "showPulseRate": "Показати\nчастоту пульсу",
+      "averaging": "Усереднення",
+      "sensitivity": "Чутливість",
+      "variableBeatToneSource": "Джерело\nзмінного тону",
+      "scale": "Шкала",
+      "co2SweepSpeed": "Швидкість\nрозгортки CO2",
+      "showWithEtco2": "Показати з EtCO2",
+      "fio2Level": "Рівень FiO2",
+      "n2oLevel": "Рівень N2O",
+      "measurement": "Вимірювання",
+      "label": "Мітка",
+      "nibpAuto": "NIBP\nAuto",
+      "cycleTime": "Час\nциклу",
+      "completedNibpVolume": "Гучність\nзавершення NIBP",
+      "displayFormat": "Формат\nвідображення",
+      "cuffSize": "Розмір\nманжети",
+      "autoInitialInflate": "Авто початкове\nнагнітання",
+      "initPressure": "Початковий тиск\nmmHg",
+      "volumeFor": "Гучність тривог для:",
+      "volumeHighMedium": "Високий і середній пріоритет",
+      "volumeLow": "Низький пріоритет",
+      "alarmLight": "Світло тривоги\n%",
+      "audioOffHeading": "Назавжди вимкнути звукові тривоги",
+      "primaryHrSourceLabel": "Основне джерело HR:"
+    },
+    "choice": {
+      "primaryHr": "Основна HR",
+      "ecg": "ECG",
+      "pleth": "Pleth",
+      "auto": "AUTO",
+      "spo2": "SpO2",
+      "spo2Second": "SpO2(2)",
+      "off": "Вимк",
+      "on": "Увімк",
+      "normal": "Нормальна",
+      "maximum": "Максимум",
+      "sysDiaMean": "Sys/Dia (середній)",
+      "meanSysDia": "(середній) Sys/Dia",
+      "cuffAdult": "Дорослий",
+      "cuffChild": "Дитина",
+      "cuffInfant": "Немовля",
+      "nibpAutoOn": "УВІМК",
+      "audioOffApnea": "Звук апное\nвимкнено",
+      "audioOffEcg": "Звук ЕКГ\nвимкнено",
+      "audioOffApneaEcg": "Звук апное та\nЕКГ вимкнено",
+      "audioOffAll": "Звук усіх тривог\nвимкнено"
+    },
+    "alarm": {
+      "bar": {
+        "hr": "HR\nЕКГ",
+        "hrCritical": "HR ЕКГ\nкрит.",
+        "spo2": "SpO2",
+        "spo2Critical": "SpO2\nкрит.",
+        "prSpo2": "PR\nSpO2",
+        "nibpSys": "NIBP\nсист.",
+        "nibpMean": "NIBP\nсеред.",
+        "nibpDia": "NIBP\nдіаст.",
+        "etco2": "CO2\nET",
+        "rrCo2": "RR\nCO2",
+        "t1": "T1"
+      },
+      "heading": {
+        "source": "Джерело",
+        "value": "Значення /хв",
+        "high": "Верхня",
+        "low": "Нижня",
+        "alarmOn": "Тривога увімк"
+      },
+      "row": {
+        "hr": "HR(ЕКГ)\nТахі/Бради",
+        "hrCritical": "Критичні\nТахі/Бради",
+        "pr": "PR(SpO2)"
+      },
+      "column": {
+        "spo2": "SpO2",
+        "spo2Critical": "SpO2 критична",
+        "prSpo2": "PR SpO2",
+        "nibpSys": "Сист",
+        "nibpMean": "Серед",
+        "nibpDia": "Діаст",
+        "etco2": "EtCO2",
+        "rrCo2": "RR",
+        "apnea": "Апное (CO2)",
+        "t1": "T1"
+      },
+      "choice": {
+        "alarmOn": "Тривога увімк",
+        "alarmOff": "Тривога вимк",
+        "criticalAlarmOn": "Крит. тривога увімк",
+        "criticalAlarmOff": "Крит. тривога вимк"
+      }
+    },
+    "priority": {
+      "tachy": "Тахі/PR висока",
+      "brady": "Бради/PR низька",
+      "leadsOff": "Відведення ЕКГ відключено",
+      "vTach": "ШТ",
+      "spo2High": "SpO2 висока",
+      "spo2Low": "SpO2 низька",
+      "spo2ProbeOff": "Датчик SpO2 знято",
+      "nibp": "NIBP високий/низький",
+      "temperature": "Температура висока/низька",
+      "co2": "CO2 високий/низький",
+      "rrCo2": "RR (CO2) висока/низька",
+      "apneaCo2": "Апное (CO2)"
+    }
+  },
+  "twelveLead": {
+    "title": {
+      "view": "Аналіз 12 відведень",
+      "settings": "Налаштування 12 відведень",
+      "savedReports": "Збережені звіти"
+    },
+    "key": {
+      "settings": "Налаштування",
+      "now": "12 відведень зараз",
+      "sendToServer": "Надіслати на сервер",
+      "print": "Друк",
+      "serverPrint": "Сервер + друк",
+      "delete": "Видалити",
+      "stabilizeBaseline": "Стабілізувати ізолінію",
+      "savedReports": "Збережені звіти",
+      "realTimeView": "Перегляд у реальному часі",
+      "filter": "Фільтр",
+      "view": "Переглянути",
+      "confirm": "Підтвердити",
+      "cancel": "Скасувати"
+    },
+    "field": {
+      "name": "ПІБ:",
+      "mrn": "MRN:",
+      "gender": "Стать",
+      "age": "Вік"
+    },
+    "choice": {
+      "male": "Чоловіча",
+      "female": "Жіноча",
+      "unset": "---"
+    },
+    "reportFilter": "Діагностичний (0,56 - 150 Гц)"
+  },
+  "msg": {
+    "leadsOff": "Відведення відключено",
+    "leadsOffWave": "Відведення відключено",
+    "leadOffRa": "Відведення RA відключено",
+    "leadOffLa": "Відведення LA відключено",
+    "leadOffLl": "Відведення LL відключено",
+    "leadOffRl": "Відведення RL відключено",
+    "leadOffV": "Відведення V відключено",
+    "leadOffV1": "Відведення V1 відключено",
+    "leadOffV2": "Відведення V2 відключено",
+    "leadOffV3": "Відведення V3 відключено",
+    "leadOffV4": "Відведення V4 відключено",
+    "leadOffV5": "Відведення V5 відключено",
+    "leadOffV6": "Відведення V6 відключено",
+    "leadChanged": "Відведення змінено",
+    "tachy": "Тахі",
+    "brady": "Бради",
+    "asystole": "Асистолія",
+    "vfibVtach": "ФШ/ШТ",
+    "vtach": "ШТ",
+    "spo2ProbeOff": "Датчик SpO2 знято",
+    "probeOff": "Датчик знято",
+    "noSpo2Pulse": "Немає пульсу SpO2",
+    "noPulse": "Немає пульсу",
+    "lowPerfusion": "Низька перфузія",
+    "spo2Artifact": "Артефакт",
+    "spo2High": "SpO2 висока",
+    "spo2Low": "SpO2 низька",
+    "prHigh": "PR(SpO2) висока",
+    "prLow": "PR(SpO2) низька",
+    "nibpWeakPulsation": "Слабка пульсація",
+    "nibpArtifacts": "Артефакти",
+    "nibpLongMeasTime": "Тривалий час вимір.",
+    "nibpCuffOverpress": "Надлишковий тиск у манжеті",
+    "nibpAirLeakage": "Витік повітря",
+    "nibpCuffLoose": "Манжета відійшла",
+    "checkNibp": "Перевірте NIBP",
+    "nibpAirLeakageAlarm": "NIBP витік повітря",
+    "nibpCuffOcclusion": "NIBP оклюзія манжети",
+    "nibpCuffLooseAlarm": "NIBP манжета відійшла",
+    "nibpLimits": {
+      "sysHigh": "NIBP Sys високий",
+      "sysLow": "NIBP Sys низький",
+      "diaHigh": "NIBP Dia високий",
+      "diaLow": "NIBP Dia низький",
+      "meanHigh": "NIBP серед. високий",
+      "meanLow": "NIBP серед. низький"
+    },
+    "co2Calibrating": "Калібрування",
+    "checkSampleLine": "Перевірте лінію забору",
+    "apneaDeactivated": "Апное деактивовано",
+    "co2OverScale": "Понад шкалу",
+    "apneaCo2": "Апное (CO2)",
+    "etco2High": "EtCO2 високий",
+    "etco2Low": "EtCO2 низький",
+    "rrCo2High": "RR (CO2) висока",
+    "rrCo2Low": "RR (CO2) низька",
+    "noTempSensor": "Датчик не виявлено",
+    "t1High": "T1 висока",
+    "t1Low": "T1 низька",
+    "l12CableOff": "Кабель відключено",
+    "l12NoCable": "Немає кабелю з 10 або 6 відведеннями",
+    "l12VLeadsOff": "Відведення V відключено",
+    "l12DiagLeadsNeeded": "Потрібно 12 діагностичних відведень",
+    "l12GenderNotDefined": "Стать не визначено",
+    "l12CollectingWave": "Зачекайте - збір кривої",
+    "notImplemented": "Не\nреалізовано"
+  },
+  "setup": {
+    "group": {
+      "general": "Загальні",
+      "ecg": "ЕКГ",
+      "spo2": "SpO2",
+      "nibp": "NIBP",
+      "co2": "CO2",
+      "temperature": "Температура",
+      "alarms": "Тривоги",
+      "sounds": "Звуки",
+      "twelveLead": "ЕКГ у 12 відведеннях",
+      "simulation": "Симуляція"
+    },
+    "field": {
+      "general": {
+        "language": "Мова",
+        "profileName": "Назва профілю"
+      },
+      "ecg": {
+        "ecg1Lead": "Відведення ЕКГ 1",
+        "ecg2Lead": "Відведення ЕКГ 2",
+        "ecg3Lead": "Відведення ЕКГ 3",
+        "size": "Розмір ЕКГ",
+        "hemoSweepSpeedMmPerS": "Швидкість розгортки ЕКГ і плетизмограми",
+        "beatVolume": "Гучність тону ударів",
+        "beatSource": "Джерело тону ударів",
+        "primaryHrSource": "Основне джерело HR"
+      },
+      "spo2": {
+        "size": "Розмір плетизмограми",
+        "showPulseRate": "Показувати частоту пульсу",
+        "averagingS": "Усереднення SpO2",
+        "variableBeatToneSource": "Джерело змінного тону ударів"
+      },
+      "nibp": {
+        "cycleTimeMin": "Цикл NIBP",
+        "completedVolume": "Гучність завершеного NIBP",
+        "displayFormat": "Формат відображення NIBP",
+        "cuffSize": "Розмір манжети",
+        "autoInitialInflate": "Автоматичне початкове накачування",
+        "initPressureMmHg": "Початковий тиск (mmHg)"
+      },
+      "co2": {
+        "scaleMaxMmHg": "Шкала CO2",
+        "sweepSpeedMmPerS": "Швидкість розгортки CO2"
+      },
+      "temperature": {
+        "measurement": "Вимірювання температури",
+        "label": "Позначення температури"
+      },
+      "alarms": {
+        "hr": {
+          "enabled": "HR: тривога увімкнена",
+          "high": "HR: верхня межа",
+          "low": "HR: нижня межа"
+        },
+        "hrCritical": {
+          "enabled": "HR критична: тривога увімкнена",
+          "high": "HR критична: верхня межа",
+          "low": "HR критична: нижня межа"
+        },
+        "spo2": {
+          "enabled": "SpO2: тривога увімкнена",
+          "high": "SpO2: верхня межа",
+          "low": "SpO2: нижня межа"
+        },
+        "spo2Critical": {
+          "enabled": "SpO2 критична: тривога увімкнена",
+          "high": "SpO2 критична: верхня межа",
+          "low": "SpO2 критична: нижня межа"
+        },
+        "prSpo2": {
+          "enabled": "PR (SpO2): тривога увімкнена",
+          "high": "PR (SpO2): верхня межа",
+          "low": "PR (SpO2): нижня межа"
+        },
+        "nibpSys": {
+          "enabled": "NIBP систолічний: тривога увімкнена",
+          "high": "NIBP систолічний: верхня межа",
+          "low": "NIBP систолічний: нижня межа"
+        },
+        "nibpMean": {
+          "enabled": "NIBP середній: тривога увімкнена",
+          "high": "NIBP середній: верхня межа",
+          "low": "NIBP середній: нижня межа"
+        },
+        "nibpDia": {
+          "enabled": "NIBP діастолічний: тривога увімкнена",
+          "high": "NIBP діастолічний: верхня межа",
+          "low": "NIBP діастолічний: нижня межа"
+        },
+        "etco2": {
+          "enabled": "EtCO2: тривога увімкнена",
+          "high": "EtCO2: верхня межа",
+          "low": "EtCO2: нижня межа"
+        },
+        "rrCo2": {
+          "enabled": "ЧД (CO2): тривога увімкнена",
+          "high": "ЧД (CO2): верхня межа",
+          "low": "ЧД (CO2): нижня межа"
+        },
+        "t1": {
+          "enabled": "Температура 1: тривога увімкнена",
+          "high": "Температура 1: верхня межа",
+          "low": "Температура 1: нижня межа"
+        },
+        "apneaLimitS": "Межа апное, CO2 (s)",
+        "priority": {
+          "tachy": "Пріоритет: тахікардія / високий PR",
+          "brady": "Пріоритет: брадикардія / низький PR",
+          "vTach": "Пріоритет: шлуночкова тахікардія",
+          "leadsOff": "Пріоритет: відключені відведення ЕКГ",
+          "spo2High": "Пріоритет: SpO2 висока",
+          "spo2Low": "Пріоритет: SpO2 низька",
+          "spo2ProbeOff": "Пріоритет: датчик SpO2 відключено",
+          "nibp": "Пріоритет: NIBP високий/низький",
+          "co2": "Пріоритет: CO2 високий/низький",
+          "rrCo2": "Пріоритет: ЧД (CO2) висока/низька",
+          "apneaCo2": "Пріоритет: апное (CO2)",
+          "temperature": "Пріоритет: температура висока/низька"
+        },
+        "volumeHighMedium": "Гучність: високий і середній пріоритет",
+        "volumeLow": "Гучність: низький пріоритет",
+        "lightPercent": "Світло тривоги (%)",
+        "audioOffGroup": "Назавжди вимкнені звукові тривоги",
+        "pauseExtendedMin": "Подовжена пауза звуку (min)",
+        "latching": "Утримання тривог",
+        "techDeactivation": "Технічні тривоги можна деактивувати",
+        "lowToneRepeat": "Повтор тону низького пріоритету"
+      },
+      "sounds": {
+        "touchVolume": "Гучність дотику",
+        "alarmToneSet": "Набір тонів тривоги",
+        "reminderVolume": "Гучність нагадування"
+      },
+      "twelveLead": {
+        "patientDataRequired": "Дані пацієнта обов’язкові для ЕКГ у 12 відведеннях"
+      },
+      "simulation": {
+        "mains": "Мережеве живлення",
+        "startMode": "Запуск після ввімкнення"
+      }
+    },
+    "choice": {
+      "off": "Вимкнено",
+      "none": "Немає",
+      "language": {
+        "en": "Англійська",
+        "cs": "Чеська",
+        "uk": "Українська"
+      },
+      "lead": {
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V1": "V1",
+        "V2": "V2",
+        "V3": "V3",
+        "V4": "V4",
+        "V5": "V5",
+        "V6": "V6"
+      },
+      "size": {
+        "0p5x": "0.5x",
+        "1x": "1x",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x"
+      },
+      "sweepSpeed": {
+        "25": "25 mm/s",
+        "50": "50 mm/s",
+        "0p625": "0.625 mm/s",
+        "6p25": "6.25 mm/s",
+        "12p5": "12.5 mm/s"
+      },
+      "beatSource": {
+        "primaryHr": "Основне HR",
+        "ecg": "ЕКГ",
+        "pleth": "Pleth"
+      },
+      "hrSource": {
+        "auto": "AUTO",
+        "ecg": "ЕКГ",
+        "pleth": "Pleth"
+      },
+      "variableBeat": {
+        "spo2": "SpO2"
+      },
+      "averaging": {
+        "2s": "2 s",
+        "4s": "4 s",
+        "8s": "8 s",
+        "10s": "10 s",
+        "12s": "12 s",
+        "14s": "14 s",
+        "16s": "16 s"
+      },
+      "cycleTime": {
+        "1": "1 min",
+        "2": "2 min",
+        "3": "3 min",
+        "4": "4 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "20": "20 min",
+        "30": "30 min",
+        "60": "1 h",
+        "120": "2 h",
+        "240": "4 h",
+        "2p5": "2.5 min"
+      },
+      "displayFormat": {
+        "sysDiaMean": "Sys/Dia (середній)",
+        "meanSysDia": "(середній) Sys/Dia"
+      },
+      "cuffSize": {
+        "adult": "Дорослий"
+      },
+      "co2Scale": {
+        "50": "0 - 50",
+        "75": "0 - 75",
+        "100": "0 - 100"
+      },
+      "tempLabel": {
+        "T1": "T1",
+        "Eso": "Eso",
+        "Naso": "Naso",
+        "Tymp": "Tymp",
+        "Rect": "Rect",
+        "Axil": "Axil",
+        "Skin": "Skin",
+        "AirW": "AirW",
+        "Room": "Room",
+        "Myo": "Myo",
+        "Core": "Core",
+        "Surf": "Surf",
+        "Blad": "Blad"
+      },
+      "priority": {
+        "high": "Високий",
+        "medium": "Середній",
+        "low": "Низький"
+      },
+      "audioOff": {
+        "apnea": "Звук апное вимкнено",
+        "ecg": "Звук ЕКГ вимкнено",
+        "apneaEcg": "Звук апное та ЕКГ вимкнено",
+        "all": "Звук усіх тривог вимкнено"
+      },
+      "pauseMin": {
+        "2": "2 min",
+        "5": "5 min"
+      },
+      "latching": {
+        "highOnly": "Лише високий пріоритет",
+        "all": "Усі тривоги"
+      },
+      "lowToneRepeat": {
+        "once": "Один раз",
+        "every25s": "Кожні 25 s"
+      },
+      "alarmToneSet": {
+        "legacy": "Попередній"
+      },
+      "startMode": {
+        "instant": "Миттєвий",
+        "realistic": "Реалістичний"
+      }
+    }
+  }
+}

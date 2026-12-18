@@ -1,0 +1,119 @@
+# Ventricular rhythms.
+# References (textbook-typical values for a training simulator; not clinical advice):
+#   [1] Goldberger AL, Goldberger ZD, Shvilkin A. Goldberger's Clinical Electrocardiography:
+#       A Simplified Approach. Elsevier.
+#   [2] Surawicz B, Knilans TK. Chou's Electrocardiography in Clinical Practice. Elsevier.
+#   [3] European Resuscitation Council Guidelines, Advanced Life Support (rhythm recognition).
+#   [4] Project documents: the quick presets (../presets/01-quick.yaml),
+#       docs/devices/monitor-l15/06-aed.md (L15-AED-040 to L15-AED-044, OQ-047),
+#       docs/devices/monitor-l15/09-pacing.md (L15-PAC-001).
+#
+# Values and where they come from:
+#   - Ventricular tachycardia: wide QRS (typically 140-200 ms), rate over 100 bpm, usually
+#     120-250 bpm (range 100-250 here) [1][2][3]. Polymorphic VT / torsades de pointes: wide,
+#     changing QRS axis ("twisting" over about 5-20 beats), rate about 200-250 bpm [1][2].
+#   - Shock advisory descriptors: VT with a pulse, pulseless VT and polymorphic VT have a rate
+#     of at least 120 bpm and a QRS of at least 160 ms, so they are shockable by the device
+#     rules L15-AED-041 and L15-AED-044, which look at the ECG only (OQ-047) [4]. Only
+#     descriptors are stored here; the decision is made by the device.
+#   - Ventricular fibrillation: chaotic activity, rate 150-500 bpm [1][3]; the protocol limits
+#     the rate to 300 bpm, so 300 bpm (5 Hz) is used. Peak-to-peak amplitude follows the
+#     thresholds of L15-AED-040 and L15-AED-043 [4]: coarse VF is at least 0.20 mV (here 0.5 mV
+#     for the default entry and 0.8 mV for the coarse entry), fine VF is between 0.08 and
+#     0.20 mV (here 0.15 mV). The generator parameter amplitudeMv equals defaultAmplitudeMv.
+#   - Idioventricular rhythm: wide QRS (here 160 ms), rate 20-40 bpm [1][2]. It is treated as
+#     perfusing, like the other organised rhythms with the vitals of the quick preset "Normal" (open
+#     question OQ-111).
+#   - Pulseless rhythms: all vitals 0, as in the quick presets for pVT and VF [4]; the
+#     displayed heart rate of a pulseless rhythm is 0.
+#   - rateVariability: design parameter, 0 for regular monomorphic VT.
+- id: vt-pulse
+  labelKey: physiology.rhythm.vtPulse
+  category: perfusing
+  defaultRateBpm: 150
+  rateRange: { minBpm: 100, maxBpm: 250 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: ventricular
+    params: { qrsMs: 160, rateVariability: 0 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 150, qrsMs: 160, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: vt-pulseless
+  labelKey: physiology.rhythm.vtPulseless
+  category: nonPerfusing
+  defaultRateBpm: 180
+  rateRange: { minBpm: 100, maxBpm: 250 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: ventricular
+    params: { qrsMs: 180, rateVariability: 0 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 180, qrsMs: 180, pulseless: true }
+  defaultVitals: { hr: 0, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true
+
+- id: polymorphic-vt
+  labelKey: physiology.rhythm.polymorphicVt
+  category: nonPerfusing
+  defaultRateBpm: 220
+  rateRange: { minBpm: 150, maxBpm: 300 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: polymorphic-vt
+    params: { qrsMs: 180, twistCycleBeats: 10 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 220, qrsMs: 180, pulseless: true }
+  defaultVitals: { hr: 0, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true
+
+- id: vf
+  labelKey: physiology.rhythm.vf
+  category: nonPerfusing
+  defaultRateBpm: 300
+  rateRange: { minBpm: 150, maxBpm: 300 }
+  defaultAmplitudeMv: 0.5
+  generator:
+    id: fibrillation
+    params: { amplitudeMv: 0.5 }
+  shockAdvisory: { peakToPeakMv: 0.5, rateBpm: 300, qrsMs: 0, pulseless: true }
+  defaultVitals: { hr: 0, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true
+
+- id: vf-coarse
+  labelKey: physiology.rhythm.vfCoarse
+  category: nonPerfusing
+  defaultRateBpm: 300
+  rateRange: { minBpm: 150, maxBpm: 300 }
+  defaultAmplitudeMv: 0.8
+  generator:
+    id: fibrillation
+    params: { amplitudeMv: 0.8 }
+  shockAdvisory: { peakToPeakMv: 0.8, rateBpm: 300, qrsMs: 0, pulseless: true }
+  defaultVitals: { hr: 0, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true
+
+- id: vf-fine
+  labelKey: physiology.rhythm.vfFine
+  category: nonPerfusing
+  defaultRateBpm: 300
+  rateRange: { minBpm: 150, maxBpm: 300 }
+  defaultAmplitudeMv: 0.15
+  generator:
+    id: fibrillation
+    params: { amplitudeMv: 0.15 }
+  shockAdvisory: { peakToPeakMv: 0.15, rateBpm: 300, qrsMs: 0, pulseless: true }
+  defaultVitals: { hr: 0, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true
+
+- id: idioventricular
+  labelKey: physiology.rhythm.idioventricular
+  category: perfusing
+  defaultRateBpm: 30
+  rateRange: { minBpm: 20, maxBpm: 40 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: ventricular
+    params: { qrsMs: 160, rateVariability: 0.02 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 30, qrsMs: 160, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true

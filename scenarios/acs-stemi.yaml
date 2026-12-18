@@ -1,0 +1,414 @@
+# Acute coronary syndrome with ST elevation: crushing chest pain, the 12-lead ECG within 10 minutes, an inferior
+# infarction with right-sided and posterior leads, aspirin, nitrate and analgesia, the pre-alert of the catheter
+# laboratory and direct transfer for primary PCI. The red branch is ventricular fibrillation with the pads already
+# on: a shock, ROSC with hypotension and the same handover; asystole when no shock is given.
+# The ERC 2025 guidelines have no chapter on acute coronary syndromes; the values follow general cardiology practice
+# (ESC guideline level) and the ERC statements on aspirin, the 120-minute window and the STEMI networks. Own words;
+# the clinical values are a teaching aid.
+schemaVersion: 1
+id: acs-stemi
+version: 2
+title:
+  en: Acute coronary syndrome with ST elevation
+  cs: Akutní koronární syndrom se STEMI
+  uk: "Гострий коронарний синдром з елевацією ST"
+summary:
+  en: Man (58) with 40 minutes of crushing chest pain, sweating and nausea. The 12-lead ECG shows an inferior STEMI; aspirin, nitrate, analgesia, pre-alert of the catheter laboratory and transfer for PCI.
+  cs: Muž (58) se 40 minut trvající svíravou bolestí na hrudi, zpocený, s nauzeou. Na 12svodovém EKG spodní STEMI; kyselina acetylsalicylová, nitrát, analgezie, avízo katetrizační laboratoře, odvoz k PCI.
+  uk: "Чоловік (58), 40 хвилин стискальний біль у грудях, пітливість, нудота. ЕКГ у 12 відведеннях: нижній STEMI; ацетилсаліцилова кислота, нітрат, знеболення, сповіщення катетеризаційної лабораторії, PCI."
+briefing:
+  en: A man of about 60 called for pressure behind the breastbone that began 40 minutes ago while climbing stairs. He is pale, sweating and feels sick. You arrive with a monitor and a defibrillator.
+  cs: Muž kolem 60 let volá pro tlak za hrudní kostí, který začal před 40 minutami při chůzi do schodů. Je bledý, zpocený a je mu na zvracení. Přijíždíte s monitorem a defibrilátorem.
+  uk: "Чоловік близько 60 років викликав допомогу через тиск за грудниною, що почався 40 хвилин тому під час підйому сходами. Він блідий, спітнілий, його нудить. Ви прибуваєте з монітором і дефібрилятором."
+category: rhythm
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 58
+  weightKg: 90
+  history:
+    en: Smoker, high cholesterol treated irregularly, father died of a heart attack. No earlier chest pain, no allergy known, no anticoagulant.
+    cs: Kuřák, nepravidelně léčený vysoký cholesterol, otec zemřel na infarkt. Dosud bez bolestí na hrudi, bez známé alergie, bez antikoagulace.
+    uk: "Курить, високий рівень холестерину лікує нерегулярно, батько помер від інфаркту. Раніше болю в грудях не було, алергії не відомо, антикоагулянтів не приймає."
+clock:
+  en: since the first contact
+  cs: od prvního kontaktu
+  uk: "від першого контакту"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [twelve-lead, aspirin, pci-alert, pads-precaution]
+phases:
+  - id: chest-pain
+    title:
+      en: Chest pain
+      cs: Bolest na hrudi
+      uk: "Біль у грудях"
+    description:
+      en: The patient is awake, pale and sweating, with crushing pain behind the breastbone for 40 minutes. The team examines him, applies the pads, acquires the 12-lead ECG within 10 minutes and gives aspirin.
+      cs: Pacient je při vědomí, bledý a zpocený, se svíravou bolestí za hrudní kostí trvající 40 minut. Tým ho vyšetří, přiloží elektrody, do 10 minut pořídí 12svodové EKG a podá kyselinu acetylsalicylovou.
+      uk: "Пацієнт при свідомості, блідий, спітнілий, 40 хвилин стискальний біль за грудниною. Команда оглядає його, накладає електроди, за 10 хвилин знімає ЕКГ у 12 відведеннях і дає ацетилсаліцилову кислоту."
+    patient:
+      rhythmId: sinus
+      rateBpm: 92
+      vitals:
+        spo2: 95
+        systolic: 150
+        diastolic: 90
+        rr: 18
+        etco2: 38
+    tasks:
+      - id: abcde-monitoring
+        label:
+          en: Assess ABCDE, attach the monitor and pulse oximetry, rate the pain
+          cs: Vyšetřit ABCDE, připojit monitor a pulzní oxymetrii, zhodnotit intenzitu bolesti
+          uk: "Оцінити за ABCDE, підключити монітор і пульсоксиметр, оцінити інтенсивність болю"
+      - id: twelve-lead
+        label:
+          en: Acquire the 12-lead ECG within 10 minutes of the first contact
+          cs: Pořídit 12svodové EKG do 10 minut od prvního kontaktu
+          uk: "Зняти ЕКГ у 12 відведеннях протягом 10 хвилин від першого контакту"
+        auto:
+          type: twelveLeadAcquired
+        note:
+          en: "At the start, set the 12-lead pattern by hand: rhythm › Advanced › Myocardial ischemia, STEMI inferior – RCA. The scenario cannot set it yet."
+          cs: "Na začátku nastavte obraz 12svodového EKG ručně: rytmus › Pokročilé › Ischemie myokardu, STEMI spodní – RCA. Scénář ho zatím nastavit neumí."
+          uk: "На початку встановіть картину ЕКГ у 12 відведеннях вручну: ритм › Додатково › Ішемія міокарда, STEMI нижній – RCA. Сценарій поки не може її встановити."
+        deadlineMs: 600000
+      - id: pads-precaution
+        label:
+          en: Apply the pads as a precaution and keep the defibrillator at hand
+          cs: Preventivně přiložit elektrody a mít defibrilátor po ruce
+          uk: "Накласти електроди про всяк випадок і тримати дефібрилятор напоготові"
+        deadlineMs: 600000
+      - id: aspirin
+        label:
+          en: Aspirin 150 to 300 mg chewed, unless the patient is allergic
+          cs: Kyselina acetylsalicylová 150 až 300 mg rozkousat, pokud není pacient alergický
+          uk: "Ацетилсаліцилова кислота 150–300 мг, розжувати, якщо в пацієнта немає алергії"
+        deadlineMs: 600000
+      - id: iv-access
+        label:
+          en: Secure IV access and measure the blood glucose
+          cs: Zajistit žilní přístup a změřit glykemii
+          uk: "Забезпечити в/в доступ і виміряти рівень глюкози в крові"
+    transitions:
+      - source: monitor
+        to: stemi-diagnosed
+        label:
+          en: 12-lead ECG acquired
+          cs: 12svodové EKG pořízeno
+          uk: "ЕКГ у 12 відведеннях знято"
+        condition:
+          type: twelveLeadAcquired
+      - source: instructor
+        to: stemi-diagnosed
+        label:
+          en: Diagnosis made on the 12-lead ECG
+          cs: Diagnóza stanovena na 12svodovém EKG
+          uk: "Діагноз встановлено за ЕКГ у 12 відведеннях"
+  - id: stemi-diagnosed
+    title:
+      en: Inferior STEMI
+      cs: Spodní STEMI
+      uk: "Нижній STEMI"
+    description:
+      en: The 12-lead ECG shows ST elevation in II, III and aVF with reciprocal depression in I and aVL. V4R shows no elevation, V7 to V9 are checked. The team alerts the catheter laboratory, treats the pain.
+      cs: Na 12svodovém EKG elevace ST ve II, III a aVF se zrcadlovými depresemi v I a aVL. Ve V4R elevace není, V7 až V9 jsou zkontrolovány. Tým avizuje katetrizační laboratoř a léčí bolest.
+      uk: "На ЕКГ у 12 відведеннях елевація ST у II, III, aVF і реципрокна депресія в I, aVL. У V4R елевації немає, V7–V9 перевірено. Команда сповіщає катетеризаційну лабораторію та лікує біль."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 58
+      vitals:
+        spo2: 95
+        systolic: 140
+        diastolic: 86
+        rr: 18
+        etco2: 38
+    tasks:
+      - id: read-ecg
+        label:
+          en: Identify the inferior ST elevation in II, III and aVF and record V4R and V7 to V9 to check the right ventricle and the posterior wall
+          cs: Rozpoznat spodní elevace ST ve II, III a aVF a natočit V4R a V7 až V9 ke kontrole pravé komory a zadní stěny
+          uk: "Розпізнати нижню елевацію ST у II, III та aVF і зняти V4R та V7–V9, щоб перевірити правий шлуночок і задню стінку"
+      - id: pci-alert
+        label:
+          en: Pre-alert the catheter laboratory, send the ECG and agree on direct transfer for primary PCI
+          cs: Avizovat katetrizační laboratoř, odeslat EKG a domluvit přímý transport k primární PCI
+          uk: "Завчасно сповістити катетеризаційну лабораторію, надіслати ЕКГ і домовитися про пряме транспортування на первинне PCI"
+        deadlineMs: 600000
+      - id: nitrate
+        label:
+          en: Nitrate sublingually only with a systolic pressure above 90 mmHg, no right-ventricular involvement and no recent phosphodiesterase inhibitor
+          cs: Nitrát sublingválně jen při systolickém tlaku nad 90 mmHg, bez postižení pravé komory a bez nedávného inhibitoru fosfodiesterázy
+          uk: "Нітрат сублінгвально лише за систолічного тиску понад 90 мм рт. ст., без ураження правого шлуночка та без недавнього прийому інгібітора фосфодіестерази"
+        note:
+          en: After the nitrate, lower the pressure by hand in the patient card.
+          cs: Po nitrátu snižte tlak ručně v kartě pacienta.
+          uk: "Після нітрату знизьте тиск вручну в картці пацієнта."
+      - id: analgesia
+        label:
+          en: Titrate an IV opioid (morphine) against the pain and give an antiemetic
+          cs: Titrovat intravenózní opioid (morfin) podle bolesti a podat antiemetikum
+          uk: "Титрувати в/в опіоїд (морфін) за інтенсивністю болю та ввести протиблювотний засіб"
+      - id: oxygen-only-if-low
+        label:
+          en: No routine oxygen; give it only for hypoxaemia and titrate it to the target of the local protocol
+          cs: Kyslík ne rutinně; podat jen při hypoxemii a titrovat na cíl místního protokolu
+          uk: "Кисень не рутинно; давати лише за гіпоксемії та титрувати до цільового значення місцевого протоколу"
+    transitions:
+      - source: task
+        to: treatment-transport
+        label:
+          en: Diagnosis read and catheter laboratory alerted
+          cs: Diagnóza přečtena a katetrizační laboratoř avizována
+          uk: "Діагноз встановлено, катетеризаційну лабораторію сповіщено"
+        condition:
+          tasks: [read-ecg, pci-alert]
+      - source: instructor
+        to: vf-arrest
+        deterioration: true
+        label:
+          en: Ventricular fibrillation
+          cs: Fibrilace komor
+          uk: "Фібриляція шлуночків"
+  - id: treatment-transport
+    title:
+      en: Treatment and transport
+      cs: Léčba a transport
+      uk: "Лікування та транспортування"
+    description:
+      en: The catheter laboratory expects the patient. The team gives the antithrombotic drugs of the local protocol, keeps the time to reperfusion under 120 minutes and moves him on the monitor, pads on.
+      cs: Katetrizační laboratoř pacienta očekává. Tým podá antitrombotika podle místního protokolu, drží čas do reperfuze pod 120 minut a přesouvá ho na monitoru s přiloženými elektrodami.
+      uk: "Катетеризаційна лабораторія чекає на пацієнта. Команда вводить антитромботичні засоби за місцевим протоколом, тримає час до реперфузії менше 120 хвилин і перевозить його з монітором та електродами."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 58
+      vitals:
+        spo2: 96
+        systolic: 128
+        diastolic: 80
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: antithrombotics
+        label:
+          en: P2Y12 inhibitor and anticoagulant according to the local protocol, as agreed with the catheter laboratory
+          cs: Inhibitor P2Y12 a antikoagulans podle místního protokolu, po domluvě s katetrizační laboratoří
+          uk: "Інгібітор P2Y12 і антикоагулянт за місцевим протоколом, за погодженням із катетеризаційною лабораторією"
+      - id: reperfusion-window
+        label:
+          en: Keep the time from the diagnostic ECG to reperfusion under 120 minutes; if the catheter laboratory cannot be reached in time, discuss fibrinolysis
+          cs: Udržet čas od diagnostického EKG do reperfuze pod 120 minut; pokud katetrizační laboratoř není včas dosažitelná, zvážit fibrinolýzu
+          uk: "Від діагностичної ЕКГ до реперфузії має минути менше 120 хвилин; якщо до катетеризаційної лабораторії вчасно не доїхати, обговорити фібриноліз"
+      - id: transport-monitoring
+        label:
+          en: Move the patient on the monitor with the pads on, reassess the pain and the pressure and watch for arrhythmia
+          cs: Přesouvat pacienta na monitoru s přiloženými elektrodami, znovu hodnotit bolest a tlak a sledovat arytmie
+          uk: "Перевозити пацієнта під моніторингом, з накладеними електродами, повторно оцінювати біль і тиск та стежити за аритміями"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: vf-arrest
+    title:
+      en: Ventricular fibrillation
+      cs: Fibrilace komor
+      uk: "Фібриляція шлуночків"
+    description:
+      en: The patient suddenly lost consciousness and the monitor shows coarse ventricular fibrillation. The pads are already on, so the first shock comes at once; CPR continues between the shocks.
+      cs: Pacient náhle ztratil vědomí a na monitoru je hrubovlnná fibrilace komor. Elektrody jsou již přiloženy, první výboj přichází ihned; mezi výboji pokračuje KPR.
+      uk: "Пацієнт раптово знепритомнів, на моніторі крупнохвильова фібриляція шлуночків. Електроди вже накладено, тому перший розряд завдають негайно; між розрядами СЛР триває."
+    patient:
+      rhythmId: vf-coarse
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Confirm the arrest and start CPR 30:2 while the defibrillator charges
+          cs: Potvrdit zástavu a zahájit KPR 30:2, zatímco se defibrilátor nabíjí
+          uk: "Підтвердити зупинку серця та розпочати СЛР 30:2, поки дефібрилятор заряджається"
+      - id: first-shock
+        label:
+          en: First shock at once (at least 150 J)
+          cs: První výboj ihned (alespoň 150 J)
+          uk: "Перший розряд негайно (щонайменше 150 Дж)"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 60000
+    transitions:
+      - source: monitor
+        to: rosc-hypotension
+        label:
+          en: First shock
+          cs: První výboj
+          uk: "Перший розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-hypotension
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc-hypotension
+    title:
+      en: ROSC with hypotension
+      cs: ROSC s hypotenzí
+      uk: "ВСК з гіпотензією"
+    description:
+      en: The shock restored a slow sinus rhythm with a pulse. The patient is hypotensive and not yet awake. Post-ROSC care, cautious fluids for the right ventricle, no nitrate; the catheter laboratory is told.
+      cs: Výboj obnovil pomalý sinusový rytmus s pulzem. Pacient je hypotenzní a ještě se neprobral. Péče po ROSC, opatrné tekutiny pro pravou komoru, bez nitrátu; katetrizační laboratoř zůstává avizována.
+      uk: "Розряд відновив повільний синусовий ритм із пульсом. Гіпотензія, ще непритомний. Допомога після ВСК, рідини обережно з огляду на правий шлуночок, без нітрату; катетеризаційну лабораторію повідомлено."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 54
+      vitals:
+        spo2: 93
+        etco2: 38
+        systolic: 86
+        diastolic: 52
+        rr: 14
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm the pulse and signs of life
+          cs: Potvrdit pulz a známky života
+          uk: "Підтвердити пульс і ознаки життя"
+      - id: post-rosc-care
+        label:
+          en: ABCDE after ROSC, oxygen to SpO2 94 to 98 %, ventilation to normocapnia, a cautious fluid bolus for the hypotension, no nitrate
+          cs: ABCDE po ROSC, kyslík na SpO2 94 až 98 %, ventilace k normokapnii, opatrný bolus tekutin pro hypotenzi, bez nitrátu
+          uk: "ABCDE після ВСК, кисень до SpO2 94–98 %, вентиляція до нормокапнії, обережний болюс рідини через гіпотензію, без нітрату"
+        note:
+          en: After the fluids, raise the pressure by hand in the patient card.
+          cs: Po tekutinách zvyšte tlak ručně v kartě pacienta.
+          uk: "Після введення рідини підвищте тиск вручну в картці пацієнта."
+      - id: repeat-twelve-lead
+        label:
+          en: Repeat the 12-lead ECG after ROSC
+          cs: Zopakovat 12svodové EKG po ROSC
+          uk: "Повторити ЕКГ у 12 відведеннях після ВСК"
+      - id: pci-after-arrest
+        label:
+          en: Tell the catheter laboratory about the arrest; primary PCI within 120 minutes of the diagnosis still stands
+          cs: Informovat katetrizační laboratoř o zástavě; primární PCI do 120 minut od diagnózy stále platí
+          uk: "Повідомити катетеризаційну лабораторію про зупинку серця; первинне PCI протягом 120 хвилин від встановлення діагнозу залишається в силі"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient reaches the catheter laboratory on the monitor with the pads on and is handed over with a structured report.
+      cs: Pacient přijíždí do katetrizační laboratoře na monitoru s přiloženými elektrodami a je předán se strukturovanou zprávou.
+      uk: "Пацієнт прибуває до катетеризаційної лабораторії під моніторингом, з накладеними електродами; його передають зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 58
+      vitals:
+        spo2: 96
+        systolic: 118
+        diastolic: 76
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form (ATMIST), with the time of the diagnostic ECG, the drugs given and any shock
+          cs: Předat ve strukturované podobě (ATMIST), s časem diagnostického EKG, podanými léky a případným výbojem
+          uk: "Передати пацієнта за структурованою формою (ATMIST): час діагностичної ЕКГ, введені ліки та розряди, якщо вони були"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Untreated ventricular fibrillation has deteriorated into asystole.
+      cs: Neléčená fibrilace komor přešla do asystolie.
+      uk: "Нелікована фібриляція шлуночків перейшла в асистолію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: explain-patient
+        label:
+          en: The patient was told the diagnosis and the plan of direct transfer to the catheter laboratory
+          cs: Pacient byl informován o diagnóze a o plánu přímého transportu do katetrizační laboratoře
+          uk: "Пацієнту повідомили діагноз і план прямого транспортування до катетеризаційної лабораторії"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: history-contraindications
+        label:
+          en: Ask about allergy to aspirin, bleeding, anticoagulants and a recent phosphodiesterase inhibitor
+          cs: Zeptat se na alergii na kyselinu acetylsalicylovou, krvácení, antikoagulancia a nedávný inhibitor fosfodiesterázy
+          uk: "Запитати про алергію на ацетилсаліцилову кислоту, кровотечі, антикоагулянти та недавній прийом інгібітора фосфодіестерази"
+      - id: time-of-onset
+        label:
+          en: Record the time of the onset of the pain and the time of the diagnostic ECG
+          cs: Zaznamenat čas začátku bolesti a čas diagnostického EKG
+          uk: "Записати час початку болю та час діагностичної ЕКГ"

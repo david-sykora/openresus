@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+  - devices/*
+  - tools/*
+
+onlyBuiltDependencies:
+  - esbuild
+  - unrs-resolver

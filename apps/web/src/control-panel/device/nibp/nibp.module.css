@@ -1,0 +1,54 @@
+.armRow {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.selectCell {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.failRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-1) var(--app-space-3);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.measuring {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.idle {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+}

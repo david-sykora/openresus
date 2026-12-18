@@ -1,0 +1,127 @@
+/* The participant's picker in the paper look (MP-20..MP-25, SX-81, SX-82): the plain header, then one centred
+   column on a phone and a 880 px block from --split. The page scrolls inside the window, as the landing page does. */
+.page {
+  height: 100%;
+  overflow: auto;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+/* The side margin is 16 px at 360 px and 24 px from 390 px, 96 px from --split: the frame of the
+   landing page, so the header stands where it stands there. */
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 87rem;
+  padding-inline: clamp(1rem, calc(100% * 4 / 15 - 5rem), 1.5rem);
+  margin-inline: auto;
+}
+
+.column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 27.5rem;
+  padding-bottom: var(--app-space-5);
+  margin-inline: auto;
+}
+
+/* The heading, when the models are listed, and the line "Training <code>": 24 px under the header. */
+.head {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--app-space-5);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+/* "Training" in the text size, muted, and the code after it in the mono font, baseline aligned. */
+.training {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: baseline;
+  margin: var(--app-space-2) 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+/* Without the heading (loading, an error, an empty session) the line is the first thing. */
+.head > .training:first-child {
+  margin-top: 0;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+
+.devices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  padding: 0;
+  margin: var(--app-space-5) 0 0;
+  list-style: none;
+}
+
+/* Loading, an error and an empty session: one line and, for the last two, the way back. */
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: flex-start;
+  margin-top: var(--app-space-4);
+}
+
+/* The link button has 4 px of side padding; the text of the way back stands under the text of the error. */
+.back {
+  margin-inline-start: calc(var(--app-space-1) * -1);
+}
+
+.quiet {
+  margin: var(--app-space-4) 0 0;
+  color: var(--color-ink-muted);
+}
+
+@media (--split) {
+  .column {
+    max-width: 55rem;
+    padding-top: 3.5rem;
+  }
+
+  .head {
+    padding-bottom: var(--app-space-5);
+    margin-top: 0;
+    border-bottom: var(--border-width) solid var(--color-hairline);
+  }
+
+  .title {
+    font-size: var(--font-size-display);
+  }
+
+  .devices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--app-space-4);
+    padding-top: 2rem;
+    margin-top: 0;
+  }
+
+  .notice,
+  .quiet {
+    margin-top: var(--app-space-5);
+  }
+}

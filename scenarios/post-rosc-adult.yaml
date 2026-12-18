@@ -1,0 +1,311 @@
+# Post-ROSC care in an adult: targets after return of circulation and watching the mean arterial pressure.
+# In our own words after the ERC 2025 guidelines; the clinical values are a teaching aid.
+schemaVersion: 1
+id: post-rosc-adult
+version: 2
+title:
+  en: Post-ROSC care (adult)
+  cs: Péče po ROSC (dospělý)
+  uk: "Допомога після ВСК (дорослий)"
+summary:
+  en: Woman (68) after successful resuscitation, hypoventilating, with a low mean arterial pressure. The team must reach the post-ROSC targets. If MAP stays below 65 mmHg for four minutes, VF recurs.
+  cs: Žena (68) po úspěšné resuscitaci s hypoventilací a nízkým středním tlakem. Tým má zajistit cíle po ROSC. Pokud střední tlak zůstane pod 65 mmHg čtyři minuty, pacientka znovu upadne do VF.
+  uk: "Жінка (68) після успішної реанімації: гіповентиляція, низький середній артеріальний тиск. Команда має досягти цілей після ВСК. Якщо середній тиск чотири хвилини нижче 65 мм рт. ст., ФШ виникає знову."
+briefing:
+  en: The crew has just restored circulation in a woman after an arrest at home. She is unconscious, breathing inadequately, blood pressure low. Awaiting transfer to a hospital with coronary intervention.
+  cs: Posádka právě obnovila oběh u ženy po zástavě v domácím prostředí. Pacientka je v bezvědomí, dýchá nedostatečně a krevní tlak je nízký. Čeká se na převoz do nemocnice s koronární intervencí.
+  uk: "Бригада щойно відновила кровообіг у жінки після зупинки серця вдома. Вона непритомна, дихає недостатньо, артеріальний тиск низький. Очікує переведення до лікарні з коронарним втручанням."
+category: postRosc
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 68
+  weightKg: 70
+  history:
+    en: Hypertension and type 2 diabetes. Arrest 12 minutes ago at home, witnessed by her husband, bystander resuscitation until the crew arrived.
+    cs: Hypertenze a cukrovka 2. typu. Zástava před 12 minutami v domácím prostředí, svědkem manžel, resuscitace okolím do příjezdu posádky.
+    uk: "Гіпертензія та діабет 2 типу. Зупинка серця 12 хвилин тому вдома на очах у чоловіка, до прибуття бригади реанімацію проводили свідки."
+clock:
+  en: since ROSC
+  cs: od ROSC
+  uk: "від ВСК"
+transitionMode: auto
+estimatedMinutes: 15
+keyTasks: [oxygen-target, map-target, twelve-lead]
+phases:
+  - id: goals
+    title:
+      en: Post-ROSC targets
+      cs: Cíle po ROSC
+      uk: "Цілі після ВСК"
+    description:
+      en: She has a pulse, but SpO2 is low and MAP is below 65 mmHg. The team titrates oxygen, stabilises the pressure and acquires a 12-lead ECG. Without a rise in pressure she worsens within four minutes.
+      cs: Pacientka má hmatný pulz, ale saturace je nízká a střední tlak pod hranicí 65 mmHg. Tým titruje kyslík, stabilizuje tlak a pořizuje 12svodové EKG. Bez zvýšení tlaku se stav do čtyř minut zhorší.
+      uk: "Пульс є, але SpO2 низька, а середній тиск нижче 65 мм рт. ст. Команда титрує кисень, стабілізує тиск і знімає ЕКГ у 12 відведеннях. Якщо тиск не зросте, за чотири хвилини стан погіршиться."
+    patient:
+      rhythmId: sinus
+      rateBpm: 98
+      vitals:
+        spo2: 89
+        etco2: 46
+        rr: 9
+        systolic: 92
+        diastolic: 46
+    tasks:
+      - id: oxygen-target
+        label:
+          en: Titrate oxygen to SpO2 94 to 98 %
+          cs: Titrovat kyslík na saturaci 94 až 98 %
+          uk: "Титрувати кисень до SpO2 94–98 %"
+        note:
+          en: After adjusting the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po úpravě kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після зміни подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: map-target
+        label:
+          en: Keep the mean arterial pressure at 65 mmHg or above
+          cs: Udržet střední tlak alespoň 65 mmHg
+          uk: "Підтримувати середній артеріальний тиск не нижче 65 мм рт. ст."
+        note:
+          en: After fluids or a vasopressor, raise the pressure by hand in the patient card.
+          cs: Po podání tekutin nebo vazopresoru zvyšte tlak ručně v kartě pacienta.
+          uk: "Після рідин або вазопресора підвищте тиск вручну в картці пацієнта."
+      - id: normocapnia
+        label:
+          en: Aim for a normal EtCO2 (35 to 45 mmHg)
+          cs: Cílit na normální EtCO2 (35 až 45 mmHg)
+          uk: "Прагнути нормального EtCO2 (35–45 мм рт. ст.)"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 600000
+      - id: glucose
+        label:
+          en: Measure the blood glucose
+          cs: Změřit glykemii
+          uk: "Виміряти рівень глюкози в крові"
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Oxygen and pressure on target
+          cs: Kyslík a tlak v cíli
+          uk: "Кисень і тиск у межах цілей"
+        condition:
+          tasks: [oxygen-target, map-target]
+      - source: patient
+        to: vf-relapse
+        deterioration: true
+        label:
+          en: Mean arterial pressure below 65 mmHg for four minutes
+          cs: Střední tlak pod 65 mmHg čtyři minuty
+          uk: "Середній артеріальний тиск нижче 65 мм рт. ст. протягом чотирьох хвилин"
+        condition:
+          vital: mean
+          below: 65
+          forMs: 240000
+      - source: instructor
+        to: stabilised
+        label:
+          en: Patient stabilised
+          cs: Pacientka stabilizována
+          uk: "Стан пацієнтки стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised patient
+      cs: Stabilizovaná pacientka
+      uk: "Пацієнтка зі стабілізованим станом"
+    description:
+      en: SpO2 and pressure are on target. The team looks for the cause of the arrest, controls the temperature and chooses the destination.
+      cs: Saturace i tlak jsou v cíli. Tým hledá příčinu zástavy, hlídá teplotu a volí cílové pracoviště.
+      uk: "SpO2 і тиск у межах цілей. Команда шукає причину зупинки серця, контролює температуру та обирає місце призначення."
+    patient:
+      rhythmId: sinus
+      rateBpm: 84
+      vitals:
+        spo2: 96
+        etco2: 38
+        rr: 14
+        systolic: 118
+        diastolic: 70
+      hemodynamics: stable
+    tasks:
+      - id: cause-search
+        label:
+          en: Look for the cause of the arrest (ischaemia, pulmonary embolism, electrolytes)
+          cs: Pátrat po příčině zástavy (ischemie, plicní embolie, elektrolyty)
+          uk: "Шукати причину зупинки серця (ішемія, легенева емболія, електроліти)"
+      - id: temperature
+        label:
+          en: Avoid fever and control the temperature
+          cs: Vyhnout se horečce a řídit teplotu
+          uk: "Не допускати гарячки та контролювати температуру"
+      - id: destination
+        label:
+          en: Choose a hospital with coronary intervention and intensive care
+          cs: Zvolit pracoviště s koronární intervencí a intenzivní péčí
+          uk: "Обрати лікарню з коронарним втручанням та інтенсивною терапією"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is stable and ready for handover to the hospital.
+      cs: Pacientka je stabilní a připravena k předání do nemocnice.
+      uk: "Пацієнтка стабільна й готова до передачі в лікарню."
+    patient:
+      rhythmId: sinus
+      rateBpm: 80
+      vitals:
+        spo2: 96
+        systolic: 120
+        diastolic: 72
+        rr: 14
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over the patient in a structured form
+          cs: Předat pacientku ve strukturované podobě
+          uk: "Передати пацієнтку за структурованою формою"
+    transitions: []
+  - id: vf-relapse
+    title:
+      en: Recurrent ventricular fibrillation
+      cs: Opakovaná fibrilace komor
+      uk: "Повторна фібриляція шлуночків"
+    description:
+      en: The persistent low pressure led to myocardial hypoperfusion and the patient fell back into ventricular fibrillation.
+      cs: Přetrvávající nízký tlak vedl k hypoperfuzi myokardu a pacientka znovu upadla do fibrilace komor.
+      uk: "Тривалий низький тиск призвів до гіпоперфузії міокарда, і в пацієнтки знову виникла фібриляція шлуночків."
+    patient:
+      rhythmId: vf-coarse
+    deterioration: true
+    tasks:
+      - id: restart-cpr
+        label:
+          en: Restart resuscitation and defibrillate
+          cs: Znovu zahájit resuscitaci a defibrilovat
+          uk: "Знову розпочати реанімацію та провести дефібриляцію"
+    transitions:
+      - source: task
+        to: rosc-again
+        label:
+          en: Resuscitation restarted and the shock given, circulation returns
+          cs: Resuscitace obnovena a výboj podán, oběh se obnovuje
+          uk: "Реанімацію відновлено, розряд проведено, кровообіг відновлюється"
+        condition:
+          tasks: [restart-cpr]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-again
+        label:
+          en: Return of circulation after defibrillation
+          cs: Obnovení oběhu po defibrilaci
+          uk: "Відновлення кровообігу після дефібриляції"
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Untreated ventricular fibrillation has deteriorated into asystole.
+      cs: Neléčená fibrilace komor přešla do asystolie.
+      uk: "Нелікована фібриляція шлуночків перейшла в асистолію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+  - id: rosc-again
+    title:
+      en: ROSC again
+      cs: Znovu ROSC
+      uk: "Знову ВСК"
+    description:
+      en: The team restarted resuscitation and defibrillation terminated the ventricular fibrillation. Circulation returned, but the pressure is low again and the patient is unstable.
+      cs: Tým zahájil resuscitaci a defibrilace fibrilaci komor přerušila. Oběh se obnovil, tlak je ale opět nízký a pacientka je nestabilní.
+      uk: "Команда знову розпочала реанімацію, дефібриляція припинила фібриляцію шлуночків. Кровообіг відновився, але тиск знову низький, стан нестабільний."
+    patient:
+      rhythmId: sinus
+      rateBpm: 100
+      hemodynamics: unstable
+      vitals:
+        spo2: 92
+        systolic: 90
+        diastolic: 60
+        rr: 20
+        etco2: 35
+    tasks:
+      - id: post-rosc-care
+        label:
+          en: Reach the post-ROSC targets again (oxygen, pressure, ECG)
+          cs: Znovu zajistit cíle po ROSC (kyslík, tlak, EKG)
+          uk: "Знову досягти цілей після ВСК (кисень, тиск, ЕКГ)"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: family-informed
+        label:
+          en: The family was informed about the condition and the next steps
+          cs: Rodina byla informována o stavu a dalším postupu
+          uk: "Родину поінформовано про стан і наступні кроки"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene
+          cs: Zkontrolovat bezpečnost místa
+          uk: "Перевірити безпеку місця події"
+      - id: history-from-witness
+        label:
+          en: Obtain the history and the course of the arrest from the witness
+          cs: Získat anamnézu a průběh zástavy od svědka
+          uk: "З’ясувати у свідка анамнез і перебіг зупинки серця"

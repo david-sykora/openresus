@@ -1,0 +1,460 @@
+# Acute dyspnoea from cardiogenic pulmonary oedema: sitting position, oxygen titrated to a target, a 12-lead ECG for the cause,
+# early CPAP, nitrates while the pressure is high, a loop diuretic, no routine opioids, a watch for exhaustion; untreated hypoxia
+# leads to exhaustion with a hypoxic bradycardia and an arrest with PEA.
+# In our own words; the ERC 2025 texts cover only the oxygen targets, the post-ROSC care and the ALS algorithm, the rest is general
+# emergency-medicine practice listed for the clinical review in docs/scenarios/library/acute-dyspnoea.md. A teaching aid.
+schemaVersion: 1
+id: acute-dyspnoea
+version: 2
+title:
+  en: "Acute dyspnoea: pulmonary oedema"
+  cs: "Akutní dušnost: plicní edém"
+  uk: "Гостра задишка: набряк легень"
+summary:
+  en: Man (68) with heart failure woke at night unable to breathe, pink frothy sputum, SpO2 84 %, pressure 190/105. Sitting up, oxygen, CPAP, nitrates, a diuretic; untreated hypoxia ends in arrest.
+  cs: Muž (68) se srdečním selháním se v noci probudil a nemůže dýchat, růžové zpěněné sputum, SpO2 84 %, tlak 190/105. Posazení, kyslík, CPAP, nitráty, diuretikum; neléčená hypoxie končí zástavou.
+  uk: "Чоловік (68) із серцевою недостатністю прокинувся вночі й не може дихати; рожеве пінисте мокротиння, SpO2 84 %, тиск 190/105. Посадити, кисень, CPAP, нітрати, діуретик; без лікування — зупинка серця."
+briefing:
+  en: A man with known heart failure woke at 3 a.m. unable to breathe. He sits on the edge of the bed, gasping, coughing up pink frothy sputum, cold and sweaty. You arrive with the monitor.
+  cs: Muž se známým srdečním selháním se ve 3 hodiny ráno probudil a nemohl dýchat. Sedí na kraji postele, lapá po dechu, vykašlává růžové zpěněné sputum, je studený a zpocený. Přijíždíte s monitorem.
+  uk: "Чоловік з відомою серцевою недостатністю прокинувся о 3-й ночі й не міг дихати. Сидить скраю ліжка, хапає повітря, кашляє рожевим пінистим мокротинням, холодний, спітнілий. Ви прибуваєте з монітором."
+category: breathing
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 68
+  weightKg: 90
+  history:
+    en: Heart failure with a reduced ejection fraction, hypertension, a myocardial infarction 5 years ago. Takes furosemide, a beta-blocker and an ACE inhibitor; missed his tablets for 3 days.
+    cs: Srdeční selhání se sníženou ejekční frakcí, hypertenze, infarkt myokardu před 5 lety. Užívá furosemid, betablokátor a ACE inhibitor; 3 dny léky vynechal.
+    uk: "Серцева недостатність зі зниженою фракцією викиду, гіпертензія, інфаркт міокарда 5 років тому. Приймає фуросемід, бета-блокатор та інгібітор АПФ; 3 дні пропускав таблетки."
+clock:
+  en: since arrival
+  cs: od příjezdu
+  uk: "від моменту прибуття"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [sit-up-oxygen, cpap, nitrate, twelve-lead]
+phases:
+  - id: respiratory-distress
+    title:
+      en: Respiratory distress
+      cs: Dechová tíseň
+      uk: "Дихальний дистрес"
+    description:
+      en: Cardiogenic pulmonary oedema, crackles over both lungs, frothy sputum, hypertension, SpO2 84 %. Sit up, oxygen to 94 to 98 %, 12-lead ECG, IV access, early CPAP, a nitrate while the pressure is high.
+      cs: Kardiogenní plicní edém, chrůpky nad oběma plícemi, zpěněné sputum, hypertenze, SpO2 84 %. Posadit, kyslík na 94 až 98 %, 12svodové EKG, žilní přístup, včas CPAP, nitrát při vysokém tlaku.
+      uk: "Кардіогенний набряк легень, вологі хрипи з обох боків, пінисте мокротиння, гіпертензія, SpO2 84 %. Посадити, кисень до 94–98 %, ЕКГ у 12 відведеннях, в/в доступ, рано CPAP, нітрат за високого тиску."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 118
+      vitals:
+        spo2: 84
+        rr: 32
+        systolic: 190
+        diastolic: 105
+        etco2: 32
+    tasks:
+      - id: sit-up-oxygen
+        label:
+          en: Sit him upright with the legs down and give high-flow oxygen, titrated to SpO2 94 to 98 % (88 to 92 % only in known COPD)
+          cs: Posadit s nohama dolů a podat kyslík vysokým průtokem, titrovat na SpO2 94 až 98 % (88 až 92 % jen u známé CHOPN)
+          uk: "Посадити з опущеними ногами та дати кисень із високим потоком, титрувати до SpO2 94–98 % (88–92 % лише за відомого ХОЗЛ)"
+        note:
+          en: After the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po podání kyslíku zvyšte SpO2 ručně v kartě pacienta.
+          uk: "Після подачі кисню підвищте SpO2 вручну в картці пацієнта."
+        deadlineMs: 120000
+      - id: assess
+        label:
+          en: Recognise the pulmonary oedema, crackles, frothy sputum, raised pressure; measure the pressure and attach the monitor
+          cs: Rozpoznat plicní edém, chrůpky, zpěněné sputum, vysoký tlak; změřit tlak a napojit monitor
+          uk: "Розпізнати набряк легень: вологі хрипи, пінисте мокротиння, підвищений тиск; виміряти тиск і підключити монітор"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG to look for the cause
+          cs: Pořídit 12svodové EKG k hledání příčiny
+          uk: "Зняти ЕКГ у 12 відведеннях для пошуку причини"
+        note:
+          en: "The trace shows sinus tachycardia without ST elevation but no strain pattern: tell the team the 12-lead also shows a strain pattern."
+          cs: "Křivka ukazuje sinusovou tachykardii bez elevací ST, ale ne obraz přetížení: řekněte týmu, že 12svodové EKG ukazuje i obraz přetížení."
+          uk: "Крива показує синусову тахікардію без елевації ST, але не ознаки перевантаження: скажіть команді, що на ЕКГ у 12 відведеннях є й ознаки перевантаження."
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 600000
+      - id: iv-access
+        label:
+          en: Secure IV access and keep the fluids to a minimum
+          cs: Zajistit žilní přístup a tekutiny omezit na minimum
+          uk: "Забезпечити в/в доступ і звести введення рідини до мінімуму"
+      - id: cpap
+        label:
+          en: Start CPAP or NIV early when available, pressures by the local protocol; keep talking to the patient
+          cs: Včas zahájit CPAP nebo NIV, pokud je k dispozici, tlaky podle místního protokolu; s pacientem stále mluvit
+          uk: "Рано розпочати CPAP або NIV, якщо є, тиск за місцевим протоколом; постійно розмовляти з пацієнтом"
+        note:
+          en: After CPAP, raise the SpO2 and lower the breathing rate by hand in the patient card.
+          cs: Po CPAP zvyšte SpO2 a snižte dechovou frekvenci ručně v kartě pacienta.
+          uk: "Після CPAP підвищте SpO2 і знизьте частоту дихання вручну в картці пацієнта."
+        deadlineMs: 600000
+      - id: nitrate
+        label:
+          en: Nitrate while the systolic pressure is above 110 mmHg, sublingual first, then an IV infusion titrated to the pressure
+          cs: Nitrát, dokud je systolický tlak nad 110 mmHg, nejprve sublingválně, poté infuze intravenózně titrovaná podle tlaku
+          uk: "Нітрат, поки систолічний тиск понад 110 мм рт. ст., спершу сублінгвально, потім в/в інфузія, титрована за тиском"
+        note:
+          en: After the nitrate, lower the pressure by hand in the patient card.
+          cs: Po nitrátu snižte tlak ručně v kartě pacienta.
+          uk: "Після нітрату знизьте тиск вручну в картці пацієнта."
+        deadlineMs: 480000
+    transitions:
+      - source: task
+        to: on-cpap
+        label:
+          en: Oxygen, CPAP and the nitrate started
+          cs: Kyslík, CPAP a nitrát zahájeny
+          uk: "Кисень, CPAP і нітрат розпочато"
+        condition:
+          tasks: [sit-up-oxygen, cpap, nitrate]
+      - source: patient
+        to: exhaustion
+        deterioration: true
+        label:
+          en: SpO2 below 80 % for 4 minutes
+          cs: SpO2 pod 80 % 4 minuty
+          uk: "SpO2 нижче 80 % протягом 4 хвилин"
+        condition:
+          vital: spo2
+          below: 80
+          forMs: 240000
+      - source: instructor
+        to: on-cpap
+        label:
+          en: CPAP running
+          cs: CPAP běží
+          uk: "CPAP працює"
+  - id: on-cpap
+    title:
+      en: On CPAP and nitrates
+      cs: Na CPAP a nitrátech
+      uk: "На CPAP і нітратах"
+    description:
+      en: CPAP is on, the nitrate runs; SpO2 91 %, breathing 26/min, pressure 160/95. A loop diuretic IV, no routine opioids, the search for the trigger, a watch for exhaustion; intubation ready if NIV fails.
+      cs: CPAP běží, nitrát kape; SpO2 91 %, dechová frekvence 26/min, tlak 160/95. Kličkové diuretikum intravenózně, bez rutinních opioidů, hledání spouštěče, sledování vyčerpání; při selhání NIV intubace.
+      uk: "CPAP працює, нітрат уводять; SpO2 91 %, ЧД 26/хв, тиск 160/95. Петльовий діуретик в/в, без рутинних опіоїдів, пошук тригера, стежити за виснаженням; якщо NIV неефективна — готова інтубація."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 108
+      vitals:
+        spo2: 91
+        rr: 26
+        systolic: 160
+        diastolic: 95
+        etco2: 36
+    tasks:
+      - id: diuretic
+        label:
+          en: Loop diuretic IV, furosemide 40 mg as he takes it at home; a higher dose only by the local protocol
+          cs: Kličkové diuretikum intravenózně, furosemid 40 mg, jak jej užívá doma; vyšší dávka jen podle místního protokolu
+          uk: "Петльовий діуретик в/в, фуросемід 40 мг, як він приймає вдома; вища доза лише за місцевим протоколом"
+      - id: avoid-opioids
+        label:
+          en: Avoid routine opioids; the distress is treated with the position, CPAP and the nitrate
+          cs: Bez rutinních opioidů; tíseň se léčí polohou, CPAP a nitrátem
+          uk: "Не давати опіоїди рутинно; дихальний дистрес лікують положенням тіла, CPAP і нітратом"
+      - id: trigger-search
+        label:
+          en: Look for the trigger, ACS, arrhythmia, hypertensive crisis, missed medication, infection
+          cs: Hledat spouštěč, akutní koronární syndrom, arytmie, hypertenzní krize, vynechané léky, infekce
+          uk: "Шукати тригер: гострий коронарний синдром, аритмія, гіпертонічний криз, пропущені ліки, інфекція"
+      - id: titrate-nitrate
+        label:
+          en: Titrate the nitrate infusion to the pressure and reassess every few minutes; stop it if the systolic falls below 110 mmHg
+          cs: Titrovat infuzi nitrátu podle tlaku a každých několik minut přehodnotit; zastavit, klesne-li systolický tlak pod 110 mmHg
+          uk: "Титрувати інфузію нітрату за тиском і повторно оцінювати кожні кілька хвилин; припинити, якщо систолічний тиск нижче 110 мм рт. ст."
+      - id: watch-exhaustion
+        label:
+          en: Watch for exhaustion, rising EtCO2, falling consciousness, slowing breathing; prepare for intubation if NIV fails
+          cs: Sledovat vyčerpání, stoupající EtCO2, klesající vědomí, zpomalující dýchání; připravit intubaci pro případ selhání NIV
+          uk: "Стежити за ознаками виснаження: зростання EtCO2, пригнічення свідомості, сповільнення дихання; підготуватися до інтубації на випадок неефективності NIV"
+    transitions:
+      - source: task
+        to: improving
+        label:
+          en: Diuretic given, trigger sought, exhaustion watched
+          cs: Diuretikum podáno, spouštěč hledán, vyčerpání sledováno
+          uk: "Діуретик введено, тригер шукають, за виснаженням стежать"
+        condition:
+          tasks: [diuretic, trigger-search, watch-exhaustion]
+      - source: patient
+        to: exhaustion
+        deterioration: true
+        label:
+          en: SpO2 below 80 % for 4 minutes
+          cs: SpO2 pod 80 % 4 minuty
+          uk: "SpO2 нижче 80 % протягом 4 хвилин"
+        condition:
+          vital: spo2
+          below: 80
+          forMs: 240000
+      - source: instructor
+        to: improving
+        label:
+          en: Patient improving
+          cs: Pacient se zlepšuje
+          uk: "Стан пацієнта покращується"
+  - id: exhaustion
+    title:
+      en: Exhaustion, hypoxic bradycardia
+      cs: Vyčerpání, hypoxická bradykardie
+      uk: "Виснаження, гіпоксична брадикардія"
+    description:
+      en: Without oxygen and pressure support he tired out, drowsy, breathing slowly, SpO2 70 %, the hypoxia slowed the heart to 40/min. The bradycardia is hypoxic, ventilate first, pacing is not the answer.
+      cs: Bez kyslíku a tlakové podpory se vyčerpal, je spavý, dýchá pomalu, SpO2 70 %, hypoxie zpomalila srdce na 40/min. Bradykardie je hypoxická, nejprve ventilovat, stimulace není řešení.
+      uk: "Без кисню та підтримки тиском він виснажився: сонливий, дихає повільно, SpO2 70 %, гіпоксія сповільнила серце до 40/хв. Брадикардія гіпоксична: спершу вентилювати, стимуляція тут не допоможе."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 40
+      vitals:
+        spo2: 70
+        rr: 8
+        systolic: 95
+        diastolic: 60
+        etco2: 68
+    deterioration: true
+    tasks:
+      - id: bag-mask
+        label:
+          en: Ventilate with a bag and mask with 100 % oxygen and PEEP, call for a second crew with a physician
+          cs: Ventilovat vakem a maskou se 100 % kyslíkem a PEEP, přivolat druhou posádku s lékařem
+          uk: "Вентилювати мішком і маскою зі 100 % киснем і PEEP, викликати другу бригаду з лікарем"
+      - id: treat-hypoxia-first
+        label:
+          en: Treat the hypoxia, not the rhythm, no atropine or pacing before the oxygenation improves; prepare for intubation and arrest
+          cs: Léčit hypoxii, ne rytmus, žádný atropin ani stimulace, dokud se nezlepší oxygenace; připravit intubaci a připravit se na zástavu
+          uk: "Лікувати гіпоксію, а не ритм: без атропіну та стимуляції, доки оксигенація не покращиться; підготуватися до інтубації та зупинки серця"
+    transitions:
+      - source: task
+        to: improving
+        label:
+          en: Ventilation with oxygen started, the hypoxia treated first
+          cs: Ventilace s kyslíkem zahájena, nejprve léčena hypoxie
+          uk: "Розпочато вентиляцію з киснем, спершу лікують гіпоксію"
+        condition:
+          tasks: [bag-mask, treat-hypoxia-first]
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "3 minutes in this phase: hypoxic arrest"
+          cs: "3 minuty v této fázi: hypoxická zástava"
+          uk: "3 хвилини у цій фазі: гіпоксична зупинка серця"
+        condition:
+          afterMs: 180000
+      - source: instructor
+        to: improving
+        label:
+          en: Ventilation works, the patient recovers
+          cs: Ventilace zabírá, pacient se zotavuje
+          uk: "Вентиляція ефективна, стан пацієнта відновлюється"
+  - id: pea-arrest
+    title:
+      en: Hypoxic arrest (PEA)
+      cs: Hypoxická zástava (PEA)
+      uk: "Гіпоксична зупинка серця (ЕАБП)"
+    description:
+      en: The hypoxic bradycardia became an arrest with electrical activity but no pulse. CPR, adrenaline 1 mg IV or IO, a secured airway and ventilation with oxygen; the cause is hypoxia.
+      cs: Hypoxická bradykardie přešla v zástavu s elektrickou aktivitou bez pulzu. KPR, adrenalin 1 mg intravenózně nebo intraoseálně, zajištěné dýchací cesty a ventilace kyslíkem; příčinou je hypoxie.
+      uk: "Гіпоксична брадикардія перейшла в зупинку серця з електричною активністю без пульсу. СЛР, адреналін 1 мг в/в або в/к, прохідні дихальні шляхи, вентиляція киснем; причина — гіпоксія."
+    patient:
+      rhythmId: pea
+      rateBpm: 60
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start CPR 30:2 and follow the non-shockable rhythm algorithm
+          cs: Zahájit KPR 30:2 a postupovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Розпочати СЛР 30:2 і діяти за алгоритмом для ритму, що не підлягає дефібриляції"
+      - id: adrenaline-iv
+        label:
+          en: Adrenaline 1 mg IV or IO at once, repeated every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně ihned, opakovat každé 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к негайно, повторювати кожні 3–5 хвилин"
+      - id: airway-arrest
+        label:
+          en: Secure the airway, ventilate with 100 % oxygen and check the chest rise; hypoxia is the reversible cause
+          cs: Zajistit dýchací cesty, ventilovat 100 % kyslíkem a kontrolovat zvedání hrudníku; hypoxie je reverzibilní příčina
+          uk: "Забезпечити прохідність дихальних шляхів, вентилювати 100 % киснем і перевіряти, чи піднімається грудна клітка; гіпоксія — оборотна причина"
+    transitions:
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 8 minutes in this phase without ROSC
+          cs: 8 minut v této fázi bez ROSC
+          uk: "8 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: improving
+    title:
+      en: Improving
+      cs: Zlepšuje se
+      uk: "Покращення"
+    description:
+      en: SpO2 95 %, breathing 20/min, pressure 140/85, the sputum is clearing. CPAP stays on for the transport; the receiving unit is pre-alerted and the response is documented.
+      cs: SpO2 95 %, dechová frekvence 20/min, tlak 140/85, sputum ustupuje. CPAP zůstává na transport; přijímající pracoviště dostává avízo a odpověď se dokumentuje.
+      uk: "SpO2 95 %, ЧД 20/хв, тиск 140/85, мокротиння меншає. CPAP лишається на час транспортування; відділення, що приймає, сповіщають завчасно, відповідь на лікування записують."
+    patient:
+      rhythmId: sinus
+      rateBpm: 98
+      vitals:
+        spo2: 95
+        rr: 20
+        systolic: 140
+        diastolic: 85
+        etco2: 38
+    tasks:
+      - id: pre-alert
+        label:
+          en: Pre-alert the receiving unit, pulmonary oedema on CPAP, the need for NIV continues, a cardiology or intensive care bed
+          cs: Avízo přijímajícímu pracovišti, plicní edém na CPAP, potřeba NIV trvá, lůžko kardiologie nebo intenzivní péče
+          uk: "Завчасно сповістити відділення, що приймає: набряк легень на CPAP, потреба в NIV зберігається, ліжко в кардіології або інтенсивній терапії"
+      - id: continue-cpap
+        label:
+          en: Keep CPAP on during the transport; check the oxygen supply and the mask seal before moving
+          cs: Ponechat CPAP během transportu; před přesunem zkontrolovat zásobu kyslíku a těsnění masky
+          uk: "Не припиняти CPAP під час транспортування; перед переміщенням перевірити запас кисню та щільність прилягання маски"
+      - id: reassess-improving
+        label:
+          en: Confirm the improvement, breathing rate, SpO2, pressure, sputum, consciousness; record the response to the treatment
+          cs: Potvrdit zlepšení, dechová frekvence, SpO2, tlak, sputum, vědomí; zapsat odpověď na léčbu
+          uk: "Підтвердити покращення: частота дихання, SpO2, тиск, мокротиння, свідомість; записати відповідь на лікування"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Ready for transport
+          cs: Připraven k transportu
+          uk: "Готовий до транспортування"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is sitting, on CPAP and stable. Handover to the cardiology or intensive care unit with a structured report (ATMIST).
+      cs: Pacient sedí, je na CPAP a je stabilní. Předání na kardiologii nebo jednotku intenzivní péče se strukturovanou zprávou (ATMIST).
+      uk: "Пацієнт сидить, на CPAP, стан стабільний. Передача до кардіологічного відділення або відділення інтенсивної терапії зі структурованою доповіддю (ATMIST)."
+    patient:
+      rhythmId: sinus
+      rateBpm: 92
+      vitals:
+        spo2: 96
+        rr: 18
+        systolic: 135
+        diastolic: 80
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the time of onset, the pressures, the treatment and the response
+          cs: Předat ve strukturované podobě, s časem začátku, tlaky, léčbou a odpovědí
+          uk: "Передати пацієнта за структурованою формою: час початку, показники тиску, лікування та відповідь на нього"
+    transitions: []
+  - id: rosc
+    title:
+      en: ROSC after hypoxic arrest
+      cs: ROSC po hypoxické zástavě
+      uk: "ВСК після гіпоксичної зупинки серця"
+    description:
+      en: Circulation returned after ventilation and adrenaline. He is unconscious and ventilated; the lungs are still wet. Post-ROSC targets, PEEP, and transport to intensive care.
+      cs: Oběh se obnovil po ventilaci a adrenalinu. Je v bezvědomí a ventilovaný; plíce jsou stále zavodněné. Cíle po ROSC, PEEP a transport na intenzivní péči.
+      uk: "Після вентиляції та адреналіну кровообіг відновився. Пацієнт непритомний, його вентилюють; набряк легень зберігається. Цільові показники після ВСК, PEEP і транспортування до інтенсивної терапії."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 110
+      vitals:
+        spo2: 92
+        etco2: 40
+        rr: 14
+        systolic: 100
+        diastolic: 60
+    tasks:
+      - id: post-rosc-care
+        label:
+          en: Post-ROSC care, oxygen to SpO2 94 to 98 %, normocapnia, PEEP for the oedema, transport to intensive care
+          cs: Péče po ROSC, kyslík na SpO2 94 až 98 %, normokapnie, PEEP pro edém, transport na intenzivní péči
+          uk: "Допомога після ВСК: кисень до SpO2 94–98 %, нормокапнія, PEEP через набряк, транспортування до інтенсивної терапії"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The arrest with PEA has deteriorated into asystole. The team continues the non-shockable rhythm algorithm and the ventilation.
+      cs: Zástava s PEA přešla v asystolii. Tým pokračuje podle algoritmu pro nedefibrilovatelný rytmus a ve ventilaci.
+      uk: "Зупинка серця з ЕАБП перейшла в асистолію. Команда продовжує алгоритм для ритму, що не підлягає дефібриляції, та вентиляцію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: patient-reassured
+        label:
+          en: The patient is reassured and told what the mask does; the wife is informed
+          cs: Pacient je uklidněn a ví, k čemu je maska; manželka je informována
+          uk: "Пацієнта заспокоїли й пояснили, для чого маска; дружину поінформовано"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the scene and make room to sit the patient up and to work
+          cs: Zkontrolovat místo a udělat prostor pro posazení pacienta a práci
+          uk: "Оцінити місце події та звільнити простір, щоб посадити пацієнта й працювати"
+      - id: failure-history
+        label:
+          en: Ask about the heart failure, the medication and missed tablets; look at the ankles and the neck veins
+          cs: Zeptat se na srdeční selhání, léky a jejich vynechání; podívat se na kotníky a krční žíly
+          uk: "Запитати про серцеву недостатність, ліки та пропущені таблетки; оглянути щиколотки та шийні вени"

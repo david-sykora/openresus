@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 936" width="1000" height="936">
+  <defs>
+    <linearGradient id="b8-housing-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDEBE6"/>
+      <stop offset="0.5" stop-color="#E8E6E1"/>
+      <stop offset="1" stop-color="#DEDCD6"/>
+    </linearGradient>
+    <linearGradient id="b8-lens-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F5F8"/>
+      <stop offset="1" stop-color="#ECEEF2"/>
+    </linearGradient>
+    <linearGradient id="b8-glass-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16171A"/>
+      <stop offset="1" stop-color="#0E0F11"/>
+    </linearGradient>
+    <linearGradient id="b8-badge-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A9098"/>
+      <stop offset="1" stop-color="#767C84"/>
+    </linearGradient>
+    <linearGradient id="b8-key-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ECEAE6"/>
+      <stop offset="1" stop-color="#E2E0DB"/>
+    </linearGradient>
+    <linearGradient id="b8-sticker-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E4A9A"/>
+      <stop offset="1" stop-color="#173C80"/>
+    </linearGradient>
+    <linearGradient id="b8-knob-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#363E44"/>
+      <stop offset="1" stop-color="#3A4246"/>
+    </linearGradient>
+    <linearGradient id="b8-hub-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A7380"/>
+      <stop offset="1" stop-color="#5A6168"/>
+    </linearGradient>
+  </defs>
+  <g id="housing">
+    <path id="housing-shell" d="M0,57.76 A22,22 0 0 1 18.75,36 Q500,-36 981.25,36 A22,22 0 0 1 1000,57.76 L1000,914 A22,22 0 0 1 978,936 L22,936 A22,22 0 0 1 0,914 Z" fill="url(#b8-housing-shade)" stroke="#CFCCC5" stroke-width="1.5"/>
+    <path id="housing-rim" d="M6,57.76 A16,16 0 0 1 19.64,41.94 Q500,-29.86 980.36,41.94 A16,16 0 0 1 994,57.76 L994,914 A16,16 0 0 1 978,930 L22,930 A16,16 0 0 1 6,914 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>
+  </g>
+  <g id="alarm-light">
+    <path id="alarm-lens" d="M360,3.05 Q500,-3.05 640,3.05 Q500,46.95 360,3.05 Z" fill="url(#b8-lens-shade)"/>
+    <path id="alarm-lens-shadow" d="M360,3.05 Q500,46.95 640,3.05" fill="none" stroke="#D8D8DA" stroke-width="0.5"/>
+    <g id="alarm-pictogram-left" fill="none" stroke="#7E8287" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M432.1,12.89 L439.9,12.89"/>
+      <path d="M433.07,12.89 C433.07,10.62 433.4,7.37 436,7.37 C438.6,7.37 438.93,10.62 438.93,12.89"/>
+      <path d="M435.02,14.19 Q436,15.23 436.98,14.19"/>
+      <path d="M436,6.07 L436,4.77"/>
+      <path d="M431.77,6.72 L430.67,5.61"/>
+      <path d="M440.23,6.72 L441.33,5.61"/>
+    </g>
+    <g id="alarm-pictogram-right" fill="none" stroke="#7E8287" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M462,4.75 L468,15.25 L456,15.25 Z"/>
+      <path d="M470.5,7.5 Q473,10 470.5,12.5"/>
+    </g>
+    <rect id="alarm-dash" x="492.5" y="26.25" width="15" height="1.5" rx="0.75" fill="#8E9195"/>
+  </g>
+  <g id="badge">
+    <circle id="badge-disc" cx="500" cy="55" r="16.5" fill="url(#b8-badge-shade)" stroke="#5E6369" stroke-width="0.8"/>
+    <circle id="badge-rim" cx="500" cy="55" r="15.5" fill="none" stroke="#C4C7CA" stroke-width="1.2"/>
+  </g>
+  <g id="glass">
+    <rect id="glass-hairline" x="49.5" y="83.5" width="901" height="721" fill="none" stroke="#C9C7C1" stroke-width="1"/>
+    <rect id="glass-pane" x="50" y="84" width="900" height="720" fill="url(#b8-glass-shade)"/>
+    <rect id="glass-frame" x="51.5" y="85.5" width="897" height="717" fill="none" stroke="#050506" stroke-width="1.5"/>
+  </g>
+  <g id="manual-sticker">
+    <circle id="sticker-disc" cx="48" cy="859" r="15" fill="url(#b8-sticker-shade)" stroke="#12336F" stroke-width="0.8"/>
+    <g id="sticker-pictogram" fill="#FFFFFF">
+      <circle id="sticker-head" cx="48" cy="853.4" r="2.4"/>
+      <path id="sticker-body" fill-rule="evenodd" d="M42.4,867.5 C42.4,861.8 44.9,858.7 48,858.7 C51.1,858.7 53.6,861.8 53.6,867.5 Z M47.6,863.8 L44,862.7 L44,866.8 L47.6,867.9 Z M48.4,863.8 L52,862.7 L52,866.8 L48.4,867.9 Z"/>
+    </g>
+  </g>
+  <g id="power-button">
+    <rect id="power-key" x="101.5" y="843.5" width="31" height="31" rx="7" fill="url(#b8-key-shade)" stroke="#D3D0C9" stroke-width="0.8"/>
+    <g id="power-symbol" fill="none" stroke="#7C8084" stroke-width="1.6" stroke-linecap="round">
+      <path d="M117,852.5 L117,858.5"/>
+      <path d="M113.11,856.11 A5.5,5.5 0 1 0 120.89,856.11"/>
+    </g>
+  </g>
+  <g id="mains-indicator">
+    <path d="M148.5,862 C150.5,855.5 153.5,855.5 155,859 C156.5,862.5 159.5,862.5 161.5,856" fill="none" stroke="#7C8084" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g id="knob">
+    <circle id="knob-base" cx="896" cy="864" r="42" fill="url(#b8-knob-shade)"/>
+    <circle id="knob-edge" cx="896" cy="864" r="41.5" fill="none" stroke="#56606A" stroke-width="1"/>
+    <circle id="knob-hub" cx="896" cy="864" r="18" fill="url(#b8-hub-shade)" stroke="#4A5258" stroke-width="0.8"/>
+  </g>
+</svg>

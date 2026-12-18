@@ -1,0 +1,30 @@
+# The access point (PI-07). rpi/provision/70-network.sh fills in the @...@ placeholders from
+# rpi/local.env and installs the result as a root-only keyfile.
+[connection]
+id=openresus-ap
+uuid=7b5a0f4e-2c0e-4d6e-9d1a-3f2b8c9a1e55
+type=wifi
+interface-name=wlan0
+autoconnect=true
+
+[wifi]
+mode=ap
+# The SSID as a list of byte values, so that no character of it needs quoting.
+ssid=@SSID_BYTES@
+band=@BAND@
+channel=@CHANNEL@
+
+[wifi-security]
+key-mgmt=wpa-psk
+proto=rsn;
+pairwise=ccmp;
+group=ccmp;
+psk=@PSK@
+
+[ipv4]
+# "shared": NetworkManager gives the address below to wlan0 and runs a DHCP and DNS server for it.
+method=shared
+address1=10.42.0.1/24
+
+[ipv6]
+method=disabled

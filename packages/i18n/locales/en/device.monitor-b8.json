@@ -1,0 +1,634 @@
+{
+  "name": "MonitorB8",
+  "profileHint": "Items of the Simulation group apply at once; other settings apply at the next power-on.",
+  "frontPanel": {
+    "imageAlt": "Display unit of MonitorB8"
+  },
+  "control": {
+    "powerButton": "On/standby button",
+    "knob": "Rotary knob"
+  },
+  "screen": {
+    "welcomeWordmark": "MonitorB8",
+    "welcomeSubtitle": "Critical Care",
+    "poweringDownTitle": "Powering Down",
+    "windowHr": "HR",
+    "windowSpo2": "SpO2",
+    "windowCo2": "CO2",
+    "windowNibp": "NIBP",
+    "unitPerMin": "/min",
+    "unitPercent": "%",
+    "unitMmHg": "mmHg",
+    "unitCelsius": "°C",
+    "limitOff": "OFF",
+    "prefixSys": "SYS",
+    "prefixDia": "DIA",
+    "prefixMean": "M",
+    "labelEt": "Et",
+    "linePr": "PR {value} /min",
+    "lineFi": "Fi {value}",
+    "lineRr": "RR {value} /min",
+    "wavePleth": "Pleth",
+    "waveCo2": "CO2",
+    "waveFilter": "Monit. filter",
+    "waveCalibration": "1 mV",
+    "sourceEcg": "ECG",
+    "sourcePleth": "Pleth",
+    "nibpCuffSize": "Adult",
+    "lineCuff": "Cuff {value}",
+    "nibpModeManual": "Manual",
+    "nibpModeAuto": "Auto",
+    "nibpModeStat": "STAT",
+    "tempOff": "Off",
+    "audioOffApnea": "APN",
+    "audioOffEcg": "ECG",
+    "audioOffApneaEcg": "APN ECG",
+    "audioOffAll": "ALL"
+  },
+  "menuBar": {
+    "alarmsSetup": "Alarms\nSetup",
+    "monitorSetup": "Monitor\nSetup",
+    "procedures": "Procedures",
+    "dataPages": "Data &\nPages",
+    "trends": "Trends",
+    "printWaveforms": "Print\nWaveforms",
+    "freezeSnapshot": "Freeze/\nSnapshot",
+    "nibpStart": "NIBP\nStart",
+    "nibpCancel": "NIBP\nCancel",
+    "nibpAutoStart": "NIBP Auto\nStart",
+    "nibpAutoStop": "NIBP Auto\nStop",
+    "zeroAll": "Zero All\nPressures"
+  },
+  "menu": {
+    "title": {
+      "monitorSetup": "Monitor Setup",
+      "procedures": "Procedures",
+      "alarmsSetup": "Alarms Setup",
+      "ecg": "ECG",
+      "spo2": "SpO2",
+      "nibp": "Non-Invasive Blood Pressure",
+      "co2": "Airway Gas",
+      "temperature": "Temperature"
+    },
+    "tab": {
+      "mainSetup": "Main\nSetup",
+      "defaultsService": "Defaults\n& Service",
+      "alarmLimits": "Alarm\nLimits",
+      "alarmPriorities": "Alarm\nPriorities",
+      "arrhythmia": "Arrhythmia",
+      "audibleVisual": "Audible &\nVisual",
+      "pauseMonitoring": "Pause\nMonitoring",
+      "ecg": "ECG",
+      "st": "ST",
+      "qt": "QT",
+      "setup": "Setup",
+      "advanced": "Advanced",
+      "hrPrAlarms": "HR/PR Alarms",
+      "pvcSvcAlarms": "PVC/SVC Alarms",
+      "spo2": "SpO2",
+      "spo2Second": "SpO2(2)",
+      "alarms": "Alarms",
+      "co2": "CO2",
+      "t1": "T1",
+      "t2": "T2"
+    },
+    "button": {
+      "screenSetup": "Screen Setup",
+      "colors": "Colors",
+      "soundVolumes": "Sound\nVolumes",
+      "parameterSetup": "Parameter\nSetup",
+      "touchscreenOff": "Touchscreen\nOff",
+      "batteryStatus": "Battery Status",
+      "admitDischarge": "Admit/\nDischarge",
+      "standby": "Standby",
+      "printing": "Printing",
+      "defaultSetup": "Default Setup",
+      "ipCalibration": "IP Calibration",
+      "serviceCalibrations": "Service Calibrations",
+      "service": "Service",
+      "cardiacOutput": "Cardiac\nOutput",
+      "catheterInsertion": "Catheter\nInsertion",
+      "wedge": "Wedge",
+      "twelveLeadAnalysis": "12 Lead,\nAnalysis",
+      "stTrends": "ST Trends",
+      "spirometryLoops": "Spirometry\nLoops",
+      "timers": "Timers",
+      "updateLeadSet": "Update\nLead Set",
+      "ecgSource": "ECG Source",
+      "ecgTwelveLeadAnalysis": "12 Lead\nAnalysis",
+      "allEcgWaveforms": "All ECG\nWaveforms",
+      "startManualNibp": "Start\nManual NIBP",
+      "cancelNibp": "Cancel NIBP",
+      "startCycling": "Start Cycling",
+      "stopCycling": "Stop Cycling",
+      "startStat": "Start STAT",
+      "stopStat": "Stop STAT",
+      "autoLimits": "Auto Limits",
+      "defaultLimits": "Default Limits",
+      "undoSettings": "Undo Settings",
+      "delaysInfo": "Delays Info",
+      "groupEcg": "ECG",
+      "groupInvasive": "Invasive Pressures",
+      "groupOther": "Other Parameters",
+      "activateAllAudible": "Activate All\nAudible Alarms",
+      "pauseAll5": "Pause All Audio\nfor 5 min"
+    },
+    "exit": {
+      "close": "Close",
+      "previousMenu": "Previous Menu"
+    },
+    "field": {
+      "ecg1Lead": "ECG 1\nLead",
+      "ecg2Lead": "ECG 2\nLead",
+      "ecg3Lead": "ECG 3\nLead",
+      "vaLeadPosition": "Va Lead\nPosition",
+      "beatVolume": "Beat\nVolume",
+      "beatSource": "Beat\nSource",
+      "size": "Size",
+      "hemoSweepSpeed": "Hemo Sweep\nSpeed",
+      "primaryHrSource": "Primary HR\nSource",
+      "showPulseRate": "Show\nPulse Rate",
+      "averaging": "Averaging",
+      "sensitivity": "Sensitivity",
+      "variableBeatToneSource": "Variable Beat\nTone Source",
+      "scale": "Scale",
+      "co2SweepSpeed": "CO2 Sweep\nSpeed",
+      "showWithEtco2": "Show with EtCO2",
+      "fio2Level": "FiO2 level",
+      "n2oLevel": "N2O level",
+      "measurement": "Measurement",
+      "label": "Label",
+      "nibpAuto": "NIBP\nAuto",
+      "cycleTime": "Cycle\nTime",
+      "completedNibpVolume": "Completed\nNIBP Volume",
+      "displayFormat": "Display\nFormat",
+      "cuffSize": "Cuff\nSize",
+      "autoInitialInflate": "Auto Initial\nInflate",
+      "initPressure": "Init. Pressure\nmmHg",
+      "volumeFor": "Alarm Volume for:",
+      "volumeHighMedium": "High & Medium Priority",
+      "volumeLow": "Low Priority",
+      "alarmLight": "Alarm Light\n%",
+      "audioOffHeading": "Set audible alarms permanently Off",
+      "primaryHrSourceLabel": "Primary HR Source:"
+    },
+    "choice": {
+      "primaryHr": "Primary HR",
+      "ecg": "ECG",
+      "pleth": "Pleth",
+      "auto": "AUTO",
+      "spo2": "SpO2",
+      "spo2Second": "SpO2(2)",
+      "off": "Off",
+      "on": "On",
+      "normal": "Normal",
+      "maximum": "Maximum",
+      "sysDiaMean": "Sys/Dia (Mean)",
+      "meanSysDia": "(Mean) Sys/Dia",
+      "cuffAdult": "Adult",
+      "cuffChild": "Child",
+      "cuffInfant": "Infant",
+      "nibpAutoOn": "ON",
+      "audioOffApnea": "Apnea\nAudio Off",
+      "audioOffEcg": "ECG\nAudio Off",
+      "audioOffApneaEcg": "Apnea & ECG\nAudio Off",
+      "audioOffAll": "All Alarms\nAudio Off"
+    },
+    "alarm": {
+      "bar": {
+        "hr": "HR\nECG",
+        "hrCritical": "HR ECG\nCrit.",
+        "spo2": "SpO2",
+        "spo2Critical": "SpO2\nCrit.",
+        "prSpo2": "PR\nSpO2",
+        "nibpSys": "NIBP\nSys",
+        "nibpMean": "NIBP\nMean",
+        "nibpDia": "NIBP\nDia",
+        "etco2": "CO2\nET",
+        "rrCo2": "RR\nCO2",
+        "t1": "T1"
+      },
+      "heading": {
+        "source": "Source",
+        "value": "Value /min",
+        "high": "High",
+        "low": "Low",
+        "alarmOn": "Alarm on"
+      },
+      "row": {
+        "hr": "HR(ECG)\nTachy/Brady",
+        "hrCritical": "Critical\nTachy/Brady",
+        "pr": "PR(SpO2)"
+      },
+      "column": {
+        "spo2": "SpO2",
+        "spo2Critical": "SpO2 Critical",
+        "prSpo2": "PR SpO2",
+        "nibpSys": "Sys",
+        "nibpMean": "Mean",
+        "nibpDia": "Dia",
+        "etco2": "EtCO2",
+        "rrCo2": "RR",
+        "apnea": "Apnea (CO2)",
+        "t1": "T1"
+      },
+      "choice": {
+        "alarmOn": "Alarm On",
+        "alarmOff": "Alarm Off",
+        "criticalAlarmOn": "Critical Alarm On",
+        "criticalAlarmOff": "Critical Alarm Off"
+      }
+    },
+    "priority": {
+      "tachy": "Tachy/PR high",
+      "brady": "Brady/PR low",
+      "leadsOff": "ECG leads off",
+      "vTach": "V Tach",
+      "spo2High": "SpO2 high",
+      "spo2Low": "SpO2 low",
+      "spo2ProbeOff": "SpO2 probe off",
+      "nibp": "NIBP high/low",
+      "temperature": "Temp high/low",
+      "co2": "CO2 high/low",
+      "rrCo2": "RR (CO2) high/low",
+      "apneaCo2": "Apnea (CO2)"
+    }
+  },
+  "twelveLead": {
+    "title": {
+      "view": "12 Lead Analysis",
+      "settings": "12 Lead Settings",
+      "savedReports": "Saved Reports"
+    },
+    "key": {
+      "settings": "Settings",
+      "now": "12 Lead Now",
+      "sendToServer": "Send to Server",
+      "print": "Print",
+      "serverPrint": "Server + Print",
+      "delete": "Delete",
+      "stabilizeBaseline": "Stabilize Baseline",
+      "savedReports": "Saved Reports",
+      "realTimeView": "Real-time View",
+      "filter": "Filter",
+      "view": "View",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "field": {
+      "name": "Name:",
+      "mrn": "MRN:",
+      "gender": "Gender",
+      "age": "Age"
+    },
+    "choice": {
+      "male": "Male",
+      "female": "Female",
+      "unset": "---"
+    },
+    "reportFilter": "Diagnostic (0.56 - 150 Hz)"
+  },
+  "msg": {
+    "leadsOff": "Leads off",
+    "leadsOffWave": "Leads off",
+    "leadOffRa": "RA lead off",
+    "leadOffLa": "LA lead off",
+    "leadOffLl": "LL lead off",
+    "leadOffRl": "RL lead off",
+    "leadOffV": "V lead off",
+    "leadOffV1": "V1 lead off",
+    "leadOffV2": "V2 lead off",
+    "leadOffV3": "V3 lead off",
+    "leadOffV4": "V4 lead off",
+    "leadOffV5": "V5 lead off",
+    "leadOffV6": "V6 lead off",
+    "leadChanged": "Lead changed",
+    "tachy": "Tachy",
+    "brady": "Brady",
+    "asystole": "Asystole",
+    "vfibVtach": "V Fib/V Tach",
+    "vtach": "V Tach",
+    "spo2ProbeOff": "SpO2 probe off",
+    "probeOff": "Probe off",
+    "noSpo2Pulse": "No SpO2 pulse",
+    "noPulse": "No pulse",
+    "lowPerfusion": "Low perfusion",
+    "spo2Artifact": "Artifact",
+    "spo2High": "SpO2 high",
+    "spo2Low": "SpO2 low",
+    "prHigh": "PR(SpO2) high",
+    "prLow": "PR(SpO2) low",
+    "nibpWeakPulsation": "Weak pulsation",
+    "nibpArtifacts": "Artifacts",
+    "nibpLongMeasTime": "Long meas. time",
+    "nibpCuffOverpress": "Cuff overpressure",
+    "nibpAirLeakage": "Air leakage",
+    "nibpCuffLoose": "Cuff loose",
+    "checkNibp": "Check NIBP",
+    "nibpAirLeakageAlarm": "NIBP air leakage",
+    "nibpCuffOcclusion": "NIBP cuff occlusion",
+    "nibpCuffLooseAlarm": "NIBP cuff loose",
+    "nibpLimits": {
+      "sysHigh": "NIBP Sys high",
+      "sysLow": "NIBP Sys low",
+      "diaHigh": "NIBP Dia high",
+      "diaLow": "NIBP Dia low",
+      "meanHigh": "NIBP Mean high",
+      "meanLow": "NIBP Mean low"
+    },
+    "co2Calibrating": "Calibrating",
+    "checkSampleLine": "Check sample line",
+    "apneaDeactivated": "Apnea deactivated",
+    "co2OverScale": "Over scale",
+    "apneaCo2": "Apnea (CO2)",
+    "etco2High": "EtCO2 high",
+    "etco2Low": "EtCO2 low",
+    "rrCo2High": "RR (CO2) High",
+    "rrCo2Low": "RR (CO2) Low",
+    "noTempSensor": "No sensor detected",
+    "t1High": "T1 high",
+    "t1Low": "T1 low",
+    "l12CableOff": "Cable off",
+    "l12NoCable": "No 10 or 6 lead cable",
+    "l12VLeadsOff": "V leads off",
+    "l12DiagLeadsNeeded": "12 diagnostic leads needed",
+    "l12GenderNotDefined": "Gender is not defined",
+    "l12CollectingWave": "Please wait - collecting waveform",
+    "notImplemented": "Not\nImplemented"
+  },
+  "setup": {
+    "group": {
+      "general": "General",
+      "ecg": "ECG",
+      "spo2": "SpO2",
+      "nibp": "NIBP",
+      "co2": "CO2",
+      "temperature": "Temperature",
+      "alarms": "Alarms",
+      "sounds": "Sounds",
+      "twelveLead": "12-lead ECG",
+      "simulation": "Simulation"
+    },
+    "field": {
+      "general": {
+        "language": "Language",
+        "profileName": "Profile name"
+      },
+      "ecg": {
+        "ecg1Lead": "ECG 1 lead",
+        "ecg2Lead": "ECG 2 lead",
+        "ecg3Lead": "ECG 3 lead",
+        "size": "ECG size",
+        "hemoSweepSpeedMmPerS": "Sweep speed of ECG and pleth",
+        "beatVolume": "Beat volume",
+        "beatSource": "Beat source",
+        "primaryHrSource": "Primary HR source"
+      },
+      "spo2": {
+        "size": "Pleth size",
+        "showPulseRate": "Show pulse rate",
+        "averagingS": "SpO2 averaging",
+        "variableBeatToneSource": "Variable beat tone source"
+      },
+      "nibp": {
+        "cycleTimeMin": "NIBP cycle time",
+        "completedVolume": "Completed NIBP volume",
+        "displayFormat": "NIBP display format",
+        "cuffSize": "Cuff size",
+        "autoInitialInflate": "Automatic initial inflation",
+        "initPressureMmHg": "Initial pressure (mmHg)"
+      },
+      "co2": {
+        "scaleMaxMmHg": "CO2 scale",
+        "sweepSpeedMmPerS": "CO2 sweep speed"
+      },
+      "temperature": {
+        "measurement": "Temperature measurement",
+        "label": "Temperature label"
+      },
+      "alarms": {
+        "hr": {
+          "enabled": "HR: alarm on",
+          "high": "HR: upper limit",
+          "low": "HR: lower limit"
+        },
+        "hrCritical": {
+          "enabled": "HR critical: alarm on",
+          "high": "HR critical: upper limit",
+          "low": "HR critical: lower limit"
+        },
+        "spo2": {
+          "enabled": "SpO2: alarm on",
+          "high": "SpO2: upper limit",
+          "low": "SpO2: lower limit"
+        },
+        "spo2Critical": {
+          "enabled": "SpO2 critical: alarm on",
+          "high": "SpO2 critical: upper limit",
+          "low": "SpO2 critical: lower limit"
+        },
+        "prSpo2": {
+          "enabled": "PR (SpO2): alarm on",
+          "high": "PR (SpO2): upper limit",
+          "low": "PR (SpO2): lower limit"
+        },
+        "nibpSys": {
+          "enabled": "NIBP systolic: alarm on",
+          "high": "NIBP systolic: upper limit",
+          "low": "NIBP systolic: lower limit"
+        },
+        "nibpMean": {
+          "enabled": "NIBP mean: alarm on",
+          "high": "NIBP mean: upper limit",
+          "low": "NIBP mean: lower limit"
+        },
+        "nibpDia": {
+          "enabled": "NIBP diastolic: alarm on",
+          "high": "NIBP diastolic: upper limit",
+          "low": "NIBP diastolic: lower limit"
+        },
+        "etco2": {
+          "enabled": "EtCO2: alarm on",
+          "high": "EtCO2: upper limit",
+          "low": "EtCO2: lower limit"
+        },
+        "rrCo2": {
+          "enabled": "RR (CO2): alarm on",
+          "high": "RR (CO2): upper limit",
+          "low": "RR (CO2): lower limit"
+        },
+        "t1": {
+          "enabled": "Temperature 1: alarm on",
+          "high": "Temperature 1: upper limit",
+          "low": "Temperature 1: lower limit"
+        },
+        "apneaLimitS": "Apnea limit, CO2 (s)",
+        "priority": {
+          "tachy": "Priority: Tachy/PR high",
+          "brady": "Priority: Brady/PR low",
+          "vTach": "Priority: V Tach",
+          "leadsOff": "Priority: ECG leads off",
+          "spo2High": "Priority: SpO2 high",
+          "spo2Low": "Priority: SpO2 low",
+          "spo2ProbeOff": "Priority: SpO2 probe off",
+          "nibp": "Priority: NIBP high/low",
+          "co2": "Priority: CO2 high/low",
+          "rrCo2": "Priority: RR (CO2) high/low",
+          "apneaCo2": "Priority: Apnea (CO2)",
+          "temperature": "Priority: Temp high/low"
+        },
+        "volumeHighMedium": "Volume: high and medium priority",
+        "volumeLow": "Volume: low priority",
+        "lightPercent": "Alarm light (%)",
+        "audioOffGroup": "Audible alarms permanently off",
+        "pauseExtendedMin": "Extended audio pause (min)",
+        "latching": "Alarm latching",
+        "techDeactivation": "Technical alarms can be deactivated",
+        "lowToneRepeat": "Low priority tone repeat"
+      },
+      "sounds": {
+        "touchVolume": "Touch volume",
+        "alarmToneSet": "Alarm tone set",
+        "reminderVolume": "Reminder volume"
+      },
+      "twelveLead": {
+        "patientDataRequired": "Patient data required for 12-lead ECG"
+      },
+      "simulation": {
+        "mains": "Mains power",
+        "startMode": "Power-on start"
+      }
+    },
+    "choice": {
+      "off": "Off",
+      "none": "None",
+      "language": {
+        "en": "English",
+        "cs": "Czech",
+        "uk": "Ukrainian"
+      },
+      "lead": {
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V1": "V1",
+        "V2": "V2",
+        "V3": "V3",
+        "V4": "V4",
+        "V5": "V5",
+        "V6": "V6"
+      },
+      "size": {
+        "0p5x": "0.5x",
+        "1x": "1x",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x"
+      },
+      "sweepSpeed": {
+        "25": "25 mm/s",
+        "50": "50 mm/s",
+        "0p625": "0.625 mm/s",
+        "6p25": "6.25 mm/s",
+        "12p5": "12.5 mm/s"
+      },
+      "beatSource": {
+        "primaryHr": "Primary HR",
+        "ecg": "ECG",
+        "pleth": "Pleth"
+      },
+      "hrSource": {
+        "auto": "AUTO",
+        "ecg": "ECG",
+        "pleth": "Pleth"
+      },
+      "variableBeat": {
+        "spo2": "SpO2"
+      },
+      "averaging": {
+        "2s": "2 s",
+        "4s": "4 s",
+        "8s": "8 s",
+        "10s": "10 s",
+        "12s": "12 s",
+        "14s": "14 s",
+        "16s": "16 s"
+      },
+      "cycleTime": {
+        "1": "1 min",
+        "2": "2 min",
+        "3": "3 min",
+        "4": "4 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "20": "20 min",
+        "30": "30 min",
+        "60": "1 h",
+        "120": "2 h",
+        "240": "4 h",
+        "2p5": "2.5 min"
+      },
+      "displayFormat": {
+        "sysDiaMean": "Sys/Dia (Mean)",
+        "meanSysDia": "(Mean) Sys/Dia"
+      },
+      "cuffSize": {
+        "adult": "Adult"
+      },
+      "co2Scale": {
+        "50": "0 - 50",
+        "75": "0 - 75",
+        "100": "0 - 100"
+      },
+      "tempLabel": {
+        "T1": "T1",
+        "Eso": "Eso",
+        "Naso": "Naso",
+        "Tymp": "Tymp",
+        "Rect": "Rect",
+        "Axil": "Axil",
+        "Skin": "Skin",
+        "AirW": "AirW",
+        "Room": "Room",
+        "Myo": "Myo",
+        "Core": "Core",
+        "Surf": "Surf",
+        "Blad": "Blad"
+      },
+      "priority": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "audioOff": {
+        "apnea": "Apnea Audio Off",
+        "ecg": "ECG Audio Off",
+        "apneaEcg": "Apnea & ECG Audio Off",
+        "all": "All Alarms Audio Off"
+      },
+      "pauseMin": {
+        "2": "2 min",
+        "5": "5 min"
+      },
+      "latching": {
+        "highOnly": "High priority only",
+        "all": "All alarms"
+      },
+      "lowToneRepeat": {
+        "once": "Once",
+        "every25s": "Every 25 s"
+      },
+      "alarmToneSet": {
+        "legacy": "Legacy"
+      },
+      "startMode": {
+        "instant": "Instant",
+        "realistic": "Realistic"
+      }
+    }
+  }
+}

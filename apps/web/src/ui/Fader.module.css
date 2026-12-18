@@ -1,0 +1,164 @@
+/* A fader fills its container (MX-02). Vertical: the max label on top, the track in the middle (never
+   below 80 px) and the min label below. Horizontal: the labels are turned to min, track, max by
+   `row-reverse`; the 24 px track sits in a hit area of 44 px. The labels are hidden from assistive
+   technology: the slider carries the limits. */
+.fader {
+  --fader-fill-colour: var(--color-ink);
+  --fader-line-colour: var(--color-ink);
+  --fader-glide: 250ms;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+}
+
+.horizontal {
+  flex-direction: row-reverse;
+  gap: var(--app-space-2);
+  align-items: center;
+  height: auto;
+}
+
+.toneDraft,
+.toneTrend {
+  --fader-fill-colour: var(--color-warn);
+  --fader-line-colour: var(--color-warn);
+}
+
+.toneDisabled {
+  --fader-fill-colour: var(--color-hairline);
+  --fader-line-colour: var(--color-field-border);
+}
+
+.end {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.control {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 5rem;
+  cursor: pointer;
+  outline: none;
+  touch-action: pan-x;
+}
+
+.horizontal .control {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  touch-action: pan-y;
+}
+
+.toneDisabled .control {
+  cursor: default;
+}
+
+.track {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+}
+
+.horizontal .track {
+  height: 1.5rem;
+}
+
+.control:focus-visible .track {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.fill,
+.line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.fill {
+  width: 100%;
+  height: calc(var(--fader-fraction) * 100%);
+  background-color: var(--fader-fill-colour);
+}
+
+/* The 4 px line stays inside the track at both ends: it travels the track less its own thickness. Its
+   1 px paper halo keeps it apart from a fill of the same colour. */
+.line {
+  bottom: calc(var(--fader-fraction) * (100% - var(--app-space-1)));
+  width: 100%;
+  height: var(--app-space-1);
+  background-color: var(--fader-line-colour);
+  box-shadow: 0 0 0 1px var(--color-paper);
+}
+
+.horizontal .fill {
+  width: calc(var(--fader-fraction) * 100%);
+  height: 100%;
+}
+
+.horizontal .line {
+  bottom: 0;
+  left: calc(var(--fader-fraction) * (100% - var(--app-space-1)));
+  width: var(--app-space-1);
+  height: 100%;
+}
+
+/* The marker of the target of a running change (MX-117): a 2 px line across the track in the warn colour, in front of the
+   fill and behind the handle. Its 1 px paper halo keeps it apart from a warn fill that has already passed it. It travels the
+   track less its own thickness, like the handle, and moves at once. */
+.target {
+  position: absolute;
+  bottom: calc(var(--fader-target-fraction) * (100% - 0.125rem));
+  left: 0;
+  width: 100%;
+  height: 0.125rem;
+  background-color: var(--color-warn);
+  box-shadow: 0 0 0 1px var(--color-paper);
+}
+
+.horizontal .target {
+  bottom: 0;
+  left: calc(var(--fader-target-fraction) * (100% - 0.125rem));
+  width: 0.125rem;
+  height: 100%;
+}
+
+/* A fader whose value comes from the snapshots glides from one to the next over the interval between them (MX-118): the
+   time of --fader-glide is that of FADER_GLIDE_MS. A value that a hand or a key sets is not smooth, so it is never held
+   back; with reduced motion nothing glides. */
+.smooth .fill,
+.smooth .line {
+  transition:
+    height var(--fader-glide) linear,
+    bottom var(--fader-glide) linear;
+}
+
+.smooth.horizontal .fill,
+.smooth.horizontal .line {
+  transition:
+    width var(--fader-glide) linear,
+    left var(--fader-glide) linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smooth .fill,
+  .smooth .line,
+  .smooth.horizontal .fill,
+  .smooth.horizontal .line {
+    transition: none;
+  }
+}

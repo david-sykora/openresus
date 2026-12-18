@@ -1,0 +1,40 @@
+/* The menu button of a device page (DM-01, DM-02): round, 44 px, 12 px from the bottom-left corner of the
+   window, after the device stage and above the 12-lead layer. Quiet at rest so it does not draw the eye. */
+.button {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-bar);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  background-color: var(--color-overlay-background);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-pill);
+  opacity: 0.45;
+  transition-duration: var(--motion-duration);
+  transition-property: opacity, background-color, border-color;
+}
+
+.button:hover,
+.button:focus-visible {
+  opacity: 1;
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* While the dialog is open the button is the paper disc with an ink border. */
+.button[aria-expanded="true"] {
+  background-color: var(--color-paper);
+  border: 0.125rem solid var(--color-ink);
+  opacity: 1;
+}

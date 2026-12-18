@@ -1,0 +1,504 @@
+# ALS adult: sudden arrest with ventricular fibrillation, ROSC and post-ROSC care.
+# In our own words after the ERC 2025 guidelines; the clinical values are a teaching aid.
+schemaVersion: 1
+id: als-adult
+version: 2
+title:
+  en: ALS adult
+  cs: ALS dospělý
+  uk: "ALS у дорослого"
+summary:
+  en: Man (62) collapsed during exertion. Ventricular fibrillation, four shocks, adrenaline and amiodarone after the third, then ROSC, 12-lead ECG and handover.
+  cs: Muž (62) se zhroutil při námaze. Fibrilace komor, čtyři výboje, po třetím adrenalin a amiodaron, poté ROSC, 12svodové EKG a předání.
+  uk: "Чоловік (62) знепритомнів під час фізичного навантаження. Фібриляція шлуночків, чотири розряди, після третього адреналін і аміодарон, потім ВСК, ЕКГ у 12 відведеннях і передача."
+briefing:
+  en: A man of about 60 collapsed while working in the garden; he is unresponsive and not breathing normally. Bystanders call the emergency number. You arrive with a defibrillator.
+  cs: Muž kolem 60 let se při práci na zahradě zhroutil, nereaguje a nedýchá normálně. Svědci volají 155. Přijíždíte s defibrilátorem.
+  uk: "Чоловік близько 60 років знепритомнів під час роботи в саду; не реагує та не дихає нормально. Свідки телефонують на номер екстреної допомоги. Ви прибуваєте з дефібрилятором."
+category: arrest
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 62
+  weightKg: 80
+  history:
+    en: Ischaemic heart disease, hypertension. No complaints today, collapsed while digging.
+    cs: Ischemická choroba srdeční, hypertenze. Dnes bez potíží, zhroutil se při kopání.
+    uk: "Ішемічна хвороба серця, гіпертензія. Сьогодні скарг не було, знепритомнів, коли копав."
+clock:
+  en: since the collapse
+  cs: od kolapsu
+  uk: "від моменту колапсу"
+transitionMode: auto
+estimatedMinutes: 25
+keyTasks: [first-shock, adrenaline, twelve-lead]
+phases:
+  - id: vf-first-cycle
+    title:
+      en: VF – cycle 1
+      cs: VF – 1. cyklus
+      uk: "ФШ – цикл 1"
+    description:
+      en: The patient is unconscious and pulseless, the monitor shows ventricular fibrillation. The team starts resuscitation and prepares the first shock.
+      cs: Pacient bez vědomí, bez pulzu, na monitoru fibrilace komor. Tým zahajuje resuscitaci a připravuje první výboj.
+      uk: "Пацієнт непритомний, без пульсу, на моніторі фібриляція шлуночків. Команда розпочинає реанімацію та готує перший розряд."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start chest compressions and ventilation 30:2
+          cs: Zahájit stlačování hrudníku a ventilaci 30:2
+          uk: "Розпочати компресії грудної клітки та вентиляцію 30:2"
+      - id: analyse-rhythm
+        label:
+          en: Apply the pads and start rhythm analysis
+          cs: Přiložit elektrody a spustit analýzu rytmu
+          uk: "Накласти електроди та запустити аналіз ритму"
+        auto:
+          type: analysisStarted
+      - id: first-shock
+        label:
+          en: First shock (at least 150 J)
+          cs: První výboj (alespoň 150 J)
+          uk: "Перший розряд (щонайменше 150 Дж)"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 120000
+      - id: vascular-access
+        label:
+          en: Secure IV or IO access
+          cs: Zajistit intravenózní nebo intraoseální přístup
+          uk: "Забезпечити в/в або в/к доступ"
+    transitions:
+      - source: monitor
+        to: vf-second-cycle
+        label:
+          en: First shock
+          cs: První výboj
+          uk: "Перший розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: vf-second-cycle
+    title:
+      en: VF – cycle 2
+      cs: VF – 2. cyklus
+      uk: "ФШ – цикл 2"
+    description:
+      en: After the first shock compressions continue at once. After two minutes the rhythm is checked, the patient is still in ventricular fibrillation.
+      cs: Po prvním výboji se okamžitě pokračuje ve stlačování hrudníku. Po dvou minutách se kontroluje rytmus, pacient je stále ve fibrilaci komor.
+      uk: "Після першого розряду компресії одразу продовжують. Через дві хвилини перевіряють ритм, у пацієнта досі фібриляція шлуночків."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: continue-cpr
+        label:
+          en: Continue compressions without interruption, rotate the person doing them
+          cs: Pokračovat ve stlačování hrudníku bez přerušení, střídat prováděče
+          uk: "Продовжувати компресії без перерв, чергувати людей, які їх виконують"
+      - id: second-shock
+        label:
+          en: Second shock after the rhythm check (at least 150 J)
+          cs: Druhý výboj po kontrole rytmu (alespoň 150 J)
+          uk: "Другий розряд після перевірки ритму (щонайменше 150 Дж)"
+      - id: airway
+        label:
+          en: Consider securing the airway
+          cs: Zvážit zajištění dýchacích cest
+          uk: "Розглянути забезпечення прохідності дихальних шляхів"
+    transitions:
+      - source: monitor
+        to: vf-after-second-shock
+        label:
+          en: Second shock
+          cs: Druhý výboj
+          uk: "Другий розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: vf-after-second-shock
+    title:
+      en: VF after the 2nd shock
+      cs: VF po 2. výboji
+      uk: "ФШ після 2-го розряду"
+    description:
+      en: VF persists after the second shock. Compressions continue and the team prepares the third shock. Adrenaline and amiodarone are prepared, but given only after the third shock.
+      cs: VF trvá i po druhém výboji. Pokračuje se ve stlačování hrudníku a tým připravuje třetí výboj. Adrenalin a amiodaron se připraví, ale podají se až po třetím výboji.
+      uk: "Після другого розряду ФШ триває. Компресії продовжують, команда готує третій розряд. Адреналін і аміодарон готують, але вводять лише після третього розряду."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: resume-cpr
+        label:
+          en: Resume compressions at once after the shock, keep the pauses short
+          cs: Po výboji hned pokračovat ve stlačování hrudníku, přestávky co nejkratší
+          uk: "Одразу після розряду відновити компресії, паузи мають бути короткими"
+      - id: prepare-drugs
+        label:
+          en: Prepare adrenaline and amiodarone, to be given after the third shock
+          cs: Připravit adrenalin a amiodaron k podání po třetím výboji
+          uk: "Підготувати адреналін і аміодарон для введення після третього розряду"
+      - id: third-shock
+        label:
+          en: Third shock after the rhythm check (at least 150 J)
+          cs: Třetí výboj po kontrole rytmu (alespoň 150 J)
+          uk: "Третій розряд після перевірки ритму (щонайменше 150 Дж)"
+    transitions:
+      - source: monitor
+        to: vf-after-third-shock
+        label:
+          en: Third shock
+          cs: Třetí výboj
+          uk: "Третій розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: vf-after-third-shock
+    title:
+      en: VF after the 3rd shock
+      cs: VF po 3. výboji
+      uk: "ФШ після 3-го розряду"
+    description:
+      en: VF persists after the third shock. The team gives adrenaline and amiodarone and prepares the fourth shock. ROSC follows; for persistent fibrillation the instructor moves on to the refractory phase.
+      cs: VF trvá i po třetím výboji. Tým podává adrenalin a amiodaron a připravuje čtvrtý výboj. Po něm se obnoví oběh; má-li fibrilace přetrvat, instruktor přejde do refrakterní fáze.
+      uk: "Після третього розряду ФШ триває. Команда вводить адреналін і аміодарон та готує четвертий розряд. Далі настає ВСК; якщо фібриляція має тривати, інструктор переходить до рефрактерної фази."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně
+          uk: "Адреналін 1 мг в/в або в/к"
+        deadlineMs: 120000
+      - id: amiodarone
+        label:
+          en: Amiodarone 300 mg IV or IO
+          cs: Amiodaron 300 mg intravenózně nebo intraoseálně
+          uk: "Аміодарон 300 мг в/в або в/к"
+      - id: fourth-shock
+        label:
+          en: Fourth shock after the rhythm check (at least 150 J)
+          cs: Čtvrtý výboj po kontrole rytmu (alespoň 150 J)
+          uk: "Четвертий розряд після перевірки ритму (щонайменше 150 Дж)"
+      - id: reversible-causes
+        label:
+          en: Review the reversible causes (4Hs and 4Ts)
+          cs: Probrat reverzibilní příčiny (4H a 4T)
+          uk: "Розглянути оборотні причини (4Г і 4Т)"
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Fourth shock
+          cs: Čtvrtý výboj
+          uk: "Четвертий розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: refractory-vf
+        label:
+          en: Fibrillation persists
+          cs: Fibrilace přetrvává
+          uk: "Фібриляція триває"
+  - id: refractory-vf
+    title:
+      en: Refractory VF
+      cs: Refrakterní VF
+      uk: "Рефрактерна ФШ"
+    description:
+      en: VF persists after repeated shocks and the first doses of the drugs. The team looks for a cause, repeats adrenaline and considers changing the pad position before the next shock.
+      cs: VF přetrvává i po opakovaných výbojích a prvních dávkách léků. Tým hledá příčinu, opakuje adrenalin a před dalším výbojem zvažuje změnu polohy elektrod.
+      uk: "ФШ триває після повторних розрядів і перших доз ліків. Команда шукає причину, повторює адреналін і розглядає зміну положення електродів перед наступним розрядом."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: pad-position
+        label:
+          en: Consider a different pad position
+          cs: Zvážit jinou polohu elektrod
+          uk: "Розглянути інше положення електродів"
+        note:
+          en: The instructor decides when the rhythm changes.
+          cs: Instruktor rozhodne, kdy se rytmus změní.
+          uk: "Інструктор вирішує, коли ритм зміниться."
+      - id: second-adrenaline
+        label:
+          en: Further dose of adrenaline 3 to 5 minutes after the first
+          cs: Další dávka adrenalinu 3 až 5 minut po první
+          uk: "Наступна доза адреналіну через 3–5 хвилин після першої"
+      - id: review-causes
+        label:
+          en: Review the reversible causes again
+          cs: Znovu probrat reverzibilní příčiny
+          uk: "Ще раз розглянути оборотні причини"
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Next shock
+          cs: Další výboj
+          uk: "Наступний розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 8 minutes in this phase without ROSC
+          cs: 8 minut v této fázi bez ROSC
+          uk: "8 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC
+      cs: ROSC
+      uk: "ВСК"
+    description:
+      en: The patient has a palpable pulse and is breathing. Blood pressure is low, the condition is unstable.
+      cs: Pacient má hmatný pulz a dýchá. Krevní tlak je nízký, stav je nestabilní.
+      uk: "У пацієнта є відчутний пульс, він дихає. Артеріальний тиск низький, стан нестабільний."
+    patient:
+      rhythmId: sinus
+      rateBpm: 100
+      vitals:
+        spo2: 92
+        etco2: 35
+        rr: 20
+        systolic: 90
+        diastolic: 60
+      hemodynamics: unstable
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm pulse and signs of life
+          cs: Potvrdit pulz a známky života
+          uk: "Підтвердити пульс і ознаки життя"
+      - id: abcde
+        label:
+          en: ABCDE approach, check airway and ventilation
+          cs: Přístup ABCDE, kontrola dýchacích cest a ventilace
+          uk: "Підхід ABCDE, перевірити дихальні шляхи та вентиляцію"
+      - id: raise-pressure
+        label:
+          en: Stabilise the blood pressure
+          cs: Stabilizovat krevní tlak
+          uk: "Стабілізувати артеріальний тиск"
+        note:
+          en: After fluids or drugs, raise the pressure by hand in the patient card.
+          cs: Po podání tekutin nebo léků zvyšte tlak ručně v kartě pacienta.
+          uk: "Після рідин або ліків підвищте тиск вручну в картці пацієнта."
+    transitions:
+      - source: task
+        to: post-rosc
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: post-rosc
+        label:
+          en: Post-ROSC care
+          cs: Péče po ROSC
+          uk: "Допомога після ВСК"
+  - id: post-rosc
+    title:
+      en: After ROSC
+      cs: Po ROSC
+      uk: "Після ВСК"
+    description:
+      en: The patient is stabilised. Target SpO2 94 to 98 %, a 12-lead ECG and a pre-alert to the receiving unit are needed.
+      cs: Pacient je stabilizovaný. Cílová saturace 94 až 98 %, je potřeba 12svodové EKG a avízo přijímajícímu pracovišti.
+      uk: "Стан пацієнта стабілізовано. Потрібні цільова SpO2 94–98 %, ЕКГ у 12 відведеннях і завчасне сповіщення відділення, що приймає."
+    patient:
+      rhythmId: sinus
+      rateBpm: 90
+      vitals:
+        spo2: 96
+        etco2: 38
+        rr: 16
+        systolic: 110
+        diastolic: 70
+      hemodynamics: stable
+    tasks:
+      - id: spo2-target
+        label:
+          en: Target SpO2 94 to 98 %
+          cs: Cílová saturace 94 až 98 %
+          uk: "Цільова SpO2 94–98 %"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+      - id: notify-receiving
+        label:
+          en: Pre-alert the receiving unit
+          cs: Avízo přijímajícímu pracovišti
+          uk: "Завчасно сповістити відділення, що приймає"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is ready for handover. The team gives a structured report.
+      cs: Pacient je připraven k předání. Tým předává strukturovanou zprávu.
+      uk: "Пацієнт готовий до передачі. Команда робить структуровану доповідь."
+    patient:
+      rhythmId: sinus
+      rateBpm: 85
+      vitals:
+        spo2: 97
+        systolic: 114
+        diastolic: 72
+        rr: 14
+        etco2: 40
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over the patient in a structured form
+          cs: Předat pacienta ve strukturované podobě
+          uk: "Передати пацієнта за структурованою формою"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Ventricular fibrillation has deteriorated into asystole. Untreated ventricular fibrillation leads to loss of electrical activity.
+      cs: Fibrilace komor přešla do asystolie. Neléčená fibrilace komor vede ke ztrátě elektrické aktivity.
+      uk: "Фібриляція шлуночків перейшла в асистолію. Нелікована фібриляція шлуночків призводить до втрати електричної активності серця."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: switch-to-asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: team-briefing
+        label:
+          en: The team was informed about the patient's condition
+          cs: Tým byl informován o stavu pacienta
+          uk: "Команду поінформовано про стан пацієнта"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene
+          cs: Zkontrolovat bezpečnost místa
+          uk: "Перевірити безпеку місця події"
+      - id: scene-history
+        label:
+          en: Obtain the history from bystanders
+          cs: Získat anamnézu od svědků
+          uk: "Зібрати анамнез у свідків"

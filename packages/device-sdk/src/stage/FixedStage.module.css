@@ -1,0 +1,29 @@
+/* Device scene rules (UI-01, UI-02): px only, no media or container queries. */
+.host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--openresus-stage-background, #16181c);
+
+  /*
+   * A finger held on a control stays a held key (TI-01..TI-03): no double-tap zoom, no text
+   * selection and no long-press callout over the stage. Controls that declare `touch-action: none`
+   * keep it; `-webkit-touch-callout` is inherited and covers everything inside. The build adds the
+   * `-webkit-` prefix of `user-select` (stylelint `property-no-vendor-prefix` forbids writing it).
+   */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/*
+ * No clip of its own: the host clips to the viewport. The art of a device is drawn larger than its
+ * stage (it clips itself to the view box), and a clip at the stage edge instead of the viewport edge
+ * makes the browser rasterise that image with another phase (ADR 0026).
+ */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}

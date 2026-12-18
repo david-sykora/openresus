@@ -1,0 +1,74 @@
+/* On a phone one column: the QR code with its caption, the link row, the note. From --split the QR
+   code stands on the left over the three rows on the right, 32 px apart. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.qr {
+  display: flex;
+}
+
+.caption {
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  min-width: 0;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+@media (--split) {
+  .layout {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--app-space-3) 2rem;
+  }
+
+  .figure {
+    display: contents;
+  }
+
+  .qr {
+    grid-row: 1 / -1;
+    grid-column: 1;
+  }
+
+  .caption {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 0.9375rem;
+    text-align: start;
+  }
+
+  .link {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .note {
+    grid-row: 3;
+    grid-column: 2;
+  }
+}

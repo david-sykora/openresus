@@ -1,0 +1,423 @@
+# Chest trauma with tension pneumothorax: a clinical diagnosis after a fall from a ladder, immediate
+# decompression of the right chest, oxygen, re-tension watch, other chest injuries, a pre-alerted trauma
+# centre; the red branch is a traumatic arrest when the chest is not decompressed in time or the tension returns.
+# In our own words after the ERC 2025 guidelines (special circumstances: traumatic cardiac arrest, tension
+# pneumothorax) and general prehospital trauma practice; the clinical values are a teaching aid.
+schemaVersion: 1
+id: chest-trauma
+version: 1
+title:
+  en: Chest trauma with tension pneumothorax
+  cs: Hrudní trauma s tenzním pneumotoraxem
+  uk: "Травма грудної клітки з напруженим пневмотораксом"
+summary:
+  en: "Man (42) fell from a ladder onto his right side: severe dyspnoea, no breath sounds on the right, distended neck veins, hypotension. Tension pneumothorax recognised clinically and decompressed at once."
+  cs: "Muž (42) spadl ze žebříku na pravý bok: těžká dušnost, vpravo neslyšné dýchání, náplň krčních žil, hypotenze. Tenzní pneumotorax rozpoznán klinicky a ihned dekomprimován."
+  uk: "Чоловік (42) упав із драбини на правий бік: тяжка задишка, справа немає дихальних шумів, розширені шийні вени, гіпотензія. Напружений пневмоторакс розпізнано клінічно, негайно виконано декомпресію."
+briefing:
+  en: A man fell from a ladder about 3 m onto his right side while cleaning a gutter. He sits against the wall, fighting for breath, grey and sweating; he can speak only in single words.
+  cs: Muž spadl ze žebříku z výšky asi 3 m na pravý bok při čištění okapu. Sedí opřený o zeď, lapá po dechu, je šedivý a opocený; mluví jen jednotlivými slovy.
+  uk: "Чоловік упав із драбини приблизно з 3 м на правий бік, коли чистив ринву. Він сидить біля стіни, насилу дихає, сірий і спітнілий; може говорити лише окремими словами."
+category: trauma
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 42
+  weightKg: 85
+  history:
+    en: "Smoker, otherwise healthy, no medication. Mechanism: fall from a ladder of about 3 m onto the right side of the chest, no loss of consciousness."
+    cs: "Kuřák, jinak zdravý, bez léků. Mechanismus: pád ze žebříku z výšky asi 3 m na pravou stranu hrudníku, bez bezvědomí."
+    uk: "Курить, в іншому здоровий, ліків не приймає. Механізм: падіння з драбини приблизно з 3 м на правий бік грудної клітки, без втрати свідомості."
+clock:
+  en: since arrival at the scene
+  cs: od příjezdu na místo
+  uk: "від прибуття на місце події"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [recognise-tension, decompress-chest, oxygen, trauma-centre-alert]
+phases:
+  - id: tension-pneumothorax
+    title:
+      en: Tension pneumothorax
+      cs: Tenzní pneumotorax
+      uk: "Напружений пневмоторакс"
+    description:
+      en: "Severe distress, breathing 34/min, SpO2 86 on oxygen, pulse 128, systolic 84 mmHg. No breath sounds on the right, distended neck veins, emphysema. Clinical diagnosis: decompress at once, no imaging."
+      cs: "Těžká dušnost, dechy 34/min, SpO2 86 na kyslíku, pulz 128, systolický tlak 84 mmHg. Vpravo neslyšné dýchání, náplň krčních žil, emfyzém. Klinická diagnóza: ihned dekomprimovat, bez zobrazení."
+      uk: "Тяжкий дистрес, ЧД 34/хв, SpO2 86 на кисні, пульс 128, систолічний тиск 84. Справа немає дихальних шумів, розширені шийні вени, емфізема. Діагноз клінічний: негайна декомпресія, без візуалізації."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 128
+      vitals:
+        spo2: 86
+        rr: 34
+        systolic: 84
+        diastolic: 56
+        etco2: 30
+    tasks:
+      - id: recognise-tension
+        label:
+          en: "Recognise the tension pneumothorax clinically: distress, hypoxia, no breath sounds on the right, distended neck veins, emphysema, hypotension"
+          cs: "Rozpoznat tenzní pneumotorax klinicky: dušnost, hypoxie, vpravo neslyšné dýchání, náplň krčních žil, emfyzém, hypotenze"
+          uk: "Клінічно розпізнати напружений пневмоторакс: дихальний дистрес, гіпоксія, немає дихальних шумів справа, розширені шийні вени, емфізема, гіпотензія"
+        deadlineMs: 120000
+      - id: decompress-chest
+        label:
+          en: Decompress the right chest at once (needle or finger thoracostomy at the site of the local protocol)
+          cs: Ihned dekomprimovat pravý hrudník (jehlou nebo prstovou torakostomií v místě podle místního protokolu)
+          uk: "Негайно виконати декомпресію справа (голкою або пальцевою торакостомією в місці за місцевим протоколом)"
+        deadlineMs: 240000
+      - id: oxygen
+        label:
+          en: High-flow oxygen by a mask with a reservoir
+          cs: Kyslík vysokým průtokem maskou s rezervoárem
+          uk: "Кисень із високим потоком через маску з резервуаром"
+    transitions:
+      - source: task
+        to: decompressed
+        label:
+          en: Chest decompressed
+          cs: Hrudník dekomprimován
+          uk: "Декомпресію грудної клітки виконано"
+        condition:
+          tasks: [decompress-chest]
+      - source: time
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: "4 minutes in this phase: traumatic arrest"
+          cs: "4 minuty v této fázi: traumatická zástava"
+          uk: "4 хвилини у цій фазі: травматична зупинка серця"
+        condition:
+          afterMs: 240000
+      - source: instructor
+        to: decompressed
+        label:
+          en: Decompression confirmed
+          cs: Dekomprese potvrzena
+          uk: "Декомпресію підтверджено"
+  - id: decompressed
+    title:
+      en: Decompressed, improving
+      cs: Dekomprimován, zlepšuje se
+      uk: "Після декомпресії, стан покращується"
+    description:
+      en: "A hiss of air, then easier breathing: SpO2 95, breathing 24/min, pulse 108, systolic 110 mmHg. Reassess, watch for re-tension (a needle can block), analgesia, access, look for other chest injuries."
+      cs: "Únik vzduchu, poté lehčí dýchání: SpO2 95, dechy 24/min, pulz 108, systolický tlak 110 mmHg. Znovu zhodnotit, hlídat návrat tenze (jehla se může ucpat), analgezie, přístup, hledat další poranění."
+      uk: "Вийшло повітря, дихати легше: SpO2 95, ЧД 24/хв, пульс 108, систолічний тиск 110. Повторна оцінка, чи не повертається напруження (голка забивається), знеболення, доступ, шукати інші травми грудей."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 108
+      vitals:
+        spo2: 95
+        rr: 24
+        systolic: 110
+        diastolic: 70
+        etco2: 35
+    tasks:
+      - id: reassess-decompression
+        label:
+          en: Reassess breathing, breath sounds and pressure after the decompression
+          cs: Po dekompresi znovu zhodnotit dýchání, poslech a tlak
+          uk: "Після декомпресії повторно оцінити дихання, дихальні шуми та тиск"
+      - id: retension-watch
+        label:
+          en: "Watch for re-tension: a needle can block or kink; decompress again or convert to a thoracostomy if the signs return"
+          cs: "Hlídat návrat tenze: jehla se může ucpat nebo zalomit; při návratu známek znovu dekomprimovat nebo provést torakostomii"
+          uk: "Стежити за поверненням напруження: голка може забитися або зігнутися; якщо ознаки повертаються, повторити декомпресію або перейти до торакостомії"
+      - id: vascular-access
+        label:
+          en: IV or IO access
+          cs: Intravenózní nebo intraoseální přístup
+          uk: "В/в або в/к доступ"
+      - id: analgesia
+        label:
+          en: Analgesia titrated to effect (fentanyl or ketamine by the local protocol)
+          cs: Analgezie titrovaná podle účinku (fentanyl nebo ketamin podle místního protokolu)
+          uk: "Знеболення, титроване до ефекту (фентаніл або кетамін за місцевим протоколом)"
+      - id: chest-wound-check
+        label:
+          en: Look for an open chest wound, rib fractures and a flail segment; treat an open wound by the local protocol
+          cs: Hledat otevřenou ránu hrudníku, zlomeniny žeber a nestabilní segment; otevřenou ránu ošetřit podle místního protokolu
+          uk: "Шукати відкриту рану грудної клітки, переломи ребер і флотуючий сегмент; відкриту рану обробити за місцевим протоколом"
+      - id: ventilation-caution
+        label:
+          en: If assisted ventilation is needed, use low tidal volumes and expect a new tension pneumothorax
+          cs: Pokud je nutná podpora ventilace, použít malé dechové objemy a počítat s novým tenzním pneumotoraxem
+          uk: "Якщо потрібна допоміжна вентиляція, застосовувати малі дихальні об’єми та очікувати нового напруженого пневмотораксу"
+    transitions:
+      - source: task
+        to: packaged
+        label:
+          en: Reassessed, access secured
+          cs: Znovu zhodnocen, přístup zajištěn
+          uk: "Повторно оцінено, доступ забезпечено"
+        condition:
+          tasks: [reassess-decompression, retension-watch, vascular-access]
+      - source: patient
+        to: traumatic-arrest
+        deterioration: true
+        label:
+          en: "Re-tension: SpO2 below 85 for 2 minutes"
+          cs: "Návrat tenze: SpO2 pod 85 po dobu 2 minut"
+          uk: "Повернення напруження: SpO2 нижче 85 протягом 2 хвилин"
+        condition:
+          vital: spo2
+          below: 85
+          forMs: 120000
+      - source: instructor
+        to: packaged
+        label:
+          en: Packaged
+          cs: Zabalen
+          uk: "Підготовлено до транспортування"
+  - id: packaged
+    title:
+      en: Packaged and moving
+      cs: Zabalen a odjíždí
+      uk: "Підготовлено до транспортування, у дорозі"
+    description:
+      en: "Stable on the stretcher: SpO2 96, pulse 102, systolic 115 mmHg. Spine care if indicated, pre-alert of the trauma centre, reassessment on the way. No 12-lead ECG is needed; it must not delay leaving."
+      cs: "Stabilní na nosítkách: SpO2 96, pulz 102, systolický tlak 115 mmHg. Péče o páteř, je-li indikována, avízo traumacentru, cestou znovu hodnotit. 12svodové EKG není potřeba a nesmí zdržet odjezd."
+      uk: "Стан на ношах стабільний: SpO2 96, пульс 102, систолічний тиск 115. Захист хребта за показаннями, сповістити травмоцентр, оцінювати в дорозі. ЕКГ у 12 відведеннях не потрібна, не затримувати виїзд."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 102
+      vitals:
+        spo2: 96
+        rr: 22
+        systolic: 115
+        diastolic: 72
+        etco2: 36
+    tasks:
+      - id: spine-care
+        label:
+          en: Spinal motion restriction if the mechanism or the examination calls for it
+          cs: Omezení pohybu páteře, pokud to vyžaduje mechanismus nebo vyšetření
+          uk: "Обмеження рухів хребта, якщо цього вимагає механізм травми або огляд"
+      - id: trauma-centre-alert
+        label:
+          en: "Pre-alert the trauma centre: fall from a height, tension pneumothorax decompressed"
+          cs: "Avizovat traumacentrum: pád z výšky, dekomprimovaný tenzní pneumotorax"
+          uk: "Завчасно сповістити травмоцентр: падіння з висоти, декомпресію напруженого пневмотораксу виконано"
+        deadlineMs: 180000
+      - id: reassess-en-route
+        label:
+          en: Reassess breath sounds, SpO2 and pressure every 5 minutes on the way; the decompression can fail
+          cs: Cestou každých 5 minut znovu zhodnotit poslech, SpO2 a tlak; dekomprese může selhat
+          uk: "У дорозі кожні 5 хвилин повторно оцінювати дихальні шуми, SpO2 і тиск; декомпресія може перестати діяти"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Pre-alert given, moving
+          cs: Avízo předáno, odjezd
+          uk: "Попереднє сповіщення зроблено, у дорозі"
+        condition:
+          tasks: [trauma-centre-alert]
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: traumatic-arrest
+    title:
+      en: Traumatic arrest
+      cs: Traumatická zástava
+      uk: "Травматична зупинка серця"
+    description:
+      en: "The tension was not relieved in time, or it returned: venous return failed, the patient is in PEA. Decompress both sides at once, then airway, volume and bleeding; compressions must not delay it."
+      cs: "Tenze nebyla včas uvolněna nebo se vrátila: žilní návrat selhal, pacient je v PEA. Ihned dekomprimovat obě strany, poté dýchací cesty, objem a krvácení; stlačování hrudníku nesmí dekompresi zdržet."
+      uk: "Напруження вчасно не усунули або воно повернулося: венозне повернення зникло, у пацієнта ЕАБП. Негайна двобічна декомпресія, далі дихальні шляхи, об’єм і кровотеча; компресії не мають її затримувати."
+    patient:
+      rhythmId: pea
+      rateBpm: 80
+    deterioration: true
+    tasks:
+      - id: bilateral-decompression
+        label:
+          en: Decompress both sides of the chest at once (thoracostomy or needle), the right side again
+          cs: Ihned dekomprimovat obě strany hrudníku (torakostomie nebo jehla), pravou stranu znovu
+          uk: "Негайно виконати декомпресію грудної клітки з обох боків (торакостомія або голка), справа — повторно"
+      - id: arrest-airway
+        label:
+          en: Secure the airway and ventilate with oxygen, low tidal volumes
+          cs: Zajistit dýchací cesty a ventilovat kyslíkem s malými dechovými objemy
+          uk: "Забезпечити прохідність дихальних шляхів і вентилювати киснем малими дихальними об’ємами"
+      - id: arrest-volume
+        label:
+          en: Blood products or warmed fluids through IV or IO access
+          cs: Krevní deriváty nebo ohřáté tekutiny intravenózně nebo intraoseálně
+          uk: "Препарати крові або підігріті рідини через в/в або в/к доступ"
+      - id: arrest-bleeding
+        label:
+          en: Look for and control bleeding (chest, abdomen, pelvis, long bones)
+          cs: Hledat a zastavit krvácení (hrudník, břicho, pánev, dlouhé kosti)
+          uk: "Шукати та зупиняти кровотечу (грудна клітка, живіт, таз, довгі кістки)"
+    transitions:
+      - source: task
+        to: rosc
+        label:
+          en: Causes treated
+          cs: Příčiny léčeny
+          uk: "Причини усунуто"
+        condition:
+          tasks: all
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 10 minutes in this phase without ROSC
+          cs: 10 minut v této fázi bez ROSC
+          uk: "10 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC after decompression
+      cs: ROSC po dekompresi
+      uk: "ВСК після декомпресії"
+    description:
+      en: "The thoracostomy released the air and the pulse returned: pulse 120, SpO2 90, systolic 90 mmHg. The patient is ventilated gently, the thoracostomy stays open and the team leaves for the trauma centre."
+      cs: "Torakostomie uvolnila vzduch a pulz se vrátil: pulz 120, SpO2 90, systolický tlak 90 mmHg. Pacient je šetrně ventilován, torakostomie zůstává otevřená a tým odjíždí do traumacentra."
+      uk: "Торакостомія випустила повітря, пульс повернувся: пульс 120, SpO2 90, систолічний тиск 90 мм рт. ст. Вентиляція обережна, торакостому лишають відкритою, команда вирушає до травмоцентру."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 120
+      vitals:
+        spo2: 90
+        etco2: 32
+        rr: 12
+        systolic: 90
+        diastolic: 58
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm the pulse, keep the thoracostomies open and ventilate with low tidal volumes
+          cs: Potvrdit pulz, ponechat torakostomie otevřené a ventilovat malými dechovými objemy
+          uk: "Підтвердити пульс, залишити торакостоми відкритими та вентилювати малими дихальними об’ємами"
+      - id: rapid-transport
+        label:
+          en: Load and go; pre-alert the trauma centre with the arrest and the ROSC
+          cs: Naložit a jet; avizovat traumacentrum se zástavou a obnovením oběhu
+          uk: "Негайно вантажити й вирушати; завчасно сповістити травмоцентр про зупинку серця та ВСК"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Moving after ROSC
+          cs: Odjezd po ROSC
+          uk: "У дорозі після ВСК"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient arrives at the trauma centre breathing more easily and is handed over to the trauma team with a structured report.
+      cs: Pacient přijíždí do traumacentra s lehčím dýcháním a je předán traumatýmu se strukturovanou zprávou.
+      uk: "Пацієнт прибуває до травмоцентру, дихає легше; його передають травматологічній команді зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 104
+      vitals:
+        spo2: 96
+        rr: 20
+        systolic: 112
+        diastolic: 70
+        etco2: 36
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form with the time and the site of the decompression and the response to it
+          cs: Předat ve strukturované podobě s časem a místem dekomprese a odpovědí na ni
+          uk: "Передати пацієнта за структурованою формою: час і місце декомпресії та відповідь на неї"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The chest was not decompressed in time; the electrical activity of the heart has ceased.
+      cs: Hrudník nebyl včas dekomprimován; elektrická aktivita srdce vyhasla.
+      uk: "Декомпресію грудної клітки не виконали вчасно; електрична активність серця припинилася."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm while the causes are still being treated
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus, příčiny se dál léčí
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, і далі усувати причини"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: patient-informed
+        label:
+          en: The patient is told what is being done and why, including the decompression
+          cs: Pacient je informován, co se dělá a proč, včetně dekomprese
+          uk: "Пацієнту пояснюють, що роблять і навіщо, зокрема декомпресію"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: "Safety of the scene: the ladder and the working height secured"
+          cs: "Bezpečnost místa: žebřík a pracovní výška zajištěny"
+          uk: "Безпека місця події: драбину та роботу на висоті убезпечено"
+      - id: mechanism
+        label:
+          en: "Mechanism: height of the fall, landing side, head strike, anticoagulants"
+          cs: "Mechanismus: výška pádu, strana dopadu, úder hlavy, antikoagulace"
+          uk: "Механізм: висота падіння, бік удару, удар головою, антикоагулянти"
+  - id: handover-report
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    tasks:
+      - id: atmist
+        label:
+          en: "The pre-alert and the handover follow ATMIST: age, time, mechanism, injuries, signs, treatment"
+          cs: "Avízo i předání se řídí ATMIST: věk, čas, mechanismus, poranění, známky, léčba"
+          uk: "Попереднє сповіщення та передача відповідають ATMIST: вік, час, механізм, травми, ознаки, лікування"
+      - id: decompression-reported
+        label:
+          en: The time and the site of the decompression are handed over out loud
+          cs: Čas a místo dekomprese jsou předány nahlas
+          uk: "Час і місце декомпресії повідомляють уголос під час передачі"

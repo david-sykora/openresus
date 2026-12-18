@@ -1,0 +1,31 @@
+# An invalid sample file for the import journeys: a rhythm the patient model does not have and a
+# transition to a phase that does not exist. The server answers with two problems and stores nothing.
+schemaVersion: 1
+id: invalid-phases
+version: 1
+title: { cs: "Chybný soubor" }
+summary: { cs: "Soubor s chybami, který se nesmí importovat." }
+briefing: { cs: "Pacient sedí na lavičce." }
+category: rhythm
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 60
+  weightKg: 80
+clock: { cs: "od příjezdu" }
+estimatedMinutes: 10
+keyTasks: []
+phases:
+  - id: assessment
+    title: { cs: "Vyšetření pacienta" }
+    description: { cs: "Pacient je při vědomí." }
+    patient:
+      rhythmId: no-such-rhythm
+    tasks:
+      - id: abcde
+        label: { cs: "Vyšetřit pacienta postupem ABCDE" }
+    transitions:
+      - source: instructor
+        to: nowhere
+        label: { cs: "Dál" }
+extraTasks: []

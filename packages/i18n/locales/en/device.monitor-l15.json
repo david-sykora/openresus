@@ -1,0 +1,638 @@
+{
+  "name": "MonitorL15",
+  "profileHint": "SpO2 and CO2 waveforms switch at once; other settings apply at the next power-on.",
+  "frontPanel": {
+    "imageAlt": "Front panel of MonitorL15",
+    "screenAlt": "Screen of MonitorL15"
+  },
+  "control": {
+    "on": "ON",
+    "energyUp": "ENERGY SELECT up",
+    "energyDown": "ENERGY SELECT down",
+    "charge": "CHARGE",
+    "shock": "SHOCK",
+    "cpr": "CPR",
+    "analyze": "ANALYZE",
+    "lead": "LEAD",
+    "size": "SIZE",
+    "sync": "SYNC",
+    "pacer": "PACER",
+    "rateUp": "RATE up",
+    "rateDown": "RATE down",
+    "currentUp": "CURRENT up",
+    "currentDown": "CURRENT down",
+    "pause": "PAUSE",
+    "nibp": "NIBP",
+    "alarms": "ALARMS",
+    "options": "OPTIONS",
+    "event": "EVENT",
+    "home": "HOME SCREEN",
+    "brightness": "Display mode",
+    "twelveLead": "12-LEAD",
+    "transmit": "TRANSMIT",
+    "eventSummary": "EVENT SUMMARY",
+    "print": "PRINT",
+    "speedDial": "Speed Dial"
+  },
+  "screen": {
+    "header": {
+      "hr": "HR",
+      "spo2": "SpO2",
+      "co2": "CO2",
+      "p1": "P1",
+      "p2": "P2",
+      "temp": "TEMP",
+      "nibp": "NIBP",
+      "prSpo2": "PR (SpO2)"
+    },
+    "unit": {
+      "percent": "%",
+      "mmHg": "mmHg",
+      "kPa": "kPa",
+      "volPercent": "Vol %",
+      "celsius": "°C",
+      "fahrenheit": "°F"
+    },
+    "leadSize": "{lead} x{size}",
+    "energy": "{energy}J",
+    "belowRange": "<50",
+    "rr": "RR",
+    "splash": {
+      "product": "MONITOR L15",
+      "subtitle": "MONITOR/DEFIBRILLATOR",
+      "selfTest": "Self Test in progress...",
+      "version": "Software {version}"
+    },
+    "confirm": {
+      "footer": "Push Speed Dial to confirm",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "passcode": {
+      "prompt": "Enter Manual Mode passcode"
+    },
+    "pacing": {
+      "rateLabel": "Rate",
+      "currentLabel": "Current",
+      "ratePpm": "{rate} PPM",
+      "currentMa": "{current} mA"
+    }
+  },
+  "msg": {
+    "titleAedMode": "AED Mode",
+    "titleManualMode": "Manual Mode",
+    "pushAnalyze": "Push ANALYZE",
+    "analyzingStandClear": "Analyzing now--Stand clear",
+    "motionDetected": "Motion detected!\nStop motion!",
+    "shockAdvised": "SHOCK ADVISED!",
+    "chargingTo": "Charging to {energy}J",
+    "availableEnergy": "{energy}J Available",
+    "standClearPushShock": "Stand clear!\nPush SHOCK button!",
+    "pushShock": "Push SHOCK button!",
+    "toCancelPushSpeedDial": "To cancel, push Speed Dial",
+    "energyDelivered": "Energy delivered",
+    "noShockAdvised": "No shock advised",
+    "startCpr": "Start CPR",
+    "disarming": "Disarming...",
+    "selectEnergy": "Select Biphasic Energy",
+    "energyValue": "{energy} J",
+    "connectElectrodes": "Connect electrodes",
+    "connectCable": "Connect cable",
+    "cannotCharge": "Cannot Charge",
+    "syncMode": "Sync Mode",
+    "cprRatio": "CPR: {setting} {ratio}",
+    "cprMetronomeTitle": "CPR Metronome",
+    "cprAdultNoAirway": "Adult - No Airway",
+    "cprAdultAirway": "Adult - Airway",
+    "cprYouthNoAirway": "Youth - No Airway",
+    "cprYouthAirway": "Youth - Airway",
+    "cprStopMetronome": "Stop Metronome",
+    "checkForPulse": "Check for pulse",
+    "ifNoPulsePushAnalyze": "If no pulse, push ANALYZE",
+    "ifNoPulseStartCpr": "If no pulse, start CPR",
+    "ifWitnessedPushAnalyze": "If you witnessed the arrest, push ANALYZE",
+    "checkPatientIfNoPulse": "Check patient. If no pulse, push ANALYZE",
+    "advisoryMonitoring": "Advisory Mode-Monitoring",
+    "enterManualMode": "Enter Manual Mode?",
+    "manualModeDisabled": "Manual Mode Disabled",
+    "accessDenied": "Access Denied",
+    "passcodeIncorrect": "Incorrect--Try again",
+    "paddlesLeadsOff": "Paddles Leads Off",
+    "leadOff": "{label} Leads Off",
+    "ecgLeadsOff": "ECG Leads Off",
+    "connectEcgLeads": "Connect ECG Leads",
+    "switchingToLeadII": "Switching Primary to Lead II",
+    "switchingToPaddles": "Switching Primary to Paddles",
+    "demand": "Demand",
+    "nonDemand": "Non-Demand",
+    "paused": "Paused",
+    "pacerLine": "{mode} {rate} PPM {current} mA",
+    "pacingStopped": "Pacing Stopped",
+    "pacingInProgress": "Pacing in Progress",
+    "spo2NoSensor": "SpO2: No Sensor Detected",
+    "spo2Searching": "SpO2: Searching for Pulse",
+    "spo2LowPerfusion": "SpO2: Low Perfusion",
+    "advisoryCohb": "Advisory: COHb > 10%",
+    "advisoryMethb": "Advisory: MetHb > 3%",
+    "nibpInitializing": "NIBP Initializing",
+    "nibpCheckCuff": "NIBP Check Cuff",
+    "nibpWeakPulse": "NIBP Weak Pulse",
+    "nibpMotion": "NIBP Motion",
+    "nibpTimeOut": "NIBP Time Out",
+    "nibpOverpressure": "NIBP Overpressure",
+    "nibpAirLeak": "NIBP Air Leak",
+    "autoNibpCancelled": "Auto NIBP Cancelled",
+    "co2Initializing": "CO2 Initializing",
+    "co2Autozero": "CO2 Autozero",
+    "co2LineOff": "CO2 Line Off",
+    "acquiringTwelveLead": "Acquiring 12-Lead",
+    "analyzingTwelveLead": "Analyzing 12-Lead",
+    "noisyTwelveLead": "Noisy data! Press 12-LEAD to accept",
+    "twelveLeadStopped": "12-Lead Stopped",
+    "twelveLeadUnavailable": "12-Lead ECG Unavailable",
+    "connectChestLeads": "Connect Chest Leads",
+    "excessiveNoiseTwelveLead": "Excessive Noise - 12-Lead Cancelled",
+    "batteryLow": "Battery {battery} low",
+    "replaceBattery": "Replace battery {battery}",
+    "cannotChargeBattery": "Cannot Charge Battery {battery}",
+    "cannotChargeBatteries": "Cannot Charge Batteries",
+    "selfTestPassed": "Self Test Passed",
+    "selfTestFailed": "Self Test Failed",
+    "attemptingToTransmit": "Attempting to Transmit",
+    "connectingTo": "Connecting to {site}",
+    "transmittingTo": "Transmitting to {site}",
+    "transmissionCompleted": "Transmission Completed",
+    "transmissionCancelled": "Transmission Cancelled",
+    "noSitesDefined": "No Sites Defined",
+    "alarmNoBreath": "Alarm Apnea {counter}",
+    "transmittedPercent": "{percent}% Transmitted"
+  },
+  "menu": {
+    "notImplemented": {
+      "title": "Not Implemented"
+    },
+    "twelveLeadAge": {
+      "title": "12-Lead / Age",
+      "line": "Enter Patient Age"
+    },
+    "twelveLeadSex": {
+      "title": "12-Lead / Sex",
+      "line": "Indicate Patient Sex"
+    },
+    "twelveLeadPrompt": {
+      "footer": "Rotate Speed Dial to select",
+      "value": {
+        "female": "Female",
+        "male": "Male"
+      }
+    },
+    "lead": {
+      "title": "Lead",
+      "row": {
+        "paddles": "Paddles",
+        "i": "I",
+        "ii": "II",
+        "iii": "III",
+        "avr": "aVR",
+        "avl": "aVL",
+        "avf": "aVF",
+        "iiCo2": "II, ---, CO2"
+      }
+    },
+    "size": {
+      "title": "Size"
+    },
+    "hr": {
+      "title": "HR",
+      "row": {
+        "qrsVolume": "QRS Volume"
+      }
+    },
+    "spo2": {
+      "title": "SpO2_COHb_MetHb",
+      "row": {
+        "parameter": "Parameter",
+        "spo2Volume": "SpO2 Volume",
+        "sensitivity": "Sensitivity",
+        "averagingTime": "Averaging Time"
+      },
+      "value": {
+        "spo2": "SpO2",
+        "cohb": "COHb",
+        "methb": "MetHb",
+        "normal": "Normal",
+        "high": "High",
+        "seconds": "{seconds} Seconds"
+      }
+    },
+    "nibp": {
+      "title": "NIBP",
+      "row": {
+        "start": "Start",
+        "interval": "Interval",
+        "initialPressure": "Initial Pressure"
+      },
+      "value": {
+        "off": "Off",
+        "minutes": "{minutes} min",
+        "pressure": "{pressure} mmHg"
+      }
+    },
+    "co2": {
+      "title": "CO2",
+      "row": {
+        "scale": "Scale"
+      },
+      "value": {
+        "autoscale": "Autoscale",
+        "range": "0-{max}"
+      }
+    },
+    "channel": {
+      "title": "Channel {channel}",
+      "row": {
+        "waveform": "Waveform"
+      },
+      "waveform": {
+        "none": "None",
+        "cascadingEcg": "Cascading ECG",
+        "ecg": "ECG",
+        "spo2": "SpO2",
+        "co2": "CO2",
+        "p1": "P1",
+        "p2": "P2",
+        "trend": "Trend"
+      }
+    },
+    "options": {
+      "title": "Options",
+      "item": {
+        "patient": "Patient...",
+        "pacing": "Pacing...",
+        "dateTime": "Date/Time...",
+        "alarmVolume": "Alarm Volume...",
+        "archives": "Archives...",
+        "print": "Print...",
+        "userTest": "User Test"
+      }
+    },
+    "events": {
+      "event": {
+        "generic": "Generic",
+        "oxygen": "Oxygen",
+        "ivAccess": "IV Access",
+        "nitroglycerin": "Nitroglycerin",
+        "morphine": "Morphine",
+        "cancelLast": "Cancel Last",
+        "intubation": "Intubation",
+        "cpr": "CPR",
+        "epinephrine": "Epinephrine",
+        "atropine": "Atropine",
+        "lidocaine": "Lidocaine",
+        "asa": "ASA",
+        "heparin": "Heparin",
+        "thrombolytic": "Thrombolytic",
+        "glucose": "Glucose",
+        "naloxone": "Naloxone",
+        "transport": "Transport",
+        "adenosine": "Adenosine",
+        "vasopressin": "Vasopressin",
+        "amiodarone": "Amiodarone",
+        "dopamine": "Dopamine",
+        "bicarb": "Bicarb"
+      }
+    },
+    "transmit": {
+      "title": "Transmit",
+      "row": {
+        "send": "Send",
+        "report": "Report",
+        "site": "Site",
+        "cancel": "Cancel..."
+      },
+      "value": {
+        "twelveLead": "12-Lead",
+        "eventSummary": "Event Summary",
+        "site": "{site}"
+      }
+    }
+  },
+  "setup": {
+    "group": {
+      "general": "General",
+      "manual": "Manual",
+      "aed": "AED",
+      "metronome": "Metronome",
+      "pacing": "Pacing",
+      "monitoring": "Monitoring",
+      "twelveLead": "12-lead",
+      "events": "Events",
+      "alarms": "Alarms",
+      "eventSummary": "Event Summary",
+      "printer": "Printer",
+      "transmission": "Transmission",
+      "co2": "CO2",
+      "simulation": "Simulation"
+    },
+    "derived": {
+      "startMode": "Start mode",
+      "manual": "Manual",
+      "aed": "AED",
+      "advisory": "Advisory"
+    },
+    "field": {
+      "general": {
+        "menuTimeoutS": "Menu timeout",
+        "lineFilterHz": "Line filter",
+        "clockMode": "Clock mode",
+        "language": "Language",
+        "siteNumber": "Site number",
+        "deviceId": "Device ID",
+        "autoLog": "Auto log",
+        "trendSummaryInEventSummary": "Trend summary in Event Summary"
+      },
+      "manual": {
+        "internalPaddlesDefaultEnergyJ": "Internal paddles default energy",
+        "syncAfterShock": "Sync after shock",
+        "padsDefaultEnergyJ": "Pads default energy",
+        "energyProtocolJ": "Energy protocol",
+        "voicePrompts": "Voice prompts",
+        "shockTone": "Shock tone",
+        "manualAccess": "Manual access"
+      },
+      "aed": {
+        "passcode": "Passcode",
+        "energyProtocolJ": "Energy protocol",
+        "autoAnalyze": "Auto analyze",
+        "motionDetection": "Motion detection",
+        "pulseCheck": "Pulse check",
+        "stackedShocks": "Stacked shocks",
+        "cprTimeAfterShockS": "CPR time after shock",
+        "cprTimeAfterNoShockS": "CPR time after no shock",
+        "initialCpr": "Initial CPR",
+        "initialCprTimeS": "Initial CPR time",
+        "preShockCprS": "Pre-shock CPR"
+      },
+      "metronome": {
+        "metronome": "Metronome",
+        "adultNoAirwayRatio": "Adult, no airway",
+        "adultAirwayRatio": "Adult, airway",
+        "youthNoAirwayRatio": "Youth, no airway",
+        "youthAirwayRatio": "Youth, airway"
+      },
+      "pacing": {
+        "ratePpm": "Rate",
+        "currentMa": "Current",
+        "mode": "Mode",
+        "internalPacerDetection": "Internal pacer detection"
+      },
+      "monitoring": {
+        "channel1Default": "Channel 1 default",
+        "channel2": "Channel 2",
+        "channel3": "Channel 3",
+        "spo2Tone": "SpO2 tone",
+        "co2Units": "CO2 units",
+        "nibpInitialPressureMmHg": "NIBP initial pressure",
+        "nibpIntervalMin": "NIBP interval",
+        "temperatureUnit": "Temperature units",
+        "trends": "Trends"
+      },
+      "twelveLead": {
+        "autoTransmit": "Auto transmit",
+        "interpretation": "Interpretation",
+        "format": {
+          "channelCount": "Format, channels",
+          "arrangement": "Format, arrangement"
+        },
+        "autoPrint": "Auto print"
+      },
+      "events": {
+        "eventKeys": "Event list"
+      },
+      "alarms": {
+        "alarmVolume": "Volume",
+        "alarmsAtPowerOn": "Alarms at power on",
+        "vfVtAlarmAtPowerOn": "VF/VT alarm at power on"
+      },
+      "eventSummary": {
+        "format": "Format"
+      },
+      "printer": {
+        "autoPrintOnDefibrillation": "Auto print on defibrillation",
+        "autoPrintOnPacing": "Auto print on pacing",
+        "autoPrintOnCheckPatient": "Auto print on check patient",
+        "autoPrintOnShockAdvisory": "Auto print on shock advisory",
+        "autoPrintOnPatientAlarms": "Auto print on patient alarms",
+        "autoPrintOnEvents": "Auto print on events",
+        "autoPrintOnInitialRhythm": "Auto print on initial rhythm",
+        "ecgMode": "ECG mode",
+        "alarmWaveformsInEventSummary": "Alarm waveforms in Event Summary",
+        "eventWaveformsInEventSummary": "Event waveforms in Event Summary",
+        "vitalsWaveformsInEventSummary": "Vital sign waveforms in Event Summary"
+      },
+      "transmission": {
+        "defaultReport": "Default report",
+        "sites": "Sites",
+        "defaultSite": "Default site",
+        "wireless": "Wireless"
+      },
+      "co2": {
+        "btpsCorrection": "BTPS correction"
+      },
+      "simulation": {
+        "battery1": "Battery 1",
+        "battery2": "Battery 2",
+        "auxiliaryPower": "Auxiliary power",
+        "selfTestResult": "Self-test result",
+        "startMode": "Power-on start",
+        "qrsVolumeAtPowerOn": "QRS volume at power-on"
+      }
+    },
+    "hint": {
+      "general": {
+        "menuTimeoutS": "Pacing, 12-lead age and transmit menus always use 30 s.",
+        "lineFilterHz": "No visible effect.",
+        "siteNumber": "Up to 14 characters.",
+        "deviceId": "Up to 14 characters."
+      },
+      "manual": {
+        "internalPaddlesDefaultEnergyJ": "Internal paddles are not simulated.",
+        "padsDefaultEnergyJ": "The list omits 20 and 30 J.",
+        "energyProtocolJ": "Inactive, or a list of levels."
+      },
+      "aed": {
+        "passcode": "Four digits.",
+        "energyProtocolJ": "Three ascending levels from 150 to 360 J."
+      },
+      "co2": {
+        "btpsCorrection": "No visible effect."
+      },
+      "simulation": {
+        "startMode": "Instant: the monitor is ready at once after switch-on, the splash screen and the self-test are skipped, only the power-on tone sounds. Realistic: the full start-up (8 s).",
+        "qrsVolumeAtPowerOn": "The QRS beep the monitor starts with (0 = off). The HR area menu changes it for the training; the SpO2 tone has its own switch (Monitoring)."
+      }
+    },
+    "choice": {
+      "seconds": {
+        "5": "5 s",
+        "10": "10 s",
+        "15": "15 s",
+        "30": "30 s",
+        "45": "45 s",
+        "60": "60 s",
+        "90": "90 s",
+        "120": "120 s",
+        "180": "180 s",
+        "1800": "30 min"
+      },
+      "hertz": {
+        "50": "50 Hz",
+        "60": "60 Hz"
+      },
+      "joules": {
+        "2": "2 J",
+        "3": "3 J",
+        "4": "4 J",
+        "5": "5 J",
+        "6": "6 J",
+        "7": "7 J",
+        "8": "8 J",
+        "9": "9 J",
+        "10": "10 J",
+        "15": "15 J",
+        "20": "20 J",
+        "30": "30 J",
+        "50": "50 J",
+        "70": "70 J",
+        "100": "100 J",
+        "125": "125 J",
+        "150": "150 J",
+        "175": "175 J",
+        "200": "200 J",
+        "225": "225 J",
+        "250": "250 J",
+        "275": "275 J",
+        "300": "300 J",
+        "325": "325 J",
+        "360": "360 J"
+      },
+      "mmHg": {
+        "80": "80 mmHg",
+        "100": "100 mmHg",
+        "120": "120 mmHg",
+        "140": "140 mmHg",
+        "160": "160 mmHg",
+        "180": "180 mmHg"
+      },
+      "minutes": {
+        "2": "2 min",
+        "3": "3 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min"
+      },
+      "off": {
+        "off": "Off"
+      },
+      "clockMode": {
+        "realTime": "Real time",
+        "elapsed": "Elapsed"
+      },
+      "language": {
+        "en": "English",
+        "cs": "Czech",
+        "uk": "Ukrainian"
+      },
+      "manualAccess": {
+        "manualDirect": "Manual, direct",
+        "aedDirect": "AED, direct",
+        "aedConfirmOnce": "AED, confirm once",
+        "aedConfirmAlways": "AED, confirm always",
+        "aedPasscodeOnce": "AED, passcode once",
+        "aedPasscodeAlways": "AED, passcode always",
+        "aedRestricted": "AED, restricted"
+      },
+      "autoAnalyze": {
+        "afterFirstShock": "After the first shock"
+      },
+      "pulseCheck": {
+        "always": "Always",
+        "afterSecondNsa": "After the second no-shock advisory",
+        "afterEveryNsa": "After every no-shock advisory",
+        "never": "Never"
+      },
+      "initialCpr": {
+        "analyzeFirst": "Analyze first",
+        "cprFirst": "CPR first"
+      },
+      "channel": {
+        "paddles": "Paddles",
+        "none": "None",
+        "cascade": "Cascade",
+        "spo2": "SpO2",
+        "co2": "CO2",
+        "p1": "P1",
+        "p2": "P2",
+        "trend": "Trend",
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V1": "V1",
+        "V2": "V2",
+        "V3": "V3",
+        "V4": "V4",
+        "V5": "V5",
+        "V6": "V6"
+      },
+      "co2Units": {
+        "mmHg": "mmHg",
+        "kPa": "kPa",
+        "volPercent": "Vol %"
+      },
+      "temperatureUnit": {
+        "celsius": "Celsius",
+        "fahrenheit": "Fahrenheit"
+      },
+      "channelCount": {
+        "3": "3-channel",
+        "4": "4-channel"
+      },
+      "arrangement": {
+        "standard": "Standard",
+        "cabrera": "Cabrera"
+      },
+      "summaryFormat": {
+        "short": "Short",
+        "medium": "Medium",
+        "long": "Long"
+      },
+      "ecgMode": {
+        "monitor": "Monitor",
+        "diagnostic": "Diagnostic"
+      },
+      "report": {
+        "twelveLead": "12-lead",
+        "eventSummary": "Event Summary",
+        "vitalSigns": "Vital signs",
+        "snapshot": "Snapshot"
+      },
+      "pacingMode": {
+        "demand": "Demand",
+        "nonDemand": "Non-demand"
+      },
+      "selfTest": {
+        "pass": "Pass",
+        "fail": "Fail"
+      },
+      "startMode": {
+        "instant": "Instant",
+        "realistic": "Realistic"
+      }
+    }
+  }
+}

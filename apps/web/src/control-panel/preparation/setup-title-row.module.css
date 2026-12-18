@@ -1,0 +1,63 @@
+/* The title row (SX-55): the title on the left, "More" on the right; 12 px under the header on a
+   phone and 20 px from --split. */
+.row {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--app-space-3);
+}
+
+.title {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+/* The underlined action: 15 px, 600, at least 48 px high, the three dots after the word. */
+.more {
+  display: inline-flex;
+  flex: none;
+  gap: 0.375rem;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--app-space-1);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+}
+
+.more:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* On the page More the same control is filled: ink fill, light text and no underline. */
+.moreOpen {
+  padding: 0 0.875rem;
+  color: var(--color-on-ink);
+  text-decoration: none;
+  background-color: var(--color-ink);
+}
+
+@media (--split) {
+  .row {
+    gap: var(--app-space-4);
+    margin-top: 1.25rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+}

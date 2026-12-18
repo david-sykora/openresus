@@ -1,0 +1,74 @@
+/* The toast box (MX-05): neutral is the ink box, danger is the paper box with a 2 px error border and
+   an alert symbol. The × is a 44 px target in the colour of the text. */
+.toast {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  width: fit-content;
+  max-width: 36rem;
+  min-height: var(--control-lg);
+  padding: var(--app-space-1) var(--app-space-1) var(--app-space-1) var(--app-space-4);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-on-ink);
+  background-color: var(--color-ink);
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.toast[data-tone="danger"] {
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border-color: var(--color-error);
+}
+
+.symbol {
+  flex-shrink: 0;
+  color: var(--color-error);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.close:focus-visible {
+  outline: var(--focus-ring-width) solid currentcolor;
+  outline-offset: var(--focus-offset);
+}
+
+/* The host sits at the bottom of its containing block, above the inset the screen gives. */
+.host {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--toast-inset, 0rem) + var(--app-space-4));
+  left: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--app-space-4);
+  pointer-events: none;
+}
+
+.host .toast {
+  pointer-events: auto;
+}

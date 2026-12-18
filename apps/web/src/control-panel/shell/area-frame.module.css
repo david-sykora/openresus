@@ -1,0 +1,56 @@
+/* The frame over the area between the header and the dock (MX-94): a head row with "← Back to the
+   run", the title and the hint, and the content below it, which scrolls inside the frame so the
+   document never does. */
+.frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  grid-row: strip-start / content-end;
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+  color: var(--color-text);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--app-space-1) var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--shell-gap) var(--shell-gap) var(--app-space-3);
+}
+
+.title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+/* The body is the containing block of the visually hidden labels of its content, so they stay inside the
+   scrolling pane and the document never scrolls (FX-02, MX-94). It has no bottom padding: the content gives
+   itself one where it needs it, so the sticky save bar of the settings editor meets the bottom edge. */
+.body {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 var(--shell-gap);
+  overflow: auto;
+}
+
+/* While the connection is lost the content is dimmed like the screen and the dock (MX-85). */
+.frame[data-enabled="false"] > .body {
+  opacity: 0.5;
+}

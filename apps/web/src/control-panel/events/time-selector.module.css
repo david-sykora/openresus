@@ -1,0 +1,64 @@
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.custom {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+}
+
+.customLabel {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.customInput {
+  box-sizing: border-box;
+  width: 5rem;
+  min-height: var(--target-min);
+  padding: 0 var(--app-space-2);
+  font: inherit;
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.customInput:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.customInput[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-warn);
+}
+
+.note:empty {
+  display: none;
+}
+
+/* On a phone the five choices share about 350 px: the choices get the padding of --app-space-2 so that no label breaks. */
+@container (max-width: 499px) {
+  .selector {
+    --app-space-3: var(--app-space-2);
+  }
+}

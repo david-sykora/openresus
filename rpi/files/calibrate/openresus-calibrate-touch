@@ -1,0 +1,969 @@
+#!/usr/bin/python3
+"""Calibrates the touch input of the display of an OpenResus appliance (PI-18 to PI-22).
+
+Run it as root over SSH: ``sudo openresus-calibrate-touch``. It switches the kiosk to a page with nine
+targets (a runtime systemd drop-in, lost at reboot), records the raw position of one tap per target
+straight from the evdev device, fits the libinput calibration matrix by least squares, prints the two
+``local.env`` lines for the next image build and, with ``--install``, writes the same udev rule as the
+build and applies it. The kiosk is always put back to the home page, also after an error, a timeout,
+Ctrl+C or SIGTERM.
+
+Standard library only. The pure parts (events, fit, rule text) are unit-tested in rpi/test/calibration/;
+the rest is checked in the boot suite on an emulated absolute pointer.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import dataclasses
+import fcntl
+import math
+import os
+import re
+import select
+import signal
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Callable, Iterator, Sequence
+from pathlib import Path
+from types import FrameType
+from typing import TextIO
+
+PROGRAM = "openresus-calibrate-touch"
+
+# ---- evdev (linux/input.h) ---------------------------------------------------------------------
+
+EV_SYN = 0x00
+EV_KEY = 0x01
+EV_ABS = 0x03
+SYN_REPORT = 0
+ABS_X = 0x00
+ABS_Y = 0x01
+ABS_MT_SLOT = 0x2F
+ABS_MT_POSITION_X = 0x35
+ABS_MT_POSITION_Y = 0x36
+BTN_LEFT = 0x110
+BTN_TOUCH = 0x14A
+ABS_BIT_BYTES = 8  # ABS_CNT (0x40) bits
+KEY_BIT_BYTES = 96  # KEY_CNT (0x300) bits
+# struct input_event: struct timeval (two longs), type, code, value. Native layout of this machine.
+EVENT_FORMAT = "llHHi"
+EVENT_SIZE = struct.calcsize(EVENT_FORMAT)
+ABSINFO_FORMAT = "6i"  # struct input_absinfo: value, minimum, maximum, fuzz, flat, resolution
+ABSINFO_SIZE = struct.calcsize(ABSINFO_FORMAT)
+NAME_BYTES = 256
+
+# ---- the measurement ------------------------------------------------------------------------
+
+GRID = (0.05, 0.5, 0.95)
+# Nine targets in row order: the top row from left to right, then the middle row, then the bottom row.
+TARGETS: tuple[tuple[float, float], ...] = tuple((x, y) for y in GRID for x in GRID)
+DEFAULT_TIMEOUT_SECONDS = 120
+# Taps in the first seconds after the kiosk restart are dropped: the page may not be on the display yet
+# (the browser needs a few seconds to start on a Raspberry Pi 4).
+PAGE_SETTLE_SECONDS = 8.0
+POLL_SECONDS = 0.25
+MAX_RESIDUAL_PERCENT = 5.0
+MAX_MATRIX_VALUE = 10.0  # the build (PI-12) takes numbers between -10 and 10
+
+# ---- files and commands of the image -----------------------------------------------------------
+
+HOME_URL = "http://localhost/"
+DROPIN_NAME = "99-openresus-calibrate.conf"
+USB_ID_PATTERN = re.compile(r"[0-9a-f]{4}")
+USB_PAIR_PATTERN = re.compile(r"[0-9a-f]{4}:[0-9a-f]{4}")
+EVENT_NODE_PATTERN = re.compile(r"/dev/input/event[0-9]+")
+PLACEHOLDER_PATTERN = re.compile(r"@[A-Z_]+@")
+MATRIX_NUMBER_PATTERN = re.compile(r"-?[0-9]+(\.[0-9]{1,6})?")
+
+Matrix = tuple[float, float, float, float, float, float]
+Runner = Callable[[Sequence[str]], None]
+
+
+class CalibrationError(Exception):
+    """A failure that the administrator can understand; the message is printed as it is."""
+
+    def __init__(self, message: str, exit_code: int = 1) -> None:
+        super().__init__(message)
+        self.exit_code = exit_code
+
+
+class Interrupted(Exception):
+    """Ctrl+C, SIGTERM or SIGHUP arrived (the kiosk must still be restored)."""
+
+
+class TapTimeout(CalibrationError):
+    """The nine taps were not recorded before the end of the run."""
+
+    def __init__(self, taps: int, seconds: float) -> None:
+        super().__init__(
+            f"timeout after {seconds:g} s with {taps} of {len(TARGETS)} taps; no matrix computed",
+        )
+        self.taps = taps
+
+
+@dataclasses.dataclass(frozen=True)
+class AbsRange:
+    """The reported range of an absolute axis."""
+
+    minimum: int
+    maximum: int
+
+
+@dataclasses.dataclass(frozen=True)
+class InputEvent:
+    """One record of an evdev device."""
+
+    kind: int
+    code: int
+    value: int
+
+
+@dataclasses.dataclass(frozen=True)
+class RawPoint:
+    """The raw position of the finger when it was lifted."""
+
+    x: int
+    y: int
+
+
+@dataclasses.dataclass(frozen=True)
+class InputDevice:
+    """An input device that reports absolute X and Y and a touch or left button."""
+
+    node: str
+    name: str
+    usb_id: str | None
+    use_multitouch: bool
+    button: int
+    range_x: AbsRange
+    range_y: AbsRange
+
+
+@dataclasses.dataclass(frozen=True)
+class Paths:
+    """Where the files of the image are (tests use other places)."""
+
+    kiosk_unit: Path = Path("/etc/systemd/system/kiosk.service")
+    dropin_dir: Path = Path("/run/systemd/system/kiosk.service.d")
+    page: Path = Path("/usr/local/share/openresus/calibrate/target.html")
+    template: Path = Path("/usr/local/share/openresus/calibrate/99-openresus-touch-calibration.rules.template")
+    rule: Path = Path("/etc/udev/rules.d/99-openresus-touch-calibration.rules")
+    dev_input: Path = Path("/dev/input")
+    sys_input: Path = Path("/sys/class/input")
+    sys_drm: Path = Path("/sys/class/drm")
+
+
+@dataclasses.dataclass(frozen=True)
+class Residual:
+    """How far a fitted tap is from its target, as fractions of the width and of the height."""
+
+    dx: float
+    dy: float
+
+
+@dataclasses.dataclass(frozen=True)
+class FitResult:
+    """The fitted matrix and how well it explains the taps."""
+
+    matrix: Matrix
+    residuals: tuple[Residual, ...]
+    max_percent: float
+    rms_percent: float
+
+
+class EventSource:
+    """Reads events of an opened evdev device (fakes in the tests have the same method)."""
+
+    def __init__(self, fd: int) -> None:
+        self._fd = fd
+        self._rest = b""
+
+    def read(self, timeout: float) -> list[InputEvent]:
+        """Waits up to ``timeout`` seconds and returns the events that arrived (maybe none)."""
+        ready, _, _ = select.select([self._fd], [], [], timeout)
+        if not ready:
+            return []
+        try:
+            data = os.read(self._fd, EVENT_SIZE * 64)
+        except BlockingIOError:
+            # Another reader took the data between select and read; the next poll waits again.
+            return []
+        except OSError as error:
+            raise CalibrationError(f"the input device stopped answering: {error}") from error
+        if not data:
+            raise CalibrationError("the input device closed (was it unplugged?)")
+        events, self._rest = parse_events(self._rest + data)
+        return events
+
+    def close(self) -> None:
+        """Closes the device."""
+        os.close(self._fd)
+
+
+@dataclasses.dataclass
+class Host:
+    """Everything that touches the machine; the tests replace it."""
+
+    paths: Paths
+    euid: int
+    clock: Callable[[], float]
+    run: Runner
+    list_devices: Callable[[Paths], list[InputDevice]]
+    probe_device: Callable[[Paths, str], InputDevice | None]
+    open_events: Callable[[InputDevice], EventSource]
+    display_size: Callable[[Paths], tuple[int, int] | None]
+    out: TextIO
+    err: TextIO
+
+
+# ---- events -------------------------------------------------------------------------------------
+
+
+def parse_events(data: bytes) -> tuple[list[InputEvent], bytes]:
+    """Splits raw bytes into events; the bytes of a record that is not complete yet are returned."""
+    count = len(data) // EVENT_SIZE
+    events: list[InputEvent] = []
+    for index in range(count):
+        _seconds, _micro, kind, code, value = struct.unpack_from(EVENT_FORMAT, data, index * EVENT_SIZE)
+        events.append(InputEvent(kind, code, value))
+    return events, data[count * EVENT_SIZE :]
+
+
+class TapTracker:
+    """Turns events into one raw point per tap: the last position when the button is released."""
+
+    def __init__(self, use_multitouch: bool, button: int) -> None:
+        self._code_x = ABS_MT_POSITION_X if use_multitouch else ABS_X
+        self._code_y = ABS_MT_POSITION_Y if use_multitouch else ABS_Y
+        self._use_multitouch = use_multitouch
+        self._button = button
+        self._slot = 0
+        self._x: int | None = None
+        self._y: int | None = None
+        self._released = False
+
+    def feed(self, event: InputEvent) -> RawPoint | None:
+        """Takes the next event; returns the point when a tap ended with this event."""
+        if event.kind == EV_ABS:
+            self._on_axis(event)
+        elif event.kind == EV_KEY and event.code == self._button and event.value == 0:
+            self._released = True
+        elif event.kind == EV_SYN and event.code == SYN_REPORT and self._released:
+            self._released = False
+            if self._x is not None and self._y is not None:
+                return RawPoint(self._x, self._y)
+        return None
+
+    def _on_axis(self, event: InputEvent) -> None:
+        if event.code == ABS_MT_SLOT:
+            self._slot = event.value
+        elif self._use_multitouch and self._slot != 0:
+            return  # a second finger: the first one decides
+        elif event.code == self._code_x:
+            self._x = event.value
+        elif event.code == self._code_y:
+            self._y = event.value
+
+
+def collect_taps(
+    source: EventSource,
+    tracker: TapTracker,
+    clock: Callable[[], float],
+    started: float,
+    timeout: float,
+    ready_at: float,
+    on_tap: Callable[[int, RawPoint], None],
+    on_dropped: Callable[[], None],
+) -> list[RawPoint]:
+    """Records one point per tap until there are nine; raises TapTimeout when the time runs out.
+
+    The whole run ends ``timeout`` seconds after ``started``; taps before ``ready_at`` are dropped.
+    """
+    deadline = started + timeout
+    points: list[RawPoint] = []
+    while len(points) < len(TARGETS):
+        remaining = deadline - clock()
+        if remaining <= 0:
+            raise TapTimeout(len(points), timeout)
+        for event in source.read(min(remaining, POLL_SECONDS)):
+            point = tracker.feed(event)
+            if point is None:
+                continue
+            if clock() < ready_at:
+                on_dropped()
+                continue
+            points.append(point)
+            on_tap(len(points), point)
+            if len(points) == len(TARGETS):
+                break
+    return points
+
+
+# ---- the fit ------------------------------------------------------------------------------------
+
+
+def normalise(point: RawPoint, range_x: AbsRange, range_y: AbsRange) -> tuple[float, float]:
+    """Maps a raw point to 0..1 on each axis with the range of the device ((raw - min) / (max - min)).
+
+    libinput scales by (max - min + 1); the difference is 1/3749 of the axis for the range 184..3932,
+    well below the residual of a tap by hand, so the simpler formula is used.
+    """
+    for axis in (range_x, range_y):
+        if axis.maximum <= axis.minimum:
+            raise CalibrationError(f"the device reports an empty axis range {axis.minimum}..{axis.maximum}")
+    return (
+        (point.x - range_x.minimum) / (range_x.maximum - range_x.minimum),
+        (point.y - range_y.minimum) / (range_y.maximum - range_y.minimum),
+    )
+
+
+def solve_linear(rows: list[list[float]], values: list[float]) -> list[float]:
+    """Solves a small linear system by Gauss elimination with partial pivoting."""
+    size = len(values)
+    table = [[*row, value] for row, value in zip(rows, values, strict=True)]
+    for column in range(size):
+        pivot = max(range(column, size), key=lambda index: abs(table[index][column]))
+        if abs(table[pivot][column]) < 1e-9:
+            raise CalibrationError(
+                "the taps do not span the screen (all of them are in one place or on one line); "
+                "tap each target in turn",
+            )
+        table[column], table[pivot] = table[pivot], table[column]
+        for row in range(column + 1, size):
+            factor = table[row][column] / table[column][column]
+            for k in range(column, size + 1):
+                table[row][k] -= factor * table[column][k]
+    solution = [0.0] * size
+    for row in range(size - 1, -1, -1):
+        known = sum(table[row][k] * solution[k] for k in range(row + 1, size))
+        solution[row] = (table[row][size] - known) / table[row][row]
+    return solution
+
+
+def fit_matrix(
+    raw: Sequence[tuple[float, float]],
+    targets: Sequence[tuple[float, float]] = TARGETS,
+) -> Matrix:
+    """Least-squares affine map from the normalised raw points to the normalised targets.
+
+    The six numbers are the libinput calibration matrix ``a b c d e f``:
+    x' = a*x + b*y + c and y' = d*x + e*y + f.
+    """
+    basis = [(x, y, 1.0) for x, y in raw]
+    normal = [[sum(row[i] * row[j] for row in basis) for j in range(3)] for i in range(3)]
+    right_x = [sum(row[i] * target[0] for row, target in zip(basis, targets, strict=True)) for i in range(3)]
+    right_y = [sum(row[i] * target[1] for row, target in zip(basis, targets, strict=True)) for i in range(3)]
+    a, b, c = solve_linear(normal, right_x)
+    d, e, f = solve_linear(normal, right_y)
+    return (a, b, c, d, e, f)
+
+
+def apply_matrix(matrix: Matrix, point: tuple[float, float]) -> tuple[float, float]:
+    """Maps a normalised raw point with the matrix."""
+    a, b, c, d, e, f = matrix
+    x, y = point
+    return (a * x + b * y + c, d * x + e * y + f)
+
+
+def evaluate(
+    matrix: Matrix,
+    raw: Sequence[tuple[float, float]],
+    targets: Sequence[tuple[float, float]] = TARGETS,
+) -> FitResult:
+    """Computes the residual of every tap and the largest and rms values in percent of the screen."""
+    residuals = []
+    for point, target in zip(raw, targets, strict=True):
+        x, y = apply_matrix(matrix, point)
+        residuals.append(Residual(x - target[0], y - target[1]))
+    largest = max(max(abs(r.dx), abs(r.dy)) for r in residuals) * 100.0
+    rms = math.sqrt(sum(r.dx**2 + r.dy**2 for r in residuals) / len(residuals)) * 100.0
+    return FitResult(matrix, tuple(residuals), largest, rms)
+
+
+def fit_taps(points: Sequence[RawPoint], device: InputDevice) -> FitResult:
+    """Fits the matrix to the nine taps of a device."""
+    if len(points) != len(TARGETS):
+        raise CalibrationError(f"{len(points)} taps given, {len(TARGETS)} are needed")
+    raw = [normalise(point, device.range_x, device.range_y) for point in points]
+    return evaluate(fit_matrix(raw), raw)
+
+
+# ---- text ---------------------------------------------------------------------------------------
+
+
+def format_number(value: float) -> str:
+    """Five decimals, and no minus sign on a zero."""
+    text = f"{value:.5f}"
+    return text[1:] if text == "-0.00000" else text
+
+
+def matrix_text(matrix: Matrix) -> str:
+    """The six numbers separated by single spaces (the form of TOUCH_CALIBRATION_MATRIX)."""
+    return " ".join(format_number(value) for value in matrix)
+
+
+def local_env_lines(usb_id: str, matrix: Matrix) -> list[str]:
+    """The two lines for rpi/local.env that PI-12 accepts."""
+    return [f"TOUCH_CALIBRATION_DEVICE={usb_id}", f"TOUCH_CALIBRATION_MATRIX={matrix_text(matrix)}"]
+
+
+def render_rule(template: str, usb_id: str, matrix: str) -> str:
+    """Fills the template of the build (rpi/files/udev/...rules.template); the same text as the build.
+
+    The build reads the template with a command substitution, which removes every trailing newline,
+    and writes the text with one newline; so does this.
+    """
+    if not USB_PAIR_PATTERN.fullmatch(usb_id):
+        raise CalibrationError(f"'{usb_id}' is not a USB id vvvv:pppp in lower case")
+    numbers = matrix.split(" ")
+    if len(numbers) != 6 or not all(MATRIX_NUMBER_PATTERN.fullmatch(number) for number in numbers):
+        raise CalibrationError(f"'{matrix}' is not six numbers")
+    vendor, product = usb_id.split(":")
+    text = template.rstrip("\n").replace("@VENDOR@", vendor).replace("@PRODUCT@", product).replace("@MATRIX@", matrix)
+    if PLACEHOLDER_PATTERN.search(text):
+        raise CalibrationError("a placeholder of the rule template was not filled in")
+    return text + "\n"
+
+
+def fixed(value: float, decimals: int, width: int = 0, signed: bool = False) -> str:
+    """A fixed-point number; a value that rounds to zero has no sign (no "-0.00")."""
+    text = f"{value:{'+' if signed else ''}{width}.{decimals}f}"
+    if float(text) == 0.0:
+        text = f"{0.0:{width}.{decimals}f}"
+    return text
+
+
+def percent(value: float) -> str:
+    """A residual in percent with two decimals."""
+    return f"{fixed(value * 100, 2, 6)} %"
+
+
+def result_lines(result: FitResult, size: tuple[int, int] | None) -> list[str]:
+    """The report of the fit: matrix, residual per target, largest and rms (in pixels when the size is known)."""
+    lines = [f"Calibration matrix: {matrix_text(result.matrix)}", "", "Residual per target (fitted minus target):"]
+    for number, (target, residual) in enumerate(zip(TARGETS, result.residuals, strict=True), start=1):
+        text = f"  {number}  target {target[0] * 100:2.0f} % / {target[1] * 100:2.0f} %:"
+        text += f" x {percent(residual.dx)}, y {percent(residual.dy)}"
+        if size is not None:
+            pixels = (fixed(residual.dx * size[0], 1, signed=True), fixed(residual.dy * size[1], 1, signed=True))
+            text += f"  ({pixels[0]} px, {pixels[1]} px)"
+        lines.append(text)
+    summary = f"Largest residual {result.max_percent:.2f} % of the width or height, rms {result.rms_percent:.2f} %"
+    if size is not None:
+        pixels = [(abs(r.dx) * size[0], abs(r.dy) * size[1]) for r in result.residuals]
+        largest = max(max(pair) for pair in pixels)
+        rms = math.sqrt(sum(x * x + y * y for x, y in pixels) / len(pixels))
+        summary += f" (largest {largest:.1f} px, rms {rms:.1f} px on the display mode {size[0]}x{size[1]})"
+    lines.append(summary + ".")
+    return lines
+
+
+def fit_problems(result: FitResult) -> list[str]:
+    """What is wrong with a fit: a mistap, or numbers that the build would refuse."""
+    problems = []
+    if result.max_percent > MAX_RESIDUAL_PERCENT:
+        problems.append(
+            f"the largest residual is {result.max_percent:.2f} % of the width or height, over "
+            f"{MAX_RESIDUAL_PERCENT:g} %: a tap missed its target; run the helper again",
+        )
+    if any(abs(value) > MAX_MATRIX_VALUE for value in result.matrix):
+        problems.append(f"a matrix number is outside -{MAX_MATRIX_VALUE:g}..{MAX_MATRIX_VALUE:g}")
+    return problems
+
+
+NO_USB_IDS = "the device has no USB ids, so the udev rule cannot match it"
+
+
+# ---- the devices --------------------------------------------------------------------------------
+
+
+def ioc_read(number: int, size: int) -> int:
+    """The ioctl request _IOR('E', number, size) of linux/input.h."""
+    return (2 << 30) | (size << 16) | (ord("E") << 8) | number
+
+
+def ioctl_bytes(fd: int, request: int, size: int) -> bytes:
+    """Calls an ioctl that fills a buffer of ``size`` bytes."""
+    buffer = bytearray(size)
+    fcntl.ioctl(fd, request, buffer)
+    return bytes(buffer)
+
+
+def has_bit(bits: bytes, number: int) -> bool:
+    """True when bit ``number`` of an evdev bit mask is set."""
+    index = number // 8
+    return index < len(bits) and bool(bits[index] >> (number % 8) & 1)
+
+
+def read_axis_range(fd: int, axis: int) -> AbsRange:
+    """EVIOCGABS: the reported range of one absolute axis."""
+    info = ioctl_bytes(fd, ioc_read(0x40 + axis, ABSINFO_SIZE), ABSINFO_SIZE)
+    _value, minimum, maximum, _fuzz, _flat, _resolution = struct.unpack(ABSINFO_FORMAT, info)
+    return AbsRange(minimum, maximum)
+
+
+def usb_id_of(paths: Paths, node_name: str) -> str | None:
+    """The vendor:product id of the USB device that the input device belongs to, as udev's ATTRS would find it."""
+    try:
+        start = (paths.sys_input / node_name / "device").resolve(strict=True)
+    except OSError:
+        # No such device in sysfs: it has no USB ids that we can read.
+        return None
+    for folder in (start, *start.parents):
+        try:
+            vendor = (folder / "idVendor").read_text(encoding="ascii").strip().lower()
+            product = (folder / "idProduct").read_text(encoding="ascii").strip().lower()
+        except (OSError, UnicodeDecodeError):
+            # This level of the device tree is not a USB device; look at its parent.
+            continue
+        if USB_ID_PATTERN.fullmatch(vendor) and USB_ID_PATTERN.fullmatch(product):
+            return f"{vendor}:{product}"
+    return None
+
+
+def probe_device(paths: Paths, node: str) -> InputDevice | None:
+    """Reads what the kernel says about an event node; None unless it is a touch or absolute pointer."""
+    try:
+        fd = os.open(node, os.O_RDONLY | os.O_NONBLOCK)
+    except OSError:
+        # Not readable (gone, or no permission): it cannot be calibrated, so it is not a candidate.
+        return None
+    try:
+        abs_bits = ioctl_bytes(fd, ioc_read(0x20 + EV_ABS, ABS_BIT_BYTES), ABS_BIT_BYTES)
+        key_bits = ioctl_bytes(fd, ioc_read(0x20 + EV_KEY, KEY_BIT_BYTES), KEY_BIT_BYTES)
+        use_multitouch = has_bit(abs_bits, ABS_MT_POSITION_X) and has_bit(abs_bits, ABS_MT_POSITION_Y)
+        if not use_multitouch and not (has_bit(abs_bits, ABS_X) and has_bit(abs_bits, ABS_Y)):
+            return None
+        if has_bit(key_bits, BTN_TOUCH):
+            button = BTN_TOUCH
+        elif has_bit(key_bits, BTN_LEFT):
+            button = BTN_LEFT
+        else:
+            return None
+        name = ioctl_bytes(fd, ioc_read(0x06, NAME_BYTES), NAME_BYTES).split(b"\0", 1)[0].decode("utf-8", "replace")
+        code_x, code_y = (ABS_MT_POSITION_X, ABS_MT_POSITION_Y) if use_multitouch else (ABS_X, ABS_Y)
+        return InputDevice(
+            node=node,
+            name=name,
+            usb_id=usb_id_of(paths, Path(node).name),
+            use_multitouch=use_multitouch,
+            button=button,
+            range_x=read_axis_range(fd, code_x),
+            range_y=read_axis_range(fd, code_y),
+        )
+    except OSError:
+        # The kernel refused a query: this node is not an evdev device we can use.
+        return None
+    finally:
+        os.close(fd)
+
+
+def list_devices(paths: Paths) -> list[InputDevice]:
+    """All input devices with absolute X and Y and a touch or left button, in node order."""
+    nodes = sorted(paths.dev_input.glob("event*"), key=lambda path: (len(path.name), path.name))
+    devices = (probe_device(paths, str(node)) for node in nodes)
+    return [device for device in devices if device is not None]
+
+
+def describe(device: InputDevice) -> str:
+    """One line for a device: node, USB ids and name."""
+    return f"{device.node}  USB {device.usb_id or 'none'}  {device.name}"
+
+
+def choose_device(host: Host, requested: str | None) -> InputDevice:
+    """PI-19: the device of --device, or the only candidate; otherwise an error that lists them."""
+    if requested is not None:
+        node = os.path.realpath(requested)
+        if not EVENT_NODE_PATTERN.fullmatch(node):
+            raise CalibrationError(f"--device must be an event node such as /dev/input/event3, got {requested}", 2)
+        device = host.probe_device(host.paths, node)
+        if device is None:
+            raise CalibrationError(
+                f"{requested} is not an input device with absolute X and Y axes and a touch or left button", 2,
+            )
+        return device
+    candidates = host.list_devices(host.paths)
+    if len(candidates) == 1:
+        return candidates[0]
+    if not candidates:
+        raise CalibrationError(
+            "no input device with absolute X and Y axes and a touch or left button was found; "
+            "is the touch screen connected? Name it with --device /dev/input/eventN",
+            2,
+        )
+    listing = "\n".join(f"  {describe(device)}" for device in candidates)
+    raise CalibrationError(f"several input devices could be the touch screen; choose one with --device:\n{listing}", 2)
+
+
+def display_size(paths: Paths) -> tuple[int, int] | None:
+    """The first mode of the first connected output of the display driver, or None if unreadable."""
+    for connector in sorted(paths.sys_drm.glob("card*-*")):
+        try:
+            if (connector / "status").read_text(encoding="ascii").strip() != "connected":
+                continue
+            first = (connector / "modes").read_text(encoding="ascii").splitlines()[0]
+        except (OSError, UnicodeDecodeError, IndexError):
+            # This output has no readable mode list (not connected, or another kind of node).
+            continue
+        found = re.fullmatch(r"([0-9]+)x([0-9]+)", first.strip())
+        if found:
+            return int(found.group(1)), int(found.group(2))
+    return None
+
+
+# ---- the kiosk ----------------------------------------------------------------------------------
+
+
+def run_command(arguments: Sequence[str]) -> None:
+    """Runs a program (no shell) and raises CalibrationError when it fails or takes too long."""
+    try:
+        done = subprocess.run(list(arguments), check=False, capture_output=True, text=True, timeout=90)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise CalibrationError(f"{' '.join(arguments)} failed: {error}") from error
+    if done.returncode != 0:
+        detail = (done.stderr or done.stdout).strip().splitlines()[-1:] or [""]
+        raise CalibrationError(f"{' '.join(arguments)} exited with {done.returncode}: {detail[0]}")
+
+
+def kiosk_command(unit_text: str) -> str:
+    """The ExecStart command line of the kiosk unit, with the continuation lines joined."""
+    lines = unit_text.splitlines()
+    for index, line in enumerate(lines):
+        if line.startswith("ExecStart="):
+            parts = [line[len("ExecStart=") :]]
+            while parts[-1].endswith("\\") and index + 1 < len(lines):
+                index += 1
+                parts[-1] = parts[-1][:-1].rstrip()
+                parts.append(lines[index].strip())
+            return " ".join(parts)
+    raise CalibrationError("the kiosk unit has no ExecStart line")
+
+
+def dropin_text(unit_text: str, page_url: str) -> str:
+    """A drop-in that starts the kiosk's command line with the target page instead of the home page."""
+    command = kiosk_command(unit_text)
+    if not command.endswith(" " + HOME_URL):
+        raise CalibrationError(f"the kiosk command line does not end with {HOME_URL}; it was changed by hand")
+    changed = command[: -len(HOME_URL)] + page_url
+    comment = f"# Written by {PROGRAM}; it lives in /run and ends with the run or the next boot."
+    return f"{comment}\n[Service]\nExecStart=\nExecStart={changed}\n"
+
+
+class Kiosk:
+    """The kiosk's runtime switch to the target page and back."""
+
+    def __init__(self, host: Host) -> None:
+        self._host = host
+        self.dropin = host.paths.dropin_dir / DROPIN_NAME
+        self.restore_problems: list[str] = []
+
+    def prepare(self) -> str:
+        """Reads the unit and builds the drop-in text before anything is changed."""
+        paths = self._host.paths
+        try:
+            unit_text = paths.kiosk_unit.read_text(encoding="utf-8")
+        except OSError as error:
+            raise CalibrationError(f"cannot read the kiosk unit {paths.kiosk_unit}: {error}") from error
+        if not paths.page.is_file():
+            raise CalibrationError(f"the target page {paths.page} is missing")
+        return dropin_text(unit_text, paths.page.as_uri())
+
+    def engage(self, text: str) -> None:
+        """Writes the drop-in, reloads systemd and restarts the kiosk, which then shows the page."""
+        try:
+            self._host.paths.dropin_dir.mkdir(parents=True, exist_ok=True)
+            self.dropin.write_text(text, encoding="utf-8")
+        except OSError as error:
+            raise CalibrationError(f"cannot write the kiosk drop-in {self.dropin}: {error}") from error
+        self._host.run(["systemctl", "daemon-reload"])
+        self._host.run(["systemctl", "restart", "kiosk.service"])
+
+    def restore(self) -> None:
+        """Removes the drop-in, reloads systemd and restarts the kiosk; every step is tried."""
+        steps: list[Callable[[], None]] = [
+            lambda: self.dropin.unlink(missing_ok=True),
+            lambda: self._host.run(["systemctl", "daemon-reload"]),
+            lambda: self._host.run(["systemctl", "restart", "kiosk.service"]),
+        ]
+        for step in steps:
+            try:
+                step()
+            except (OSError, CalibrationError) as error:
+                # Keep restoring: the other steps may still work; every problem is reported below.
+                self.restore_problems.append(str(error))
+        for problem in self.restore_problems:
+            print(f"{PROGRAM}: the kiosk was not restored completely: {problem}", file=self._host.err, flush=True)
+        if not self.restore_problems:
+            say(self._host, "The kiosk shows the home page again.")
+
+
+SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
+
+
+@contextlib.contextmanager
+def handled_signals(handler: Callable[[int, FrameType | None], object] | signal.Handlers) -> Iterator[None]:
+    """Sets the handler of SIGINT, SIGTERM and SIGHUP (the terminal closing) and puts the old ones back."""
+    previous = {number: signal.signal(number, handler) for number in SIGNALS}
+    try:
+        yield
+    finally:
+        for number, old in previous.items():
+            signal.signal(number, old)
+
+
+def interrupt_once() -> Callable[[int, FrameType | None], None]:
+    """A signal handler that turns the first signal into an exception, so that the finally blocks run.
+
+    Later signals do nothing: a second Ctrl+C during the unwinding must not skip the restore of the kiosk.
+    """
+    raised = False
+
+    def handler(number: int, _frame: FrameType | None) -> None:
+        nonlocal raised
+        if raised:
+            return
+        raised = True
+        raise Interrupted(signal.Signals(number).name)
+
+    return handler
+
+
+@contextlib.contextmanager
+def kiosk_on_target_page(kiosk: Kiosk, text: str) -> Iterator[None]:
+    """PI-20: the kiosk shows the target page inside the block and the home page after it, always."""
+    with handled_signals(interrupt_once()):
+        try:
+            kiosk.engage(text)
+            yield
+        finally:
+            with handled_signals(signal.SIG_IGN):
+                kiosk.restore()
+
+
+# ---- the install --------------------------------------------------------------------------------
+
+
+def write_file_atomically(path: Path, text: str, mode: int) -> None:
+    """Writes a file next to its final name and renames it, so a reader never sees half of it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=".openresus-")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        os.chmod(temporary, mode)
+        os.replace(temporary, path)
+    except BaseException:
+        # Leave no temporary file behind, then pass the error on unchanged.
+        with contextlib.suppress(OSError):
+            os.unlink(temporary)
+        raise
+
+
+def install_rule(host: Host, device: InputDevice, matrix: Matrix) -> str:
+    """PI-22: writes the rule (root, 0644), reloads the udev rules and triggers a change for the device."""
+    usb_id = device.usb_id
+    if usb_id is None:
+        raise CalibrationError("the device has no USB ids")
+    try:
+        template = host.paths.template.read_text(encoding="utf-8")
+    except OSError as error:
+        raise CalibrationError(f"cannot read the rule template {host.paths.template}: {error}") from error
+    text = render_rule(template, usb_id, matrix_text(matrix))
+    write_file_atomically(host.paths.rule, text, 0o644)
+    host.run(["udevadm", "control", "--reload"])
+    host.run(["udevadm", "trigger", "--action=change", f"--name-match={device.node}"])
+    host.run(["udevadm", "settle", "--timeout=10"])
+    return str(host.paths.rule)
+
+
+# ---- the run ------------------------------------------------------------------------------------
+
+
+@dataclasses.dataclass(frozen=True)
+class Options:
+    """The command line."""
+
+    device: str | None
+    install: bool
+    timeout: int
+
+
+def positive_int(text: str) -> int:
+    """argparse type: a whole number of seconds, at least 1."""
+    try:
+        value = int(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a whole number") from error
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return value
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """The command line parser."""
+    parser = argparse.ArgumentParser(
+        prog=PROGRAM,
+        description=(
+            "Calibrates the touch input of the display: the kiosk shows nine targets, one at a time; tap "
+            "each one. The helper prints the libinput calibration matrix and the two local.env lines "
+            "for the next image build. Run it with sudo."
+        ),
+        epilog=(
+            "The kiosk is switched to the target page with a runtime systemd drop-in (lost at reboot) and "
+            "always restored, also after an error, a timeout, Ctrl+C or SIGTERM. Without --install nothing "
+            "under /etc changes. The rule is refused for a device without USB ids and when the largest "
+            "residual is over 5 % of the width or the height; there is no option to skip these checks."
+        ),
+    )
+    parser.add_argument(
+        "--device",
+        metavar="/dev/input/eventN",
+        help="the touch device (default: the only input device with absolute X and Y and a touch or left button)",
+    )
+    parser.add_argument(
+        "--install",
+        action="store_true",
+        help=(
+            "write /etc/udev/rules.d/99-openresus-touch-calibration.rules, reload udev, trigger the "
+            "device and restart the kiosk"
+        ),
+    )
+    parser.add_argument(
+        "--timeout",
+        metavar="SECONDS",
+        type=positive_int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+        help=f"the time limit of the whole run (default {DEFAULT_TIMEOUT_SECONDS})",
+    )
+    return parser
+
+
+def say(host: Host, text: str = "") -> None:
+    """Prints a line and flushes it, so that the administrator sees it while the taps are recorded."""
+    print(text, file=host.out, flush=True)
+
+
+def record_taps(host: Host, device: InputDevice, options: Options, started: float) -> list[RawPoint]:
+    """Waits for the nine taps on the device."""
+    source = host.open_events(device)
+    try:
+        say(host, f"Tap each of the {len(TARGETS)} targets on the display, one at a time, when it appears.")
+        return collect_taps(
+            source,
+            TapTracker(device.use_multitouch, device.button),
+            host.clock,
+            started,
+            options.timeout,
+            host.clock() + PAGE_SETTLE_SECONDS,
+            lambda number, point: say(host, f"  tap {number}/{len(TARGETS)} recorded (raw x {point.x}, y {point.y})"),
+            lambda: say(host, "  a tap before the target page was ready was ignored"),
+        )
+    finally:
+        source.close()
+
+
+def calibrate(host: Host, options: Options) -> int:
+    """The whole run; returns the exit status (0 done, 1 failed, 2 not started, 3 result or install refused)."""
+    if host.euid != 0:
+        raise CalibrationError(f"{PROGRAM} must run as root: sudo {PROGRAM}", 2)
+    device = choose_device(host, options.device)
+    kiosk = Kiosk(host)
+    text = kiosk.prepare()
+    say(host, f"Device: {describe(device)}")
+    started = host.clock()
+    problems: list[str] = []
+    installed: str | None = None
+    with kiosk_on_target_page(kiosk, text):
+        result = fit_taps(record_taps(host, device, options, started), device)
+        problems = fit_problems(result)
+        if options.install:
+            refusals = problems if device.usb_id is not None else [*problems, NO_USB_IDS]
+            for reason in refusals:
+                print(f"{PROGRAM}: not installed: {reason}", file=host.err, flush=True)
+            if not refusals:
+                installed = install_rule(host, device, result.matrix)
+    report(host, device, result, problems, installed, options.install)
+    if kiosk.restore_problems:
+        return 1
+    return 3 if problems or (options.install and installed is None) else 0
+
+
+def report(
+    host: Host,
+    device: InputDevice,
+    result: FitResult,
+    problems: list[str],
+    installed: str | None,
+    install_asked: bool,
+) -> None:
+    """Prints the matrix, the residuals, the lines for local.env and what the install did."""
+    say(host)
+    for line in result_lines(result, host.display_size(host.paths)):
+        say(host, line)
+    for problem in problems:
+        print(f"{PROGRAM}: warning: {problem}", file=host.err, flush=True)
+    say(host)
+    if device.usb_id is None:
+        say(host, f"{NO_USB_IDS.capitalize()}: there are no lines for local.env.")
+    elif not problems:
+        say(host, "Lines for rpi/local.env (next image build):")
+        for line in local_env_lines(device.usb_id, result.matrix):
+            say(host, f"  {line}")
+    if installed is not None:
+        say(host, f"Installed {installed}, udev reloaded, the device triggered, the kiosk restarted.")
+    elif install_asked:
+        say(host, "Nothing was installed.")
+    else:
+        say(host, "Nothing under /etc was changed (add --install to write the rule on this Pi).")
+
+
+def real_host() -> Host:
+    """The host of the running machine."""
+
+    def open_events(device: InputDevice) -> EventSource:
+        try:
+            fd = os.open(device.node, os.O_RDONLY | os.O_NONBLOCK)
+        except OSError as error:
+            raise CalibrationError(f"cannot open {device.node}: {error}", 2) from error
+        return EventSource(fd)
+
+    return Host(
+        paths=Paths(),
+        euid=os.geteuid(),
+        clock=time.monotonic,
+        run=run_command,
+        list_devices=list_devices,
+        probe_device=probe_device,
+        open_events=open_events,
+        display_size=display_size,
+        out=sys.stdout,
+        err=sys.stderr,
+    )
+
+
+def main(argv: Sequence[str] | None = None, host: Host | None = None) -> int:
+    """Entry point; returns the exit status."""
+    arguments = build_parser().parse_args(argv)
+    options = Options(arguments.device, arguments.install, arguments.timeout)
+    active = host or real_host()
+    try:
+        return calibrate(active, options)
+    except CalibrationError as error:
+        print(f"{PROGRAM}: {error}", file=active.err, flush=True)
+        return error.exit_code
+    except Interrupted as error:
+        print(f"{PROGRAM}: interrupted by {error}", file=active.err, flush=True)
+        return 130
+    except OSError as error:
+        # A file or device error that no step above named; the kiosk was restored by the finally block.
+        print(f"{PROGRAM}: {error}", file=active.err, flush=True)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

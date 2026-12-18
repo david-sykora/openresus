@@ -1,0 +1,76 @@
+{
+  "name": "MonitorG1",
+  "screen": {
+    "heading": "Monitor-defibrillator"
+  },
+  "ecg": {
+    "title": "ECG",
+    "leads": "ECG lead",
+    "lead": {
+      "pads": "Pads",
+      "ii": "II"
+    },
+    "rateLabel": "HR /min"
+  },
+  "spo2": {
+    "title": "SpO₂",
+    "label": "SpO₂ %",
+    "pulse": "PR {value} /min"
+  },
+  "co2": {
+    "title": "CO₂",
+    "label": "EtCO₂ mmHg",
+    "resp": "RR {value} /min"
+  },
+  "nibp": {
+    "title": "BP (NIBP)",
+    "start": "Measure BP",
+    "cancel": "Cancel",
+    "status": {
+      "idle": "Measured on demand only",
+      "inflating": "Inflating cuff…",
+      "measuring": "Measuring…",
+      "done": "Last measurement",
+      "failed": "Measurement failed",
+      "noCuff": "Attach the cuff"
+    },
+    "label": "mmHg",
+    "labelCuff": "Cuff mmHg",
+    "mean": "Mean ({value})",
+    "noValue": "–/–"
+  },
+  "defi": {
+    "title": "Defibrillation",
+    "syncOff": "SYNC off",
+    "syncOn": "SYNC on",
+    "energyLabel": "Energy",
+    "energyValue": "{energy} J",
+    "energyDown": "Decrease energy",
+    "energyUp": "Increase energy",
+    "charge": "Charge",
+    "disarm": "Disarm",
+    "shock": "SHOCK",
+    "status": {
+      "ready": "Ready",
+      "charging": "Charging… {value} %",
+      "disarmed": "Disarmed, no shock",
+      "shock": "Shock delivered: {energy} J",
+      "shockSync": "Sync shock delivered: {energy} J",
+      "noQrs": "No QRS – shock not delivered",
+      "noPads": "Attach the pads"
+    }
+  },
+  "pace": {
+    "title": "Pacing",
+    "stateOff": "Off",
+    "stateOn": "● Running",
+    "rateLabel": "Rate /min",
+    "rateDown": "Decrease rate",
+    "rateUp": "Increase rate",
+    "currentLabel": "Current mA",
+    "currentDown": "Decrease current",
+    "currentUp": "Increase current",
+    "start": "Start pacing",
+    "stop": "Stop pacing"
+  }
+}

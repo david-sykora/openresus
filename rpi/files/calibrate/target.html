@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- No network, no external resource: only the inline style and script below may run (hashes). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'sha256-aLMtcNoqWlqv5vicKvMPWHuGWLEo3E1b6zowzLHZIzA='; script-src 'sha256-dyGjtAqLw4Ib6o1vrx7JT03ak/6aJAgp6dz1g0wM9rw='"
+    />
+    <title>Touch calibration</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #10141a;
+        color: #e8edf2;
+        font-family: sans-serif;
+        touch-action: none;
+        user-select: none;
+      }
+      #text {
+        position: absolute;
+        top: 22%;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+      #progress {
+        font-size: 72px;
+        font-weight: bold;
+      }
+      #instruction {
+        margin-top: 16px;
+        font-size: 32px;
+        color: #b8c2cc;
+      }
+      #target {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        margin: -28px 0 0 -28px;
+        box-sizing: border-box;
+        border: 4px solid #ffd23f;
+        border-radius: 50%;
+      }
+      #target::before,
+      #target::after {
+        content: "";
+        position: absolute;
+        background: #ffd23f;
+      }
+      #target::before {
+        left: 22px;
+        top: -4px;
+        width: 4px;
+        height: 56px;
+      }
+      #target::after {
+        left: -4px;
+        top: 22px;
+        width: 56px;
+        height: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="text">
+      <div id="progress" aria-live="polite"></div>
+      <div id="instruction"></div>
+    </div>
+    <div id="target"></div>
+    <script>
+      (function () {
+        "use strict";
+        var columns = [5, 50, 95];
+        var rows = [5, 50, 95];
+        var targets = [];
+        rows.forEach(function (row) {
+          columns.forEach(function (column) {
+            targets.push([column, row]);
+          });
+        });
+        // The helper ignores taps in the first PAGE_SETTLE_SECONDS (8) after it opened the device, which
+        // is before this page loads. The page waits as long, so that a tap it counts is a tap the helper
+        // counts. A test ties this number to the helper.
+        var waitSeconds = 8;
+        var ready = false;
+        var index = 0;
+        var target = document.getElementById("target");
+        var progress = document.getElementById("progress");
+        var instruction = document.getElementById("instruction");
+
+        function show() {
+          if (!ready) {
+            target.style.display = "none";
+            progress.textContent = "Please wait";
+            instruction.textContent = "Do not tap yet. The first target appears in a few seconds.";
+            return;
+          }
+          if (index >= targets.length) {
+            target.style.display = "none";
+            progress.textContent = "Done";
+            instruction.textContent = "Go back to the terminal. This page closes by itself.";
+            return;
+          }
+          target.style.display = "block";
+          target.style.left = targets[index][0] + "%";
+          target.style.top = targets[index][1] + "%";
+          progress.textContent = index + 1 + " / " + targets.length;
+          instruction.textContent = "Tap the centre of the target.";
+        }
+
+        // A tap anywhere moves on: before the calibration the tap may land away from the target.
+        // Taps while the page waits are ignored.
+        document.addEventListener("pointerup", function (event) {
+          if (ready && event.isPrimary && index < targets.length) {
+            index += 1;
+            show();
+          }
+        });
+        window.setTimeout(function () {
+          ready = true;
+          show();
+        }, waitSeconds * 1000);
+        show();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+# The administrator is the only account that may use sudo, and needs no password (the account has
+# no password; the SSH key is the proof of identity).
+administrator ALL=(ALL) NOPASSWD:ALL

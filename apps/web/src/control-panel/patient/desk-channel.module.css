@@ -1,0 +1,313 @@
+/* One channel of the mixing desk (MX-40, MX-46, MX-51). The card (from 700 px) is a column: the
+   sensor card, the name row, the value, the note, the faders and the steps; the faders take the
+   height that is left, between a floor that keeps a track at 80 px and the rest of the card. Below
+   700 px the channel is a row of the phone. The padding is 8 px 6 px and the gap 6 px (MX-116); the
+   sensor card is 56 px high. */
+.channel {
+  --desk-fader-min: 16rem;
+
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(var(--desk-fader-min), 1fr) auto;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: var(--app-space-2) 0.375rem;
+  text-align: center;
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+}
+
+/* 9 rem hold the 80 px track, its two end labels, the gaps and the row of the letter S or D (MX-93). */
+@container (min-width: 700px) {
+  .channel {
+    --desk-fader-min: 9rem;
+  }
+}
+
+/* A channel too narrow for − and + side by side (2 x 44 px) gives back its 6 px of side padding, so
+   the steps stand side by side (MX-116: at 820 x 1180 and from 1100 to 1180 px a channel is about
+   85 px wide). The channel is its own container: its children take the padding back by a negative
+   margin, and the query reads the width of its content. */
+@container (max-width: 87.9px) {
+  .channel > * {
+    margin-inline: -0.375rem;
+  }
+
+  .channel[data-draft] > * {
+    margin-inline: -0.3125rem;
+  }
+}
+
+/* A channel with an unsent draft has a 2 px warn frame (MX-55). The padding of the card gives back the pixel the frame
+   takes on each side, so the content keeps its width and the − and + stay side by side (MX-116). */
+.channel[data-draft],
+.row[data-draft] {
+  border: 0.125rem solid var(--color-warn);
+}
+
+.channel[data-draft] {
+  padding: calc(var(--app-space-2) - 1px) calc(0.375rem - 1px);
+}
+
+/* The sensor card (or the placeholder of RR) on top of the channel (MX-61, MX-115, MX-116): the
+   card is 56 px high at every width and as wide as the channel, and its label is cut with an
+   ellipsis, so it never wraps. */
+.sensor {
+  display: flex;
+  min-width: 0;
+}
+
+/* The name row: the name centred in the width the sliders icon leaves it, the icon at the end (MX-67), so the name never
+   shares pixels with the icon, also in a channel of 88 px and in any language. The row is as high as the icon (28 px) and
+   the target of the icon is the whole row, 8 px more above and below, so 44 px high: the icon is not positioned, so the
+   pseudo element of its button (which is absolute) takes the row, which is. */
+.nameRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+}
+
+.advanced {
+  display: contents;
+}
+
+.advanced > button {
+  flex: none;
+  margin-inline-end: var(--app-space-1);
+  position: static;
+}
+
+.advanced > button::after {
+  inset: -0.5rem 0;
+}
+
+.name {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  padding-inline: var(--app-space-1);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.name[data-tone="hr"] {
+  color: var(--color-vital-hr);
+}
+
+.name[data-tone="spo2"] {
+  color: var(--color-vital-spo2);
+}
+
+.name[data-tone="co2"] {
+  color: var(--color-vital-co2);
+}
+
+/* The value is a button on one line in the mono font with a dotted underline, 44 px high at least. */
+.value {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--app-space-1);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25rem;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.value:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.value:disabled {
+  color: var(--color-muted);
+  text-decoration-line: none;
+  cursor: default;
+}
+
+/* The sensor is off: the monitor shows nothing of the channel, so its value is grey (MX-62). A draft below wins. */
+.value[data-sensor-off] {
+  color: var(--color-muted);
+}
+
+/* An unsent draft: the value is in the warn colour, also while the panel is not joined and the draft is kept. */
+.value[data-draft],
+.value[data-draft]:disabled {
+  color: var(--color-warn);
+}
+
+/* The note is one line of words; it keeps two lines of room so the faders of the channels start at the same
+   height, and it wraps rather than cuts (UI-31). */
+.note {
+  display: -webkit-box;
+  min-width: 0;
+  min-height: 2.4em;
+  padding-inline: var(--app-space-1);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+
+.note[data-tone="warn"] {
+  color: var(--color-warn);
+}
+
+.note[data-tone="danger"] {
+  color: var(--color-danger);
+}
+
+.faders {
+  display: flex;
+  gap: var(--app-space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Every fader keeps the row of the letter "S" or "D" under it, so the faders of all channels are as
+   high as the two of NIBP. */
+.faderCell {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-rows: minmax(0, 1fr) 1.2em;
+  gap: var(--app-space-1);
+  min-width: 0;
+}
+
+.faderBox {
+  min-width: 0;
+  min-height: 0;
+}
+
+.endLabel {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-ink-muted);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* The row of the phone: the sensor switch at the start, the name row (the name and the sliders
+   icon) with the note under it beside it, the value at the right, the lines of faders under them
+   (MX-46, MX-61, MX-67). Spacing (MX-121..MX-129): the padding is 4 px above and below and 6 px at
+   the sides, the head parts are 8 px apart, the parts of a fader line 6 px apart and the head,
+   every line and "Force value" 4 px apart, the 4 px being the top margin of a line and of the force
+   row, so no gap lies between the name row and the note. The 6 px have no token and are written as
+   in the column card. A row with a draft keeps its 2 px frame without giving the pixel back. */
+.row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-areas:
+    "sensor name value"
+    "sensor note value";
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  column-gap: var(--app-space-2);
+  min-width: 0;
+  padding: var(--app-space-1) 0.375rem;
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+}
+
+.row .name,
+.row .note {
+  padding-inline: 0;
+}
+
+.row .sensor {
+  grid-area: sensor;
+  align-self: center;
+}
+
+/* The name row of the phone is the grid area of the name: the name at the start, the icon at the end, and the target of the
+   icon is that row, as in the column (MX-67). */
+.row .nameRow {
+  display: flex;
+  grid-area: name;
+  align-self: end;
+  justify-content: space-between;
+}
+
+/* A scroll to the icon (a focus, a test) brings its whole target into view, not only the 28 px of the icon, so a row that
+   stands at the edge of the scrolling area under the dock never leaves the target cut off by it. */
+.row .advanced > button {
+  margin-inline-end: 0;
+  scroll-margin-block: 0.75rem;
+}
+
+/* The target of the icon is 44 px high as in the column, but it reaches 4 px above the name row and
+   12 px below it, not 8 px each way: the name row can stand at the top of the content (a note of
+   two lines makes the head higher than the sensor card), 5 px from the outer edge since the padding
+   is 4 px, and the target must stay inside the row (MX-127). */
+.row .advanced > button::after {
+  inset: -0.25rem 0 -0.75rem;
+}
+
+.row .name {
+  text-align: start;
+}
+
+.row .value {
+  grid-area: value;
+  align-self: center;
+}
+
+.row .note {
+  grid-area: note;
+  align-self: start;
+  min-height: 0;
+  text-align: start;
+}
+
+.line {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.375rem;
+  align-items: center;
+  min-width: 0;
+  margin-top: var(--app-space-1);
+}
+
+.line > .faderBox {
+  flex: 1 1 0;
+}
+
+.lineLabel {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-caption);
+  color: var(--color-ink-muted);
+}
+
+.rowForce {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  margin-top: var(--app-space-1);
+}

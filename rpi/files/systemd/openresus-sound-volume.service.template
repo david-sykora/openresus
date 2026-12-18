@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenResus: set the volume of the sound card @CARD@
+# The state restore of ALSA (alsa-restore.service, and the udev rule of alsa-utils) must come first.
+After=alsa-restore.service
+
+[Service]
+Type=oneshot
+# Runs as root for the length of this one call; the card, the control and the volume are those of
+# local.env. A manual change with alsamixer lasts until the next boot (or until the card appears again).
+ExecStart=/usr/bin/amixer -c @CARD@ sset "@CONTROL@" -- @DB@dB
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectHome=yes

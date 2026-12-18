@@ -1,0 +1,97 @@
+/* A step of "How it works" (LL-21, LL-22). Below --split the heading, the sentence, the picture with
+   its selector and the bullets are one under the other. From --split they are two equal columns with
+   a 64 px gap, aligned to the top: the heading, the sentence and the bullets on the left, the picture
+   and the selector on the right (the picture column spans every row, the last row takes the spare
+   height, so the bullets stay under the sentence). */
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+/* 32 px on a phone, 36 px from --split; the 2 px outline in the text colour is the one of the paper
+   options, no accent colour. */
+.number {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-pill);
+}
+
+.heading {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+@media (--split) {
+  .step {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    gap: var(--app-space-4) 4rem;
+    align-items: start;
+  }
+
+  .head {
+    grid-row: 1;
+    grid-column: 1;
+    gap: 0.875rem;
+  }
+
+  .lead {
+    grid-row: 2;
+    grid-column: 1;
+    font-size: 1.0625rem;
+  }
+
+  .features {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .media {
+    grid-row: 1 / -1;
+    grid-column: 2;
+  }
+
+  .number {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: var(--font-size-body);
+  }
+
+  .heading {
+    font-size: 1.625rem;
+  }
+}

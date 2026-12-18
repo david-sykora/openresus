@@ -1,0 +1,5 @@
+/* Positioned in stage px from the generated layout (inline style). */
+.image {
+  position: absolute;
+  user-select: none;
+}

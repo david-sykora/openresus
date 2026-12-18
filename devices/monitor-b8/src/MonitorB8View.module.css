@@ -1,0 +1,17 @@
+/* Device scene rules (UI-01, UI-02): px only. The root fills the stage, the art rectangle of the device (ADR 0026); the image, the hotspot and the screen are positioned in stage px from the generated layout (inline style). */
+.root {
+  position: absolute;
+  inset: 0;
+}
+
+/* The stage takes the focus to receive the keyboard; it is not a control and draws no ring around the art. */
+.root:focus {
+  outline: none;
+}
+
+.image {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}

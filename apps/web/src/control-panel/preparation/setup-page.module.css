@@ -1,0 +1,14 @@
+/* "Open control panel": full width of the column, 24 px above and below on a phone, 32 px both ways
+   from --split (SX-69). On a phone it moves to the bottom of a window that is taller than the
+   content; it is never pinned. */
+.footer {
+  padding-block: var(--app-space-5);
+  margin-top: auto;
+}
+
+@media (--split) {
+  .footer {
+    padding-block: 2rem;
+    margin-top: 0;
+  }
+}

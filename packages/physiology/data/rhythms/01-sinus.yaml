@@ -1,0 +1,59 @@
+# Sinus rhythms.
+# References (textbook-typical values for a training simulator; not clinical advice):
+#   [1] Goldberger AL, Goldberger ZD, Shvilkin A. Goldberger's Clinical Electrocardiography:
+#       A Simplified Approach. Elsevier.
+#   [2] Surawicz B, Knilans TK. Chou's Electrocardiography in Clinical Practice. Elsevier.
+#   [3] European Resuscitation Council Guidelines, Advanced Life Support (rhythm recognition).
+#   [4] Project documents: the quick presets (../presets/01-quick.yaml),
+#       docs/devices/monitor-l15/06-aed.md (L15-AED-040 to L15-AED-044, OQ-047),
+#       docs/devices/monitor-l15/09-pacing.md (L15-PAC-001).
+#
+# Values and where they come from:
+#   - Sinus rhythm 60-100 bpm, PR 120-200 ms, QRS under 120 ms [1][2]. Default rate 80 bpm and
+#     the default vitals are the quick preset "Normal" [4] (SpO2 98, EtCO2 38, RR 16,
+#     120/80); the mean pressure is derived by the model.
+#   - Sinus bradycardia: rate under 60 bpm (range 30-59 here), tachycardia: over 100 bpm
+#     (range 101-180 here) [1][2]. Defaults 50 and 120 bpm are typical presentations.
+#   - Default vitals of a perfusing rhythm repeat the "Normal" values: no referenced document
+#     gives rhythm-specific vitals (open question OQ-111 in the monitor-l15 open questions).
+#   - rateVariability is the standard deviation of the beat interval relative to its mean;
+#     it is a design parameter for the waveform engine, not a clinical value.
+#   - peakToPeakMv 1.0 mV: typical limb lead QRS amplitude [1].
+- id: sinus
+  labelKey: physiology.rhythm.sinus
+  category: perfusing
+  defaultRateBpm: 80
+  rateRange: { minBpm: 60, maxBpm: 100 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: sinus
+    params: { prMs: 160, qrsMs: 90, rateVariability: 0.02, morphology: normal }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 80, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: sinus-bradycardia
+  labelKey: physiology.rhythm.sinusBradycardia
+  category: perfusing
+  defaultRateBpm: 50
+  rateRange: { minBpm: 30, maxBpm: 59 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: sinus
+    params: { prMs: 160, qrsMs: 90, rateVariability: 0.02, morphology: normal }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 50, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: sinus-tachycardia
+  labelKey: physiology.rhythm.sinusTachycardia
+  category: perfusing
+  defaultRateBpm: 120
+  rateRange: { minBpm: 101, maxBpm: 180 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: sinus
+    params: { prMs: 160, qrsMs: 90, rateVariability: 0.02, morphology: normal }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 120, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true

@@ -1,0 +1,44 @@
+# Rhythms of cardiac arrest without ventricular tachycardia or fibrillation.
+# References (textbook-typical values for a training simulator; not clinical advice):
+#   [1] Goldberger AL, Goldberger ZD, Shvilkin A. Goldberger's Clinical Electrocardiography:
+#       A Simplified Approach. Elsevier.
+#   [2] Surawicz B, Knilans TK. Chou's Electrocardiography in Clinical Practice. Elsevier.
+#   [3] European Resuscitation Council Guidelines, Advanced Life Support (rhythm recognition).
+#   [4] Project documents: the quick presets (../presets/01-quick.yaml),
+#       docs/devices/monitor-l15/06-aed.md (L15-AED-040 to L15-AED-044, OQ-047),
+#       docs/devices/monitor-l15/09-pacing.md (L15-PAC-001).
+#
+# Values and where they come from:
+#   - Asystole: no electrical activity; peak-to-peak under 0.08 mV (here 0) and no rate [1][3][4]
+#     (L15-AED-042). All vitals 0, as in the quick preset [4].
+#   - Pulseless electrical activity (PEA): organised electrical activity without a pulse [3];
+#     the quick preset [4] has an organised rhythm at 80 bpm and everything else 0. The
+#     organised rhythm uses the sinus generator (narrow QRS 90 ms, PR 160 ms). Its rate range
+#     of 20-150 bpm is a working choice: PEA can have any organised rate (open question OQ-111).
+#   - Both are non-shockable by L15-AED-042 [4]: the descriptor has a QRS of 0 or 90 ms and
+#     no rate above 120 bpm.
+- id: asystole
+  labelKey: physiology.rhythm.asystole
+  category: nonPerfusing
+  defaultRateBpm: null
+  rateRange: null
+  defaultAmplitudeMv: 0
+  generator:
+    id: asystole
+    params: {}
+  shockAdvisory: { peakToPeakMv: 0, rateBpm: 0, qrsMs: 0, pulseless: true }
+  defaultVitals: { hr: 0, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true
+
+- id: pea
+  labelKey: physiology.rhythm.pea
+  category: nonPerfusing
+  defaultRateBpm: 80
+  rateRange: { minBpm: 20, maxBpm: 150 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: sinus
+    params: { prMs: 160, qrsMs: 90, rateVariability: 0.02, morphology: normal }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 80, qrsMs: 90, pulseless: true }
+  defaultVitals: { hr: 80, spo2: 0, systolic: 0, diastolic: 0, etco2: 0, rr: 0 }
+  selectable: true

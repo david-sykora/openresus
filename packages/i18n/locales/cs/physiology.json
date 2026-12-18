@@ -1,0 +1,37 @@
+{
+  "rhythm": {
+    "sinus": "Sinusový rytmus",
+    "sinusBradycardia": "Sinusová bradykardie",
+    "sinusTachycardia": "Sinusová tachykardie",
+    "atrialFibrillation": "Fibrilace síní",
+    "atrialFlutter": "Flutter síní",
+    "svt": "Supraventrikulární tachykardie",
+    "junctional": "Junkční rytmus",
+    "vtPulse": "Komorová tachykardie (s pulzem)",
+    "vtPulseless": "Komorová tachykardie (bez pulzu)",
+    "polymorphicVt": "Polymorfní komorová tachykardie (torsades de pointes)",
+    "vf": "Fibrilace komor",
+    "vfCoarse": "Fibrilace komor (hrubá)",
+    "vfFine": "Fibrilace komor (jemná)",
+    "bundleBranchBlock": "Blok levého Tawarova raménka",
+    "rightBundleBranchBlock": "Blok pravého Tawarova raménka",
+    "avBlock1": "AV blokáda I. stupně",
+    "avBlock2Mobitz1": "AV blokáda II. stupně, Mobitz I (Wenckebach)",
+    "avBlock2Mobitz2": "AV blokáda II. stupně, Mobitz II",
+    "avBlock3": "AV blokáda III. stupně",
+    "asystole": "Asystolie",
+    "pea": "Elektrická aktivita bez pulzu",
+    "idioventricular": "Idioventrikulární rytmus",
+    "paced": "Stimulovaný rytmus"
+  },
+  "preset": {
+    "normal": "Normální stav",
+    "pea": "Elektrická aktivita bez pulzu",
+    "pvt": "Komorová tachykardie bez pulzu",
+    "vf": "Fibrilace komor",
+    "asystole": "Asystolie",
+    "rosc": "Obnovení spontánního oběhu",
+    "worsening": "Zhoršování",
+    "improving": "Zlepšování"
+  }
+}

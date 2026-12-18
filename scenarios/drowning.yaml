@@ -1,0 +1,438 @@
+# Drowning: a hypoxic arrest after about six minutes under water. Five initial ventilations before the compressions,
+# CPR with early oxygen and an advanced airway, a dry chest before the pads, PEA with adrenaline, the submersion time and
+# the mild hypothermia, then ROSC with lung injury (oxygen titration, PEEP, temperature control) and the handover to
+# intensive care. An instructor branch lets a shockable rhythm appear and leads to the same ROSC after a shock.
+# In our own words after the ERC 2025 guidelines (special circumstances: drowning; adult BLS); the clinical values are a teaching aid.
+schemaVersion: 1
+id: drowning
+version: 1
+title:
+  en: Drowning
+  cs: Tonutí
+  uk: "Утоплення"
+summary:
+  en: Man (22) pulled from a lake by lifeguards after about 6 minutes under water, not breathing. 5 initial ventilations, CPR with oxygen, PEA and adrenaline, ROSC with lung injury, intensive care.
+  cs: Muž (22) vytažený plavčíky z jezera po asi 6 minutách pod vodou, nedýchá. 5 úvodních vdechů, resuscitace s kyslíkem, PEA a adrenalin, ROSC s poškozením plic, intenzivní péče.
+  uk: "Чоловік (22), якого рятувальники витягли з озера приблизно після 6 хвилин під водою, не дихає. 5 початкових вдихів, СЛР з киснем, ЕАБП та адреналін, ВСК з ураженням легень, інтенсивна терапія."
+briefing:
+  en: Lifeguards pulled a young man from a lake onto the jetty; he was under water for about 6 minutes. He is unresponsive, not breathing, cold and wet; the water is 18 °C. You arrive with the monitor.
+  cs: Plavčíci vytáhli mladého muže z jezera na molo; pod vodou byl asi 6 minut. Nereaguje, nedýchá, je chladný a mokrý; voda má 18 °C. Přijíždíte s monitorem.
+  uk: "Рятувальники витягли молодого чоловіка з озера на причал; під водою він був близько 6 хвилин. Не реагує, не дихає, холодний і мокрий; температура води 18 °C. Ви прибуваєте з монітором."
+category: arrest
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 22
+  weightKg: 75
+  history:
+    en: Healthy, no medication. Swam out alone after a party and disappeared under the surface; the lifeguards reached him after about 6 minutes.
+    cs: Zdravý, bez léků. Po oslavě plaval sám a zmizel pod hladinou; plavčíci ho dosáhli asi po 6 minutách.
+    uk: "Здоровий, ліків не приймає. Після вечірки поплив сам і зник під водою; рятувальники дісталися до нього приблизно за 6 хвилин."
+clock:
+  en: since the rescue from the water
+  cs: od vytažení z vody
+  uk: "від моменту порятунку з води"
+transitionMode: auto
+estimatedMinutes: 25
+keyTasks: [initial-ventilations, oxygen-airway, dry-chest-pads, adrenaline]
+phases:
+  - id: rescued
+    title:
+      en: Rescued, not breathing
+      cs: Vytažen, nedýchá
+      uk: "Витягнуто з води, не дихає"
+    description:
+      en: The patient lies on the jetty, unresponsive and not breathing, the chest is wet. The arrest is hypoxic, so 5 ventilations come first, then CPR 30:2 with oxygen; the chest is dried before the pads.
+      cs: Pacient leží na molu, nereaguje a nedýchá, hrudník je mokrý. Zástava je hypoxická, proto nejdřív 5 vdechů, poté resuscitace 30:2 s kyslíkem; před nalepením elektrod se hrudník osuší.
+      uk: "Пацієнт лежить на причалі, не реагує і не дихає, груди мокрі. Зупинка гіпоксична, тому спершу 5 вдихів, потім СЛР 30:2 з киснем; перед накладанням електродів грудну клітку висушують."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+      vitals:
+        temperatureC: 34
+    tasks:
+      - id: initial-ventilations
+        label:
+          en: Open the airway and give 5 initial ventilations before the compressions
+          cs: Uvolnit dýchací cesty a podat 5 úvodních vdechů před stlačováním hrudníku
+          uk: "Відкрити дихальні шляхи та зробити 5 початкових вдихів перед компресіями"
+        deadlineMs: 60000
+      - id: start-cpr
+        label:
+          en: Continue with CPR 30:2, compressions on a firm surface
+          cs: Pokračovat KPR 30:2, stlačovat hrudník na pevné podložce
+          uk: "Продовжити СЛР 30:2, компресії на твердій поверхні"
+      - id: oxygen-airway
+        label:
+          en: Ventilate with high-concentration oxygen as soon as it is available; raise the inflation pressure gradually so the stomach is not inflated
+          cs: Ventilovat kyslíkem s vysokou koncentrací, jakmile je k dispozici; inflační tlak zvyšovat postupně, aby se nenafoukl žaludek
+          uk: "Вентилювати киснем у високій концентрації, щойно він є; тиск вдиху підвищувати поступово, щоб не роздувати шлунок"
+        deadlineMs: 120000
+      - id: dry-chest-pads
+        label:
+          en: Dry the chest and apply the pads
+          cs: Osušit hrudník a přiložit elektrody
+          uk: "Висушити грудну клітку та накласти електроди"
+        deadlineMs: 180000
+      - id: analyse-rhythm
+        label:
+          en: Start rhythm analysis as soon as the pads are on; compressions are not delayed for it
+          cs: Spustit analýzu rytmu, jakmile jsou elektrody přiloženy; stlačování hrudníku se kvůli ní neodkládá
+          uk: "Запустити аналіз ритму, щойно накладено електроди; компресії через це не затримують"
+        auto:
+          type: analysisStarted
+    transitions:
+      - source: task
+        to: pea-als
+        label:
+          en: Ventilated, pads on, PEA confirmed
+          cs: Ventilován, elektrody přiloženy, potvrzena PEA
+          uk: "Вентиляція триває, електроди накладено, ЕАБП підтверджено"
+        condition:
+          tasks: [initial-ventilations, start-cpr, dry-chest-pads]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: pea-als
+        label:
+          en: PEA confirmed on the monitor
+          cs: PEA potvrzena na monitoru
+          uk: "ЕАБП підтверджено на моніторі"
+  - id: pea-als
+    title:
+      en: PEA, ALS
+      cs: PEA, ALS
+      uk: "ЕАБП, ALS"
+    description:
+      en: PEA at 40/min, typical after drowning. Adrenaline as soon as access is in, an advanced airway with suction for the regurgitation, no abdominal thrusts, no draining of water. Core temperature 34 °C.
+      cs: PEA 40/min, po tonutí typická. Adrenalin hned po zajištění přístupu, pokročilé zajištění dýchacích cest s odsáváním při regurgitaci, bez stlačování břicha a vylévání vody. Tělesná teplota 34 °C.
+      uk: "ЕАБП 40/хв, типово після утоплення. Адреналін, щойно є доступ, інтубація або надгортанний засіб, відсмоктування вмісту, без поштовхів у живіт і виливання води. Центральна температура 34 °C."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+      vitals:
+        temperatureC: 34
+    tasks:
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as access is secured
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně hned po zajištění přístupu
+          uk: "Адреналін 1 мг в/в або в/к, щойно забезпечено доступ"
+        deadlineMs: 180000
+      - id: vascular-access
+        label:
+          en: Secure IV or IO access
+          cs: Zajistit intravenózní nebo intraoseální přístup
+          uk: "Забезпечити в/в або в/к доступ"
+      - id: advanced-airway
+        label:
+          en: Secure an advanced airway according to training (tracheal tube or supraglottic airway); suction the regurgitated content and expect more
+          cs: Zajistit dýchací cesty pokročilou pomůckou podle výcviku (tracheální rourka nebo supraglotická pomůcka); odsát regurgitovaný obsah a počítat s dalším
+          uk: "Забезпечити прохідність дихальних шляхів відповідно до підготовки (трахеальна трубка або надгортанний засіб); відсмоктати регургітований вміст і чекати нового"
+      - id: no-drainage
+        label:
+          en: No abdominal thrusts and no attempt to drain water from the lungs; when regurgitation blocks the airway, turn the patient and suction
+          cs: Žádné stlačování břicha ani pokusy vylít vodu z plic; když regurgitace blokuje dýchací cesty, pacienta otočit a odsát
+          uk: "Без поштовхів у живіт і спроб вилити воду з легень; якщо регургітація перекриває дихальні шляхи, повернути пацієнта та відсмоктати вміст"
+      - id: core-temperature
+        label:
+          en: Measure the core temperature and set the adrenaline interval by it, every 3 to 5 minutes above 35 °C and every 6 to 10 minutes at 30 to 35 °C
+          cs: Změřit tělesnou teplotu a podle ní nastavit interval adrenalinu, každé 3 až 5 minut nad 35 °C a každých 6 až 10 minut při 30 až 35 °C
+          uk: "Виміряти центральну температуру та за нею визначити інтервал адреналіну: кожні 3–5 хвилин понад 35 °C і кожні 6–10 хвилин за 30–35 °C"
+        note:
+          en: The monitor shows 34 °C; the water was cold, so the interval is doubled.
+          cs: Monitor ukazuje 34 °C; voda byla chladná, interval se proto zdvojnásobuje.
+          uk: "Монітор показує 34 °C; вода була холодна, тому інтервал подвоюють."
+      - id: reversible-causes
+        label:
+          en: Review the reversible causes, hypoxia above all, then the submersion time, hypothermia and a preceding cause (arrhythmia, seizure, injury)
+          cs: Probrat reverzibilní příčiny, především hypoxii, dále dobu pod vodou, hypotermii a předchozí příčinu (arytmie, křeče, úraz)
+          uk: "Розглянути оборотні причини, насамперед гіпоксію, далі тривалість занурення, гіпотермію та попередню причину (аритмія, судоми, травма)"
+      - id: spinal-motion
+        label:
+          en: No routine spinal immobilisation; restrict spinal motion only with a mechanism of injury (dive, surf, fall)
+          cs: Bez rutinní imobilizace páteře; omezit pohyb páteře jen při mechanismu úrazu (skok do vody, příboj, pád)
+          uk: "Без рутинної іммобілізації хребта; обмежувати рухи хребта лише за відповідного механізму травми (стрибок у воду, прибій, падіння)"
+    transitions:
+      - source: task
+        to: rosc
+        label:
+          en: Oxygenated, adrenaline given, circulation returns
+          cs: Okysličen, adrenalin podán, oběh se obnovuje
+          uk: "Оксигеновано, адреналін введено, кровообіг відновлюється"
+        condition:
+          tasks: [adrenaline, vascular-access, advanced-airway]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 8 minutes in this phase without ROSC
+          cs: 8 minut v této fázi bez ROSC
+          uk: "8 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: vf-shockable
+        label:
+          en: A shockable rhythm appears (VF)
+          cs: Objevuje se defibrilovatelný rytmus (VF)
+          uk: "З’являється ритм, що підлягає дефібриляції (ФШ)"
+  - id: vf-shockable
+    title:
+      en: VF appears
+      cs: Objevuje se VF
+      uk: "З’являється ФШ"
+    description:
+      en: "After the oxygenation the rhythm changed to coarse VF. Standard ALS: a shock of at least 150 J after the rhythm check, compressions at once afterwards; dry chest, pads well attached."
+      cs: "Po okysličení se rytmus změnil na hrubovlnnou VF. Standardní ALS: výboj alespoň 150 J po kontrole rytmu, hned poté stlačování hrudníku; suchý hrudník, dobře přilepené elektrody."
+      uk: "Після оксигенації ритм змінився на крупнохвильову ФШ. Стандартна ALS: розряд щонайменше 150 Дж після перевірки ритму, одразу далі компресії; груди сухі, електроди добре прилягають."
+    patient:
+      rhythmId: vf-coarse
+      vitals:
+        temperatureC: 34
+    tasks:
+      - id: first-shock
+        label:
+          en: First shock (at least 150 J)
+          cs: První výboj (alespoň 150 J)
+          uk: "Перший розряд (щонайменше 150 Дж)"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 120000
+      - id: continue-cpr
+        label:
+          en: Continue compressions and ventilation with oxygen between the shocks, rotate the person compressing
+          cs: Mezi výboji pokračovat ve stlačování hrudníku a ventilaci kyslíkem, střídat osobu, která stlačuje
+          uk: "Між розрядами продовжувати компресії та вентиляцію киснем, чергувати людей, які виконують компресії"
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Shock
+          cs: Výboj
+          uk: "Розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC, lung injury
+      cs: ROSC, poškození plic
+      uk: "ВСК, ураження легень"
+    description:
+      en: "A pulse returned. Sinus tachycardia, SpO2 86 %, crackles over both lungs and frothy fluid in the airway: pulmonary oedema after aspiration. Oxygen titration, PEEP, temperature control."
+      cs: "Pulz se obnovil. Sinusová tachykardie, SpO2 86 %, chrůpky nad oběma plícemi a zpěněná tekutina v dýchacích cestách: plicní edém po aspiraci. Titrace kyslíku, PEEP, kontrola teploty."
+      uk: "Пульс повернувся. Синусова тахікардія, SpO2 86 %, вологі хрипи з обох боків і піниста рідина в дихальних шляхах: набряк легень після аспірації. Титрування кисню, PEEP, контроль температури."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 115
+      vitals:
+        spo2: 86
+        etco2: 42
+        rr: 24
+        systolic: 100
+        diastolic: 60
+        temperatureC: 34
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm pulse and signs of life, measure the blood pressure
+          cs: Potvrdit pulz a známky života, změřit krevní tlak
+          uk: "Підтвердити пульс і ознаки життя, виміряти артеріальний тиск"
+      - id: oxygen-titration
+        label:
+          en: Titrate oxygen to SpO2 94 to 98 % once the saturation reads reliably; no hyperoxia
+          cs: Titrovat kyslík na SpO2 94 až 98 %, jakmile je saturace spolehlivá; bez hyperoxie
+          uk: "Титрувати кисень до SpO2 94–98 %, щойно сатурація вимірюється надійно; без гіпероксії"
+        note:
+          en: After adjusting the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po úpravě kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після зміни подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: peep-ventilation
+        label:
+          en: Ventilate the intubated patient with PEEP and a protective tidal volume, aim for normocapnia
+          cs: Intubovaného pacienta ventilovat s PEEP a šetrným dechovým objemem, cílit na normokapnii
+          uk: "Інтубованого пацієнта вентилювати з PEEP і протективним дихальним об’ємом, мета — нормокапнія"
+      - id: temperature-control
+        label:
+          en: Remove the wet clothing, prevent further heat loss and follow the temperature control after ROSC; no fever
+          cs: Odstranit mokré oblečení, zabránit dalším ztrátám tepla a řídit se kontrolou teploty po ROSC; bez horečky
+          uk: "Зняти мокрий одяг, запобігти подальшій втраті тепла та дотримуватися контролю температури після ВСК; не допускати гарячки"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: stabilised
+        label:
+          en: Patient stabilised
+          cs: Pacient stabilizován
+          uk: "Стан пацієнта стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised, transport
+      cs: Stabilizován, transport
+      uk: "Стан стабілізовано, транспортування"
+    description:
+      en: Oxygenation improves on PEEP and the pressure holds. The destination is a hospital with intensive care and ventilation; the pre-alert names the submersion time, the water temperature and the rhythm.
+      cs: Okysličení se na PEEP zlepšuje a tlak drží. Cílem je nemocnice s intenzivní péčí a ventilací; avízo uvádí dobu pod vodou, teplotu vody a rytmus.
+      uk: "На PEEP оксигенація покращується, тиск тримається. Місце призначення — лікарня з інтенсивною терапією та ШВЛ; у сповіщенні називають тривалість занурення, температуру води та ритм."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 108
+      vitals:
+        spo2: 94
+        etco2: 38
+        rr: 20
+        systolic: 112
+        diastolic: 70
+        temperatureC: 35
+    tasks:
+      - id: destination
+        label:
+          en: Choose a hospital with intensive care and ventilation; with severe lung injury consider a centre with ECLS
+          cs: Zvolit nemocnici s intenzivní péčí a ventilací; při těžkém poškození plic zvážit centrum s ECLS
+          uk: "Обрати лікарню з інтенсивною терапією та ШВЛ; за тяжкого ураження легень розглянути центр з ECLS"
+      - id: pre-alert
+        label:
+          en: Pre-alert the receiving unit with the submersion time, the water temperature, the rhythm, the time of ROSC and the airway
+          cs: Avízo přijímajícímu pracovišti s dobou pod vodou, teplotou vody, rytmem, časem ROSC a dýchacími cestami
+          uk: "Завчасно сповістити відділення, що приймає: тривалість занурення, температура води, ритм, час ВСК і стан дихальних шляхів"
+      - id: reassess
+        label:
+          en: Reassess ABCDE before the move, the lungs, SpO2, pressure, temperature and blood glucose
+          cs: Před přesunem znovu zhodnotit ABCDE, plíce, SpO2, tlak, teplotu a glykemii
+          uk: "Перед переміщенням повторно оцінити ABCDE: легені, SpO2, тиск, температуру та рівень глюкози в крові"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient has a pulse, is ventilated with PEEP and insulated, and is handed over to the intensive care unit with a structured report.
+      cs: Pacient má pulz, je ventilován s PEEP a zabalený, předává se na jednotku intenzivní péče se strukturovanou zprávou.
+      uk: "У пацієнта є пульс, він на вентиляції з PEEP і утеплений; його передають до відділення інтенсивної терапії зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 104
+      vitals:
+        temperatureC: 35
+        spo2: 95
+        systolic: 115
+        diastolic: 72
+        rr: 18
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the submersion time, the first rhythm, the time of ROSC and the ventilation settings
+          cs: Předat ve strukturované podobě, s dobou pod vodou, úvodním rytmem, časem ROSC a nastavením ventilace
+          uk: "Передати пацієнта за структурованою формою: тривалість занурення, перший ритм, час ВСК і налаштування вентиляції"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Without ventilation and oxygen the hypoxic heart lost its electrical activity. The non-shockable algorithm continues with ventilation and oxygen; a cold patient is not given up for the rhythm alone.
+      cs: Bez ventilace a kyslíku hypoxické srdce ztratilo elektrickou aktivitu. Algoritmus pro nedefibrilovatelný rytmus pokračuje s ventilací a kyslíkem; chladný pacient se nevzdává jen podle rytmu.
+      uk: "Без вентиляції та кисню гіпоксичне серце втратило електричну активність. Алгоритм без дефібриляції триває, з вентиляцією та киснем; холодного пацієнта не залишають лише через ритм."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm, ventilation and oxygen first
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus, ventilace a kyslík na prvním místě
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції; спершу вентиляція та кисень"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: hypoxic-arrest-announced
+        label:
+          en: The leader announced a hypoxic arrest, ventilation first and then compressions
+          cs: Vedoucí týmu oznámil hypoxickou zástavu, nejdřív ventilace a poté stlačování hrudníku
+          uk: "Лідер оголосив гіпоксичну зупинку серця: спершу вентиляція, потім компресії"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Safety of the rescuers, nobody enters the water untrained and the patient is treated on firm, dry ground
+          cs: Bezpečnost zachránců, do vody nevstupuje nikdo bez výcviku a pacient se ošetřuje na pevné suché zemi
+          uk: "Безпека рятувальників: ніхто без підготовки не заходить у воду, пацієнту допомагають на твердій сухій поверхні"
+      - id: submersion-history
+        label:
+          en: Ask the lifeguards about the submersion time, the water temperature and what came before (dive, alcohol, seizure)
+          cs: Zjistit od plavčíků dobu pod vodou, teplotu vody a co předcházelo (skok do vody, alkohol, křeče)
+          uk: "Запитати рятувальників про тривалість занурення, температуру води та що було перед тим (стрибок у воду, алкоголь, судоми)"

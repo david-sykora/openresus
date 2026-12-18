@@ -1,0 +1,135 @@
+.row {
+  --row-title: var(--color-text);
+  --row-subtitle: var(--color-muted);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--control-md);
+  padding: var(--app-space-2) var(--app-space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.main {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.row[data-tone="ok"] {
+  --row-title: var(--color-ok);
+  --row-subtitle: var(--color-ok);
+}
+
+.row[data-tone="warn"] {
+  --row-title: var(--color-warn);
+  --row-subtitle: var(--color-warn);
+}
+
+.row[data-tone="danger"] {
+  --row-title: var(--color-danger);
+  --row-subtitle: var(--color-danger);
+}
+
+.row[data-tone="accent"] {
+  --row-title: var(--color-accent);
+  --row-subtitle: var(--color-accent);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--row-title);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 700;
+  color: var(--row-title);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  font-size: var(--font-size-label);
+  color: var(--row-subtitle);
+  overflow-wrap: anywhere;
+}
+
+.valueBox {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  max-width: 50%;
+}
+
+.value {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--app-space-2);
+  align-items: center;
+}
+
+.valueButton {
+  min-width: var(--control-md);
+  min-height: var(--control-md);
+  padding: 0 var(--app-space-2);
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.valueButton:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.valueButton:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.note {
+  max-width: 100%;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.note[data-tone="warn"] {
+  color: var(--color-warn);
+}

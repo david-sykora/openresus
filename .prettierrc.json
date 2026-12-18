@@ -1,0 +1,41 @@
+{
+  "printWidth": 100,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "semi": true,
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": [
+        "docs/devices/monitor-b8/01-controls.md",
+        "docs/devices/monitor-b8/02-screen.md",
+        "docs/devices/monitor-b8/04-monitoring.md",
+        "docs/devices/monitor-b8/05-alarms.md",
+        "docs/devices/monitor-b8/open-questions.md",
+        "docs/devices/monitor-c3/01-controls.md",
+        "docs/devices/monitor-c3/02-screen.md",
+        "docs/devices/monitor-c3/03-power-and-setup.md",
+        "docs/devices/monitor-c3/04-monitoring.md",
+        "docs/devices/monitor-c3/05-alarms.md",
+        "docs/devices/monitor-c3/07-manual-therapy.md",
+        "docs/devices/monitor-c3/11-not-implemented.md",
+        "docs/devices/monitor-c3/open-questions.md",
+        "docs/devices/monitor-d3/01-controls.md",
+        "docs/devices/monitor-d3/02-screen.md",
+        "docs/devices/monitor-d3/06-aed.md",
+        "docs/devices/monitor-d3/open-questions.md",
+        "docs/devices/monitor-g1/open-questions.md",
+        "docs/devices/monitor-l15/02-screen.md",
+        "docs/devices/monitor-l15/04-monitoring.md",
+        "docs/devices/monitor-l15/09-pacing.md",
+        "docs/devices/monitor-l15/10-twelve-lead.md",
+        "docs/devices/monitor-l15/13-statechart.md",
+        "docs/devices/monitor-l15/open-questions.md",
+        "docs/scenarios/open-questions.md"
+      ],
+      "options": {
+        "proseWrap": "never"
+      }
+    }
+  ]
+}

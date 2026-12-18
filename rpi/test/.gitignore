@@ -1,0 +1,6 @@
+# Logs, check results and screenshots of the test suites; the large files (decompressed
+# images, downloads, the overlay) live in the ignored rpi/cache/ and rpi/out/.
+out/
+
+# Python bytecode of the calibration unit tests, if they are run without -B (rpi/test/calibration/).
+__pycache__/

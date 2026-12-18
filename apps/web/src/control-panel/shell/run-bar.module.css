@@ -1,0 +1,25 @@
+/* The bar of the shell under the phase strip (MX-83, MX-85, MX-130): the lost connection, the
+   record that could not be loaded and the ended run, in the grid row of the bars; the scenario's bars give way while one of these stands (MX-15). */
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  grid-area: bar;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--app-space-2) var(--shell-gap);
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-warn-tint);
+  border-bottom: var(--border-width) solid var(--color-warn);
+}
+
+.text {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

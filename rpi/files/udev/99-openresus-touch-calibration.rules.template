@@ -1,0 +1,1 @@
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="@VENDOR@", ATTRS{idProduct}=="@PRODUCT@", ENV{LIBINPUT_CALIBRATION_MATRIX}="@MATRIX@"

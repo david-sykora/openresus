@@ -1,0 +1,232 @@
+# Traumatic arrest: four immediately treatable causes, ROSC with hypotension and transport.
+# In our own words after the ERC 2025 guidelines and the PHTLS principles; the clinical values are a teaching aid.
+schemaVersion: 1
+id: traumatic-arrest
+version: 1
+title:
+  en: Traumatic arrest
+  cs: Traumatická zástava
+  uk: "Травматична зупинка серця"
+summary:
+  en: Man (35) in PEA after a motorcycle and car collision. The team deals with bleeding, airway, pneumothorax and volume; then ROSC with hypotension and transport to a trauma centre.
+  cs: Muž (35) v PEA po střetu motocyklu s autem. Tým řeší krvácení, dýchací cesty, pneumotorax a objem; poté ROSC s hypotenzí a transport do traumacentra.
+  uk: "Чоловік (35) з ЕАБП після зіткнення мотоцикла з автомобілем. Команда усуває кровотечу, проблеми дихальних шляхів, пневмоторакс, нестачу об’єму; далі ВСК з гіпотензією, транспортування до травмоцентру."
+briefing:
+  en: The crew is called to a road collision. The motorcyclist lies on the road, unresponsive, not breathing, no palpable pulse. The police secured the scene; traffic from the next lane remains a risk.
+  cs: Posádka je volána k dopravní nehodě. Motocyklista leží na vozovce, nereaguje, nedýchá a nemá hmatný pulz. Policie zajistila místo, hrozí provoz ze sousedního pruhu.
+  uk: "Бригаду викликали на дорожню аварію. Мотоцикліст лежить на дорозі, не реагує, не дихає, пульс не відчувається. Поліція убезпечила місце, але рух у сусідній смузі лишається загрозою."
+category: trauma
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 35
+  weightKg: 75
+  history:
+    en: "Healthy, history unknown. Mechanism: motorcycle hit by a car, speed about 60 km/h, no helmet."
+    cs: "Zdravý, anamnéza neznámá. Mechanismus: střet motocyklu s osobním autem, rychlost kolem 60 km/h, bez helmy."
+    uk: "Здоровий, анамнез невідомий. Механізм: мотоцикл збитий автомобілем, швидкість близько 60 км/год, без шолома."
+clock:
+  en: since the accident
+  cs: od nehody
+  uk: "від моменту аварії"
+transitionMode: ask
+estimatedMinutes: 20
+keyTasks: [stop-bleeding, decompress-chest, give-volume]
+phases:
+  - id: traumatic-arrest
+    title:
+      en: Traumatic arrest
+      cs: Traumatická zástava
+      uk: "Травматична зупинка серця"
+    description:
+      en: The patient is in arrest with electrical activity but no pulse. Removing the reversible causes takes priority, compressions alone are not enough. All four tasks are done at the same time.
+      cs: Pacient je v zástavě s elektrickou aktivitou bez pulzu. Přednost má odstranění reverzibilních příčin, samotné stlačování hrudníku nestačí. Všechny čtyři úkoly se dělají souběžně.
+      uk: "У пацієнта зупинка серця: електрична активність є, пульсу немає. Головне — усунути оборотні причини, самих компресій недостатньо. Усі чотири завдання виконують одночасно."
+    patient:
+      rhythmId: pea
+      rateBpm: 100
+    tasks:
+      - id: stop-bleeding
+        label:
+          en: Stop external bleeding (pressure, tourniquet)
+          cs: Zastavit zevní krvácení (tlak, turniket)
+          uk: "Зупинити зовнішню кровотечу (тиск, турнікет)"
+      - id: secure-airway
+        label:
+          en: Secure the airway and ventilate with oxygen
+          cs: Zajistit dýchací cesty a ventilovat kyslíkem
+          uk: "Забезпечити прохідність дихальних шляхів і вентилювати киснем"
+      - id: decompress-chest
+        label:
+          en: Decompress the chest on both sides
+          cs: Oboustranně dekomprimovat hrudník
+          uk: "Виконати декомпресію грудної клітки з обох боків"
+      - id: give-volume
+        label:
+          en: Start volume replacement (blood products or fluids)
+          cs: Zahájit náhradu objemu (krevní deriváty nebo roztoky)
+          uk: "Почати поповнювати об’єм (препарати крові або рідини)"
+    transitions:
+      - source: task
+        to: rosc-hypotension
+        label:
+          en: Causes treated
+          cs: Příčiny léčeny
+          uk: "Причини усунуто"
+        condition:
+          tasks: all
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 10 minutes in this phase without ROSC
+          cs: 10 minut v této fázi bez ROSC
+          uk: "10 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: rosc-hypotension
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc-hypotension
+    title:
+      en: ROSC, hypotension
+      cs: ROSC, hypotenze
+      uk: "ВСК, гіпотензія"
+    description:
+      en: "After the causes were treated a palpable pulse returned. The patient is tachycardic and hypotensive, bleeding still threatens. The aims: bleeding control, sensible volume replacement, rapid transport."
+      cs: Po léčbě příčin se obnovil hmatný pulz. Pacient je tachykardický a hypotenzní, krvácení stále hrozí. Cílem je kontrola krvácení, rozumná náhrada objemu a rychlý transport.
+      uk: "Після усунення причин повернувся відчутний пульс. Тахікардія, гіпотензія, кровотеча досі загрожує. Мета: контроль кровотечі, розумне поповнення об’єму, швидке транспортування."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 130
+      vitals:
+        spo2: 90
+        etco2: 30
+        rr: 26
+        systolic: 72
+        diastolic: 42
+    tasks:
+      - id: control-bleeding
+        label:
+          en: Continue bleeding control
+          cs: Pokračovat v kontrole krvácení
+          uk: "Продовжувати контроль кровотечі"
+      - id: permissive-hypotension
+        label:
+          en: "Systolic target: 80 to 90 mmHg only without a suspected brain injury; here (no helmet, unconscious) at least 110 mmHg"
+          cs: "Cílový systolický tlak: 80 až 90 mmHg jen bez podezření na poranění mozku; zde (bez helmy, v bezvědomí) alespoň 110 mmHg"
+          uk: "Цільовий систолічний тиск: 80–90 мм рт. ст. лише без підозри на травму мозку; тут (без шолома, непритомний) щонайменше 110 мм рт. ст."
+        note:
+          en: After giving volume, adjust the pressure by hand in the patient card.
+          cs: Po podání objemu upravte tlak ručně v kartě pacienta.
+          uk: "Після введення об’єму виправте тиск вручну в картці пацієнта."
+      - id: tranexamic-acid
+        label:
+          en: Tranexamic acid 1 g IV or IO within 3 hours of the injury; the second gram according to the local protocol
+          cs: Kyselina tranexamová 1 g intravenózně nebo intraoseálně do 3 hodin od úrazu; druhý gram podle místního protokolu
+          uk: "Транексамова кислота 1 г в/в або в/к у межах 3 годин від травми; другий грам за місцевим протоколом"
+      - id: scene-time
+        label:
+          en: Shorten the time on scene and choose a trauma centre
+          cs: Zkrátit čas na místě a vybrat traumacentrum
+          uk: "Скоротити час на місці події та обрати травмоцентр"
+    transitions:
+      - source: task
+        to: transport
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: transport
+        label:
+          en: Transport
+          cs: Transport
+          uk: "Транспортування"
+  - id: transport
+    title:
+      en: Transport to a trauma centre
+      cs: Transport do traumacentra
+      uk: "Транспортування до травмоцентру"
+    description:
+      en: The patient is loaded and transported to a trauma centre. The team keeps watching bleeding, ventilation and pressure and gives a pre-alert.
+      cs: Pacient je naložen a převážen do traumacentra. Tým průběžně hlídá krvácení, ventilaci a tlak a předává avízo.
+      uk: "Пацієнта завантажено, його везуть до травмоцентру. Команда й далі стежить за кровотечею, вентиляцією та тиском і робить попереднє сповіщення."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 115
+      vitals:
+        spo2: 94
+        etco2: 34
+        rr: 22
+        systolic: 88
+        diastolic: 52
+    tasks:
+      - id: prenotify
+        label:
+          en: Pre-alert the trauma centre (mechanism, condition, arrival)
+          cs: Avízo traumacentru (mechanismus, stav, příjezd)
+          uk: "Завчасно сповістити травмоцентр (механізм, стан, прибуття)"
+      - id: monitor-en-route
+        label:
+          en: Continuously monitor bleeding, ventilation and pressure
+          cs: Průběžně sledovat krvácení, ventilaci a tlak
+          uk: "Безперервно стежити за кровотечею, вентиляцією та тиском"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Without treatment of the reversible causes the heart stopped showing electrical activity.
+      cs: Bez léčby reverzibilních příčin srdce přestalo vykazovat elektrickou aktivitu.
+      uk: "Без усунення оборотних причин електрична активність серця припинилася."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles and the tasks run in parallel
+          cs: Vedoucí týmu přidělil role a úkoly běží souběžně
+          uk: "Лідер команди розподілив ролі, завдання виконують паралельно"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Secure the safety of the scene and the traffic
+          cs: Zajistit bezpečnost místa a provoz
+          uk: "Убезпечити місце події та дорожній рух"
+      - id: mechanism
+        label:
+          en: Find out the mechanism of injury from witnesses
+          cs: Zjistit mechanismus úrazu od svědků
+          uk: "З’ясувати у свідків механізм травми"

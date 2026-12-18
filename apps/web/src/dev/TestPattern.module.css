@@ -1,0 +1,13 @@
+/* Fills the sub-stage surface; the tile is 2 x 2 squares of 40 px. */
+.pattern {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-checker-light);
+  background-image: conic-gradient(
+    var(--color-checker-dark) 25%,
+    transparent 0 50%,
+    var(--color-checker-dark) 0 75%,
+    transparent 0
+  );
+  background-size: 80px 80px;
+}

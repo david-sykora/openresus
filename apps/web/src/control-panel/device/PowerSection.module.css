@@ -1,0 +1,13 @@
+/* A battery select and, under it, the level the device reports for the slot (DV-04). */
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+}
+
+/* What the device reports is a secondary line: small and muted (UI-28). */
+.reported {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}

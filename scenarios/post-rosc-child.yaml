@@ -1,0 +1,380 @@
+# Post-ROSC care in a child: targets after return of circulation in a girl resuscitated for a drowning,
+# with the systolic pressure watched against the percentile for her age; a re-arrest in PEA when the
+# pressure stays low, and an instructor way back to a second ROSC.
+# In our own words after the ERC 2025 guidelines (paediatric life support, post-resuscitation care); the clinical values are a teaching aid.
+schemaVersion: 1
+id: post-rosc-child
+version: 2
+title:
+  en: Post-ROSC care (child)
+  cs: Péče po ROSC (dítě)
+  uk: "Допомога після ВСК (дитина)"
+summary:
+  en: Girl (6 years, 22 kg) after resuscitation for a drowning in a pool, ROSC 5 minutes ago. Low SpO2, high EtCO2, systolic 74 mmHg, 35.5 °C. Below 80 mmHg for 4 minutes she arrests again in PEA.
+  cs: Dívka (6 let, 22 kg) po resuscitaci pro tonutí v bazénu, ROSC před 5 minutami. Nízká SpO2, vysoké EtCO2, systolický tlak 74 mmHg, 35,5 °C. Pod 80 mmHg po 4 minuty znovu zástava s PEA.
+  uk: "Дівчинка (6 років, 22 кг) після реанімації через утоплення в басейні, ВСК 5 хвилин тому. Низька SpO2, високий EtCO2, систолічний тиск 74 мм рт. ст., 35,5 °C. Нижче 80 протягом 4 хвилин — знову ЕАБП."
+briefing:
+  en: A girl was pulled out of a garden pool by her father, who started CPR. Your crew resuscitated her for 10 minutes and the pulse is back. She is unconscious and ventilated through a tracheal tube.
+  cs: Dívku vytáhl otec ze zahradního bazénu a zahájil resuscitaci. Vaše posádka ji resuscitovala 10 minut a pulz se vrátil. Je v bezvědomí a ventilovaná přes tracheální rourku.
+  uk: "Дівчинку витягнув із садового басейну батько й почав СЛР. Ваша бригада реанімувала її 10 хвилин, пульс повернувся. Вона непритомна, її вентилюють через трахеальну трубку."
+category: postRosc
+patientGroup: child
+patient:
+  sex: female
+  ageYears: 6
+  weightKg: 22
+  history:
+    en: Healthy, no medication. Submersion of unknown length, probably a few minutes; first rhythm asystole, 2 doses of adrenaline, ROSC after 10 minutes of CPR.
+    cs: Zdravá, bez léků. Doba pod vodou neznámá, pravděpodobně několik minut; první rytmus asystolie, 2 dávky adrenalinu, ROSC po 10 minutách resuscitace.
+    uk: "Здорова, ліків не приймає. Тривалість занурення невідома, імовірно кілька хвилин; перший ритм — асистолія, 2 дози адреналіну, ВСК після 10 хвилин СЛР."
+clock:
+  en: since ROSC
+  cs: od ROSC
+  uk: "від ВСК"
+transitionMode: auto
+estimatedMinutes: 15
+keyTasks: [oxygen-target, pressure-target, twelve-lead, temperature]
+phases:
+  - id: goals
+    title:
+      en: Post-ROSC targets
+      cs: Cíle po ROSC
+      uk: "Цілі після ВСК"
+    description:
+      en: SpO2 88 %, EtCO2 50 mmHg, systolic 74 mmHg, 35.5 °C. Titrate oxygen, ventilate to normocapnia, raise the pressure with a bolus and a vasoactive drug. Below 80 mmHg for 4 minutes she re-arrests.
+      cs: SpO2 88 %, EtCO2 50 mmHg, systolický tlak 74 mmHg, 35,5 °C. Titrovat kyslík, ventilovat k normokapnii, zvýšit tlak bolusem a vazoaktivním lékem. Pod 80 mmHg po 4 minuty znovu zástava.
+      uk: "SpO2 88 %, EtCO2 50 мм рт. ст., систолічний тиск 74, 35,5 °C. Титрувати кисень, вентилювати до нормокапнії, підняти тиск болюсом і вазоактивним препаратом. Нижче 80 протягом 4 хвилин — знову зупинка."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 150
+      vitals:
+        spo2: 88
+        etco2: 50
+        rr: 10
+        systolic: 74
+        diastolic: 40
+        temperatureC: 35.5
+    tasks:
+      - id: oxygen-target
+        label:
+          en: Titrate the oxygen to SpO2 94 to 98 %
+          cs: Titrovat kyslík na SpO2 94 až 98 %
+          uk: "Титрувати кисень до SpO2 94–98 %"
+        note:
+          en: After adjusting the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po úpravě kyslíku zvyšte SpO2 ručně v kartě pacienta.
+          uk: "Після зміни подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: normocapnia
+        label:
+          en: Ventilate to normocapnia (EtCO2 35 to 45 mmHg), about 20 breaths a minute and 6 to 8 ml/kg, no hyperventilation
+          cs: Ventilovat k normokapnii (EtCO2 35 až 45 mmHg), zhruba 20 dechů za minutu a 6 až 8 ml/kg, bez hyperventilace
+          uk: "Вентилювати до нормокапнії (EtCO2 35–45 мм рт. ст.), приблизно 20 вдихів за хвилину та 6–8 мл/кг, без гіпервентиляції"
+        note:
+          en: After adjusting the ventilation, lower the EtCO2 by hand in the patient card.
+          cs: Po úpravě ventilace snižte EtCO2 ručně v kartě pacienta.
+          uk: "Після зміни вентиляції знизьте EtCO2 вручну в картці пацієнта."
+      - id: pressure-target
+        label:
+          en: Keep the systolic pressure at least 80 mmHg (above the 10th percentile at 6 years) with a bolus of 10 ml/kg (220 ml) of balanced crystalloid, repeated once, then a vasoactive drug
+          cs: Udržet systolický tlak alespoň 80 mmHg (nad 10. percentilem v 6 letech) bolusem 10 ml/kg (220 ml) balancovaného krystaloidu, jednou opakovaným, poté vazoaktivním lékem
+          uk: "Утримувати систолічний тиск не нижче 80 мм рт. ст. (вище 10-го перцентиля у 6 років): болюс збалансованого кристалоїду 10 мл/кг (220 мл), повторити ще раз, потім вазоактивний препарат"
+        note:
+          en: After the bolus or the drug, raise the pressure by hand in the patient card.
+          cs: Po bolusu nebo léku zvyšte tlak ručně v kartě pacienta.
+          uk: "Після болюсу або препарату підвищте тиск вручну в картці пацієнта."
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 600000
+      - id: glucose
+        label:
+          en: Measure the blood glucose; if low give 2 ml/kg of 10 % glucose
+          cs: Změřit glykemii; při nízké hodnotě podat 2 ml/kg 10 % glukózy
+          uk: "Виміряти рівень глюкози в крові; якщо низький, дати 2 мл/кг 10 % глюкози"
+      - id: temperature
+        label:
+          en: Measure the core temperature, prevent further heat loss and avoid fever, aim for 36 to 37.5 °C, no rapid rewarming
+          cs: Změřit tělesnou teplotu, zabránit dalším ztrátám tepla a vyhnout se horečce, cíl 36 až 37,5 °C, bez rychlého ohřívání
+          uk: "Виміряти центральну температуру, запобігти подальшій втраті тепла, не допускати гарячки, мета 36–37,5 °C, без швидкого зігрівання"
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Oxygen, ventilation and pressure on target
+          cs: Kyslík, ventilace a tlak v cíli
+          uk: "Кисень, вентиляція та тиск у межах цілей"
+        condition:
+          tasks: [oxygen-target, normocapnia, pressure-target]
+      - source: patient
+        to: re-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 80 mmHg for 4 minutes
+          cs: Systolický tlak pod 80 mmHg po 4 minuty
+          uk: "Систолічний тиск нижче 80 мм рт. ст. протягом 4 хвилин"
+        condition:
+          vital: systolic
+          below: 80
+          forMs: 240000
+      - source: instructor
+        to: stabilised
+        label:
+          en: Patient stabilised
+          cs: Pacientka stabilizována
+          uk: "Стан пацієнтки стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised child
+      cs: Stabilizované dítě
+      uk: "Стан дитини стабілізовано"
+    description:
+      en: SpO2 97 %, EtCO2 40 mmHg, systolic 95 mmHg. Analgesia and sedation for the tube, the cause of the drowning, a pre-alert to a paediatric intensive care unit, and the parents stay close.
+      cs: SpO2 97 %, EtCO2 40 mmHg, systolický tlak 95 mmHg. Analgezie a sedace k rource, příčina tonutí, avízo dětské jednotce intenzivní péče a rodiče zůstávají nablízku.
+      uk: "SpO2 97 %, EtCO2 40 мм рт. ст., систолічний тиск 95 мм рт. ст. Знеболення та седація для інтубованої дитини, причина утоплення, сповіщення дитячої інтенсивної терапії, батьки лишаються поруч."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 120
+      vitals:
+        spo2: 97
+        etco2: 40
+        rr: 20
+        systolic: 95
+        diastolic: 55
+        temperatureC: 36
+    tasks:
+      - id: analgesia-sedation
+        label:
+          en: Analgesia and sedation for the ventilated child, titrated, without boluses that drop the pressure
+          cs: Analgezie a sedace ventilovaného dítěte, titrovaně, bez bolusů, které sníží tlak
+          uk: "Знеболення та седація дитини на вентиляції, титровано, без болюсів, які знижують тиск"
+      - id: cause-search
+        label:
+          en: Look for the cause of the drowning (seizure, arrhythmia, injury, intoxication) and for aspiration
+          cs: Pátrat po příčině tonutí (křeče, arytmie, úraz, intoxikace) a po aspiraci
+          uk: "Шукати причину утоплення (судоми, аритмія, травма, інтоксикація) та ознаки аспірації"
+      - id: picu-alert
+        label:
+          en: Pre-alert a paediatric intensive care unit and agree on the destination
+          cs: Avizovat dětskou jednotku intenzivní péče a domluvit cílové pracoviště
+          uk: "Завчасно сповістити дитяче відділення інтенсивної терапії та узгодити місце призначення"
+        deadlineMs: 300000
+      - id: reassess-abcde
+        label:
+          en: Repeat ABCDE and the targets every 5 minutes during the transport; watch the pressure and EtCO2
+          cs: Opakovat ABCDE a kontrolu cílů každých 5 minut během transportu; hlídat tlak a EtCO2
+          uk: "Під час транспортування кожні 5 хвилин повторювати ABCDE та перевірку цілей; стежити за тиском і EtCO2"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Tasks completed
+          cs: Úkoly splněny
+          uk: "Завдання виконано"
+        condition:
+          tasks: all
+      - source: patient
+        to: re-arrest
+        deterioration: true
+        label:
+          en: Systolic pressure below 80 mmHg for 4 minutes
+          cs: Systolický tlak pod 80 mmHg po 4 minuty
+          uk: "Систолічний тиск нижче 80 мм рт. ст. протягом 4 хвилин"
+        condition:
+          vital: systolic
+          below: 80
+          forMs: 240000
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the child
+          cs: Předání dítěte
+          uk: "Передача дитини"
+  - id: re-arrest
+    title:
+      en: Re-arrest, PEA
+      cs: Opakovaná zástava, PEA
+      uk: "Повторна зупинка серця, ЕАБП"
+    description:
+      en: The low pressure persisted and the child arrested again with pulseless electrical activity, a non-shockable rhythm as in most children. CPR 15:2, adrenaline at once and the reversible causes.
+      cs: Nízký tlak přetrvával a dítě znovu upadlo do zástavy s elektrickou aktivitou bez pulzu, nedefibrilovatelným rytmem jako u většiny dětí. Resuscitace 15:2, adrenalin ihned a reverzibilní příčiny.
+      uk: "Низький тиск зберігався, і в дитини знову зупинка: електрична активність без пульсу — ритм, що не підлягає дефібриляції, як у більшості дітей. СЛР 15:2, адреналін негайно, оборотні причини."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+    deterioration: true
+    tasks:
+      - id: restart-cpr
+        label:
+          en: Restart CPR 15:2 with 100 % oxygen and check the airway (DOPES, displacement, obstruction, pneumothorax, equipment, stomach)
+          cs: Znovu zahájit resuscitaci 15:2 se 100 % kyslíkem a zkontrolovat dýchací cesty (DOPES, dislokace, obstrukce, pneumotorax, přístroj, žaludek)
+          uk: "Знову розпочати СЛР 15:2 зі 100 % киснем і перевірити дихальні шляхи (DOPES: зміщення, обструкція, пневмоторакс, обладнання, шлунок)"
+      - id: adrenaline
+        label:
+          en: Adrenaline 10 µg/kg (220 µg at 22 kg) IV or IO at once, then every 3 to 5 minutes
+          cs: Adrenalin 10 µg/kg (220 µg při 22 kg) intravenózně nebo intraoseálně ihned, poté každé 3 až 5 minut
+          uk: "Адреналін 10 мкг/кг (220 мкг за маси тіла 22 кг) в/в або в/к негайно, потім кожні 3–5 хвилин"
+      - id: reversible-causes
+        label:
+          en: Treat the reversible causes, hypoxia, hypovolaemia (bolus 10 ml/kg), tension pneumothorax, hypothermia (4Hs and 4Ts)
+          cs: Řešit reverzibilní příčiny, hypoxii, hypovolemii (bolus 10 ml/kg), tenzní pneumotorax, hypotermii (4H a 4T)
+          uk: "Усувати оборотні причини: гіпоксія, гіповолемія (болюс 10 мл/кг), напружений пневмоторакс, гіпотермія (4Г і 4Т)"
+    transitions:
+      - source: task
+        to: rosc-again
+        label:
+          en: CPR and adrenaline, circulation returns
+          cs: KPR a adrenalin, oběh se obnovuje
+          uk: "СЛР та адреналін, кровообіг відновлюється"
+        condition:
+          tasks: [restart-cpr, adrenaline]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-again
+        label:
+          en: Return of circulation after CPR and adrenaline
+          cs: Obnovení oběhu po resuscitaci a adrenalinu
+          uk: "Відновлення кровообігу після СЛР та адреналіну"
+  - id: rosc-again
+    title:
+      en: ROSC again
+      cs: Znovu ROSC
+      uk: "Знову ВСК"
+    description:
+      en: CPR and adrenaline restored the pulse. The pressure is low again and the child is unstable; the targets are reached again and the causes checked before the transport.
+      cs: Resuscitace a adrenalin obnovily pulz. Tlak je opět nízký a dítě je nestabilní; cíle se zajišťují znovu a před transportem se kontrolují příčiny.
+      uk: "СЛР та адреналін відновили пульс. Тиск знову низький, стан дитини нестабільний; перед транспортуванням знову досягають цілей і перевіряють причини."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 140
+      vitals:
+        spo2: 90
+        etco2: 42
+        rr: 10
+        systolic: 78
+        diastolic: 42
+        temperatureC: 35.8
+    tasks:
+      - id: post-rosc-care-again
+        label:
+          en: Reach the targets again, SpO2 94 to 98 %, normocapnia, systolic at least 80 mmHg with fluids and a vasoactive drug
+          cs: Znovu zajistit cíle, SpO2 94 až 98 %, normokapnii, systolický tlak alespoň 80 mmHg tekutinami a vazoaktivním lékem
+          uk: "Знову досягти цілей: SpO2 94–98 %, нормокапнія, систолічний тиск не нижче 80 мм рт. ст. за допомогою рідин і вазоактивного препарату"
+        note:
+          en: After the treatment, raise the pressure and the SpO2 by hand in the patient card.
+          cs: Po léčbě zvyšte tlak a SpO2 ručně v kartě pacienta.
+          uk: "Після лікування підвищте тиск і SpO2 вручну в картці пацієнта."
+      - id: recheck-causes
+        label:
+          en: Re-check the reversible causes before the transport (pneumothorax, volume, tube position)
+          cs: Před transportem znovu zkontrolovat reverzibilní příčiny (pneumotorax, objem, polohu rourky)
+          uk: "Перед транспортуванням знову перевірити оборотні причини (пневмоторакс, об’єм, положення трубки)"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Targets reached again
+          cs: Cíle znovu zajištěny
+          uk: "Цілей знову досягнуто"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the child
+          cs: Předání dítěte
+          uk: "Передача дитини"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The child is stable and handed over to the paediatric intensive care unit with a structured report.
+      cs: Dítě je stabilní a předává se na dětskou jednotku intenzivní péče se strukturovanou zprávou.
+      uk: "Дитина стабільна; її передають до дитячого відділення інтенсивної терапії зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 115
+      vitals:
+        spo2: 97
+        etco2: 40
+        rr: 20
+        systolic: 98
+        diastolic: 58
+        temperatureC: 36.3
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over the child in a structured form, with the submersion, the first rhythm, the time to ROSC, the drugs and the targets reached
+          cs: Předat dítě ve strukturované podobě, s tonutím, prvním rytmem, časem do ROSC, léky a dosaženými cíli
+          uk: "Передати дитину за структурованою формою: занурення, перший ритм, час до ВСК, ліки та досягнуті цілі"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: Untreated pulseless electrical activity has deteriorated into asystole.
+      cs: Neléčená elektrická aktivita bez pulzu přešla do asystolie.
+      uk: "Нелікована електрична активність без пульсу перейшла в асистолію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm and reverse hypoxia and hypothermia
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus a řešit hypoxii a hypotermii
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, та усувати гіпоксію й гіпотермію"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: parents-informed
+        label:
+          en: The parents were informed about the condition and the next steps and a parent stays with the child
+          cs: Rodiče byli informováni o stavu a dalším postupu a rodič zůstává s dítětem
+          uk: "Батьків поінформовано про стан і наступні кроки, хтось із них лишається з дитиною"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene (pool edge, wet floor)
+          cs: Zkontrolovat bezpečnost místa (okraj bazénu, mokrá podlaha)
+          uk: "Перевірити безпеку місця події (край басейну, мокра підлога)"
+      - id: history-from-witness
+        label:
+          en: Obtain the course of the drowning from the father, time under water, first rhythm, bystander CPR
+          cs: Získat průběh tonutí od otce, dobu pod vodou, první rytmus, resuscitaci okolím
+          uk: "З’ясувати в батька перебіг утоплення: час під водою, перший ритм, СЛР силами свідків"

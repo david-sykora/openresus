@@ -1,0 +1,386 @@
+# Bradycardia and pacing: a complete heart block with a wide QRS and adverse features, no atropine, a second-line
+# drug as a bridge, transcutaneous pacing with electrical and mechanical capture, a stabilised patient and the handover
+# to a centre with pacing. The red branch is asystole when nothing effective happens.
+# In our own words after the ERC 2025 guidelines (adult ALS: peri-arrest arrhythmias, bradycardia algorithm);
+# the clinical values are a teaching aid.
+schemaVersion: 1
+id: bradycardia-pacing
+version: 2
+title:
+  en: Bradycardia and pacing
+  cs: Bradykardie a stimulace
+  uk: "Брадикардія та кардіостимуляція"
+summary:
+  en: Man (74) after a syncope at home, pale, systolic 78 mmHg, complete heart block at 32/min with a wide QRS. No atropine; a second-line drug, transcutaneous pacing, then the transfer to a pacing centre.
+  cs: Muž (74) po synkopě doma, bledý, systolický tlak 78 mmHg, úplná blokáda 32/min se širokým QRS. Bez atropinu; lék druhé volby a transkutánní stimulace. Stabilizuje se a míří do centra se stimulací.
+  uk: "Чоловік (74) удома знепритомнів, блідий, систолічний тиск 78 мм рт. ст., повна АВ-блокада 32/хв із широким QRS. Без атропіну: препарат другої лінії, черезшкірна стимуляція, потім центр стимуляції."
+briefing:
+  en: A man of about 70 fainted at home while getting up from the table; he came round within a minute. He is pale, sweaty and slow to answer. You arrive with a monitor and a defibrillator.
+  cs: Muž kolem 70 let doma omdlel, když vstával od stolu; do minuty se probral. Je bledý, zpocený a odpovídá pomalu. Přijíždíte s monitorem a defibrilátorem.
+  uk: "Чоловік близько 70 років знепритомнів удома, коли вставав з-за столу; за хвилину отямився. Він блідий, спітнілий і повільно відповідає. Ви прибуваєте з монітором і дефібрилятором."
+category: rhythm
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 74
+  weightKg: 82
+  history:
+    en: Hypertension and a beta-blocker for years, a week of tiredness and short dizzy spells. Today a syncope without warning; no chest pain, no trauma.
+    cs: Hypertenze a betablokátor řadu let, týden únavy a krátkých závratí. Dnes synkopa bez varování; bez bolesti na hrudi, bez úrazu.
+    uk: "Гіпертензія та бета-блокатор багато років, тиждень утоми та короткочасного запаморочення. Сьогодні раптова непритомність без провісників; болю в грудях і травми немає."
+clock:
+  en: since arrival
+  cs: od příjezdu
+  uk: "від моменту прибуття"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [twelve-lead, pacing-decision, pacing-capture, pacing-centre-alert]
+phases:
+  - id: unstable-bradycardia
+    title:
+      en: Unstable bradycardia
+      cs: Nestabilní bradykardie
+      uk: "Нестабільна брадикардія"
+    description:
+      en: The patient is awake, pale and hypotensive; the monitor shows a complete heart block, wide escape rhythm at 32/min and adverse features. The team assesses and decides on pacing without atropine.
+      cs: Pacient je při vědomí, bledý a hypotenzní; na monitoru úplná blokáda se širokým náhradním rytmem 32/min. Jsou přítomny varovné známky. Tým vyšetří pacienta a rozhodne o stimulaci bez atropinu.
+      uk: "Пацієнт при свідомості, блідий, гіпотензивний; на моніторі повна АВ-блокада, широкий замісний ритм 32/хв. Є загрозливі ознаки. Команда оцінює стан і обирає стимуляцію без атропіну."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 32
+      vitals:
+        spo2: 94
+        systolic: 78
+        diastolic: 44
+        rr: 18
+        etco2: 32
+    tasks:
+      - id: adverse-features
+        label:
+          en: Assess ABCDE and name the adverse features (shock, syncope, myocardial ischaemia, heart failure)
+          cs: Vyšetřit ABCDE a pojmenovat varovné známky (šok, synkopa, ischemie myokardu, srdeční selhání)
+          uk: "Оцінити за ABCDE і назвати загрозливі ознаки (шок, непритомність, ішемія міокарда, серцева недостатність)"
+      - id: oxygen-if-hypoxic
+        label:
+          en: Oxygen only if the patient is hypoxic, titrated to SpO2 94 to 98 %
+          cs: Kyslík jen při hypoxii, titrovat na SpO2 94 až 98 %
+          uk: "Кисень лише за гіпоксії, титрувати до SpO2 94–98 %"
+      - id: iv-access
+        label:
+          en: Secure IV access
+          cs: Zajistit žilní přístup
+          uk: "Забезпечити в/в доступ"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 600000
+      - id: no-atropine
+        label:
+          en: Give no atropine; in a complete block with a wide QRS it is ineffective and may worsen the block
+          cs: Nepodávat atropin; u úplné blokády se širokým QRS je neúčinný a může blokádu zhoršit
+          uk: "Не вводити атропін; за повної АВ-блокади з широким QRS він неефективний і може посилити блокаду"
+        note:
+          en: If the team gives atropine anyway, the block does not respond; the rate stays at 32/min and the pressure does not rise.
+          cs: Pokud tým atropin přesto podá, blokáda nereaguje; frekvence zůstává 32/min a tlak nestoupá.
+          uk: "Якщо команда все-таки введе атропін, блокада не відповідає: ЧСС залишається 32/хв, тиск не зростає."
+      - id: pacing-decision
+        label:
+          en: Decide at once on transcutaneous pacing, with a second-line drug as the bridge until it captures
+          cs: Ihned rozhodnout o transkutánní stimulaci, s lékem druhé volby jako přemostěním do záchytu
+          uk: "Негайно прийняти рішення про черезшкірну стимуляцію, з препаратом другої лінії як містком до захоплення"
+        deadlineMs: 300000
+    transitions:
+      - source: task
+        to: pacing-preparation
+        label:
+          en: Pacing decided, IV access secured
+          cs: Rozhodnuto o stimulaci, žilní přístup zajištěn
+          uk: "Рішення про стимуляцію прийнято, в/в доступ забезпечено"
+        condition:
+          tasks: [pacing-decision, iv-access]
+      - source: monitor
+        to: pacing-capture
+        label:
+          en: Pacing captures
+          cs: Stimulace zachytila
+          uk: "Стимуляція із захопленням"
+        condition:
+          type: pacingCaptured
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: "8 minutes in this phase: asystole"
+          cs: "8 minut v této fázi: asystolie"
+          uk: "8 хвилин у цій фазі: асистолія"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: pacing-preparation
+        label:
+          en: The pressure falls, prepare pacing
+          cs: Tlak klesá, připravit stimulaci
+          uk: "Тиск падає, готувати стимуляцію"
+  - id: pacing-preparation
+    title:
+      en: The pressure falls, pacing is prepared
+      cs: Tlak klesá, příprava stimulace
+      uk: "Тиск падає, підготовка стимуляції"
+    description:
+      en: The block persists and the pressure falls; a complete block with a wide QRS risks asystole. The team starts a second-line drug, sets up transcutaneous pacing and gives analgesia or sedation.
+      cs: Blokáda trvá a tlak klesá; úplná blokáda se širokým QRS hrozí asystolií. Tým zahájí lék druhé volby, připraví transkutánní stimulaci a podá analgezii nebo sedaci.
+      uk: "Блокада триває, тиск падає; повна АВ-блокада з широким QRS загрожує асистолією. Команда розпочинає препарат другої лінії, готує черезшкірну стимуляцію та дає знеболення або седацію."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 30
+      vitals:
+        spo2: 93
+        systolic: 72
+        diastolic: 40
+        rr: 20
+        etco2: 30
+    tasks:
+      - id: risk-of-asystole
+        label:
+          en: Name the features of the risk of asystole (recent asystole, Mobitz II block, complete block with a wide QRS, a ventricular pause longer than 3 s)
+          cs: Pojmenovat známky rizika asystolie (nedávná asystolie, blokáda Mobitz II, úplná blokáda se širokým QRS, komorová pauza delší než 3 s)
+          uk: "Назвати ознаки ризику асистолії (недавня асистолія, блокада типу Мобітц II, повна АВ-блокада з широким QRS, шлуночкова пауза понад 3 с)"
+      - id: second-line-drug
+        label:
+          en: Start a second-line drug while pacing is prepared, isoprenaline 5 micrograms per minute or adrenaline 2 to 10 micrograms per minute as an infusion
+          cs: Zahájit lék druhé volby během přípravy stimulace, isoprenalin 5 mikrogramů za minutu nebo adrenalin 2 až 10 mikrogramů za minutu v infuzi
+          uk: "Під час підготовки стимуляції розпочати препарат другої лінії: інфузія ізопреналіну 5 мкг за хвилину або адреналіну 2–10 мкг за хвилину"
+      - id: analgesia-sedation
+        label:
+          en: Give analgesia or light sedation to the awake patient before pacing
+          cs: Před stimulací podat analgezii nebo lehkou sedaci pacientovi při vědomí
+          uk: "Перед стимуляцією дати притомному пацієнтові знеболення або легку седацію"
+        note:
+          en: After the drug, lower the consciousness and the pain by hand if your monitor shows them.
+          cs: Po podání upravte vědomí a bolest ručně, pokud je monitor ukazuje.
+          uk: "Після введення препарату знизьте рівень свідомості та біль вручну, якщо ваш монітор їх показує."
+      - id: prepare-pacing
+        label:
+          en: Apply the pads in the pacing position, select pacing in demand mode, set the rate to 70/min and raise the current step by step
+          cs: Přiložit elektrody v poloze pro stimulaci, zvolit stimulaci v režimu demand, nastavit frekvenci 70/min a postupně zvyšovat proud
+          uk: "Накласти електроди в положенні для стимуляції, вибрати режим «На вимогу», встановити частоту 70/хв і поступово підвищувати струм"
+      - id: pacing-capture
+        label:
+          en: Start transcutaneous pacing and verify electrical capture (a wide QRS after every pacing spike)
+          cs: Zahájit transkutánní stimulaci a ověřit elektrický záchyt (široký QRS za každým stimulačním impulzem)
+          uk: "Розпочати черезшкірну стимуляцію та перевірити електричне захоплення (широкий QRS після кожного імпульсу стимулятора)"
+        auto:
+          type: pacingCaptured
+        deadlineMs: 300000
+    transitions:
+      - source: monitor
+        to: pacing-capture
+        label:
+          en: Pacing captures
+          cs: Stimulace zachytila
+          uk: "Стимуляція із захопленням"
+        condition:
+          type: pacingCaptured
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: "8 minutes in this phase: asystole"
+          cs: "8 minut v této fázi: asystolie"
+          uk: "8 хвилин у цій фазі: асистолія"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: pacing-capture
+        label:
+          en: Pacing captures
+          cs: Stimulace zachytila
+          uk: "Стимуляція із захопленням"
+  - id: pacing-capture
+    title:
+      en: Pacing with capture
+      cs: Stimulace se záchytem
+      uk: "Стимуляція із захопленням"
+    description:
+      en: The pacer captures, the device draws a wide QRS after every spike at 70/min over the block. The team confirms the mechanical capture by the pulse, sets the current a little above the threshold.
+      cs: Stimulátor zachytil, přístroj kreslí široký QRS za každým impulzem při 70/min nad blokádou. Tým potvrdí mechanický záchyt pulzem a nastaví proud mírně nad práh.
+      uk: "Стимулятор захоплює ритм: після кожного імпульсу 70/хв пристрій малює широкий QRS на тлі блокади. Команда підтверджує механічне захоплення за пульсом і встановлює струм трохи вище від порога."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 32
+      vitals:
+        spo2: 93
+        systolic: 72
+        diastolic: 40
+        rr: 16
+        etco2: 36
+      pacedVitals: { systolic: 104, diastolic: 62, spo2: 96 }
+    tasks:
+      - id: mechanical-capture
+        label:
+          en: Verify mechanical capture, a palpable pulse at the paced rate (femoral pulse or the SpO2 pulse wave) and a rising pressure
+          cs: Ověřit mechanický záchyt, hmatný pulz ve stimulované frekvenci (femorální pulz nebo pulzová křivka SpO2) a stoupající tlak
+          uk: "Перевірити механічне захоплення: відчутний пульс із частотою стимуляції (на стегновій артерії або пульсова хвиля SpO2) і зростання тиску"
+      - id: output-margin
+        label:
+          en: Set the current a little above the capture threshold and check the capture after every change
+          cs: Nastavit proud mírně nad práh záchytu a po každé změně záchyt zkontrolovat
+          uk: "Встановити струм трохи вище від порога захоплення та перевіряти захоплення після кожної зміни"
+      - id: reassess-after-capture
+        label:
+          en: Reassess ABCDE after capture, consciousness, pressure and the pain from the stimulation
+          cs: Po záchytu znovu vyšetřit ABCDE, vědomí, tlak a bolest ze stimulace
+          uk: "Після захоплення повторно оцінити ABCDE, свідомість, тиск і біль від стимуляції"
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Capture verified
+          cs: Záchyt ověřen
+          uk: "Захоплення підтверджено"
+        condition:
+          tasks: all
+      - source: instructor
+        to: stabilised
+        label:
+          en: Patient stabilised
+          cs: Pacient stabilizován
+          uk: "Стан пацієнта стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised on the pacer
+      cs: Stabilizován na stimulaci
+      uk: "Стабілізовано на стимуляції"
+    description:
+      en: Paced at 70/min over the block, the pressure has recovered and the patient is more alert. The team looks for the cause, picks a centre with a catheter laboratory and transvenous pacing and moves him.
+      cs: Pacient je stimulován 70/min nad blokádou, tlak se upravil a je čilejší. Tým pátrá po příčině, volí centrum s katetrizační laboratoří a transvenózní stimulací a přesouvá ho.
+      uk: "Стимуляція 70/хв на тлі блокади, тиск відновився, пацієнт жвавіший. Команда шукає причину, обирає центр із катетеризаційною лабораторією та трансвенозною стимуляцією й перевозить його."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 32
+      vitals:
+        spo2: 93
+        systolic: 72
+        diastolic: 40
+        rr: 16
+        etco2: 37
+      pacedVitals: { systolic: 112, diastolic: 68, spo2: 97 }
+    tasks:
+      - id: cause-search
+        label:
+          en: Look for the cause, ischaemia on the 12-lead ECG, drugs (beta-blocker, calcium channel blocker, digoxin), potassium and glucose
+          cs: Pátrat po příčině, ischemie na 12svodovém EKG, léky (betablokátor, blokátor kalciových kanálů, digoxin), draslík a glykemie
+          uk: "Шукати причину: ішемія на ЕКГ у 12 відведеннях, ліки (бета-блокатор, блокатор кальцієвих каналів, дигоксин), калій і глюкоза"
+      - id: pacing-centre-alert
+        label:
+          en: Pre-alert a centre with a catheter laboratory and transvenous pacing and agree on the destination
+          cs: Avizovat centrum s katetrizační laboratoří a transvenózní stimulací a domluvit cílové pracoviště
+          uk: "Завчасно сповістити центр із катетеризаційною лабораторією та трансвенозною стимуляцією й узгодити місце призначення"
+        deadlineMs: 600000
+      - id: transport-on-pacer
+        label:
+          en: Move the patient with the pads on and the pacer running, watch the capture and keep the defibrillator ready
+          cs: Přesouvat pacienta s elektrodami a běžící stimulací, sledovat záchyt a mít defibrilátor připravený
+          uk: "Перевозити пацієнта з накладеними електродами та ввімкненою стимуляцією, стежити за захопленням і тримати дефібрилятор напоготові"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is paced over the block, stable and alert, and is handed over to the cardiology team with a structured report.
+      cs: Pacient je stimulován nad blokádou, stabilní a při vědomí, předává se kardiologickému týmu se strukturovanou zprávou.
+      uk: "Пацієнт на стимуляції на тлі блокади, стабільний і притомний; його передають кардіологічній команді зі структурованою доповіддю."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 32
+      vitals:
+        spo2: 93
+        systolic: 72
+        diastolic: 40
+        rr: 14
+        etco2: 38
+      pacedVitals: { systolic: 118, diastolic: 70, spo2: 97 }
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the rhythm, the drugs given, the pacing settings and the capture threshold
+          cs: Předat ve strukturované podobě, s rytmem, podanými léky, nastavením stimulace a prahem záchytu
+          uk: "Передати пацієнта за структурованою формою: ритм, введені ліки, налаштування стимуляції та поріг захоплення"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The block has deteriorated into asystole. The team starts CPR by the non-shockable algorithm, considers fist pacing until the pacer is ready and checks the ECG for P waves, which pacing can capture.
+      cs: Blokáda přešla do asystolie. Tým zahajuje KPR podle algoritmu pro nedefibrilovatelný rytmus, do připravení stimulátoru zvažuje stimulaci pěstí a na EKG hledá vlny P, které stimulace může zachytit.
+      uk: "Блокада перейшла в асистолію. Команда починає СЛР за алгоритмом без дефібриляції, розглядає стимуляцію кулаком, доки стимулятор не готовий, і шукає на ЕКГ зубці P, які може захопити стимуляція."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: cpr-fist-pacing
+        label:
+          en: Start CPR, consider fist pacing while the pacer is set up, and check the ECG for P waves
+          cs: Zahájit KPR, do připravení stimulátoru zvážit stimulaci úderem pěsti a na EKG hledat vlny P
+          uk: "Розпочати СЛР, розглянути стимуляцію кулаком, поки готують стимулятор, і перевірити ЕКГ на наявність зубців P"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: explain-pacing
+        label:
+          en: The patient was told about the pacing and the discomfort it causes
+          cs: Pacient byl informován o stimulaci a nepříjemných pocitech, které působí
+          uk: "Пацієнту пояснили, що таке стимуляція та які неприємні відчуття вона спричиняє"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene
+          cs: Zkontrolovat bezpečnost místa
+          uk: "Перевірити безпеку місця події"
+      - id: history-medication
+        label:
+          en: Obtain the history and the list of medicines, especially rate-lowering drugs
+          cs: Získat anamnézu a seznam léků, zejména léků zpomalujících frekvenci
+          uk: "Зібрати анамнез і список ліків, насамперед тих, що сповільнюють ритм"

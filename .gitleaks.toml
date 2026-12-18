@@ -1,0 +1,13 @@
+# Secret scan of CI (SE-06): the default rules of gitleaks, without the message keys of the devices
+# (for example key: "spo2LowPerfusion") and the base64url alphabet of a token test, which the
+# generic API key rule takes for secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "message keys of the device state machines and the base64url alphabet"
+regexTarget = "line"
+regexes = [
+  '''key: "[a-z][A-Za-z0-9]*"''',
+  '''"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"''',
+]

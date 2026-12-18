@@ -1,0 +1,194 @@
+{
+  "app": {
+    "name": "OpenResus",
+    "tagline": "Simulátor pro výcvik resuscitace"
+  },
+  "language": {
+    "label": "Jazyk",
+    "en": "English",
+    "cs": "Čeština",
+    "uk": "Українська"
+  },
+  "theme": {
+    "toDark": "Přepnout na tmavý režim",
+    "toLight": "Přepnout na světlý režim"
+  },
+  "route": {
+    "loading": "Načítání stránky",
+    "failed": "Stránku se nepodařilo načíst.",
+    "retry": "Zkusit znovu"
+  },
+  "dev": {
+    "layout": {
+      "title": "Kontrola rozložení: {deviceId}",
+      "imageAlt": "Přední strana zařízení {deviceId}",
+      "hotspotLabel": "Aktivní oblast {id}",
+      "testPattern": "Zkušební obrazec oblasti displeje",
+      "noEvent": "Zatím žádná událost",
+      "lastEvent": "Poslední událost: {event}",
+      "eventDown": "{id} stisknuto",
+      "eventUp": "{id} uvolněno",
+      "eventClick": "{id} kliknutí",
+      "unknownDevice": "Neznámé zařízení: {deviceId}"
+    },
+    "instructor": {
+      "title": "Instruktor (vývojářská stránka)",
+      "state": {
+        "connecting": "Připojování k tréninku…",
+        "connected": "Připojeno k tréninku {sessionId}",
+        "refused": "Trénink instruktora odmítl.",
+        "unavailable": "Server tréninků není dostupný.",
+        "invalidAddress": "Adresa musí obsahovat ID tréninku a token: /dev/instructor/<ID tréninku>#t=<token>."
+      },
+      "sensors": "Čidla",
+      "sensor": {
+        "ecgLeads": "EKG svody",
+        "pads": "Terapeutické elektrody",
+        "spo2Probe": "Sonda SpO2",
+        "nibpCuff": "Manžeta NIBP",
+        "co2Line": "Odběrová linka CO2",
+        "tempProbe": "Teplotní sonda"
+      },
+      "attach": "Připojit: {sensor}",
+      "detach": "Odpojit: {sensor}",
+      "rhythm": {
+        "title": "Rytmus",
+        "choose": "Rytmus",
+        "set": "Nastavit rytmus"
+      },
+      "preset": {
+        "title": "Předvolba",
+        "choose": "Předvolba",
+        "apply": "Použít předvolbu"
+      },
+      "cpr": {
+        "title": "KPR",
+        "start": "Zahájit KPR",
+        "stop": "Ukončit KPR"
+      },
+      "device": {
+        "title": "Přístroj",
+        "choose": "Instance přístroje",
+        "none": "Do tréninku se zatím nepřipojil žádný přístroj.",
+        "option": "{deviceId} {instance} ({state})",
+        "connected": "připojen",
+        "disconnected": "odpojen"
+      },
+      "cable": {
+        "title": "Terapeutický kabel",
+        "connect": "Připojit terapeutický kabel",
+        "fault": "Porucha terapeutického kabelu"
+      },
+      "aux": {
+        "title": "Externí napájení",
+        "on": "Připojit externí napájení",
+        "off": "Odpojit externí napájení"
+      },
+      "battery": {
+        "title": "Baterie",
+        "level": "Úroveň baterie {well} (%)",
+        "set": "Nastavit baterii {well}",
+        "remove": "Vyjmout baterii {well}"
+      },
+      "motion": {
+        "title": "Pohyb",
+        "start": "Spustit pohyb",
+        "stop": "Zastavit pohyb"
+      },
+      "decision": {
+        "title": "Rozhodnutí příští analýzy",
+        "choose": "Rozhodnutí",
+        "auto": "Automaticky",
+        "shock": "Výboj",
+        "noShock": "Bez výboje",
+        "set": "Nastavit rozhodnutí"
+      },
+      "result": {
+        "none": "Zatím nebyl odeslán žádný příkaz.",
+        "sent": "Příkaz odeslán: {command}",
+        "refused": "Příkaz odmítnut: {error}"
+      },
+      "catalogueFailed": "Seznamy rytmů a předvoleb se nepodařilo načíst."
+    }
+  },
+  "deviceHost": {
+    "audioHint": "Kliknutím kamkoli zapnete zvuk",
+    "soundOff": "Zvuk vypnut",
+    "joining": "Připojování k tréninku…",
+    "picker": {
+      "title": "Vyberte zařízení",
+      "trainingLabel": "Trénink",
+      "kind": {
+        "therapy": "Monitor / defibrilátor",
+        "monitor": "Monitor pacienta"
+      },
+      "back": "← Úvod",
+      "loading": "Hledání tréninku…",
+      "noDevices": "Tento trénink nemá žádné zařízení, které tato aplikace umí spustit.",
+      "locked": "S vybraným scénářem nelze: vyžaduje {missing}.",
+      "missing": {
+        "shock": "defibrilaci",
+        "sync": "synchronizovanou kardioverzi",
+        "pacing": "stimulaci",
+        "analysis": "analýzu rytmu AED",
+        "twelveLead": "12svodové EKG"
+      }
+    },
+    "connection": {
+      "reconnecting": "Spojení se ztratilo. Připojuji znovu…",
+      "closed": "Odpojeno od tréninku."
+    },
+    "menu": {
+      "button": "Menu",
+      "title": "Menu",
+      "close": "Zavřít",
+      "sound": "Zvuk",
+      "soundOn": "Zapnuto",
+      "soundOff": "Vypnuto",
+      "changeDevice": "Změnit zařízení",
+      "home": "Hlavní stránka",
+      "leave": "Opustit trénink",
+      "homeTitle": "Odejít na hlavní stránku?",
+      "leaveTitle": "Opustit trénink?",
+      "confirmText": "Tento monitor se od tréninku odpojí. Vrátit se můžete kódem {code}.",
+      "back": "Zpět",
+      "homeConfirm": "Odejít",
+      "leaveConfirm": "Opustit",
+      "leftTitle": "Odpojeno od tréninku",
+      "rejoin": "Připojit znovu"
+    },
+    "error": {
+      "notFound": "Trénink s tímto kódem neexistuje.",
+      "sessionEnded": "Tento trénink skončil.",
+      "invalidCode": "Toto není platný kód tréninku.",
+      "rateLimited": "Příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.",
+      "unavailable": "Server tréninků není dostupný.",
+      "deviceNotAllowed": "Tento trénink toto zařízení nepovoluje.",
+      "unknownDevice": "Tato aplikace nezná zařízení {deviceId}.",
+      "protocolMismatch": "Verze aplikace a serveru si neodpovídají. Načtěte stránku znovu.",
+      "sessionFull": "V tomto tréninku už není místo pro další zařízení tohoto druhu.",
+      "removed": "Toto zařízení instruktor z tréninku odebral.",
+      "startFailed": "Zařízení se nepodařilo spustit.",
+      "scenarioNeedsMonitor": "Vybraný scénář na tomto zařízení nelze spustit.",
+      "chooseAnother": "Vybrat jiné zařízení"
+    },
+    "twelveLead": {
+      "title": "12svodové EKG",
+      "number": "#{n}",
+      "heartRate": "TF {hr}/min",
+      "heartRateUnknown": "TF ---",
+      "speed": "{value} mm/s",
+      "gain": "{value} mm/mV",
+      "filter": "{low}–{high} Hz",
+      "acquired": "Pořízeno {time}",
+      "age": "Věk {age}",
+      "sexMale": "muž",
+      "sexFemale": "žena",
+      "defaulted": "(výchozí)",
+      "close": "Zavřít",
+      "recordsButton": "Záznamy ({n})",
+      "recordsTitle": "Záznamy 12svodového EKG",
+      "listRow": "#{n} · {time} · {model}"
+    }
+  }
+}

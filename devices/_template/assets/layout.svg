@@ -1,0 +1,11 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1920"
+  height="1080"
+  viewBox="0 0 1920 1080"
+>
+  <image id="image1" x="0" y="0" width="1920" height="1080" xlink:href="device-front.svg" />
+  <rect id="display_area" x="640" y="200" width="640" height="480" />
+  <rect id="power_button_outline" x="880" y="800" width="160" height="80" />
+</svg>

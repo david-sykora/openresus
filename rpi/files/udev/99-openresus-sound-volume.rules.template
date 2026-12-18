@@ -1,0 +1,7 @@
+# Sets the volume of the sound card @CARD@ every time the card is ready, at boot and when it is
+# plugged in (rpi/provision/92-sound-output.sh, SOUND_MIXER_CONTROL and SOUND_MIXER_DB in local.env).
+# The trigger is the "change" event of the card with SOUND_INITIALIZED=1 (see 78-sound-card.rules of
+# systemd): the kernel adds the card before its control device, and the state restore of ALSA
+# (90-alsa-restore.rules, on the add event of the control device) must have been queued by then. The unit
+# starts after alsa-restore.service, which would otherwise overwrite the volume at boot.
+ACTION=="change", SUBSYSTEM=="sound", KERNEL=="card*", ENV{SOUND_INITIALIZED}=="1", ATTR{id}=="@CARD@", TAG+="systemd", ENV{SYSTEMD_WANTS}+="openresus-sound-volume.service"

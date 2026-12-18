@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+
+# Runtime data
+*.sqlite
+*.sqlite-journal
+*.db
+logs/
+*.log
+# Local database folder of the dev server (README: mkdir -p data)
+/data/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local working folders. Never commit.
+reference/
+assets-src/
+
+# Local brand-guard denylist. Never commit; CI reads it from a secret.
+.brandguard
+
+# Editors and OS
+.DS_Store
+.idea/
+*.swp
+
+# Raspberry Pi image build (rpi/.gitignore has the same entries; Prettier reads only this file, and
+# it must not walk the multi-gigabyte outputs and downloads)
+/rpi/local.env
+/rpi/out/
+/rpi/cache/
+
+# Verify gate stamps and logs (pnpm gate)
+.verify-gate/
+
+# Local state of agent tools under .claude/ (personal settings, scheduler files, worktrees,
+# checkpoints, mailbox, registries, local memory) and the task worktrees. A tree built from a copy of
+# the working directory must not pick them up (ADR 0033).
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+**/.claude/scheduled_tasks.lock
+**/.claude/scheduled_tasks.json
+**/.claude/routines/.state/
+**/.claude/worktrees/
+**/.claude/checkpoints/
+**/.claude/mailbox/
+**/.claude/agent-registry.json
+**/.claude/agent-memory-local
+**/.claude/first-run
+**/.claude/assistant-daemon-state.json
+/.worktrees/

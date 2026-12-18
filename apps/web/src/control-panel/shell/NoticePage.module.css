@@ -1,0 +1,145 @@
+/* Without a header the notice page is the whole window; with the plain header of the setup route
+   (SX-14) the header stands on top and the notice fills the rest. */
+.alone {
+  height: 100%;
+}
+
+.withHeader {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+.headerFrame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 87rem;
+  padding-inline: clamp(1rem, calc(100% * 4 / 15 - 5rem), 1.5rem);
+  margin-inline: auto;
+}
+
+@media (--split) {
+  .headerFrame {
+    padding-inline: 3rem;
+  }
+}
+
+/* A notice page (RS-03): everything centred in the page, the text at most 22 rem wide. */
+.notice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--app-space-5);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.withHeader .notice {
+  flex: 1;
+  min-height: 0;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  align-items: center;
+  min-width: 0;
+  max-width: 22rem;
+  text-align: center;
+}
+
+/* The same ring as the spinner of a route that loads (RouteBusy). */
+.spinner {
+  width: var(--vital-icon-lg);
+  height: var(--vital-icon-lg);
+  border: calc(var(--border-width) * 3) solid var(--color-line);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-pill);
+  animation: turn 0.9s linear infinite;
+}
+
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+}
+
+.badge[data-kind="refused"] {
+  color: var(--color-danger);
+  background-color: var(--color-danger-tint);
+}
+
+.badge[data-kind="missing"] {
+  color: var(--color-warn);
+  background-color: var(--color-warn-tint);
+}
+
+.badge[data-kind="ended"] {
+  color: var(--color-ok);
+  background-color: var(--color-ok-tint);
+}
+
+.icon {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: var(--line-height-body);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+/* The secondary button variant (surface) drawn as a link (UI-25, UI-26). */
+.home {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-4);
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.home:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

@@ -1,0 +1,10 @@
+/* A line of text over the page, outside the device image. It lets pointer events through. */
+.hint {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  pointer-events: none;
+  background-color: var(--color-overlay-background);
+}

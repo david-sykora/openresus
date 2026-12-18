@@ -1,0 +1,87 @@
+.tip {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* The target is 44 px (--target-min); the round button inside is 28 px. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0;
+  font: inherit;
+  color: var(--color-muted);
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.button:hover .circle,
+.button[aria-expanded="true"] .circle {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+}
+
+.button:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+/* Under the button, 340 px at most and never wider than the window; `InfoTip` moves it inside the window. */
+.panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: var(--z-popover);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  width: max-content;
+  max-width: min(21.25rem, calc(100vw - 1rem));
+  padding: var(--app-space-3);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  text-align: start;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 0.625rem;
+  box-shadow: var(--shadow-card);
+}
+
+.text {
+  margin: 0;
+}
+
+/* With no room below the panel opens over the button. */
+.panel[data-side="above"] {
+  inset-block: auto 100%;
+}
+
+/* The quiet link starts under the text, not behind its own padding. */
+.panel > button {
+  margin-inline-start: calc(-1 * var(--app-space-3));
+}

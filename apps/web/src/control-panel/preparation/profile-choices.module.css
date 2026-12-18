@@ -1,0 +1,41 @@
+/* The content of "Advanced": the parts 8 px apart, 4 px under the toggle. */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+  padding-block-start: var(--app-space-1);
+}
+
+/* The choice of a connected model: the same look as the shared choice, 8 px set off from the line above it. */
+.modelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+  margin-block-start: var(--app-space-2);
+}
+
+/* A choice fills the column of a phone and is 400 px wide from --split (SX-79). */
+.choice {
+  min-width: 0;
+}
+
+/* The lines under a choice: what a profile is, the models differ, a profile waits for the next power-on. */
+.line {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+/* What a profile is: 4 px more air under the choice. */
+.help {
+  margin-block-start: var(--app-space-1);
+}
+
+@media (--split) {
+  .choice {
+    max-width: 25rem;
+  }
+}

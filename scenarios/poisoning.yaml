@@ -1,0 +1,488 @@
+# Opioid poisoning: a young woman found unresponsive with syringes nearby, hypoventilating with pinpoint pupils.
+# Scene safety, airway and bag-valve-mask ventilation with oxygen before the antidote, naloxone titrated to adequate
+# breathing (not to full wakefulness), glucose, temperature, a 12-lead ECG for co-ingestion, observation for
+# re-sedation, poison centre advice and transport even when awake. Without ventilation the arrest is hypoxic (PEA).
+# In our own words after the ERC 2025 guidelines (special circumstances: toxic agents; first aid: opioid overdose);
+# the naloxone doses and routes are general practice. The clinical values are a teaching aid.
+schemaVersion: 1
+id: poisoning
+version: 2
+title:
+  en: Opioid poisoning
+  cs: Intoxikace opioidy
+  uk: "Отруєння опіоїдами"
+summary:
+  en: Woman (24) found with syringes nearby, unresponsive, pinpoint pupils, 6 breaths per minute, SpO2 78 %. Ventilation and oxygen first, then naloxone titrated to breathing; untreated, a hypoxic arrest.
+  cs: Žena (24) nalezená v bytě, poblíž stříkačky, bez reakce, miotické zornice, 6 dechů za minutu, saturace 78 %. Nejdřív ventilace a kyslík, poté naloxon titrovaný k dýchání; bez léčby hypoxická zástava.
+  uk: "Жінку (24) знайшли поруч зі шприцами, не реагує, точкові зіниці, 6 вдихів за хвилину, SpO2 78 %. Спершу вентиляція та кисень, потім налоксон до адекватного дихання; без лікування — гіпоксична зупинка."
+briefing:
+  en: A friend finds a young woman unresponsive on the floor of a flat, used syringes nearby. Her lips are blue, she breathes slowly and shallowly. You arrive with the monitor, airway kit and drug bag.
+  cs: Kamarádka nachází mladou ženu bez reakce na podlaze bytu, poblíž použité stříkačky. Má promodralé rty, dýchá pomalu a mělce. Přijíždíte s monitorem, pomůckami pro dýchací cesty a lékovou brašnou.
+  uk: "Подруга знаходить на підлозі квартири молоду жінку, яка не реагує; поруч використані шприци. Губи сині, дихання повільне й поверхневе. Ви прибуваєте з монітором, набором для дихальних шляхів і ліками."
+category: neuro
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 24
+  weightKg: 60
+  history:
+    en: Opioid use disorder, recently abstinent after a treatment programme (lower tolerance). Otherwise healthy, no regular medication; the friend thinks she may also have taken benzodiazepines.
+    cs: Závislost na opioidech, nedávno abstinovala po léčebném programu (nižší tolerance). Jinak zdravá, bez pravidelné medikace; podle kamarádky mohla vzít i benzodiazepiny.
+    uk: "Розлад уживання опіоїдів, недавно утримувалася після лікування (знижена толерантність). В іншому здорова, регулярних ліків не приймає; подруга гадає, що вона могла вжити й бензодіазепіни."
+clock:
+  en: since arrival at the patient
+  cs: od příjezdu k pacientce
+  uk: "від прибуття до пацієнтки"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [ventilate-first, naloxone, glucose, twelve-lead]
+phases:
+  - id: unresponsive
+    title:
+      en: Unresponsive, hypoventilating
+      cs: Bez reakce, hypoventilace
+      uk: "Не реагує, гіповентиляція"
+    description:
+      en: "GCS 6, pinpoint pupils, 6 shallow breaths per minute, SpO2 78 %: opioid poisoning. Scene safety, open the airway and ventilate with oxygen before any drug. No ventilation within 3 minutes: arrest."
+      cs: "GCS 6, miotické zornice, 6 mělkých dechů za minutu, saturace 78 %: intoxikace opioidy. Bezpečnost místa, uvolnit dýchací cesty a ventilovat kyslíkem před léky. Bez ventilace do 3 minut zástava."
+      uk: "ШКГ 6, точкові зіниці, 6 поверхневих вдихів за хвилину, SpO2 78 %: отруєння опіоїдами. Безпека, відкрити дихальні шляхи та вентилювати киснем до будь-яких ліків. Без вентиляції 3 хвилини — зупинка."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 52
+      vitals:
+        spo2: 78
+        etco2: 68
+        rr: 6
+        systolic: 95
+        diastolic: 60
+        temperatureC: 35.4
+    tasks:
+      - id: scene-safety
+        label:
+          en: "Check the scene: needles and sharps, other substances, protection of the team from exposure"
+          cs: "Zkontrolovat místo: jehly a ostré předměty, další látky, ochrana týmu před expozicí"
+          uk: "Перевірити місце події: голки та гострі предмети, інші речовини, захист команди від контакту з ними"
+      - id: recognise-opioid
+        label:
+          en: "Recognise opioid poisoning: slow shallow breathing, pinpoint pupils, unresponsive, syringes nearby"
+          cs: "Rozpoznat intoxikaci opioidy: pomalé mělké dýchání, miotické zornice, bez reakce, stříkačky poblíž"
+          uk: "Розпізнати отруєння опіоїдами: повільне поверхневе дихання, точкові зіниці, не реагує, поруч шприци"
+      - id: ventilate-first
+        label:
+          en: Open the airway and ventilate with a bag-valve mask and oxygen before any drug
+          cs: Uvolnit dýchací cesty a ventilovat dýchacím vakem s maskou a kyslíkem před podáním léků
+          uk: "Відкрити дихальні шляхи та вентилювати мішком і маскою з киснем до будь-яких ліків"
+        note:
+          en: After effective ventilation, raise the SpO2 by hand in the patient card.
+          cs: Po účinné ventilaci zvyšte saturaci ručně v kartě pacienta.
+          uk: "Коли вентиляція ефективна, підвищте SpO2 вручну в картці пацієнта."
+        deadlineMs: 120000
+    transitions:
+      - source: task
+        to: ventilated
+        label:
+          en: Ventilation started
+          cs: Ventilace zahájena
+          uk: "Вентиляцію розпочато"
+        condition:
+          tasks: [ventilate-first]
+      - source: time
+        to: hypoxic-arrest
+        deterioration: true
+        label:
+          en: "3 minutes in this phase: hypoxic arrest"
+          cs: "3 minuty v této fázi: hypoxická zástava"
+          uk: "3 хвилини у цій фазі: гіпоксична зупинка серця"
+        condition:
+          afterMs: 180000
+      - source: instructor
+        to: ventilated
+        label:
+          en: Ventilation effective
+          cs: Ventilace účinná
+          uk: "Вентиляція ефективна"
+  - id: ventilated
+    title:
+      en: Ventilated, still unresponsive
+      cs: Ventilována, stále bez reakce
+      uk: "Вентилюють, досі не реагує"
+    description:
+      en: Bag-valve-mask ventilation with oxygen raised the SpO2 to 93 %; on her own she still breathes too little. Access, naloxone titrated every 2 to 3 minutes to adequate breathing, not to full wakefulness.
+      cs: Ventilace vakem s maskou a kyslíkem zvedla saturaci na 93 %; sama stále dýchá nedostatečně. Přístup, naloxon titrovaný každé 2 až 3 minuty k dostatečnému dýchání, ne do plného probuzení.
+      uk: "Вентиляція мішком і маскою з киснем підвищила SpO2 до 93 %; сама вона досі дихає недостатньо. Доступ, налоксон титрують кожні 2–3 хвилини до адекватного дихання, а не до повного пробудження."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 58
+      vitals:
+        spo2: 93
+        etco2: 58
+        rr: 6
+        systolic: 100
+        diastolic: 62
+        temperatureC: 35.4
+    tasks:
+      - id: continue-ventilation
+        label:
+          en: Continue ventilating until she breathes adequately on her own
+          cs: Pokračovat ve ventilaci, dokud sama dostatečně nedýchá
+          uk: "Продовжувати вентиляцію, доки вона сама не дихатиме адекватно"
+      - id: iv-access
+        label:
+          en: Secure IV access
+          cs: Zajistit žilní přístup
+          uk: "Забезпечити в/в доступ"
+      - id: naloxone
+        label:
+          en: Naloxone 400 micrograms IV (800 micrograms IM or 2 mg intranasal without access), repeated every 2 to 3 minutes until breathing is adequate
+          cs: Naloxon 400 mikrogramů intravenózně (800 mikrogramů intramuskulárně nebo 2 mg intranazálně bez přístupu), opakovat každé 2 až 3 minuty do dostatečného dýchání
+          uk: "Налоксон 400 мкг в/в (без доступу 800 мкг в/м або 2 мг інтраназально), повторювати кожні 2–3 хвилини, доки дихання не стане адекватним"
+        note:
+          en: After each dose, raise the respiratory rate and the SpO2 by hand in the patient card.
+          cs: Po každé dávce zvyšte dechovou frekvenci a saturaci ručně v kartě pacienta.
+          uk: "Після кожної дози підвищуйте частоту дихання та SpO2 вручну в картці пацієнта."
+        deadlineMs: 300000
+      - id: not-to-wakefulness
+        label:
+          en: Titrate to adequate breathing, not to full wakefulness (withdrawal, agitation, vomiting)
+          cs: Titrovat k dostatečnému dýchání, ne do plného probuzení (abstinenční příznaky, neklid, zvracení)
+          uk: "Титрувати до адекватного дихання, а не до повного пробудження (синдром відміни, збудження, блювання)"
+    transitions:
+      - source: task
+        to: breathing-drowsy
+        label:
+          en: Naloxone given
+          cs: Podán naloxon
+          uk: "Налоксон введено"
+        condition:
+          tasks: [naloxone]
+      - source: instructor
+        to: breathing-drowsy
+        label:
+          en: She breathes again
+          cs: Opět dýchá
+          uk: "Вона знову дихає"
+  - id: breathing-drowsy
+    title:
+      en: Breathing again, drowsy
+      cs: Opět dýchá, spavá
+      uk: "Знову дихає, сонлива"
+    description:
+      en: After naloxone she breathes 14 times a minute, SpO2 95 %, opens her eyes to voice. Glucose, temperature, a 12-lead ECG for co-ingestion; naloxone is shorter than many opioids, watch for re-sedation.
+      cs: Po ventilaci a naloxonu dýchá 14krát za minutu, saturace 95 %, otvírá oči na oslovení. Glykemie, teplota, 12svodové EKG pro souběžnou intoxikaci; naloxon odezní dřív než mnohé opioidy, hlídat útlum.
+      uk: "Після налоксону дихає 14 разів за хвилину, SpO2 95 %, розплющує очі на голос. Глюкоза, температура, ЕКГ у 12 відведеннях; налоксон діє коротше, ніж багато опіоїдів, стежити за повторною седацією."
+    patient:
+      rhythmId: sinus
+      rateBpm: 78
+      vitals:
+        spo2: 95
+        etco2: 48
+        rr: 14
+        systolic: 108
+        diastolic: 68
+        temperatureC: 35.4
+    tasks:
+      - id: glucose
+        label:
+          en: Measure the blood glucose
+          cs: Změřit glykemii
+          uk: "Виміряти рівень глюкози в крові"
+        deadlineMs: 300000
+      - id: temperature
+        label:
+          en: Measure the temperature and prevent further cooling (blanket, warm vehicle)
+          cs: Změřit teplotu a zabránit dalšímu prochladnutí (deka, vyhřátý vůz)
+          uk: "Виміряти температуру та не допустити подальшого охолодження (ковдра, теплий автомобіль)"
+        note:
+          en: The monitor shows 35.4 °C.
+          cs: Monitor ukazuje 35,4 °C.
+          uk: "Монітор показує 35,4 °C."
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG for co-ingestion (QRS width, QT interval)
+          cs: Pořídit 12svodové EKG pro souběžnou intoxikaci (šíře QRS, interval QT)
+          uk: "Зняти ЕКГ у 12 відведеннях через можливий прийом інших речовин (ширина QRS, інтервал QT)"
+        auto:
+          type: twelveLeadAcquired
+      - id: observe-resedation
+        label:
+          en: Monitor breathing and SpO2 continuously; naloxone is shorter than many opioids, repeat it if she becomes drowsy again
+          cs: Průběžně sledovat dýchání a saturaci; naloxon působí kratší dobu než mnohé opioidy, při opětovném útlumu ho zopakovat
+          uk: "Постійно стежити за диханням і SpO2; налоксон діє коротше, ніж багато опіоїдів, повторити його, якщо вона знову стане сонливою"
+      - id: other-toxins
+        label:
+          en: Consider other toxins (benzodiazepines, alcohol, stimulants, tricyclics) and ask what was taken
+          cs: Zvážit další látky (benzodiazepiny, alkohol, stimulancia, tricyklika) a zjistit, co užila
+          uk: "Розглянути інші токсичні речовини (бензодіазепіни, алкоголь, стимулятори, трициклічні антидепресанти) та запитати, що вона вжила"
+    transitions:
+      - source: task
+        to: awake-observed
+        label:
+          en: Glucose, temperature and observation in place
+          cs: Glykemie, teplota a sledování zajištěny
+          uk: "Глюкозу та температуру виміряно, спостереження забезпечено"
+        condition:
+          tasks: [glucose, temperature, observe-resedation]
+      - source: patient
+        to: hypoxic-arrest
+        deterioration: true
+        label:
+          en: "Re-sedation: fewer than 8 breaths per minute for 3 minutes"
+          cs: "Opětovný útlum: méně než 8 dechů za minutu po dobu 3 minut"
+          uk: "Повторна седація: менше ніж 8 вдихів за хвилину протягом 3 хвилин"
+        condition:
+          vital: rr
+          below: 8
+          forMs: 180000
+      - source: instructor
+        to: awake-observed
+        label:
+          en: Patient wakes up
+          cs: Pacientka se probouzí
+          uk: "Пацієнтка прокидається"
+  - id: awake-observed
+    title:
+      en: Awake and observed
+      cs: Při vědomí, sledována
+      uk: "Притомна, під спостереженням"
+    description:
+      en: GCS 15, breathes normally, mildly agitated. Hospital observation is needed, the opioid may outlast the naloxone; poison centre advice, transport although she feels well, a plan if she refuses.
+      cs: GCS 15, dýchá normálně, mírně neklidná. Potřebuje sledování v nemocnici, opioid může působit déle než naloxon; rada toxikologického centra, transport i když se cítí dobře, postup při odmítnutí.
+      uk: "ШКГ 15, дихає нормально, дещо збуджена. Потрібне спостереження в лікарні: опіоїд може діяти довше за налоксон; порада токсикологічного центру, перевезти, хоч їй і добре, план на випадок відмови."
+    patient:
+      rhythmId: sinus
+      rateBpm: 84
+      vitals:
+        spo2: 97
+        etco2: 40
+        rr: 16
+        systolic: 118
+        diastolic: 74
+        temperatureC: 35.8
+    tasks:
+      - id: poison-centre
+        label:
+          en: "Call the poison centre for advice: the substance, the observation time and a naloxone infusion"
+          cs: "Konzultovat toxikologické informační středisko: látka, doba sledování a infuze naloxonu"
+          uk: "Звернутися до токсикологічного центру по консультацію: речовина, тривалість спостереження та інфузія налоксону"
+      - id: transport-awake
+        label:
+          en: Explain why she must be observed in hospital even though she is awake, and transport her
+          cs: Vysvětlit, proč musí být sledována v nemocnici, i když je při vědomí, a transportovat ji
+          uk: "Пояснити, чому їй потрібне спостереження в лікарні, хоча вона притомна, і перевезти її"
+      - id: monitor-en-route
+        label:
+          en: Monitor breathing, SpO2 and consciousness during the transport; naloxone ready for a repeat dose
+          cs: Během transportu sledovat dýchání, saturaci a vědomí; naloxon připravený k opakování
+          uk: "Під час транспортування стежити за диханням, SpO2 і свідомістю; налоксон напоготові для повторної дози"
+      - id: pre-alert
+        label:
+          en: "Pre-alert the emergency department: opioid poisoning, naloxone doses and times, possible co-ingestion"
+          cs: "Avízo urgentnímu příjmu: intoxikace opioidy, dávky a časy naloxonu, možná souběžná intoxikace"
+          uk: "Завчасно сповістити відділення екстреної медичної допомоги: отруєння опіоїдами, дози та час налоксону, можливі інші речовини"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Ready for the handover
+          cs: Připravena k předání
+          uk: "Готова до передачі"
+        condition:
+          tasks: all
+      - source: patient
+        to: hypoxic-arrest
+        deterioration: true
+        label:
+          en: "Re-sedation: fewer than 8 breaths per minute for 3 minutes"
+          cs: "Opětovný útlum: méně než 8 dechů za minutu po dobu 3 minut"
+          uk: "Повторна седація: менше ніж 8 вдихів за хвилину протягом 3 хвилин"
+        condition:
+          vital: rr
+          below: 8
+          forMs: 180000
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: hypoxic-arrest
+    title:
+      en: Hypoxic arrest
+      cs: Hypoxická zástava
+      uk: "Гіпоксична зупинка серця"
+    description:
+      en: Without ventilation the hypoxia led to PEA. CPR with ventilation and oxygen, adrenaline, the non-shockable algorithm; the evidence does not support naloxone in the arrest itself.
+      cs: Bez ventilace vedla hypoxie k zástavě s PEA. KPR s ventilací a kyslíkem, adrenalin, algoritmus pro nedefibrilovatelný rytmus; pro naloxon v samotné zástavě důkazy nesvědčí.
+      uk: "Без вентиляції гіпоксія призвела до ЕАБП. СЛР з вентиляцією та киснем, адреналін, алгоритм для ритму, що не підлягає дефібриляції; дані не підтримують уведення налоксону під час самої зупинки."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+    deterioration: true
+    tasks:
+      - id: cpr-ventilation
+        label:
+          en: Start CPR 30:2 with effective ventilation and oxygen; the arrest is hypoxic
+          cs: Zahájit KPR 30:2 s účinnou ventilací a kyslíkem; zástava je hypoxická
+          uk: "Розпочати СЛР 30:2 з ефективною вентиляцією та киснем; зупинка серця гіпоксична"
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as possible, repeated every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně co nejdříve, opakovat každých 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к якомога швидше, повторювати кожні 3–5 хвилин"
+      - id: cpr-not-delayed
+        label:
+          en: "Do not delay CPR or ventilation for naloxone: ventilation treats the cause"
+          cs: "Nezdržovat resuscitaci ani ventilaci kvůli naloxonu: příčinu léčí ventilace"
+          uk: "Не затримувати СЛР або вентиляцію заради налоксону: причину лікує вентиляція"
+    transitions:
+      - source: task
+        to: rosc-after-arrest
+        label:
+          en: CPR with ventilation and adrenaline, circulation returns
+          cs: KPR s ventilací a adrenalin, oběh se obnovuje
+          uk: "СЛР з вентиляцією та адреналін, кровообіг відновлюється"
+        condition:
+          tasks: [cpr-ventilation, adrenaline]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The untreated hypoxic PEA has deteriorated into asystole.
+      cs: Neléčená hypoxická PEA přešla do asystolie.
+      uk: "Нелікована гіпоксична ЕАБП перейшла в асистолію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+  - id: rosc-after-arrest
+    title:
+      en: ROSC after the hypoxic arrest
+      cs: ROSC po hypoxické zástavě
+      uk: "ВСК після гіпоксичної зупинки серця"
+    description:
+      en: "Ventilation and adrenaline restored a pulse; she is unconscious and ventilated. Post-ROSC care: oxygen to SpO2 94 to 98 %, normocapnia, 12-lead ECG, temperature control, intensive care destination."
+      cs: "Ventilace a adrenalin obnovily pulz; je v bezvědomí a ventilovaná. Péče po ROSC: kyslík na saturaci 94 až 98 %, normokapnie, 12svodové EKG, kontrola teploty, nemocnice s intenzivní péčí."
+      uk: "Вентиляція та адреналін відновили пульс; вона непритомна, її вентилюють. Після ВСК: кисень до SpO2 94–98 %, нормокапнія, ЕКГ у 12 відведеннях, контроль температури, лікарня з інтенсивною терапією."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 110
+      vitals:
+        spo2: 94
+        etco2: 42
+        rr: 12
+        systolic: 104
+        diastolic: 62
+        temperatureC: 35.2
+    tasks:
+      - id: post-rosc-care
+        label:
+          en: "Post-ROSC care: oxygen to a SpO2 of 94 to 98 %, ventilation to normocapnia, blood glucose, temperature"
+          cs: "Péče po ROSC: kyslík na saturaci 94 až 98 %, ventilace k normokapnii, glykemie, teplota"
+          uk: "Допомога після ВСК: кисень до SpO2 94–98 %, вентиляція до нормокапнії, глюкоза в крові, температура"
+      - id: destination-icu
+        label:
+          en: Choose a hospital with intensive care and pre-alert it
+          cs: Zvolit nemocnici s intenzivní péčí a dát avízo
+          uk: "Обрати лікарню з інтенсивною терапією та завчасно її сповістити"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is oxygenating well and is handed over to the emergency department with an ATMIST report.
+      cs: Pacientka má dobrou saturaci a předává se na urgentní příjem se zprávou ATMIST.
+      uk: "Пацієнтка добре оксигенована; її передають до відділення екстреної медичної допомоги з доповіддю за ATMIST."
+    patient:
+      rhythmId: sinus
+      rateBpm: 88
+      vitals:
+        spo2: 97
+        rr: 16
+        systolic: 118
+        diastolic: 74
+        temperatureC: 35.9
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: "Hand over in ATMIST form: the substances, the naloxone doses and their times, the lowest SpO2 and the glucose"
+          cs: "Předat ve formě ATMIST: látky, dávky naloxonu a jejich časy, nejnižší saturace a glykemie"
+          uk: "Передати за ATMIST: речовини, дози налоксону та час уведення, найнижча SpO2 і глюкоза"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: refusal-handling
+        label:
+          en: "If she refuses transport: explain the risk of re-sedation, assess her capacity, involve a doctor and document it"
+          cs: "Při odmítnutí transportu: vysvětlit riziko opětovného útlumu, posoudit způsobilost, přizvat lékaře a zdokumentovat"
+          uk: "Якщо вона відмовляється від транспортування: пояснити ризик повторної седації, оцінити здатність ухвалювати рішення, залучити лікаря та задокументувати"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: history-friend
+        label:
+          en: Find out from the friend what was taken, how much and when, and whether she has had naloxone before
+          cs: Zjistit od kamarádky, co, kolik a kdy užila a zda už dřív dostala naloxon
+          uk: "З’ясувати в подруги, що, скільки й коли вжито та чи отримувала вона раніше налоксон"
+      - id: substances-collected
+        label:
+          en: Collect the substances, packaging and syringes safely for the hospital
+          cs: Bezpečně zajistit látky, obaly a stříkačky pro nemocnici
+          uk: "Безпечно зібрати речовини, упаковки та шприци для лікарні"

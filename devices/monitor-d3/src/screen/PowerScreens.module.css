@@ -1,0 +1,17 @@
+/* Device scene rules (UI-01, UI-02): px only. Positions come from layout.ts as inline styles; face, weight and size from the type classes of fonts.module.css. */
+.surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.line {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.band {
+  position: absolute;
+  left: 0;
+  top: 0;
+}

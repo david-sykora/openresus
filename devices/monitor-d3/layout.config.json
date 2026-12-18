@@ -1,0 +1,39 @@
+{
+  "svg": "assets/layout.svg",
+  "output": "src/layout.generated.ts",
+  "stage": {
+    "x": 0,
+    "y": 0,
+    "width": 1301.2
+  },
+  "centredInWidth": 1920,
+  "imageElementId": "image1",
+  "elements": [
+    "alarmLamp",
+    "alarmPause",
+    "charge",
+    "energyDown",
+    "energyUp",
+    "event",
+    "gain",
+    "lead",
+    "ledAc",
+    "ledBattery",
+    "ledOk",
+    "ledService",
+    "menu",
+    "modeKnob",
+    "modeKnobAed",
+    "modeKnobManual",
+    "modeKnobMonitor",
+    "modeKnobOff",
+    "modeKnobPacer",
+    "navKnob",
+    "nibp",
+    "screen",
+    "shock",
+    "soft1",
+    "soft2",
+    "soft3"
+  ]
+}

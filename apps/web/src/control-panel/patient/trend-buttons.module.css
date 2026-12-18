@@ -1,0 +1,44 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  min-width: 0;
+  min-height: var(--control-lg);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.box:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.box:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.caption {
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+}

@@ -1,0 +1,20 @@
+{
+  "svg": "assets/layout.svg",
+  "output": "src/layout.generated.ts",
+  "stage": {
+    "x": 0,
+    "y": 0,
+    "width": 1153.85
+  },
+  "centredInWidth": 1920,
+  "imageElementId": "image1",
+  "elements": [
+    "alarm_light_left",
+    "alarm_light_right",
+    "display_area",
+    "knob",
+    "mains_led",
+    "power_button",
+    "power_led"
+  ]
+}

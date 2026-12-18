@@ -1,0 +1,31 @@
+# A valid sample file for the import journeys: one task ticks when a shock is delivered, so a monitor
+# that cannot send a shock (a patient monitor without therapy) cannot run the scenario.
+schemaVersion: 1
+id: needs-shock
+version: 1
+title: { cs: "Scénář s výbojem" }
+summary: { cs: "Jedna fáze, ve které tým vybije pacienta." }
+briefing: { cs: "Pacient je ve fibrilaci komor." }
+category: arrest
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 60
+  weightKg: 80
+clock: { cs: "od kolapsu" }
+estimatedMinutes: 10
+keyTasks: []
+phases:
+  - id: shockable
+    title: { cs: "Fibrilace komor" }
+    description: { cs: "Pacient nedýchá, rytmus je fibrilace komor." }
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: first-shock
+        label: { cs: "Provést první výboj" }
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+    transitions: []
+extraTasks: []

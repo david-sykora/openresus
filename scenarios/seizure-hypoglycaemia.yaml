@@ -1,0 +1,520 @@
+# Seizure with hypoglycaemia: a man with type 1 diabetes found by his wife in a generalised tonic-clonic seizure.
+# Scene safety and the head protected without restraint, the seizure timed, airway and oxygen, glucose as the first
+# measurement (1.9 mmol/l), IV glucose or glucagon IM, a benzodiazepine when the seizure lasts 5 minutes or more,
+# the post-ictal phase with a glucose recheck and the causes, food once awake, transport or a safe discharge.
+# Red branch: no glucose within 8 minutes, continuing seizures with hypoxia, a hypoxic PEA arrest and asystole.
+# Recognition and first aid in our own words after the ERC 2025 guidelines (first aid: hypoglycaemia, recovery
+# position, oxygen; special circumstances: benzodiazepines for seizures); the prehospital drug values are general
+# clinical practice and are listed for the clinical review in the library page.
+schemaVersion: 1
+id: seizure-hypoglycaemia
+version: 2
+title:
+  en: Seizure with hypoglycaemia
+  cs: Křeče při hypoglykemii
+  uk: "Судоми за гіпоглікемії"
+summary:
+  en: "Man (45), type 1 diabetes, found by his wife in a tonic-clonic seizure for about 4 minutes. Glucose 1.9 mmol/l: glucose first, then the post-ictal phase, waking up and handover or a safe discharge."
+  cs: "Muž (45), diabetes 1. typu, manželka ho našla v tonicko-klonických křečích asi 4 minuty. Glykemie 1,9 mmol/l: nejdříve glukóza, poté postiktální fáze, probuzení a předání nebo ponechání doma."
+  uk: "Чоловік (45), діабет 1 типу, тоніко-клонічні судоми близько 4 хвилин, знайшла дружина. Глюкоза 1,9 ммоль/л: спершу глюкоза, далі постіктальна фаза, пробудження, передача або безпечне залишення вдома."
+briefing:
+  en: "A woman calls for her husband, a diabetic on insulin: he has been convulsing on the bedroom floor for several minutes and does not react. You arrive with the monitor and the drug bag."
+  cs: "Volá žena kvůli manželovi, diabetikovi na inzulínu: už několik minut má na podlaze ložnice křeče a nereaguje. Přijíždíte s monitorem a brašnou s léky."
+  uk: "Жінка викликає до чоловіка, який має діабет і приймає інсулін: він кілька хвилин б’ється в судомах на підлозі спальні й не реагує. Ви прибуваєте з монітором і сумкою з ліками."
+category: neuro
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 45
+  weightKg: 85
+  history:
+    en: Type 1 diabetes on insulin for 20 years, otherwise healthy. Took his morning insulin and skipped breakfast after an evening with alcohol.
+    cs: Diabetes 1. typu na inzulínu 20 let, jinak zdravý. Ranní inzulín si podal a po večeru s alkoholem vynechal snídani.
+    uk: "Діабет 1 типу, 20 років на інсуліні, в іншому здоровий. Уранці ввів інсулін і не поснідав після вечора з алкоголем."
+clock:
+  en: since the start of the seizure
+  cs: od začátku křečí
+  uk: "від початку судом"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [glucose-measure, iv-glucose, airway-oxygen, benzodiazepine]
+phases:
+  - id: active-seizure
+    title:
+      en: Active seizure, hypoglycaemia
+      cs: Probíhající křeče, hypoglykemie
+      uk: "Судоми тривають, гіпоглікемія"
+    description:
+      en: "Tonic-clonic seizure, about 4 minutes on arrival; cyanotic, SpO2 89 %, breathing 8/min, irregular. Protect the head, time the seizure, airway and oxygen, glucose first: 1.9 mmol/l. Glucose stops it."
+      cs: "Tonicko-klonické křeče asi 4 minuty; cyanóza, saturace 89 %, dechů 8/min, nepravidelně. Chránit hlavu, měřit čas, dýchací cesty a kyslík, jako první glykemie: 1,9 mmol/l. Glukóza křeče ukončí."
+      uk: "Тоніко-клонічні судоми, по прибутті близько 4 хвилин; ціаноз, SpO2 89 %, ЧД 8/хв, нерегулярно. Захистити голову, засікти час, дихальні шляхи, кисень, спершу глюкоза: 1,9 ммоль/л. Глюкоза їх зупиняє."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 124
+      vitals:
+        spo2: 89
+        systolic: 150
+        diastolic: 90
+        rr: 8
+        etco2: 52
+    tasks:
+      - id: scene-safety-head
+        label:
+          en: Clear the surroundings and protect the head; do not restrain the limbs, put nothing in the mouth
+          cs: Odklidit okolí a chránit hlavu; nedržet končetiny, nic nevkládat do úst
+          uk: "Звільнити простір навколо та захистити голову; не утримувати кінцівки, нічого не вкладати в рот"
+      - id: seizure-timing
+        label:
+          en: Note the time the seizure started (about 4 minutes before arrival) and how long it lasts
+          cs: Zaznamenat začátek křečí (asi 4 minuty před příjezdem) a jak dlouho trvají
+          uk: "Записати час початку судом (приблизно за 4 хвилини до прибуття) та їхню тривалість"
+      - id: airway-oxygen
+        label:
+          en: Position the airway (side, jaw thrust) and give high-flow oxygen
+          cs: Polohovat dýchací cesty (na bok, předsunutí čelisti) a podat kyslík vysokým průtokem
+          uk: "Надати положення для прохідності дихальних шляхів (на бік, виведення нижньої щелепи) і дати кисень із високим потоком"
+        deadlineMs: 120000
+      - id: glucose-measure
+        label:
+          en: Measure the blood glucose as the first measurement
+          cs: Změřit glykemii jako první měření
+          uk: "Рівень глюкози в крові виміряти найпершим"
+        note:
+          en: "Glucose 1.9 mmol/l: the instructor tells the team the value when the task is done."
+          cs: "Glykemie 1,9 mmol/l: instruktor sdělí hodnotu týmu, jakmile je úkol splněn."
+          uk: "Глюкоза 1,9 ммоль/л: інструктор повідомляє команді значення, коли завдання виконано."
+        deadlineMs: 180000
+      - id: iv-access
+        label:
+          en: Secure IV access
+          cs: Zajistit intravenózní přístup
+          uk: "Забезпечити в/в доступ"
+      - id: iv-glucose
+        label:
+          en: "Glucose IV: 10 % glucose in steps of 100 ml (or 20 % by protocol) until the patient responds; glucagon 1 mg IM when no access"
+          cs: "Glukóza intravenózně: 10 % glukóza po 100 ml (nebo 20 % podle protokolu) do reakce pacienta; bez přístupu glukagon 1 mg intramuskulárně"
+          uk: "Глюкоза в/в: 10 % глюкоза порціями по 100 мл (або 20 % за протоколом), доки пацієнт не відповість; без доступу глюкагон 1 мг в/м"
+        note:
+          en: "After the glucose the seizure stops; after glucagon it takes 10 to 15 minutes: fire the transition by hand."
+          cs: "Po glukóze křeče ustanou; po glukagonu to trvá 10 až 15 minut: spusťte přechod ručně."
+          uk: "Після глюкози судоми припиняються; після глюкагону на це потрібно 10–15 хвилин: запустіть перехід вручну."
+        deadlineMs: 420000
+      - id: benzodiazepine
+        label:
+          en: "A benzodiazepine when the seizure lasts 5 minutes or more or recurs: midazolam IM or buccal, dose by the local protocol"
+          cs: "Benzodiazepin při křečích trvajících 5 minut a více nebo při jejich návratu: midazolam intramuskulárně nebo bukálně, dávka podle místního protokolu"
+          uk: "Бензодіазепін, якщо судоми тривають 5 хвилин або довше чи повторюються: мідазолам в/м або букально, доза за місцевим протоколом"
+    transitions:
+      - source: task
+        to: post-ictal
+        label:
+          en: Glucose given, the seizure stops
+          cs: Glukóza podána, křeče ustávají
+          uk: "Глюкозу введено, судоми припиняються"
+        condition:
+          tasks: [glucose-measure, iv-glucose]
+      - source: time
+        to: status-epilepticus
+        deterioration: true
+        label:
+          en: "8 minutes in this phase: the seizures continue"
+          cs: "8 minut v této fázi: křeče pokračují"
+          uk: "8 хвилин у цій фазі: судоми тривають"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: post-ictal
+        label:
+          en: The seizure stops (glucagon took effect)
+          cs: Křeče ustávají (glukagon zabral)
+          uk: "Судоми припиняються (глюкагон подіяв)"
+  - id: status-epilepticus
+    title:
+      en: Continuing seizures
+      cs: Pokračující křeče
+      uk: "Судоми не припиняються"
+    description:
+      en: "Seizure over 12 minutes: status epilepticus with hypoxia, SpO2 80 %, heart rate 140. Hypoglycaemia is still the cause: glucose now with a benzodiazepine, airway, suction, oxygen, assisted ventilation."
+      cs: "Křeče přes 12 minut: status epilepticus s hypoxií, saturace 80 %, tep 140. Příčinou je stále hypoglykemie: glukóza hned s benzodiazepinem, dýchací cesty, odsátí, kyslík, podpora dýchání."
+      uk: "Судоми понад 12 хвилин: епілептичний статус із гіпоксією, SpO2 80 %, ЧСС 140. Причина — досі гіпоглікемія: зараз глюкоза та бензодіазепін, дихальні шляхи, відсмоктування, кисень, допоміжна вентиляція."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 140
+      vitals:
+        spo2: 80
+        systolic: 160
+        diastolic: 95
+        rr: 6
+        etco2: 60
+    deterioration: true
+    tasks:
+      - id: benzodiazepine-now
+        label:
+          en: Give the benzodiazepine now (midazolam IM or buccal by the local protocol); repeat once if the seizure continues
+          cs: Podat benzodiazepin hned (midazolam intramuskulárně nebo bukálně podle místního protokolu); při trvání křečí jednou opakovat
+          uk: "Негайно ввести бензодіазепін (мідазолам в/м або букально за місцевим протоколом); якщо судоми тривають, повторити ще раз"
+      - id: glucose-now
+        label:
+          en: "Give glucose IV now, or glucagon 1 mg IM without access: the seizure does not stop while the glucose is low"
+          cs: "Podat glukózu intravenózně hned, bez přístupu glukagon 1 mg intramuskulárně: křeče neustanou, dokud je glykemie nízká"
+          uk: "Негайно ввести глюкозу в/в або, без доступу, глюкагон 1 мг в/м: судоми не припиняться, поки глюкоза низька"
+      - id: airway-ventilation
+        label:
+          en: Open the airway, suction, high-flow oxygen; assist the breathing with a bag and mask, prepare a secured airway by protocol
+          cs: Uvolnit dýchací cesty, odsát, kyslík vysokým průtokem; podpořit dýchání vakem a maskou, připravit zajištění dýchacích cest podle protokolu
+          uk: "Відкрити дихальні шляхи, відсмоктування, кисень із високим потоком; допомагати диханню мішком і маскою, підготувати забезпечення дихальних шляхів за протоколом"
+        note:
+          en: Ticking the benzodiazepine and the glucose moves the scenario to the post-ictal phase.
+          cs: Odškrtnutím benzodiazepinu a glukózy přejde scénář do postiktální fáze.
+          uk: "Коли позначено бензодіазепін і глюкозу, сценарій переходить до постіктальної фази."
+    transitions:
+      - source: task
+        to: post-ictal
+        label:
+          en: Benzodiazepine and glucose given, the seizure stops
+          cs: Benzodiazepin a glukóza podány, křeče ustávají
+          uk: "Бензодіазепін і глюкозу введено, судоми припиняються"
+        condition:
+          tasks: [benzodiazepine-now, glucose-now]
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "5 minutes in this phase: hypoxic arrest"
+          cs: "5 minut v této fázi: hypoxická zástava"
+          uk: "5 хвилин у цій фазі: гіпоксична зупинка серця"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: post-ictal
+        label:
+          en: The seizure stops after glucose and the benzodiazepine
+          cs: Křeče ustávají po glukóze a benzodiazepinu
+          uk: "Судоми припиняються після глюкози та бензодіазепіну"
+  - id: pea-arrest
+    title:
+      en: Hypoxic arrest, PEA
+      cs: Hypoxická zástava, PEA
+      uk: "Гіпоксична зупинка серця, ЕАБП"
+    description:
+      en: "The convulsions stop, no breathing and no pulse; slow electrical activity without a pulse. Hypoxia and hypoglycaemia are the reversible causes: compressions, oxygen, glucose, adrenaline."
+      cs: "Křeče ustávají, pacient nedýchá a nemá pulz; pomalá elektrická aktivita bez pulzu. Reverzibilní příčiny jsou hypoxie a hypoglykemie: stlačování hrudníku, kyslík, glukóza, adrenalin."
+      uk: "Судоми припиняються, дихання та пульсу немає; повільна електрична активність без пульсу. Гіпоксія та гіпоглікемія — оборотні причини: компресії, кисень, глюкоза, адреналін."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start chest compressions and ventilation 30:2
+          cs: Zahájit stlačování hrudníku a ventilaci 30:2
+          uk: "Розпочати компресії грудної клітки та вентиляцію 30:2"
+      - id: ventilate-oxygen
+        label:
+          en: Secure the airway and ventilate with oxygen
+          cs: Zajistit dýchací cesty a ventilovat kyslíkem
+          uk: "Забезпечити прохідність дихальних шляхів і вентилювати киснем"
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as possible, then every 3 to 5 minutes; glucose IV if not yet given
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně co nejdříve, poté každých 3 až 5 minut; glukóza intravenózně, pokud ještě nebyla podána
+          uk: "Адреналін 1 мг в/в або в/к якомога швидше, потім кожні 3–5 хвилин; глюкоза в/в, якщо її ще не введено"
+    transitions:
+      - source: task
+        to: rosc-after-arrest
+        label:
+          en: CPR, ventilation, adrenaline and glucose, circulation returns
+          cs: KPR, ventilace, adrenalin a glukóza, oběh se obnovuje
+          uk: "СЛР, вентиляція, адреналін і глюкоза, кровообіг відновлюється"
+        condition:
+          tasks: [start-cpr, ventilate-oxygen, adrenaline]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: ROSC after ventilation and glucose
+          cs: Obnovení oběhu po ventilaci a glukóze
+          uk: "ВСК після вентиляції та глюкози"
+  - id: post-ictal
+    title:
+      en: Seizure stopped, post-ictal
+      cs: Křeče ustaly, postiktální fáze
+      uk: "Судоми припинилися, постіктальна фаза"
+    description:
+      en: Seizure over; he breathes on his own, confused and sleepy, GCS 11, SpO2 96 %. Recovery position, reassessment, glucose rechecked after 10 to 15 minutes (5.4 mmol/l), the wife asked about the causes.
+      cs: Křeče ustaly. Pacient dýchá sám, je zmatený a spavý, GCS 11, saturace 96 %. Zotavovací poloha, nové zhodnocení, kontrola glykemie po 10 až 15 minutách (5,4 mmol/l), dotaz manželce na příčiny.
+      uk: "Судоми минули; дихає сам, сплутаний і сонливий, ШКГ 11, SpO2 96 %. Стабільне бічне положення, повторна оцінка, глюкоза через 10–15 хвилин (5,4 ммоль/л), дружину розпитують про причини."
+    patient:
+      rhythmId: sinus
+      rateBpm: 98
+      vitals:
+        spo2: 96
+        systolic: 140
+        diastolic: 85
+        rr: 14
+        etco2: 44
+    tasks:
+      - id: recovery-position
+        label:
+          en: Recovery position, suction if needed, oxygen titrated to SpO2 94 to 98 %
+          cs: Zotavovací poloha, podle potřeby odsátí, kyslík titrovaný na saturaci 94 až 98 %
+          uk: "Стабільне бічне положення, за потреби відсмоктування, кисень титрувати до SpO2 94–98 %"
+      - id: post-ictal-assessment
+        label:
+          en: Reassess ABCDE and GCS, the pupils, injuries from the seizure (tongue, head, shoulder) and the temperature
+          cs: Znovu zhodnotit ABCDE a GCS, zornice, poranění při křečích (jazyk, hlava, rameno) a teplotu
+          uk: "Повторно оцінити ABCDE і ШКГ, зіниці, травми від судом (язик, голова, плече) та температуру"
+      - id: glucose-recheck
+        label:
+          en: Recheck the glucose 10 to 15 minutes after the treatment
+          cs: Zkontrolovat glykemii 10 až 15 minut po léčbě
+          uk: "Повторно виміряти глюкозу через 10–15 хвилин після лікування"
+        note:
+          en: Glucose 5.4 mmol/l.
+          cs: Glykemie 5,4 mmol/l.
+          uk: "Глюкоза 5,4 ммоль/л."
+        deadlineMs: 900000
+      - id: history-causes
+        label:
+          en: "Ask the wife about the causes: insulin and meals, alcohol, missed medication, head injury, infection, a first seizure or known epilepsy"
+          cs: "Zeptat se manželky na příčiny: inzulín a jídlo, alkohol, vynechané léky, úraz hlavy, infekce, první křeče nebo známá epilepsie"
+          uk: "Розпитати дружину про причини: інсулін і їжа, алкоголь, пропущені ліки, травма голови, інфекція, перший напад судом чи відома епілепсія"
+    transitions:
+      - source: task
+        to: awake
+        label:
+          en: Reassessed, glucose normal, the patient wakes up
+          cs: Zhodnoceno, glykemie v normě, pacient se probouzí
+          uk: "Повторно оцінено, глюкоза в нормі, пацієнт прокидається"
+        condition:
+          tasks: all
+      - source: instructor
+        to: awake
+        label:
+          en: The patient wakes up
+          cs: Pacient se probouzí
+          uk: "Пацієнт прокидається"
+  - id: awake
+    title:
+      en: Awake and oriented
+      cs: Při vědomí a orientovaný
+      uk: "Притомний і орієнтований"
+    description:
+      en: "GCS 15, oriented, no focal deficit, glucose stable, able to swallow. Food, a check of the neurology and the decision: transport, or a safe discharge with the wife present if the protocol allows it."
+      cs: "GCS 15, orientovaný, bez ložiskového nálezu, glykemie stabilní, polyká. Jídlo, kontrola neurologie a rozhodnutí: transport nebo bezpečné ponechání doma s manželkou, pokud to protokol dovoluje."
+      uk: "ШКГ 15, орієнтований, без вогнищевого дефіциту, глюкоза стабільна, може ковтати. Їжа, неврологічна перевірка та рішення: транспортування або безпечно залишити вдома з дружиною, якщо дозволяє протокол."
+    patient:
+      rhythmId: sinus
+      rateBpm: 84
+      vitals:
+        spo2: 97
+        systolic: 135
+        diastolic: 80
+        rr: 14
+        etco2: 38
+    tasks:
+      - id: oral-carbohydrate
+        label:
+          en: "Once awake and able to swallow: 15 to 20 g of fast carbohydrate, then a meal with complex carbohydrate"
+          cs: "Jakmile je při vědomí a polyká: 15 až 20 g rychlých sacharidů, poté jídlo se složenými sacharidy"
+          uk: "Коли притомний і може ковтати: 15–20 г швидких вуглеводів, потім їжа зі складними вуглеводами"
+      - id: neuro-recheck
+        label:
+          en: Check GCS 15, orientation, speech and limb strength; look for a headache or a deficit that points to another cause
+          cs: Zkontrolovat GCS 15, orientaci, řeč a sílu končetin; pátrat po bolesti hlavy nebo deficitu ukazujícím na jinou příčinu
+          uk: "Перевірити ШКГ 15, орієнтацію, мовлення та силу кінцівок; шукати головний біль або дефіцит, що вказує на іншу причину"
+      - id: transport-decision
+        label:
+          en: "Decide: transport after an arrest, a first seizure, a seizure of 5 minutes or more (status epilepticus), a benzodiazepine, an injury or no supervision; otherwise discharge by protocol"
+          cs: "Rozhodnout: transport po zástavě, prvních křečích, křečích 5 minut a více (status epilepticus), benzodiazepinu, úrazu nebo bez dohledu; jinak ponechání doma podle protokolu"
+          uk: "Вирішити: транспортування після зупинки серця, першого нападу, судом 5 хвилин або довше (епілептичний статус), бензодіазепіну, травми чи без нагляду; інакше залишити вдома за протоколом"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Decision made
+          cs: Rozhodnuto
+          uk: "Рішення ухвалено"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover or discharge
+          cs: Předání nebo ponechání doma
+          uk: "Передача або залишення вдома"
+  - id: rosc-after-arrest
+    title:
+      en: ROSC after the hypoxic arrest
+      cs: ROSC po hypoxické zástavě
+      uk: "ВСК після гіпоксичної зупинки серця"
+    description:
+      en: "Ventilation, adrenaline and glucose restored a pulse; he is unconscious and ventilated. Post-ROSC care: airway, normocapnia, pressure target, 12-lead ECG, glucose, intensive care destination."
+      cs: "Ventilace, adrenalin a glukóza obnovily pulz; je v bezvědomí a ventilovaný. Péče po ROSC: dýchací cesty, normokapnie, cílový tlak, 12svodové EKG, glykemie, nemocnice s intenzivní péčí."
+      uk: "Вентиляція, адреналін і глюкоза відновили пульс; він непритомний, його вентилюють. Після ВСК: дихальні шляхи, нормокапнія, цільовий тиск, ЕКГ у 12 відведеннях, глюкоза, лікарня з інтенсивною терапією."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 112
+      vitals:
+        spo2: 93
+        etco2: 44
+        rr: 12
+        systolic: 104
+        diastolic: 64
+    tasks:
+      - id: post-rosc-airway
+        label:
+          en: Secure the airway, ventilate to normocapnia (EtCO2 35 to 45 mmHg) and titrate the oxygen to SpO2 94 to 98 %
+          cs: Zajistit dýchací cesty, ventilovat k normokapnii (EtCO2 35 až 45 mmHg) a titrovat kyslík na SpO2 94 až 98 %
+          uk: "Забезпечити прохідність дихальних шляхів, вентилювати до нормокапнії (EtCO2 35–45 мм рт. ст.) і титрувати кисень до SpO2 94–98 %"
+      - id: post-rosc-pressure
+        label:
+          en: Keep the mean arterial pressure at 65 mmHg or above with fluids or a vasopressor
+          cs: Udržet střední arteriální tlak alespoň 65 mmHg tekutinami nebo vazopresorem
+          uk: "Підтримувати середній артеріальний тиск щонайменше 65 мм рт. ст. рідинами або вазопресором"
+      - id: post-rosc-ecg-glucose
+        label:
+          en: Acquire a 12-lead ECG and recheck the blood glucose
+          cs: Pořídit 12svodové EKG a znovu změřit glykemii
+          uk: "Зняти ЕКГ у 12 відведеннях і повторно виміряти глюкозу в крові"
+      - id: destination-icu
+        label:
+          en: "Choose a hospital with intensive care and pre-alert it: arrest after a hypoglycaemic seizure, the times of the arrest and of ROSC"
+          cs: "Zvolit nemocnici s intenzivní péčí a dát avízo: zástava po hypoglykemických křečích, časy zástavy a ROSC"
+          uk: "Обрати лікарню з інтенсивною терапією та завчасно її сповістити: зупинка серця після гіпоглікемічних судом, час зупинки та ВСК"
+    transitions:
+      - source: task
+        to: handover-icu
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover-icu
+        label:
+          en: Handover to intensive care
+          cs: Předání na jednotku intenzivní péče
+          uk: "Передача до відділення інтенсивної терапії"
+  - id: handover-icu
+    title:
+      en: Handover to intensive care
+      cs: Předání na jednotku intenzivní péče
+      uk: "Передача до відділення інтенсивної терапії"
+    description:
+      en: "He stays unconscious and ventilated; the oxygen, the carbon dioxide and the pressure are in their target range. The team hands him over to the intensive care team."
+      cs: "Zůstává v bezvědomí a ventilovaný; kyslík, oxid uhličitý i tlak jsou v cílovém rozmezí. Tým ho předává týmu intenzivní péče."
+      uk: "Він залишається непритомним, його вентилюють; кисень, вуглекислий газ і тиск у цільових межах. Команда передає його бригаді інтенсивної терапії."
+    patient:
+      rhythmId: sinus
+      rateBpm: 98
+      vitals:
+        spo2: 96
+        systolic: 118
+        diastolic: 72
+        rr: 12
+        etco2: 40
+    tasks:
+      - id: icu-handover
+        label:
+          en: "Hand over in a structured form: the seizure and the arrest, the times of the arrest and of ROSC, the glucose values, the drugs given and the ventilation"
+          cs: "Předat ve strukturované podobě: křeče a zástava, časy zástavy a ROSC, hodnoty glykemie, podané léky a ventilace"
+          uk: "Передати за структурованою формою: судоми та зупинка серця, час зупинки та ВСК, показники глюкози, введені ліки та вентиляція"
+    transitions: []
+  - id: handover
+    title:
+      en: Handover or safe discharge
+      cs: Předání nebo ponechání doma
+      uk: "Передача або безпечне залишення вдома"
+    description:
+      en: The patient is handed over to the emergency department, or left at home with his wife with the documentation and the advice to contact his diabetes team today.
+      cs: Pacient je předán na urgentní příjem, nebo ponechán doma s manželkou s dokumentací a doporučením kontaktovat dnes svůj diabetologický tým.
+      uk: "Пацієнта передають до відділення екстреної медичної допомоги або залишають удома з дружиною, з документацією та порадою сьогодні звернутися до своєї діабетичної команди."
+    patient:
+      rhythmId: sinus
+      rateBpm: 80
+      vitals:
+        spo2: 97
+        systolic: 130
+        diastolic: 80
+        rr: 14
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: "Hand over in a structured form (or document the discharge): seizure duration, glucose values, drugs given, insulin and advice"
+          cs: "Předat ve strukturované podobě (nebo zdokumentovat ponechání doma): délka křečí, hodnoty glykemie, podané léky, inzulín a doporučení"
+          uk: "Передати за структурованою формою (або задокументувати залишення вдома): тривалість судом, показники глюкози, введені ліки, інсулін і поради"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The hypoxic arrest has become asystole. The team continues with the non-shockable algorithm, ventilates with oxygen, gives glucose and looks for the other reversible causes.
+      cs: Hypoxická zástava přešla do asystolie. Tým pokračuje podle algoritmu pro nedefibrilovatelný rytmus, ventiluje kyslíkem, podává glukózu a hledá další reverzibilní příčiny.
+      uk: "Гіпоксична зупинка серця перейшла в асистолію. Команда продовжує алгоритм без дефібриляції, вентилює киснем, уводить глюкозу та шукає інші оборотні причини."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm, ventilation with oxygen and adrenaline every 3 to 5 minutes
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus, s ventilací kyslíkem a adrenalinem každých 3 až 5 minut
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, з вентиляцією киснем та адреналіном кожні 3–5 хвилин"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: family-informed
+        label:
+          en: The wife is told what happened and what is being done
+          cs: Manželce je vysvětleno, co se stalo a co se dělá
+          uk: "Дружині пояснюють, що сталося і що роблять"
+      - id: safe-refusal
+        label:
+          en: A refusal of transport is checked for capacity, the risks are explained and the wife stays with the patient
+          cs: U odmítnutí transportu se ověří způsobilost, vysvětlí se rizika a manželka zůstává s pacientem
+          uk: "У разі відмови від транспортування оцінюють здатність пацієнта ухвалювати рішення, пояснюють ризики, дружина лишається з ним"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: "Check the safety of the scene: furniture, sharp edges and hot objects away from the patient"
+          cs: "Zkontrolovat bezpečnost místa: nábytek, ostré hrany a horké předměty mimo dosah pacienta"
+          uk: "Перевірити безпеку місця події: меблі, гострі краї та гарячі предмети — подалі від пацієнта"
+      - id: insulin-check
+        label:
+          en: Find the insulin, the pen or pump and the glucose meter, and read the last values
+          cs: Najít inzulín, pero nebo pumpu a glukometr a přečíst poslední hodnoty
+          uk: "Знайти інсулін, ручку або помпу та глюкометр і переглянути останні показники"

@@ -1,0 +1,6 @@
+/* The screenshot stylesheet of the device-page baselines (DM-15): the menu button of the page
+   is not part of any device baseline, so the baselines keep their pixels. The new visual spec
+   `device-menu.spec.ts` does not pass this file. */
+[data-testid="device-menu-button"] {
+  visibility: hidden !important;
+}

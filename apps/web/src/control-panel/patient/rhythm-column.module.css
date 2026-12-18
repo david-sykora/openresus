@@ -1,0 +1,79 @@
+/* The rhythm column (MX-28). Below 700 px and from --split the parts stand one under the other in
+   the order of the markup: the card, "Change rhythm", its tiles, "Advanced" and its content. From
+   700 px to 1099 px the card is the left half, the two toggles are in one row beside it, and the
+   opened content is below across the width. */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.card,
+.changeToggle,
+.advancedToggle {
+  min-width: 0;
+}
+
+.advanced {
+  min-width: 0;
+}
+
+.advancedToggle {
+  display: flex;
+}
+
+/* The content of "Advanced": a surface of its own, its blocks `--app-space-4` apart. */
+.advancedBody {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  min-width: 0;
+  padding: var(--app-space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+@container (min-width: 700px) {
+  .column {
+    flex-flow: row wrap;
+    align-items: flex-start;
+  }
+
+  .card {
+    order: 1;
+    flex: 0 0 calc(50% - var(--app-space-3) / 2);
+  }
+
+  .changeToggle {
+    order: 2;
+    flex: 1 1 0;
+  }
+
+  .advancedToggle {
+    order: 3;
+    flex: 0 0 auto;
+  }
+
+  .advanced {
+    order: 5;
+    flex: 0 0 100%;
+  }
+}
+
+@media (--split) {
+  .column {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+
+  .card,
+  .changeToggle,
+  .advancedToggle,
+  .advanced {
+    order: 0;
+    flex: 0 0 auto;
+  }
+}

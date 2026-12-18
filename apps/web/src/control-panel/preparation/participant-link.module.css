@@ -1,0 +1,60 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  min-width: 0;
+}
+
+/* The link and the button share one hairline frame (SX-58); the link takes the width the button leaves. */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+  padding: var(--app-space-1) var(--app-space-1) var(--app-space-1) var(--app-space-3);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.link {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+  min-height: var(--control-md);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: underline;
+  text-overflow: ellipsis;
+  text-underline-offset: 0.1875rem;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+}
+
+@media (--split) {
+  .row {
+    padding-left: 0.875rem;
+  }
+
+  .link {
+    font-size: 0.9375rem;
+  }
+}

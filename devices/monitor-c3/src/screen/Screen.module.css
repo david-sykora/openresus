@@ -1,0 +1,16 @@
+/* Device scene rules (UI-01, UI-02): px only. The layers of the screen lie on top of each other. */
+.screen {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  overflow: hidden;
+  user-select: none;
+  shape-rendering: crispedges;
+}
+
+.screen svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}

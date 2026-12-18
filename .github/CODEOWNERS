@@ -1,0 +1,31 @@
+# The guard files of AGENTS.md: the checks, the rules and the baselines that keep the others honest.
+# A pull request that changes one asks the maintainer for a review. Keep this list equal to the
+# list of guard files in AGENTS.md.
+
+# Lint, format, style, type and commit message configuration (.prettierignore narrows the format check)
+/eslint.config.js @david-sykora
+/stylelint.config.js @david-sykora
+/.prettierrc.json @david-sykora
+/.prettierignore @david-sykora
+/commitlint.config.js @david-sykora
+tsconfig*.json @david-sykora
+
+# Test and dependency configuration (every vitest.config.ts: the root one holds the coverage
+# thresholds, the package ones set which tests run; maxDiffPixelRatio; dependency rules)
+vitest.config.ts @david-sykora
+/playwright.config.ts @david-sykora
+/.dependency-cruiser.cjs @david-sykora
+
+# The checks and the hooks that run them (tools/eslint-disable-allowlist.json is in tools/)
+/.github/ @david-sykora
+/.husky/ @david-sykora
+/tools/ @david-sykora
+
+# Rules and decisions
+/docs/standards/ @david-sykora
+/docs/adr/ @david-sykora
+/AGENTS.md @david-sykora
+/CLAUDE.md @david-sykora
+
+# Visual baselines
+/e2e/visual/*-snapshots/ @david-sykora

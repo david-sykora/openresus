@@ -1,0 +1,638 @@
+{
+  "name": "MonitorL15",
+  "profileHint": "Криві SpO2 і CO2 перемикаються одразу, інші налаштування застосовуються при наступному ввімкненні.",
+  "frontPanel": {
+    "imageAlt": "Передня панель MonitorL15",
+    "screenAlt": "Екран MonitorL15"
+  },
+  "control": {
+    "on": "ON (увімкнути)",
+    "energyUp": "ENERGY SELECT вгору",
+    "energyDown": "ENERGY SELECT вниз",
+    "charge": "CHARGE (зарядити)",
+    "shock": "SHOCK (розряд)",
+    "cpr": "CPR",
+    "analyze": "ANALYZE (аналіз)",
+    "lead": "LEAD (відведення)",
+    "size": "SIZE (розмір)",
+    "sync": "SYNC",
+    "pacer": "PACER (стимуляція)",
+    "rateUp": "RATE вгору",
+    "rateDown": "RATE вниз",
+    "currentUp": "CURRENT вгору",
+    "currentDown": "CURRENT вниз",
+    "pause": "PAUSE (пауза)",
+    "nibp": "NIBP",
+    "alarms": "ALARMS (тривоги)",
+    "options": "OPTIONS (параметри)",
+    "event": "EVENT (подія)",
+    "home": "HOME SCREEN (головний екран)",
+    "brightness": "Режим дисплея",
+    "twelveLead": "12-LEAD",
+    "transmit": "TRANSMIT (передача)",
+    "eventSummary": "EVENT SUMMARY (підсумок подій)",
+    "print": "PRINT (друк)",
+    "speedDial": "Speed Dial (перемикач)"
+  },
+  "screen": {
+    "header": {
+      "hr": "HR",
+      "spo2": "SpO2",
+      "co2": "CO2",
+      "p1": "P1",
+      "p2": "P2",
+      "temp": "TEMP",
+      "nibp": "NIBP",
+      "prSpo2": "PR (SpO2)"
+    },
+    "unit": {
+      "percent": "%",
+      "mmHg": "mmHg",
+      "kPa": "kPa",
+      "volPercent": "Vol %",
+      "celsius": "°C",
+      "fahrenheit": "°F"
+    },
+    "leadSize": "{lead} x{size}",
+    "energy": "{energy}J",
+    "belowRange": "<50",
+    "rr": "RR",
+    "splash": {
+      "product": "MONITOR L15",
+      "subtitle": "MONITOR/DEFIBRILLATOR",
+      "selfTest": "Триває самотест...",
+      "version": "Software {version}"
+    },
+    "confirm": {
+      "footer": "Підтвердьте натисканням Speed Dial",
+      "yes": "Так",
+      "no": "Ні"
+    },
+    "passcode": {
+      "prompt": "Введіть код ручного режиму"
+    },
+    "pacing": {
+      "rateLabel": "Частота",
+      "currentLabel": "Струм",
+      "ratePpm": "{rate} PPM",
+      "currentMa": "{current} mA"
+    }
+  },
+  "msg": {
+    "titleAedMode": "Режим AED",
+    "titleManualMode": "Ручний режим",
+    "pushAnalyze": "Натисніть ANALYZE",
+    "analyzingStandClear": "Триває аналіз--Відійдіть",
+    "motionDetected": "Виявлено рух!\nПрипиніть рух!",
+    "shockAdvised": "РЕКОМЕНДОВАНИЙ РОЗРЯД!",
+    "chargingTo": "Заряджання до {energy}J",
+    "availableEnergy": "{energy}J готово",
+    "standClearPushShock": "Відійдіть!\nНатисніть кнопку SHOCK!",
+    "pushShock": "Натисніть кнопку SHOCK!",
+    "toCancelPushSpeedDial": "Скасувати: натисніть Speed Dial",
+    "energyDelivered": "Енергію подано",
+    "noShockAdvised": "Розряд не рекомендований",
+    "startCpr": "Почніть СЛР",
+    "disarming": "Розряджання...",
+    "selectEnergy": "Оберіть двофазну енергію",
+    "energyValue": "{energy} J",
+    "connectElectrodes": "Підключіть електроди",
+    "connectCable": "Підключіть кабель",
+    "cannotCharge": "Неможливо зарядити",
+    "syncMode": "Режим Sync",
+    "cprRatio": "СЛР: {setting} {ratio}",
+    "cprMetronomeTitle": "Метроном СЛР",
+    "cprAdultNoAirway": "Дорослий - без ДШ",
+    "cprAdultAirway": "Дорослий - із ДШ",
+    "cprYouthNoAirway": "Дитина - без ДШ",
+    "cprYouthAirway": "Дитина - із ДШ",
+    "cprStopMetronome": "Зупинити метроном",
+    "checkForPulse": "Перевірте пульс",
+    "ifNoPulsePushAnalyze": "Якщо пульсу немає, натисніть ANALYZE",
+    "ifNoPulseStartCpr": "Якщо пульсу немає, почніть СЛР",
+    "ifWitnessedPushAnalyze": "Якщо ви бачили зупинку, натисніть ANALYZE",
+    "checkPatientIfNoPulse": "Огляньте пацієнта. Якщо пульсу немає, натисніть ANALYZE",
+    "advisoryMonitoring": "Дорадчий режим-Моніторинг",
+    "enterManualMode": "Перейти в ручний режим?",
+    "manualModeDisabled": "Ручний режим вимкнено",
+    "accessDenied": "Доступ заборонено",
+    "passcodeIncorrect": "Неправильно--Спробуйте ще",
+    "paddlesLeadsOff": "Paddles відключено",
+    "leadOff": "{label} відключено",
+    "ecgLeadsOff": "Відведення ЕКГ відключено",
+    "connectEcgLeads": "Підключіть відведення ЕКГ",
+    "switchingToLeadII": "Перемикання основного на відведення II",
+    "switchingToPaddles": "Перемикання основного на Paddles",
+    "demand": "На вимогу",
+    "nonDemand": "Фіксований",
+    "paused": "Призупинено",
+    "pacerLine": "{mode} {rate} PPM {current} mA",
+    "pacingStopped": "Стимуляцію зупинено",
+    "pacingInProgress": "Триває стимуляція",
+    "spo2NoSensor": "SpO2: Датчик не виявлено",
+    "spo2Searching": "SpO2: Пошук пульсу",
+    "spo2LowPerfusion": "SpO2: Низька перфузія",
+    "advisoryCohb": "Попередження: COHb > 10%",
+    "advisoryMethb": "Попередження: MetHb > 3%",
+    "nibpInitializing": "NIBP ініціалізація",
+    "nibpCheckCuff": "NIBP Перевірте манжету",
+    "nibpWeakPulse": "NIBP Слабкий пульс",
+    "nibpMotion": "NIBP Рух",
+    "nibpTimeOut": "NIBP Тайм-аут",
+    "nibpOverpressure": "NIBP Надмірний тиск",
+    "nibpAirLeak": "NIBP Витік повітря",
+    "autoNibpCancelled": "Авто NIBP скасовано",
+    "co2Initializing": "CO2 ініціалізація",
+    "co2Autozero": "CO2 Автообнулення",
+    "co2LineOff": "CO2 Лінію відключено",
+    "acquiringTwelveLead": "Запис 12 відведень",
+    "analyzingTwelveLead": "Аналіз 12 відведень",
+    "noisyTwelveLead": "Шум у даних! Натисніть 12-LEAD для прийняття",
+    "twelveLeadStopped": "12 відведень зупинено",
+    "twelveLeadUnavailable": "ЕКГ у 12 відведеннях недоступна",
+    "connectChestLeads": "Підключіть грудні відведення",
+    "excessiveNoiseTwelveLead": "Надмірний шум - 12 відведень скасовано",
+    "batteryLow": "Батарея {battery} розряджена",
+    "replaceBattery": "Замініть батарею {battery}",
+    "cannotChargeBattery": "Неможливо зарядити батарею {battery}",
+    "cannotChargeBatteries": "Неможливо зарядити батареї",
+    "selfTestPassed": "Самотест пройдено",
+    "selfTestFailed": "Самотест не пройдено",
+    "attemptingToTransmit": "Спроба передачі",
+    "connectingTo": "Підключення до {site}",
+    "transmittingTo": "Передача на {site}",
+    "transmissionCompleted": "Передачу завершено",
+    "transmissionCancelled": "Передачу скасовано",
+    "noSitesDefined": "Пункти не визначено",
+    "alarmNoBreath": "Тривога Апное {counter}",
+    "transmittedPercent": "Передано {percent} %"
+  },
+  "menu": {
+    "notImplemented": {
+      "title": "Не реалізовано"
+    },
+    "twelveLeadAge": {
+      "title": "12 відведень / Вік",
+      "line": "Введіть вік пацієнта"
+    },
+    "twelveLeadSex": {
+      "title": "12 відведень / Стать",
+      "line": "Вкажіть стать пацієнта"
+    },
+    "twelveLeadPrompt": {
+      "footer": "Оберіть обертанням Speed Dial",
+      "value": {
+        "female": "Жіноча",
+        "male": "Чоловіча"
+      }
+    },
+    "lead": {
+      "title": "Відведення",
+      "row": {
+        "paddles": "Paddles",
+        "i": "I",
+        "ii": "II",
+        "iii": "III",
+        "avr": "aVR",
+        "avl": "aVL",
+        "avf": "aVF",
+        "iiCo2": "II, ---, CO2"
+      }
+    },
+    "size": {
+      "title": "Розмір"
+    },
+    "hr": {
+      "title": "HR",
+      "row": {
+        "qrsVolume": "Гучність QRS"
+      }
+    },
+    "spo2": {
+      "title": "SpO2_COHb_MetHb",
+      "row": {
+        "parameter": "Параметр",
+        "spo2Volume": "Гучність SpO2",
+        "sensitivity": "Чутливість",
+        "averagingTime": "Час усереднення"
+      },
+      "value": {
+        "spo2": "SpO2",
+        "cohb": "COHb",
+        "methb": "MetHb",
+        "normal": "Нормальна",
+        "high": "Висока",
+        "seconds": "{seconds} s"
+      }
+    },
+    "nibp": {
+      "title": "NIBP",
+      "row": {
+        "start": "Старт",
+        "interval": "Інтервал",
+        "initialPressure": "Початковий тиск"
+      },
+      "value": {
+        "off": "Вимк.",
+        "minutes": "{minutes} min",
+        "pressure": "{pressure} mmHg"
+      }
+    },
+    "co2": {
+      "title": "CO2",
+      "row": {
+        "scale": "Масштаб"
+      },
+      "value": {
+        "autoscale": "Автомасштаб",
+        "range": "0-{max}"
+      }
+    },
+    "channel": {
+      "title": "Канал {channel}",
+      "row": {
+        "waveform": "Крива"
+      },
+      "waveform": {
+        "none": "Немає",
+        "cascadingEcg": "Каскадна ЕКГ",
+        "ecg": "ЕКГ",
+        "spo2": "SpO2",
+        "co2": "CO2",
+        "p1": "P1",
+        "p2": "P2",
+        "trend": "Тренд"
+      }
+    },
+    "options": {
+      "title": "Параметри",
+      "item": {
+        "patient": "Пацієнт...",
+        "pacing": "Стимуляція...",
+        "dateTime": "Дата/час...",
+        "alarmVolume": "Гучність тривоги...",
+        "archives": "Архів...",
+        "print": "Друк...",
+        "userTest": "Тест користувача"
+      }
+    },
+    "events": {
+      "event": {
+        "generic": "Загальна",
+        "oxygen": "Кисень",
+        "ivAccess": "в/в доступ",
+        "nitroglycerin": "Нітрогліцерин",
+        "morphine": "Морфін",
+        "cancelLast": "Скасувати останню",
+        "intubation": "Інтубація",
+        "cpr": "СЛР",
+        "epinephrine": "Адреналін",
+        "atropine": "Атропін",
+        "lidocaine": "Лідокаїн",
+        "asa": "ASA",
+        "heparin": "Гепарин",
+        "thrombolytic": "Тромболітик",
+        "glucose": "Глюкоза",
+        "naloxone": "Налоксон",
+        "transport": "Транспортування",
+        "adenosine": "Аденозин",
+        "vasopressin": "Вазопресин",
+        "amiodarone": "Аміодарон",
+        "dopamine": "Дофамін",
+        "bicarb": "Бікарбонат"
+      }
+    },
+    "transmit": {
+      "title": "Передача",
+      "row": {
+        "send": "Надіслати",
+        "report": "Звіт",
+        "site": "Пункт",
+        "cancel": "Скасувати..."
+      },
+      "value": {
+        "twelveLead": "ЕКГ у 12 відведеннях",
+        "eventSummary": "Підсумок подій",
+        "site": "{site}"
+      }
+    }
+  },
+  "setup": {
+    "group": {
+      "general": "Загальні",
+      "manual": "Ручний режим",
+      "aed": "AED",
+      "metronome": "Метроном",
+      "pacing": "Стимуляція",
+      "monitoring": "Моніторинг",
+      "twelveLead": "ЕКГ у 12 відведеннях",
+      "events": "Події",
+      "alarms": "Тривоги",
+      "eventSummary": "Підсумок подій",
+      "printer": "Принтер",
+      "transmission": "Передача",
+      "co2": "CO2",
+      "simulation": "Симуляція"
+    },
+    "derived": {
+      "startMode": "Режим запуску",
+      "manual": "Ручний",
+      "aed": "AED",
+      "advisory": "Дорадчий"
+    },
+    "field": {
+      "general": {
+        "menuTimeoutS": "Тайм-аут меню",
+        "lineFilterHz": "Мережевий фільтр",
+        "clockMode": "Режим годинника",
+        "language": "Мова",
+        "siteNumber": "Номер пункту",
+        "deviceId": "ID пристрою",
+        "autoLog": "Автозапис",
+        "trendSummaryInEventSummary": "Тренд у підсумку подій"
+      },
+      "manual": {
+        "internalPaddlesDefaultEnergyJ": "Енергія внутрішніх електродів за замовчуванням",
+        "syncAfterShock": "Синхронізація після розряду",
+        "padsDefaultEnergyJ": "Енергія електродів за замовчуванням",
+        "energyProtocolJ": "Енергетичний протокол",
+        "voicePrompts": "Голосові підказки",
+        "shockTone": "Тон розряду",
+        "manualAccess": "Доступ до ручного режиму"
+      },
+      "aed": {
+        "passcode": "Код",
+        "energyProtocolJ": "Енергетичний протокол",
+        "autoAnalyze": "Автоматичний аналіз",
+        "motionDetection": "Виявлення руху",
+        "pulseCheck": "Перевірка пульсу",
+        "stackedShocks": "Серійні розряди",
+        "cprTimeAfterShockS": "Тривалість СЛР після розряду",
+        "cprTimeAfterNoShockS": "Тривалість СЛР без розряду",
+        "initialCpr": "Початкова СЛР",
+        "initialCprTimeS": "Тривалість початкової СЛР",
+        "preShockCprS": "СЛР перед розрядом"
+      },
+      "metronome": {
+        "metronome": "Метроном",
+        "adultNoAirwayRatio": "Дорослий, без забезпечення дихальних шляхів",
+        "adultAirwayRatio": "Дорослий, із забезпеченням дихальних шляхів",
+        "youthNoAirwayRatio": "Дитина, без забезпечення дихальних шляхів",
+        "youthAirwayRatio": "Дитина, із забезпеченням дихальних шляхів"
+      },
+      "pacing": {
+        "ratePpm": "Частота",
+        "currentMa": "Струм",
+        "mode": "Режим",
+        "internalPacerDetection": "Виявлення внутрішнього кардіостимулятора"
+      },
+      "monitoring": {
+        "channel1Default": "Канал 1 за замовчуванням",
+        "channel2": "Канал 2",
+        "channel3": "Канал 3",
+        "spo2Tone": "Тон SpO2",
+        "co2Units": "Одиниці CO2",
+        "nibpInitialPressureMmHg": "Початковий тиск NIBP",
+        "nibpIntervalMin": "Інтервал NIBP",
+        "temperatureUnit": "Одиниці температури",
+        "trends": "Тренди"
+      },
+      "twelveLead": {
+        "autoTransmit": "Автоматична передача",
+        "interpretation": "Інтерпретація",
+        "format": {
+          "channelCount": "Формат, канали",
+          "arrangement": "Формат, розташування"
+        },
+        "autoPrint": "Автоматичний друк"
+      },
+      "events": {
+        "eventKeys": "Список подій"
+      },
+      "alarms": {
+        "alarmVolume": "Гучність",
+        "alarmsAtPowerOn": "Тривоги після ввімкнення",
+        "vfVtAlarmAtPowerOn": "Тривога ФШ/ШТ після ввімкнення"
+      },
+      "eventSummary": {
+        "format": "Формат"
+      },
+      "printer": {
+        "autoPrintOnDefibrillation": "Автоматичний друк при дефібриляції",
+        "autoPrintOnPacing": "Автоматичний друк при стимуляції",
+        "autoPrintOnCheckPatient": "Автоматичний друк при перевірці пацієнта",
+        "autoPrintOnShockAdvisory": "Автоматичний друк при рекомендації розряду",
+        "autoPrintOnPatientAlarms": "Автоматичний друк при тривогах пацієнта",
+        "autoPrintOnEvents": "Автоматичний друк при подіях",
+        "autoPrintOnInitialRhythm": "Автоматичний друк початкового ритму",
+        "ecgMode": "Режим ЕКГ",
+        "alarmWaveformsInEventSummary": "Криві тривог у підсумку подій",
+        "eventWaveformsInEventSummary": "Криві подій у підсумку подій",
+        "vitalsWaveformsInEventSummary": "Криві життєвих показників у підсумку подій"
+      },
+      "transmission": {
+        "defaultReport": "Звіт за замовчуванням",
+        "sites": "Пункти",
+        "defaultSite": "Пункт за замовчуванням",
+        "wireless": "Бездротовий зв’язок"
+      },
+      "co2": {
+        "btpsCorrection": "Корекція BTPS"
+      },
+      "simulation": {
+        "battery1": "Батарея 1",
+        "battery2": "Батарея 2",
+        "auxiliaryPower": "Допоміжне живлення",
+        "selfTestResult": "Результат самотесту",
+        "startMode": "Запуск після ввімкнення",
+        "qrsVolumeAtPowerOn": "Гучність QRS після ввімкнення"
+      }
+    },
+    "hint": {
+      "general": {
+        "menuTimeoutS": "Меню стимуляції, віку для 12 відведень і передачі завжди мають 30 s.",
+        "lineFilterHz": "Без видимого ефекту.",
+        "siteNumber": "До 14 символів.",
+        "deviceId": "До 14 символів."
+      },
+      "manual": {
+        "internalPaddlesDefaultEnergyJ": "Внутрішні електроди не симулюються.",
+        "padsDefaultEnergyJ": "У списку немає 20 і 30 J.",
+        "energyProtocolJ": "Неактивний або список рівнів."
+      },
+      "aed": {
+        "passcode": "Чотири цифри.",
+        "energyProtocolJ": "Три зростаючі рівні від 150 до 360 J."
+      },
+      "co2": {
+        "btpsCorrection": "Без видимого ефекту."
+      },
+      "simulation": {
+        "startMode": "Миттєвий: після ввімкнення монітор одразу готовий, заставка й самотест пропускаються, звучить лише тон ввімкнення. Реалістичний: повний запуск (8 s).",
+        "qrsVolumeAtPowerOn": "Звук QRS, з яким стартує монітор (0 = вимкнено). Меню області HR змінює його на тренування; тон SpO2 має власний перемикач (Моніторинг)."
+      }
+    },
+    "choice": {
+      "seconds": {
+        "5": "5 s",
+        "10": "10 s",
+        "15": "15 s",
+        "30": "30 s",
+        "45": "45 s",
+        "60": "60 s",
+        "90": "90 s",
+        "120": "120 s",
+        "180": "180 s",
+        "1800": "30 min"
+      },
+      "hertz": {
+        "50": "50 Hz",
+        "60": "60 Hz"
+      },
+      "joules": {
+        "2": "2 J",
+        "3": "3 J",
+        "4": "4 J",
+        "5": "5 J",
+        "6": "6 J",
+        "7": "7 J",
+        "8": "8 J",
+        "9": "9 J",
+        "10": "10 J",
+        "15": "15 J",
+        "20": "20 J",
+        "30": "30 J",
+        "50": "50 J",
+        "70": "70 J",
+        "100": "100 J",
+        "125": "125 J",
+        "150": "150 J",
+        "175": "175 J",
+        "200": "200 J",
+        "225": "225 J",
+        "250": "250 J",
+        "275": "275 J",
+        "300": "300 J",
+        "325": "325 J",
+        "360": "360 J"
+      },
+      "mmHg": {
+        "80": "80 mmHg",
+        "100": "100 mmHg",
+        "120": "120 mmHg",
+        "140": "140 mmHg",
+        "160": "160 mmHg",
+        "180": "180 mmHg"
+      },
+      "minutes": {
+        "2": "2 min",
+        "3": "3 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min"
+      },
+      "off": {
+        "off": "Вимкнено"
+      },
+      "clockMode": {
+        "realTime": "Реальний час",
+        "elapsed": "З моменту ввімкнення"
+      },
+      "language": {
+        "en": "Англійська",
+        "cs": "Чеська",
+        "uk": "Українська"
+      },
+      "manualAccess": {
+        "manualDirect": "Ручний, напряму",
+        "aedDirect": "AED, напряму",
+        "aedConfirmOnce": "AED, підтвердити один раз",
+        "aedConfirmAlways": "AED, підтверджувати завжди",
+        "aedPasscodeOnce": "AED, код один раз",
+        "aedPasscodeAlways": "AED, код завжди",
+        "aedRestricted": "AED, обмежено"
+      },
+      "autoAnalyze": {
+        "afterFirstShock": "Після першого розряду"
+      },
+      "pulseCheck": {
+        "always": "Завжди",
+        "afterSecondNsa": "Після другої рекомендації без розряду",
+        "afterEveryNsa": "Після кожної рекомендації без розряду",
+        "never": "Ніколи"
+      },
+      "initialCpr": {
+        "analyzeFirst": "Спочатку аналіз",
+        "cprFirst": "Спочатку СЛР"
+      },
+      "channel": {
+        "paddles": "Електроди",
+        "none": "Немає",
+        "cascade": "Каскад",
+        "spo2": "SpO2",
+        "co2": "CO2",
+        "p1": "P1",
+        "p2": "P2",
+        "trend": "Тренд",
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V1": "V1",
+        "V2": "V2",
+        "V3": "V3",
+        "V4": "V4",
+        "V5": "V5",
+        "V6": "V6"
+      },
+      "co2Units": {
+        "mmHg": "mmHg",
+        "kPa": "kPa",
+        "volPercent": "об. %"
+      },
+      "temperatureUnit": {
+        "celsius": "Цельсій",
+        "fahrenheit": "Фаренгейт"
+      },
+      "channelCount": {
+        "3": "3 канали",
+        "4": "4 канали"
+      },
+      "arrangement": {
+        "standard": "Стандартна",
+        "cabrera": "Cabrera"
+      },
+      "summaryFormat": {
+        "short": "Короткий",
+        "medium": "Середній",
+        "long": "Довгий"
+      },
+      "ecgMode": {
+        "monitor": "Монітор",
+        "diagnostic": "Діагностичний"
+      },
+      "report": {
+        "twelveLead": "12 відведень",
+        "eventSummary": "Підсумок подій",
+        "vitalSigns": "Життєві показники",
+        "snapshot": "Знімок"
+      },
+      "pacingMode": {
+        "demand": "На вимогу",
+        "nonDemand": "Фіксований"
+      },
+      "selfTest": {
+        "pass": "Пройдено",
+        "fail": "Не пройдено"
+      },
+      "startMode": {
+        "instant": "Миттєвий",
+        "realistic": "Реалістичний"
+      }
+    }
+  }
+}

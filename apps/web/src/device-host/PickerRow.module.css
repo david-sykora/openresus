@@ -1,0 +1,153 @@
+/* One model of the participant's picker in the paper look (MP-22, MP-24, MP-28): a 2 px outlined card, a
+   band with the device picture on top (a model without a picture has none), then the
+   text row: the name bold and the kind under it, a chevron at the end. A locked card has a hairline
+   border, a grey picture and a lock. */
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+/* The card is a column: the band, then the text row. It clips the band to its corners. */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 4.75rem;
+  overflow: hidden;
+  color: var(--color-ink);
+  text-decoration: none;
+  background-color: var(--color-paper);
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+
+/* The text row takes the height a taller neighbour gives the card, its content stays centred (MP-30). */
+.body {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  gap: var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: 0.625rem var(--app-space-4);
+}
+
+/* The text row under a band: 12 px above, 14 px below (MP-30). */
+.band + .body {
+  padding: 0.75rem var(--app-space-4) 0.875rem;
+}
+
+/* The band is as high for every model, so the picture never changes the size of a card (MP-29). The
+   picture is contained and stands on the lower edge, as the device box of the landing page. */
+.band {
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+  height: 10rem;
+  padding: 1rem 1.25rem 0;
+  background-color: var(--color-soft);
+  border-bottom: var(--border-width) solid var(--color-hairline);
+}
+
+/* Two classes win over the `.image` of `LazyPicture`, whichever stylesheet comes first. */
+.band .picture {
+  object-position: bottom;
+}
+
+.row:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* A model the chosen scenario cannot run: not a link, a hairline instead of the text colour, still
+   reachable with the keyboard (MP-24). */
+.locked {
+  cursor: not-allowed;
+  border-color: var(--color-hairline);
+}
+
+/* The picture of a locked card is grey and faint (MP-33); it is faint only once it is loaded, so the
+   fade-in of the picture stays. */
+.locked .picture {
+  filter: grayscale(1);
+}
+
+.locked [data-loaded="true"] .picture {
+  opacity: 0.4;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* The name of a card with a band has a line height of 1.25 (MP-30). */
+.band + .body .name {
+  line-height: 1.25;
+}
+
+.kind,
+.reason {
+  font-size: var(--font-size-small);
+  color: var(--color-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.reason {
+  margin-top: 0.125rem;
+}
+
+.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (--split) {
+  .row {
+    min-height: 6.5rem;
+  }
+
+  .body {
+    gap: var(--app-space-4);
+    padding: var(--app-space-4) var(--app-space-5);
+  }
+
+  .band + .body {
+    padding: var(--app-space-4) 1.25rem 1.125rem;
+  }
+
+  .band {
+    height: 13.5rem;
+    padding: 1.25rem 1.75rem 0;
+  }
+
+  .text {
+    gap: var(--app-space-1);
+  }
+
+  .name {
+    font-size: 1.375rem;
+  }
+
+  .kind,
+  .reason {
+    font-size: var(--font-size-body);
+  }
+
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

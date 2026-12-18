@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.webp binary
+*.mp3 binary
+*.ttf binary

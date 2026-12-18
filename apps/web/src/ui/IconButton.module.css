@@ -1,0 +1,54 @@
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-md);
+  min-width: var(--target-min);
+  height: var(--control-md);
+  min-height: var(--target-min);
+  padding: 0;
+  font: inherit;
+  font-size: var(--font-size-heading);
+  line-height: 1;
+  color: var(--color-text);
+  cursor: pointer;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition-duration: var(--motion-duration);
+  transition-property: background-color, color, border-color;
+}
+
+/* 32 x 28 px visible with a 1 px border, so the padding box is 30 x 26 px; the pseudo element reaches
+   7 px further left and right and 9 px above and below, so the target is 44 x 44 px (MX-07). */
+.compact {
+  position: relative;
+  width: 2rem;
+  min-width: 2rem;
+  height: 1.75rem;
+  min-height: 1.75rem;
+}
+
+.compact::after {
+  position: absolute;
+  inset: -0.5625rem -0.4375rem;
+  content: "";
+}
+
+.button:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.button:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.button:active:enabled {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-accent);
+}

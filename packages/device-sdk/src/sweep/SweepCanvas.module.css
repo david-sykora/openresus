@@ -1,0 +1,5 @@
+/* Device scene rules (UI-01, UI-02): px only, no media or container queries. */
+.canvas {
+  position: absolute;
+  display: block;
+}

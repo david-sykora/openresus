@@ -1,0 +1,634 @@
+{
+  "name": "MonitorB8",
+  "profileHint": "Položky skupiny Simulace platí hned, ostatní nastavení při příštím zapnutí.",
+  "frontPanel": {
+    "imageAlt": "Zobrazovací jednotka MonitorB8"
+  },
+  "control": {
+    "powerButton": "Tlačítko zapnutí a pohotovosti",
+    "knob": "Otočný ovladač"
+  },
+  "screen": {
+    "welcomeWordmark": "MonitorB8",
+    "welcomeSubtitle": "Kritická péče",
+    "poweringDownTitle": "Vypínání",
+    "windowHr": "HR",
+    "windowSpo2": "SpO2",
+    "windowCo2": "CO2",
+    "windowNibp": "NIBP",
+    "unitPerMin": "/min",
+    "unitPercent": "%",
+    "unitMmHg": "mmHg",
+    "unitCelsius": "°C",
+    "limitOff": "VYP",
+    "prefixSys": "SYS",
+    "prefixDia": "DIA",
+    "prefixMean": "M",
+    "labelEt": "Et",
+    "linePr": "PR {value} /min",
+    "lineFi": "Fi {value}",
+    "lineRr": "RR {value} /min",
+    "wavePleth": "Pleth",
+    "waveCo2": "CO2",
+    "waveFilter": "Monit. filtr",
+    "waveCalibration": "1 mV",
+    "sourceEcg": "ECG",
+    "sourcePleth": "Pleth",
+    "nibpCuffSize": "Dospělý",
+    "lineCuff": "Manžeta {value}",
+    "nibpModeManual": "Ručně",
+    "nibpModeAuto": "Auto",
+    "nibpModeStat": "STAT",
+    "tempOff": "Vyp",
+    "audioOffApnea": "APN",
+    "audioOffEcg": "EKG",
+    "audioOffApneaEcg": "APN EKG",
+    "audioOffAll": "VŠE"
+  },
+  "menuBar": {
+    "alarmsSetup": "Nastavení\nalarmů",
+    "monitorSetup": "Nastavení\nmonitoru",
+    "procedures": "Postupy",
+    "dataPages": "Data a\nstránky",
+    "trends": "Trendy",
+    "printWaveforms": "Tisk\nkřivek",
+    "freezeSnapshot": "Zmrazit/\nSnímek",
+    "nibpStart": "NIBP\nStart",
+    "nibpCancel": "NIBP\nZrušit",
+    "nibpAutoStart": "NIBP Auto\nStart",
+    "nibpAutoStop": "NIBP Auto\nStop",
+    "zeroAll": "Vynulovat\ntlaky"
+  },
+  "menu": {
+    "title": {
+      "monitorSetup": "Nastavení monitoru",
+      "procedures": "Postupy",
+      "alarmsSetup": "Nastavení alarmů",
+      "ecg": "EKG",
+      "spo2": "SpO2",
+      "nibp": "Neinvazivní krevní tlak",
+      "co2": "Plyny dýchacích cest",
+      "temperature": "Teplota"
+    },
+    "tab": {
+      "mainSetup": "Hlavní\nnastavení",
+      "defaultsService": "Výchozí\na servis",
+      "alarmLimits": "Meze\nalarmů",
+      "alarmPriorities": "Priority\nalarmů",
+      "arrhythmia": "Arytmie",
+      "audibleVisual": "Zvuk a\nsvětlo",
+      "pauseMonitoring": "Pauza\nmonitorování",
+      "ecg": "EKG",
+      "st": "ST",
+      "qt": "QT",
+      "setup": "Nastavení",
+      "advanced": "Rozšířené",
+      "hrPrAlarms": "Alarmy HR/PR",
+      "pvcSvcAlarms": "Alarmy PVC/SVC",
+      "spo2": "SpO2",
+      "spo2Second": "SpO2(2)",
+      "alarms": "Alarmy",
+      "co2": "CO2",
+      "t1": "T1",
+      "t2": "T2"
+    },
+    "button": {
+      "screenSetup": "Nastavení obrazovky",
+      "colors": "Barvy",
+      "soundVolumes": "Hlasitosti\nzvuků",
+      "parameterSetup": "Nastavení\nparametrů",
+      "touchscreenOff": "Dotykový\ndispl. VYP",
+      "batteryStatus": "Stav baterie",
+      "admitDischarge": "Přijetí/\nPropuštění",
+      "standby": "Pohotovost",
+      "printing": "Tisk",
+      "defaultSetup": "Výchozí nastavení",
+      "ipCalibration": "IP kalibrace",
+      "serviceCalibrations": "Servisní kalibrace",
+      "service": "Servis",
+      "cardiacOutput": "Srdeční\nvýdej",
+      "catheterInsertion": "Zavedení\nkatétru",
+      "wedge": "Zaklínění",
+      "twelveLeadAnalysis": "12 svodů,\nanalýza",
+      "stTrends": "Trendy ST",
+      "spirometryLoops": "Spirometrické\nsmyčky",
+      "timers": "Časovače",
+      "updateLeadSet": "Aktualizovat sadu svodů",
+      "ecgSource": "Zdroj ECG",
+      "ecgTwelveLeadAnalysis": "Analýza 12 svodů",
+      "allEcgWaveforms": "Všechny\nkřivky ECG",
+      "startManualNibp": "Spustit ruční NIBP",
+      "cancelNibp": "Zrušit NIBP",
+      "startCycling": "Spustit cyklus",
+      "stopCycling": "Zastavit cyklus",
+      "startStat": "Spustit STAT",
+      "stopStat": "Zastavit STAT",
+      "autoLimits": "Automatické meze",
+      "defaultLimits": "Výchozí meze",
+      "undoSettings": "Vrátit změny",
+      "delaysInfo": "Info o zpožděních",
+      "groupEcg": "EKG",
+      "groupInvasive": "Invazivní tlaky",
+      "groupOther": "Ostatní parametry",
+      "activateAllAudible": "Aktivovat všechny\nzvukové alarmy",
+      "pauseAll5": "Pozastavit veškerý\nzvuk na 5 min"
+    },
+    "exit": {
+      "close": "Zavřít",
+      "previousMenu": "Předchozí menu"
+    },
+    "field": {
+      "ecg1Lead": "Svod ECG 1",
+      "ecg2Lead": "Svod ECG 2",
+      "ecg3Lead": "Svod ECG 3",
+      "vaLeadPosition": "Poloha\nsvodu Va",
+      "beatVolume": "Hlasitost tepů",
+      "beatSource": "Zdroj tepů",
+      "size": "Velikost",
+      "hemoSweepSpeed": "Hemo rychlost\nposuvu",
+      "primaryHrSource": "Primární\nzdroj HR",
+      "showPulseRate": "Zobrazit\nfrekvenci pulzu",
+      "averaging": "Průměrování",
+      "sensitivity": "Citlivost",
+      "variableBeatToneSource": "Zdroj\nproměnného tónu",
+      "scale": "Měřítko",
+      "co2SweepSpeed": "Rychlost posuvu\nCO2",
+      "showWithEtco2": "Zobrazit s EtCO2",
+      "fio2Level": "Úroveň FiO2",
+      "n2oLevel": "Úroveň N2O",
+      "measurement": "Měření",
+      "label": "Označení",
+      "nibpAuto": "NIBP\nAuto",
+      "cycleTime": "Doba\ncyklu",
+      "completedNibpVolume": "Hlasitost\ndokončení NIBP",
+      "displayFormat": "Formát\nzobrazení",
+      "cuffSize": "Velikost manžety",
+      "autoInitialInflate": "Auto počáteční\nnafouknutí",
+      "initPressure": "Počáteční tlak\nmmHg",
+      "volumeFor": "Hlasitost alarmů pro:",
+      "volumeHighMedium": "Vysoká a střední priorita",
+      "volumeLow": "Nízká priorita",
+      "alarmLight": "Alarmové světlo\n%",
+      "audioOffHeading": "Trvale vypnout zvukové alarmy",
+      "primaryHrSourceLabel": "Primární zdroj HR:"
+    },
+    "choice": {
+      "primaryHr": "Primární HR",
+      "ecg": "ECG",
+      "pleth": "Pleth",
+      "auto": "AUTO",
+      "spo2": "SpO2",
+      "spo2Second": "SpO2(2)",
+      "off": "Vyp",
+      "on": "Zap",
+      "normal": "Normální",
+      "maximum": "Maximum",
+      "sysDiaMean": "Sys/Dia (střední)",
+      "meanSysDia": "(střední) Sys/Dia",
+      "cuffAdult": "Dospělý",
+      "cuffChild": "Dítě",
+      "cuffInfant": "Kojenec",
+      "nibpAutoOn": "ZAP",
+      "audioOffApnea": "Zvuk apnoe\nvypnut",
+      "audioOffEcg": "Zvuk EKG\nvypnut",
+      "audioOffApneaEcg": "Zvuk apnoe a\nEKG vypnut",
+      "audioOffAll": "Zvuk všech\nalarmů vypnut"
+    },
+    "alarm": {
+      "bar": {
+        "hr": "HR\nEKG",
+        "hrCritical": "HR EKG\nkrit.",
+        "spo2": "SpO2",
+        "spo2Critical": "SpO2\nkrit.",
+        "prSpo2": "PR\nSpO2",
+        "nibpSys": "NIBP\nsys.",
+        "nibpMean": "NIBP\nstř.",
+        "nibpDia": "NIBP\ndia.",
+        "etco2": "CO2\nET",
+        "rrCo2": "RR\nCO2",
+        "t1": "T1"
+      },
+      "heading": {
+        "source": "Zdroj",
+        "value": "Hodnota /min",
+        "high": "Horní",
+        "low": "Dolní",
+        "alarmOn": "Alarm zap"
+      },
+      "row": {
+        "hr": "HR(EKG)\nTachy/Brady",
+        "hrCritical": "Kritické\nTachy/Brady",
+        "pr": "PR(SpO2)"
+      },
+      "column": {
+        "spo2": "SpO2",
+        "spo2Critical": "SpO2 kritická",
+        "prSpo2": "PR SpO2",
+        "nibpSys": "Sys",
+        "nibpMean": "Stř",
+        "nibpDia": "Dia",
+        "etco2": "EtCO2",
+        "rrCo2": "RR",
+        "apnea": "Apnoe (CO2)",
+        "t1": "T1"
+      },
+      "choice": {
+        "alarmOn": "Alarm zap",
+        "alarmOff": "Alarm vyp",
+        "criticalAlarmOn": "Kritický alarm zap",
+        "criticalAlarmOff": "Kritický alarm vyp"
+      }
+    },
+    "priority": {
+      "tachy": "Tachy/PR vysoká",
+      "brady": "Brady/PR nízká",
+      "leadsOff": "Svody EKG odpojeny",
+      "vTach": "VT",
+      "spo2High": "SpO2 vysoká",
+      "spo2Low": "SpO2 nízká",
+      "spo2ProbeOff": "Sonda SpO2 odpojena",
+      "nibp": "NIBP vysoký/nízký",
+      "temperature": "Teplota vysoká/nízká",
+      "co2": "CO2 vysoké/nízké",
+      "rrCo2": "RR (CO2) vysoká/nízká",
+      "apneaCo2": "Apnoe (CO2)"
+    }
+  },
+  "twelveLead": {
+    "title": {
+      "view": "Analýza 12 svodů",
+      "settings": "Nastavení 12 svodů",
+      "savedReports": "Uložené zprávy"
+    },
+    "key": {
+      "settings": "Nastavení",
+      "now": "12 svodů nyní",
+      "sendToServer": "Odeslat na server",
+      "print": "Tisk",
+      "serverPrint": "Server + tisk",
+      "delete": "Smazat",
+      "stabilizeBaseline": "Stabilizovat izolinii",
+      "savedReports": "Uložené zprávy",
+      "realTimeView": "Zobrazení v reálném čase",
+      "filter": "Filtr",
+      "view": "Zobrazit",
+      "confirm": "Potvrdit",
+      "cancel": "Zrušit"
+    },
+    "field": {
+      "name": "Jméno:",
+      "mrn": "MRN:",
+      "gender": "Pohlaví",
+      "age": "Věk"
+    },
+    "choice": {
+      "male": "Muž",
+      "female": "Žena",
+      "unset": "---"
+    },
+    "reportFilter": "Diagnostický (0,56 - 150 Hz)"
+  },
+  "msg": {
+    "leadsOff": "Svody odpojeny",
+    "leadsOffWave": "Svody odpojeny",
+    "leadOffRa": "Svod RA odpojen",
+    "leadOffLa": "Svod LA odpojen",
+    "leadOffLl": "Svod LL odpojen",
+    "leadOffRl": "Svod RL odpojen",
+    "leadOffV": "Svod V odpojen",
+    "leadOffV1": "Svod V1 odpojen",
+    "leadOffV2": "Svod V2 odpojen",
+    "leadOffV3": "Svod V3 odpojen",
+    "leadOffV4": "Svod V4 odpojen",
+    "leadOffV5": "Svod V5 odpojen",
+    "leadOffV6": "Svod V6 odpojen",
+    "leadChanged": "Svod změněn",
+    "tachy": "Tachy",
+    "brady": "Brady",
+    "asystole": "Asystolie",
+    "vfibVtach": "VF/VT",
+    "vtach": "VT",
+    "spo2ProbeOff": "Sonda SpO2 odpojena",
+    "probeOff": "Sonda odpojena",
+    "noSpo2Pulse": "Žádný puls SpO2",
+    "noPulse": "Žádný puls",
+    "lowPerfusion": "Nízká perfuze",
+    "spo2Artifact": "Artefakt",
+    "spo2High": "SpO2 vysoká",
+    "spo2Low": "SpO2 nízká",
+    "prHigh": "PR(SpO2) vysoká",
+    "prLow": "PR(SpO2) nízká",
+    "nibpWeakPulsation": "Slabá pulzace",
+    "nibpArtifacts": "Artefakty",
+    "nibpLongMeasTime": "Dlouhá doba měř.",
+    "nibpCuffOverpress": "Přetlak v manžetě",
+    "nibpAirLeakage": "Únik vzduchu",
+    "nibpCuffLoose": "Manžeta uvolněná",
+    "checkNibp": "Zkontrolujte NIBP",
+    "nibpAirLeakageAlarm": "NIBP únik vzduchu",
+    "nibpCuffOcclusion": "NIBP okluze manžety",
+    "nibpCuffLooseAlarm": "NIBP manžeta uvolněná",
+    "nibpLimits": {
+      "sysHigh": "NIBP Sys vysoký",
+      "sysLow": "NIBP Sys nízký",
+      "diaHigh": "NIBP Dia vysoký",
+      "diaLow": "NIBP Dia nízký",
+      "meanHigh": "NIBP střední vysoký",
+      "meanLow": "NIBP střední nízký"
+    },
+    "co2Calibrating": "Kalibrace",
+    "checkSampleLine": "Zkontrolujte odběrovou hadičku",
+    "apneaDeactivated": "Apnoe deaktivována",
+    "co2OverScale": "Nad rozsahem stupnice",
+    "apneaCo2": "Apnoe (CO2)",
+    "etco2High": "EtCO2 vysoké",
+    "etco2Low": "EtCO2 nízké",
+    "rrCo2High": "RR (CO2) vysoká",
+    "rrCo2Low": "RR (CO2) nízká",
+    "noTempSensor": "Čidlo nezjištěno",
+    "t1High": "T1 vysoká",
+    "t1Low": "T1 nízká",
+    "l12CableOff": "Kabel odpojen",
+    "l12NoCable": "Žádný kabel s 10 nebo 6 svody",
+    "l12VLeadsOff": "Svody V odpojeny",
+    "l12DiagLeadsNeeded": "Potřeba 12 diagnostických svodů",
+    "l12GenderNotDefined": "Pohlaví není určeno",
+    "l12CollectingWave": "Čekejte - sběr křivky",
+    "notImplemented": "Není\nimplementováno"
+  },
+  "setup": {
+    "group": {
+      "general": "Obecné",
+      "ecg": "EKG",
+      "spo2": "SpO2",
+      "nibp": "NIBP",
+      "co2": "CO2",
+      "temperature": "Teplota",
+      "alarms": "Alarmy",
+      "sounds": "Zvuky",
+      "twelveLead": "12svodové EKG",
+      "simulation": "Simulace"
+    },
+    "field": {
+      "general": {
+        "language": "Jazyk",
+        "profileName": "Název profilu"
+      },
+      "ecg": {
+        "ecg1Lead": "Svod EKG 1",
+        "ecg2Lead": "Svod EKG 2",
+        "ecg3Lead": "Svod EKG 3",
+        "size": "Velikost EKG",
+        "hemoSweepSpeedMmPerS": "Rychlost posuvu EKG a plethu",
+        "beatVolume": "Hlasitost tónu tepu",
+        "beatSource": "Zdroj tónu tepu",
+        "primaryHrSource": "Primární zdroj HR"
+      },
+      "spo2": {
+        "size": "Velikost plethu",
+        "showPulseRate": "Zobrazit pulzovou frekvenci",
+        "averagingS": "Průměrování SpO2",
+        "variableBeatToneSource": "Zdroj proměnného tónu tepu"
+      },
+      "nibp": {
+        "cycleTimeMin": "Cyklus NIBP",
+        "completedVolume": "Hlasitost dokončeného NIBP",
+        "displayFormat": "Formát zobrazení NIBP",
+        "cuffSize": "Velikost manžety",
+        "autoInitialInflate": "Automatické počáteční nafouknutí",
+        "initPressureMmHg": "Počáteční tlak (mmHg)"
+      },
+      "co2": {
+        "scaleMaxMmHg": "Rozsah CO2",
+        "sweepSpeedMmPerS": "Rychlost posuvu CO2"
+      },
+      "temperature": {
+        "measurement": "Měření teploty",
+        "label": "Označení teploty"
+      },
+      "alarms": {
+        "hr": {
+          "enabled": "HR: alarm zapnutý",
+          "high": "HR: horní mez",
+          "low": "HR: dolní mez"
+        },
+        "hrCritical": {
+          "enabled": "HR kritická: alarm zapnutý",
+          "high": "HR kritická: horní mez",
+          "low": "HR kritická: dolní mez"
+        },
+        "spo2": {
+          "enabled": "SpO2: alarm zapnutý",
+          "high": "SpO2: horní mez",
+          "low": "SpO2: dolní mez"
+        },
+        "spo2Critical": {
+          "enabled": "SpO2 kritická: alarm zapnutý",
+          "high": "SpO2 kritická: horní mez",
+          "low": "SpO2 kritická: dolní mez"
+        },
+        "prSpo2": {
+          "enabled": "PR (SpO2): alarm zapnutý",
+          "high": "PR (SpO2): horní mez",
+          "low": "PR (SpO2): dolní mez"
+        },
+        "nibpSys": {
+          "enabled": "NIBP systolický: alarm zapnutý",
+          "high": "NIBP systolický: horní mez",
+          "low": "NIBP systolický: dolní mez"
+        },
+        "nibpMean": {
+          "enabled": "NIBP střední: alarm zapnutý",
+          "high": "NIBP střední: horní mez",
+          "low": "NIBP střední: dolní mez"
+        },
+        "nibpDia": {
+          "enabled": "NIBP diastolický: alarm zapnutý",
+          "high": "NIBP diastolický: horní mez",
+          "low": "NIBP diastolický: dolní mez"
+        },
+        "etco2": {
+          "enabled": "EtCO2: alarm zapnutý",
+          "high": "EtCO2: horní mez",
+          "low": "EtCO2: dolní mez"
+        },
+        "rrCo2": {
+          "enabled": "DF (CO2): alarm zapnutý",
+          "high": "DF (CO2): horní mez",
+          "low": "DF (CO2): dolní mez"
+        },
+        "t1": {
+          "enabled": "Teplota 1: alarm zapnutý",
+          "high": "Teplota 1: horní mez",
+          "low": "Teplota 1: dolní mez"
+        },
+        "apneaLimitS": "Limit apnoe, CO2 (s)",
+        "priority": {
+          "tachy": "Priorita: tachykardie / vysoké PR",
+          "brady": "Priorita: bradykardie / nízké PR",
+          "vTach": "Priorita: komorová tachykardie",
+          "leadsOff": "Priorita: odpojené svody EKG",
+          "spo2High": "Priorita: SpO2 vysoká",
+          "spo2Low": "Priorita: SpO2 nízká",
+          "spo2ProbeOff": "Priorita: odpojená sonda SpO2",
+          "nibp": "Priorita: NIBP vysoký/nízký",
+          "co2": "Priorita: CO2 vysoké/nízké",
+          "rrCo2": "Priorita: DF (CO2) vysoká/nízká",
+          "apneaCo2": "Priorita: apnoe (CO2)",
+          "temperature": "Priorita: teplota vysoká/nízká"
+        },
+        "volumeHighMedium": "Hlasitost: vysoká a střední priorita",
+        "volumeLow": "Hlasitost: nízká priorita",
+        "lightPercent": "Alarmové světlo (%)",
+        "audioOffGroup": "Trvale vypnuté zvukové alarmy",
+        "pauseExtendedMin": "Prodloužená pauza zvuku (min)",
+        "latching": "Podržení alarmů",
+        "techDeactivation": "Technické alarmy lze deaktivovat",
+        "lowToneRepeat": "Opakování tónu nízké priority"
+      },
+      "sounds": {
+        "touchVolume": "Hlasitost dotyku",
+        "alarmToneSet": "Sada alarmových tónů",
+        "reminderVolume": "Hlasitost připomenutí"
+      },
+      "twelveLead": {
+        "patientDataRequired": "Údaje pacienta povinné pro 12svodové EKG"
+      },
+      "simulation": {
+        "mains": "Síťové napájení",
+        "startMode": "Start po zapnutí"
+      }
+    },
+    "choice": {
+      "off": "Vypnuto",
+      "none": "Žádné",
+      "language": {
+        "en": "Angličtina",
+        "cs": "Čeština",
+        "uk": "Ukrajinština"
+      },
+      "lead": {
+        "I": "I",
+        "II": "II",
+        "III": "III",
+        "aVR": "aVR",
+        "aVL": "aVL",
+        "aVF": "aVF",
+        "V1": "V1",
+        "V2": "V2",
+        "V3": "V3",
+        "V4": "V4",
+        "V5": "V5",
+        "V6": "V6"
+      },
+      "size": {
+        "0p5x": "0.5x",
+        "1x": "1x",
+        "2x": "2x",
+        "4x": "4x",
+        "8x": "8x"
+      },
+      "sweepSpeed": {
+        "25": "25 mm/s",
+        "50": "50 mm/s",
+        "0p625": "0.625 mm/s",
+        "6p25": "6.25 mm/s",
+        "12p5": "12.5 mm/s"
+      },
+      "beatSource": {
+        "primaryHr": "Primární HR",
+        "ecg": "EKG",
+        "pleth": "Pleth"
+      },
+      "hrSource": {
+        "auto": "AUTO",
+        "ecg": "EKG",
+        "pleth": "Pleth"
+      },
+      "variableBeat": {
+        "spo2": "SpO2"
+      },
+      "averaging": {
+        "2s": "2 s",
+        "4s": "4 s",
+        "8s": "8 s",
+        "10s": "10 s",
+        "12s": "12 s",
+        "14s": "14 s",
+        "16s": "16 s"
+      },
+      "cycleTime": {
+        "1": "1 min",
+        "2": "2 min",
+        "3": "3 min",
+        "4": "4 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "20": "20 min",
+        "30": "30 min",
+        "60": "1 h",
+        "120": "2 h",
+        "240": "4 h",
+        "2p5": "2.5 min"
+      },
+      "displayFormat": {
+        "sysDiaMean": "Sys/Dia (střední)",
+        "meanSysDia": "(střední) Sys/Dia"
+      },
+      "cuffSize": {
+        "adult": "Dospělý"
+      },
+      "co2Scale": {
+        "50": "0 - 50",
+        "75": "0 - 75",
+        "100": "0 - 100"
+      },
+      "tempLabel": {
+        "T1": "T1",
+        "Eso": "Eso",
+        "Naso": "Naso",
+        "Tymp": "Tymp",
+        "Rect": "Rect",
+        "Axil": "Axil",
+        "Skin": "Skin",
+        "AirW": "AirW",
+        "Room": "Room",
+        "Myo": "Myo",
+        "Core": "Core",
+        "Surf": "Surf",
+        "Blad": "Blad"
+      },
+      "priority": {
+        "high": "Vysoká",
+        "medium": "Střední",
+        "low": "Nízká"
+      },
+      "audioOff": {
+        "apnea": "Zvuk apnoe vypnut",
+        "ecg": "Zvuk EKG vypnut",
+        "apneaEcg": "Zvuk apnoe a EKG vypnut",
+        "all": "Zvuk všech alarmů vypnut"
+      },
+      "pauseMin": {
+        "2": "2 min",
+        "5": "5 min"
+      },
+      "latching": {
+        "highOnly": "Pouze vysoká priorita",
+        "all": "Všechny alarmy"
+      },
+      "lowToneRepeat": {
+        "once": "Jednou",
+        "every25s": "Každých 25 s"
+      },
+      "alarmToneSet": {
+        "legacy": "Původní"
+      },
+      "startMode": {
+        "instant": "Okamžitý",
+        "realistic": "Realistický"
+      }
+    }
+  }
+}

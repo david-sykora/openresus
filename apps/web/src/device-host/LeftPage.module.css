@@ -1,0 +1,75 @@
+/* The page "Disconnected from the training" (DM-11): the picker's frame and column in the dark set of the device route. */
+.page {
+  height: 100%;
+  overflow: auto;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+}
+
+.frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 87rem;
+  padding-inline: clamp(1rem, calc(100% * 4 / 15 - 5rem), 1.5rem);
+  margin-inline: auto;
+}
+
+.column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 27.5rem;
+  padding-bottom: var(--app-space-5);
+  margin: var(--app-space-5) auto 0;
+}
+
+.title {
+  margin: 0 0 var(--app-space-2);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  margin-top: var(--app-space-5);
+}
+
+/* The outline look of the shared button, as a link to the home page (48 px high). */
+.home {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 var(--app-space-3);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  background-color: var(--color-paper);
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+
+.home:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (--split) {
+  .column {
+    padding-top: 3.5rem;
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: var(--font-size-display);
+  }
+}

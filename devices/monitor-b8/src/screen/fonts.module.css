@@ -1,0 +1,139 @@
+/* The two bundled screen faces (B8-SCR-114, UI-06) and the type classes of B8-SCR-096 to B8-SCR-113: units are px only (UI-01). The font size of a class is its em (cap height / 0.714); line heights belong to the parts that use the classes. `.base` is the default face of the screen texts. */
+
+@font-face {
+  font-family: "OpenResus B8 Text";
+  src: url("../../assets/fonts/NotoSans-CondensedBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "OpenResus B8 Message";
+  src: url("../../assets/fonts/NotoSans-CondensedMedium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+/* The value classes are set in Condensed Bold with the default tabular figures; the other classes use proportional figures. Every class uses stylistic set 4 (plain capital I and J); the slashed zero is never switched on (B8-SCR-114). */
+.valueXL,
+.valueL,
+.valueM,
+.valueS,
+.valueXS,
+.valueSecondary {
+  font-family: "OpenResus B8 Text", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-feature-settings: "ss04" 1;
+  text-rendering: geometricprecision;
+}
+
+.base,
+.time,
+.menuTitle,
+.waveLabel,
+.winLabel,
+.infoText,
+.key,
+.tab,
+.field,
+.button,
+.waveSub {
+  font-family: "OpenResus B8 Text", "Noto Sans", sans-serif;
+  font-weight: 700;
+  font-feature-settings:
+    "ss04" 1,
+    "pnum" 1;
+  text-rendering: geometricprecision;
+}
+
+.message,
+.list {
+  font-family: "OpenResus B8 Message", "Noto Sans", sans-serif;
+  font-weight: 500;
+  font-feature-settings:
+    "ss04" 1,
+    "pnum" 1;
+  text-rendering: geometricprecision;
+}
+
+.valueXL {
+  font-size: 140px;
+  letter-spacing: -7px;
+}
+
+.valueL {
+  font-size: 92px;
+  letter-spacing: -4.6px;
+}
+
+.valueM {
+  font-size: 73px;
+  letter-spacing: -3.7px;
+}
+
+.valueS {
+  font-size: 55px;
+  letter-spacing: -2.8px;
+}
+
+.valueXS {
+  font-size: 39px;
+  letter-spacing: -2px;
+}
+
+.valueSecondary {
+  font-size: 31px;
+  letter-spacing: -1.6px;
+}
+
+.time {
+  font-size: 28px;
+}
+
+.menuTitle {
+  font-size: 20px;
+  letter-spacing: -0.75px;
+}
+
+.waveLabel {
+  font-size: 18px;
+}
+
+.winLabel {
+  font-size: 17px;
+}
+
+.infoText {
+  font-size: 17px;
+}
+
+.key {
+  font-size: 17px;
+  letter-spacing: -1px;
+}
+
+.tab {
+  font-size: 17px;
+}
+
+.field {
+  font-size: 17px;
+}
+
+.button {
+  font-size: 17px;
+}
+
+.waveSub {
+  font-size: 14px;
+}
+
+.message {
+  font-size: 18px;
+}
+
+.list {
+  font-size: 15px;
+}

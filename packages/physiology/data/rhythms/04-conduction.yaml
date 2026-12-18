@@ -1,0 +1,106 @@
+# Left and right bundle branch block and atrioventricular (AV) blocks.
+# References (textbook-typical values for a training simulator; not clinical advice):
+#   [1] Goldberger AL, Goldberger ZD, Shvilkin A. Goldberger's Clinical Electrocardiography:
+#       A Simplified Approach. Elsevier.
+#   [2] Surawicz B, Knilans TK. Chou's Electrocardiography in Clinical Practice. Elsevier.
+#   [3] European Resuscitation Council Guidelines, Advanced Life Support (rhythm recognition).
+#   [4] Project documents: the quick presets (../presets/01-quick.yaml),
+#       docs/devices/monitor-l15/06-aed.md (L15-AED-040 to L15-AED-044, OQ-047),
+#       docs/devices/monitor-l15/09-pacing.md (L15-PAC-001).
+#
+# Values and where they come from:
+#   - Complete bundle branch block: sinus rhythm with QRS of 120 ms or more [1][2]. The left block
+#     (`bundle-branch-block`) has QRS 140 ms, the right block (`right-bundle-branch-block`) QRS
+#     130 ms; the shapes in the 12 leads are the criteria of the 12-lead document
+#     (`docs/architecture/twelve-lead.md`).
+#   - First-degree AV block: PR interval over 200 ms (here 240 ms), every P wave conducted [1][2].
+#   - Second-degree AV block, Mobitz I (Wenckebach): PR lengthens from beat to beat until a P
+#     wave is not conducted, groups such as 4:3 [1][2]; here PR 160 ms rising by 40 ms in a
+#     cycle of 4 P waves (one dropped), ventricular rate 60 bpm.
+#   - Second-degree AV block, Mobitz II: constant PR with occasional dropped QRS, QRS often wide
+#     (here 120 ms), groups such as 3:2 [1][2]; PR 200 ms.
+#   - Third-degree (complete) AV block: independent atrial (here 80 bpm) and ventricular rates,
+#     ventricular escape rate about 20-60 bpm (default 40) with wide QRS (here 120 ms) [1][2].
+#   - Rates: the rate of an entry is the mean ventricular (QRS) rate. Sinus-based entries use the
+#     range of sinus rhythm (60-100 bpm); the blocked entries use 40-100 bpm.
+#   - Default vitals of a perfusing rhythm repeat the values of the quick preset "Normal" [4] (see
+#     open question OQ-111).
+#   - prStartMs, prIncrementMs, pWavesPerCycle, rateVariability: design parameters for the waveform
+#     engine that follow the textbook patterns above.
+- id: bundle-branch-block
+  labelKey: physiology.rhythm.bundleBranchBlock
+  category: perfusing
+  defaultRateBpm: 80
+  rateRange: { minBpm: 60, maxBpm: 100 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: sinus
+    params: { prMs: 160, qrsMs: 140, rateVariability: 0.02, morphology: bundle-branch-block }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 80, qrsMs: 140, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: right-bundle-branch-block
+  labelKey: physiology.rhythm.rightBundleBranchBlock
+  category: perfusing
+  defaultRateBpm: 80
+  rateRange: { minBpm: 60, maxBpm: 100 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: sinus
+    params: { prMs: 160, qrsMs: 130, rateVariability: 0.02, morphology: right-bundle-branch-block }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 80, qrsMs: 130, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: av-block-1
+  labelKey: physiology.rhythm.avBlock1
+  category: perfusing
+  defaultRateBpm: 80
+  rateRange: { minBpm: 60, maxBpm: 100 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: av-block-1
+    params: { prMs: 240, qrsMs: 90, rateVariability: 0.02 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 80, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: av-block-2-mobitz-1
+  labelKey: physiology.rhythm.avBlock2Mobitz1
+  category: perfusing
+  defaultRateBpm: 60
+  rateRange: { minBpm: 40, maxBpm: 100 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: wenckebach
+    params: { prStartMs: 160, prIncrementMs: 40, pWavesPerCycle: 4, qrsMs: 90 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 60, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: av-block-2-mobitz-2
+  labelKey: physiology.rhythm.avBlock2Mobitz2
+  category: perfusing
+  defaultRateBpm: 60
+  rateRange: { minBpm: 40, maxBpm: 100 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: mobitz-2
+    params: { prMs: 200, pWavesPerCycle: 3, qrsMs: 120 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 60, qrsMs: 120, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: av-block-3
+  labelKey: physiology.rhythm.avBlock3
+  category: perfusing
+  defaultRateBpm: 40
+  rateRange: { minBpm: 20, maxBpm: 60 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: av-block-3
+    params: { atrialRateBpm: 75, qrsMs: 120 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 40, qrsMs: 120, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true

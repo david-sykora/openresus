@@ -1,0 +1,19 @@
+/* The training line of the device menu and of the page "Disconnected from the training": the words muted, the code in mono (DM-04). */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: baseline;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}

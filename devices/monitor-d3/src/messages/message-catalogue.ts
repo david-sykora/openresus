@@ -1,0 +1,317 @@
+import { AED_MESSAGES } from "./aed-messages.js";
+import { ALARM_MESSAGES } from "./alarm-messages.js";
+import { PER_ALARM, WHILE, message, timed, until } from "./message-spec.js";
+import { PACER_MESSAGES } from "./pacer-messages.js";
+
+import type { MessageSpec } from "./message-spec.js";
+
+/**
+ * The rows of the message catalogue of 12-messages-and-sounds that this model knows (D3-MSG-009,
+ * D3-MSG-011): the Not Implemented notice, the three battery texts of 03, the ECG texts of 04
+ * (`Learning ECG`, the lead-off texts with the AHA electrode names of D3-MSG-019, `Pads/Paddles
+ * Off`), the CO2 prompts of 04 (`CO2 Zeroing`, `CO2 Startup`) and the NIBP texts of 04 (the seven
+ * technical conditions and `Press the NIBP Button`), the therapy prompts of 07 and 08, the AED
+ * prompts of 06 (`aed-messages.ts`) and the pacer status texts of 09 (`pacer-messages.ts`). A new
+ * row is checked by the same catalogue test.
+ */
+export const MESSAGE_CATALOGUE = [
+  message(
+    "notImplemented",
+    "device.monitorD3.msg.notImplemented",
+    "promptArea",
+    "notice",
+    timed(3000),
+    "v1",
+    "11",
+  ),
+  message(
+    "lowBattery",
+    "device.monitorD3.msg.lowBattery",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "v1",
+    "03",
+  ),
+  message(
+    "noBattery",
+    "device.monitorD3.msg.noBattery",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "03",
+  ),
+  message(
+    "batteryDepleted",
+    "device.monitorD3.msg.batteryDepleted",
+    "dialog",
+    "dialog",
+    until("mains or switch-off"),
+    "v1",
+    "03",
+  ),
+  message(
+    "ecgLeadOff",
+    "device.monitorD3.msg.ecgLeadOff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "v1",
+    "05",
+  ),
+  message(
+    "ecgLlLeadOff",
+    "device.monitorD3.msg.ecgLlLeadOff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "ecgLaLeadOff",
+    "device.monitorD3.msg.ecgLaLeadOff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "ecgRaLeadOff",
+    "device.monitorD3.msg.ecgRaLeadOff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "ecgVLeadOff",
+    "device.monitorD3.msg.ecgVLeadOff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "padsPaddlesOff",
+    "device.monitorD3.msg.padsPaddlesOff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "v1",
+    "05",
+  ),
+  message(
+    "learningEcg",
+    "device.monitorD3.msg.learningEcg",
+    "promptArea",
+    "status",
+    WHILE,
+    "owner",
+    "04",
+  ),
+  message(
+    "co2Zeroing",
+    "device.monitorD3.msg.co2Zeroing",
+    "promptArea",
+    "status",
+    WHILE,
+    "owner",
+    "04",
+  ),
+  message(
+    "co2Startup",
+    "device.monitorD3.msg.co2Startup",
+    "promptArea",
+    "status",
+    WHILE,
+    "owner",
+    "04",
+  ),
+  message(
+    "nibpLooseCuff",
+    "device.monitorD3.msg.nibpLooseCuff",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "nibpAirLeak",
+    "device.monitorD3.msg.nibpAirLeak",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "nibpWeakSignal",
+    "device.monitorD3.msg.nibpWeakSignal",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "nibpExcessiveMotion",
+    "device.monitorD3.msg.nibpExcessiveMotion",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "nibpTimeOut",
+    "device.monitorD3.msg.nibpTimeOut",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "nibpResetForErr",
+    "device.monitorD3.msg.nibpResetForErr",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "nibpMeasureFailed",
+    "device.monitorD3.msg.nibpMeasureFailed",
+    "techAlarmArea",
+    "tech",
+    PER_ALARM,
+    "owner",
+    "05",
+  ),
+  message(
+    "pressTheNibpButton",
+    "device.monitorD3.msg.pressTheNibpButton",
+    "param",
+    "status",
+    WHILE,
+    "v1",
+    "04",
+  ),
+  message(
+    "selectEnergy",
+    "device.monitorD3.msg.selectEnergy",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "chargingTo",
+    "device.monitorD3.msg.chargingTo",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "doNotTouchPatient",
+    "device.monitorD3.msg.doNotTouchPatient",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "pressShockButton",
+    "device.monitorD3.msg.pressShockButton",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "chargeRemoved",
+    "device.monitorD3.msg.chargeRemoved",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "energyChangedRecharge",
+    "device.monitorD3.msg.energyChangedRecharge",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "shockDelivered",
+    "device.monitorD3.msg.shockDelivered",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "energyDelivered",
+    "device.monitorD3.msg.energyDelivered",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "impedanceTooHigh",
+    "device.monitorD3.msg.impedanceTooHigh",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "v1",
+    "07",
+  ),
+  message(
+    "rWaveNotDetected",
+    "device.monitorD3.msg.rWaveNotDetected",
+    "therapyPrompt",
+    "status",
+    WHILE,
+    "owner",
+    "08",
+  ),
+  ...AED_MESSAGES,
+  ...PACER_MESSAGES,
+  ...ALARM_MESSAGES,
+] as const;
+
+/** The key of a message of the catalogue. */
+export type MessageKey = (typeof MESSAGE_CATALOGUE)[number]["key"];
+
+const SPECS: ReadonlyMap<string, MessageSpec<MessageKey>> = new Map(
+  MESSAGE_CATALOGUE.map((spec): [string, MessageSpec<MessageKey>] => [spec.key, spec]),
+);
+
+/**
+ * The row of a message in the catalogue.
+ *
+ * @param key - The key of the message.
+ * @returns Its row, or `undefined` for a key that is not in the catalogue.
+ */
+export function specOf(key: string): MessageSpec<MessageKey> | undefined {
+  return SPECS.get(key);
+}

@@ -1,0 +1,531 @@
+# Acute stroke: sudden right-sided weakness and loss of speech in a man with atrial fibrillation, 50 minutes
+# after the onset. Recognition with FAST, the time of onset, glucose, a 12-lead ECG, no lowering of the blood
+# pressure prehospital, a large-vessel-occlusion screen for the destination, a short scene time, the pre-alert
+# of the stroke team and a structured handover. Red branch: vomiting with a falling consciousness, a hypoxic
+# arrest with PEA and asystole when the airway is not managed.
+# Recognition in our own words after the ERC 2025 guidelines (first aid: stroke, hypoglycaemia, oxygen); the
+# stroke pathway values are general clinical practice and are listed for the clinical review in the library page.
+schemaVersion: 1
+id: stroke
+version: 2
+title:
+  en: Acute stroke
+  cs: Cévní mozková příhoda
+  uk: "Гострий інсульт"
+summary:
+  en: Man (71), sudden right-sided weakness and loss of speech at breakfast 50 minutes ago; atrial fibrillation, 178/96. FAST, onset time, glucose, 12-lead ECG, short scene time, pre-alert, handover.
+  cs: Muž (71), náhlá slabost pravé strany a ztráta řeči u snídaně před 50 minutami; fibrilace síní, 178/96. FAST, čas vzniku, glykemie, 12svodové EKG, krátký čas na místě, avízo, předání.
+  uk: "Чоловік (71), 50 хвилин тому за сніданком раптова правобічна слабкість, втрата мовлення; фібриляція передсердь, 178/96. FAST, час початку, глюкоза, ЕКГ у 12 відведеннях, швидкий виїзд, сповіщення."
+briefing:
+  en: A woman calls because her husband suddenly could not lift his right arm and stopped speaking at breakfast. He sits in a chair, awake, and cannot answer. You arrive at the flat with the monitor.
+  cs: Volá žena, protože její manžel u snídaně náhle nezvedl pravou ruku a přestal mluvit. Sedí na židli, je při vědomí a neodpovídá. Přijíždíte do bytu s monitorem.
+  uk: "Телефонує жінка: її чоловік за сніданком раптом не зміг підняти праву руку й перестав говорити. Він сидить на стільці, притомний, відповісти не може. Ви прибуваєте до квартири з монітором."
+category: neuro
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 71
+  weightKg: 80
+  history:
+    en: Hypertension, known atrial fibrillation, type 2 diabetes on tablets. Whether he takes an anticoagulant is unclear; his wife is looking for the medication list.
+    cs: Hypertenze, známá fibrilace síní, diabetes 2. typu na tabletách. Zda užívá antikoagulans, není jasné; manželka hledá seznam léků.
+    uk: "Гіпертензія, відома фібриляція передсердь, діабет 2 типу на таблетках. Чи приймає антикоагулянт, неясно; дружина шукає список ліків."
+clock:
+  en: since the onset of symptoms
+  cs: od vzniku příznaků
+  uk: "від початку симптомів"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [fast-recognition, onset-time, glucose, stroke-alert]
+phases:
+  - id: recognition
+    title:
+      en: Recognition, FAST
+      cs: Rozpoznání, FAST
+      uk: "Розпізнавання, FAST"
+    description:
+      en: Awake, right facial droop, the right arm drifts down, no speech; GCS 11 (E4 V1 M6). The team recognises the stroke with FAST, fixes the onset (well 50 minutes ago), checks the glucose, runs ABCDE.
+      cs: Při vědomí, pokleslý pravý koutek, pravá ruka klesá, nemluví; GCS 11 (E4 V1 M6). Tým rozpozná iktus podle FAST, určí čas vzniku (v pořádku před 50 minutami), změří glykemii, projde ABCDE.
+      uk: "Притомний, праворуч опущений кутик рота, права рука опускається, не говорить; ШКГ 11 (E4 V1 M6). Команда розпізнає інсульт за FAST, встановлює час початку (50 хвилин тому), перевіряє глюкозу та ABCDE."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 96
+      vitals:
+        spo2: 95
+        systolic: 178
+        diastolic: 96
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: fast-recognition
+        label:
+          en: Recognise the stroke with FAST (face, arm, speech, time)
+          cs: Rozpoznat iktus podle FAST (obličej, ruka, řeč, čas)
+          uk: "Розпізнати інсульт за FAST (обличчя, рука, мовлення, час)"
+        deadlineMs: 180000
+      - id: onset-time
+        label:
+          en: Establish the exact time of onset or when the patient was last seen well
+          cs: Zjistit přesný čas vzniku příznaků nebo kdy byl pacient naposledy v pořádku
+          uk: "Встановити точний час початку або коли пацієнта востаннє бачили здоровим"
+        note:
+          en: Onset 50 minutes before your arrival, witnessed by his wife at breakfast.
+          cs: Vznik 50 minut před vaším příjezdem, manželka byla u toho při snídani.
+          uk: "Початок за 50 хвилин до вашого прибуття, на очах у дружини за сніданком."
+        deadlineMs: 300000
+      - id: glucose
+        label:
+          en: Measure the blood glucose to exclude hypoglycaemia
+          cs: Změřit glykemii k vyloučení hypoglykemie
+          uk: "Виміряти рівень глюкози в крові, щоб виключити гіпоглікемію"
+        note:
+          en: "Glucose 6.2 mmol/l: hypoglycaemia is excluded."
+          cs: "Glykemie 6,2 mmol/l: hypoglykemie je vyloučena."
+          uk: "Глюкоза 6,2 ммоль/л: гіпоглікемію виключено."
+        deadlineMs: 300000
+      - id: abcde-oxygen
+        label:
+          en: ABCDE assessment; oxygen only if SpO2 falls below 94 %
+          cs: Vyšetření ABCDE; kyslík jen při poklesu saturace pod 94 %
+          uk: "Оцінка за ABCDE; кисень лише якщо SpO2 падає нижче 94 %"
+      - id: consciousness-swallowing
+        label:
+          en: Assess consciousness (GCS), the pupils and the swallowing; note the deficits for the handover
+          cs: Zhodnotit vědomí (GCS), zornice a polykání; zaznamenat deficity pro předání
+          uk: "Оцінити свідомість (ШКГ), зіниці та ковтання; записати дефіцити для передачі"
+    transitions:
+      - source: task
+        to: assessment-destination
+        label:
+          en: Stroke recognised, onset time and glucose known
+          cs: Iktus rozpoznán, čas vzniku a glykemie známy
+          uk: "Інсульт розпізнано, час початку та глюкоза відомі"
+        condition:
+          tasks: [fast-recognition, onset-time, glucose]
+      - source: time
+        to: vomiting-airway
+        deterioration: true
+        label:
+          en: "8 minutes in this phase: vomiting, falling consciousness"
+          cs: "8 minut v této fázi: zvracení, klesající vědomí"
+          uk: "8 хвилин у цій фазі: блювання, пригнічення свідомості"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: assessment-destination
+        label:
+          en: Move on to the assessment
+          cs: Přejít k vyšetření
+          uk: "Перейти до оцінки"
+  - id: assessment-destination
+    title:
+      en: Assessment and destination
+      cs: Vyšetření a cílové pracoviště
+      uk: "Оцінка та місце призначення"
+    description:
+      en: Onset 50 minutes ago; the 12-lead ECG shows atrial fibrillation at 96/min. The team screens for a large-vessel occlusion, chooses the destination, leaves the 178/96 alone and gives nothing by mouth.
+      cs: Vznik před 50 minutami; 12svodové EKG ukazuje fibrilaci síní 96/min. Tým hodnotí známky uzávěru velké tepny pro volbu cíle, tlak 178/96 nesnižuje a nepodává nic ústy.
+      uk: "Початок 50 хвилин тому; ЕКГ у 12 відведеннях: фібриляція передсердь 96/хв. Команда шукає ознаки оклюзії великої судини, обирає місце призначення, тиск 178/96 не знижує, через рот нічого не дає."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 96
+      vitals:
+        spo2: 95
+        systolic: 178
+        diastolic: 96
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        note:
+          en: The 12-lead ECG shows atrial fibrillation without ST changes.
+          cs: 12svodové EKG ukazuje fibrilaci síní bez změn ST.
+          uk: "На ЕКГ у 12 відведеннях фібриляція передсердь без змін ST."
+        auto:
+          type: twelveLeadAcquired
+      - id: lvo-screen
+        label:
+          en: "Screen for a large-vessel occlusion (gaze deviation, severe arm weakness, aphasia) and choose the destination: thrombectomy centre or the nearest stroke unit"
+          cs: "Zhodnotit známky uzávěru velké tepny (deviace pohledu, těžká slabost ruky, afázie) a zvolit cíl: centrum s trombektomií nebo nejbližší iktovou jednotku"
+          uk: "Перевірити ознаки оклюзії великої судини (девіація погляду, тяжка слабкість руки, афазія) та обрати місце призначення: центр тромбектомії або найближче інсультне відділення"
+      - id: blood-pressure
+        label:
+          en: Do not lower the blood pressure prehospital; treat only above 220/120 and by protocol
+          cs: Krevní tlak v přednemocniční péči nesnižovat; léčit jen nad 220/120 a podle protokolu
+          uk: "Не знижувати артеріальний тиск на догоспітальному етапі; лікувати лише понад 220/120 і за протоколом"
+      - id: nil-by-mouth
+        label:
+          en: "Nothing by mouth: swallowing is uncertain, no drink and no tablets"
+          cs: "Nic ústy: polykání je nejisté, žádné pití ani tablety"
+          uk: "Нічого через рот: ковтання ненадійне, ні пиття, ні таблеток"
+      - id: protect-position
+        label:
+          en: Protect the paralysed limb during moves and position the head as the protocol says
+          cs: Chránit ochrnutou končetinu při přesunech a polohovat hlavu podle protokolu
+          uk: "Захищати паралізовану кінцівку під час переміщень, положення голови — за протоколом"
+    transitions:
+      - source: task
+        to: transport-prealert
+        label:
+          en: Assessment complete, destination chosen
+          cs: Vyšetření dokončeno, cíl zvolen
+          uk: "Оцінку завершено, місце призначення обрано"
+        condition:
+          tasks: all
+      - source: time
+        to: vomiting-airway
+        deterioration: true
+        label:
+          en: "7 minutes in this phase: vomiting, falling consciousness"
+          cs: "7 minut v této fázi: zvracení, klesající vědomí"
+          uk: "7 хвилин у цій фазі: блювання, пригнічення свідомості"
+        condition:
+          afterMs: 420000
+      - source: instructor
+        to: transport-prealert
+        label:
+          en: Leave the scene
+          cs: Odjezd z místa
+          uk: "Вирушити з місця події"
+  - id: vomiting-airway
+    title:
+      en: Vomiting, airway at risk
+      cs: Zvracení, ohrožené dýchací cesty
+      uk: "Блювання, дихальні шляхи під загрозою"
+    description:
+      en: The patient vomits, consciousness falls to GCS 8; noisy breathing, SpO2 88 %, heart rate 110. The team turns him onto the side, suctions, gives oxygen and manages the airway; the pre-alert changes.
+      cs: Pacient zvrací, vědomí klesá na GCS 8; chrčivé dýchání, saturace 88 %, tepová frekvence 110. Tým ho otočí na bok, odsaje, podá kyslík a zajistí dýchací cesty; avízo se mění.
+      uk: "Пацієнт блює, свідомість падає до ШКГ 8; шумне дихання, SpO2 88 %, ЧСС 110. Команда повертає його на бік, відсмоктує вміст, дає кисень, дбає про дихальні шляхи; сповіщення змінюють."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 110
+      vitals:
+        spo2: 88
+        systolic: 186
+        diastolic: 100
+        rr: 22
+        etco2: 36
+    deterioration: true
+    tasks:
+      - id: recovery-position-suction
+        label:
+          en: Turn the patient onto the side (recovery position) and suction the airway
+          cs: Otočit pacienta na bok (zotavovací poloha) a odsát dýchací cesty
+          uk: "Повернути пацієнта на бік (стабільне бічне положення) та відсмоктати вміст дихальних шляхів"
+      - id: oxygen-airway
+        label:
+          en: High-flow oxygen and airway manoeuvres; with a falling GCS secure the airway by protocol
+          cs: Kyslík vysokým průtokem a manévry na dýchacích cestách; při klesajícím GCS zajistit dýchací cesty podle protokolu
+          uk: "Кисень із високим потоком і прийоми відкриття дихальних шляхів; якщо ШКГ знижується, забезпечити прохідність дихальних шляхів за протоколом"
+        note:
+          en: Ticking the side position and this task moves the scenario to the transport, which sets the SpO2 of 95 %.
+          cs: Odškrtnutím polohy na boku a tohoto úkolu přejde scénář do transportu, který nastaví saturaci 95 %.
+          uk: "Коли позначено положення на боці та це завдання, сценарій переходить до транспортування, яке встановлює SpO2 95 %."
+        deadlineMs: 180000
+      - id: reassess-deterioration
+        label:
+          en: Reassess GCS and pupils, note the time of the deterioration and update the pre-alert
+          cs: Znovu zhodnotit GCS a zornice, zaznamenat čas zhoršení a aktualizovat avízo
+          uk: "Повторно оцінити ШКГ і зіниці, записати час погіршення та оновити попереднє сповіщення"
+    transitions:
+      - source: task
+        to: transport-prealert
+        label:
+          en: Airway cleared and protected, transport continues
+          cs: Dýchací cesty uvolněny a chráněny, transport pokračuje
+          uk: "Дихальні шляхи очищено й захищено, транспортування триває"
+        condition:
+          tasks: [recovery-position-suction, oxygen-airway]
+      - source: time
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: "5 minutes in this phase: hypoxic arrest"
+          cs: "5 minut v této fázi: hypoxická zástava"
+          uk: "5 хвилин у цій фазі: гіпоксична зупинка серця"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: transport-prealert
+        label:
+          en: Airway secured, transport continues
+          cs: Dýchací cesty zajištěny, transport pokračuje
+          uk: "Прохідність дихальних шляхів забезпечено, транспортування триває"
+  - id: pea-arrest
+    title:
+      en: Hypoxic arrest, PEA
+      cs: Hypoxická zástava, PEA
+      uk: "Гіпоксична зупинка серця, ЕАБП"
+    description:
+      en: "The patient stops breathing and has no pulse; the monitor shows slow electrical activity without a pulse. Hypoxia is the cause: compressions, airway and ventilation with oxygen, adrenaline."
+      cs: "Pacient přestává dýchat a nemá pulz; monitor ukazuje pomalou elektrickou aktivitu bez pulzu. Příčinou je hypoxie: stlačování hrudníku, dýchací cesty a ventilace kyslíkem, adrenalin."
+      uk: "Пацієнт перестає дихати, пульсу немає; на моніторі повільна електрична активність без пульсу. Причина — гіпоксія: компресії, дихальні шляхи та вентиляція киснем, адреналін."
+    patient:
+      rhythmId: pea
+      rateBpm: 40
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start chest compressions and ventilation 30:2
+          cs: Zahájit stlačování hrudníku a ventilaci 30:2
+          uk: "Розпочати компресії грудної клітки та вентиляцію 30:2"
+      - id: ventilate-oxygen
+        label:
+          en: Secure the airway and ventilate with oxygen; hypoxia is the reversible cause
+          cs: Zajistit dýchací cesty a ventilovat kyslíkem; hypoxie je reverzibilní příčina
+          uk: "Забезпечити прохідність дихальних шляхів і вентилювати киснем; гіпоксія — оборотна причина"
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as possible, then every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně co nejdříve, poté každých 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к якомога швидше, потім кожні 3–5 хвилин"
+    transitions:
+      - source: task
+        to: rosc-after-arrest
+        label:
+          en: CPR, ventilation and adrenaline, circulation returns
+          cs: KPR, ventilace a adrenalin, oběh se obnovuje
+          uk: "СЛР, вентиляція та адреналін, кровообіг відновлюється"
+        condition:
+          tasks: [start-cpr, ventilate-oxygen, adrenaline]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: ROSC after ventilation
+          cs: Obnovení oběhu po ventilaci
+          uk: "ВСК після вентиляції"
+  - id: transport-prealert
+    title:
+      en: Transport with pre-alert
+      cs: Transport s avízem
+      uk: "Транспортування з попереднім сповіщенням"
+    description:
+      en: "The team leaves the scene within 15 minutes and pre-alerts the stroke team: onset time, FAST findings, glucose, anticoagulant, arrival time. After the airway branch the pre-alert names the airway."
+      cs: "Tým opouští místo do 15 minut a avizuje iktový tým: čas vzniku, nález FAST, glykemii, antikoagulans, čas příjezdu. Po větvi s dýchacími cestami avízo uvádí dýchací cesty."
+      uk: "Команда вирушає протягом 15 хвилин і завчасно сповіщає інсультну команду: час початку, результат FAST, глюкоза, антикоагулянт, час прибуття. Якщо були проблеми з дихальними шляхами, про них кажуть."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 92
+      vitals:
+        spo2: 95
+        systolic: 172
+        diastolic: 94
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: scene-time
+        label:
+          en: Leave the scene within 15 minutes of arrival; the examination continues in the ambulance
+          cs: Opustit místo do 15 minut od příjezdu; vyšetření pokračuje ve voze
+          uk: "Залишити місце події протягом 15 хвилин від прибуття; огляд триває в автомобілі"
+      - id: stroke-alert
+        label:
+          en: "Pre-alert the stroke team: onset time, FAST findings, glucose, anticoagulant, estimated arrival"
+          cs: "Avizovat iktový tým: čas vzniku, nález FAST, glykemii, antikoagulans, předpokládaný příjezd"
+          uk: "Завчасно сповістити інсультну команду: час початку, результат FAST, глюкоза, антикоагулянт, орієнтовний час прибуття"
+        deadlineMs: 120000
+      - id: medication-anticoagulant
+        label:
+          en: Establish the medication, in particular an anticoagulant, and take the list or the packs along
+          cs: Zjistit léky, zejména antikoagulans, a vzít seznam nebo balení s sebou
+          uk: "З’ясувати, які ліки він приймає, насамперед антикоагулянт, і взяти із собою список або упаковки"
+      - id: monitoring-transport
+        label:
+          en: Monitor ECG, SpO2 and blood pressure during the transport and repeat the neurological check
+          cs: Během transportu sledovat EKG, saturaci a krevní tlak a opakovat neurologické vyšetření
+          uk: "Під час транспортування стежити за ЕКГ, SpO2 та артеріальним тиском і повторювати неврологічну перевірку"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: rosc-after-arrest
+    title:
+      en: ROSC after the hypoxic arrest
+      cs: ROSC po hypoxické zástavě
+      uk: "ВСК після гіпоксичної зупинки серця"
+    description:
+      en: Ventilation and adrenaline restored a pulse in atrial fibrillation; he is unconscious and ventilated. Post-ROSC care, then a stroke centre with intensive care; the pre-alert names the arrest.
+      cs: Ventilace a adrenalin obnovily pulz při fibrilaci síní; je v bezvědomí a ventilovaný. Péče po ROSC, pak iktové centrum s intenzivní péčí; avízo zmiňuje zástavu.
+      uk: "Вентиляція та адреналін відновили пульс за фібриляції передсердь; він непритомний, його вентилюють. Допомога після ВСК, далі інсультний центр з інтенсивною терапією; у сповіщенні згадують зупинку."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 104
+      vitals:
+        spo2: 93
+        etco2: 44
+        rr: 12
+        systolic: 168
+        diastolic: 92
+    tasks:
+      - id: post-rosc-airway
+        label:
+          en: Secure the airway, ventilate to normocapnia (EtCO2 35 to 45 mmHg) and titrate the oxygen to SpO2 94 to 98 %
+          cs: Zajistit dýchací cesty, ventilovat k normokapnii (EtCO2 35 až 45 mmHg) a titrovat kyslík na SpO2 94 až 98 %
+          uk: "Забезпечити прохідність дихальних шляхів, вентилювати до нормокапнії (EtCO2 35–45 мм рт. ст.) і титрувати кисень до SpO2 94–98 %"
+      - id: post-rosc-pressure
+        label:
+          en: Keep the mean arterial pressure at 65 mmHg or above; do not lower a high pressure prehospital
+          cs: Udržet střední arteriální tlak alespoň 65 mmHg; vysoký tlak přednemocničně nesnižovat
+          uk: "Підтримувати середній артеріальний тиск щонайменше 65 мм рт. ст.; високий тиск на догоспітальному етапі не знижувати"
+      - id: post-rosc-ecg-glucose
+        label:
+          en: Acquire a 12-lead ECG and recheck the blood glucose
+          cs: Pořídit 12svodové EKG a znovu změřit glykemii
+          uk: "Зняти ЕКГ у 12 відведеннях і повторно виміряти глюкозу в крові"
+      - id: destination-icu
+        label:
+          en: "Pre-alert a stroke centre with intensive care: onset time, FAST findings, the arrest and the times of the arrest and of ROSC"
+          cs: "Avizovat iktové centrum s intenzivní péčí: čas vzniku, nálezy FAST, zástava a časy zástavy a ROSC"
+          uk: "Завчасно сповістити інсультний центр з інтенсивною терапією: час початку, результати FAST, зупинка серця, час зупинки та ВСК"
+    transitions:
+      - source: task
+        to: handover-icu
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover-icu
+        label:
+          en: Handover to intensive care
+          cs: Předání na jednotku intenzivní péče
+          uk: "Передача до відділення інтенсивної терапії"
+  - id: handover-icu
+    title:
+      en: Handover to intensive care
+      cs: Předání na jednotku intenzivní péče
+      uk: "Передача до відділення інтенсивної терапії"
+    description:
+      en: "He stays unconscious and ventilated in atrial fibrillation; the high pressure is not lowered. The intensive care team of the stroke centre takes him over."
+      cs: "Zůstává v bezvědomí a ventilovaný, s fibrilací síní; vysoký tlak se nesnižuje. Přebírá ho tým intenzivní péče iktového centra."
+      uk: "Він залишається непритомним, його вентилюють, фібриляція передсердь; високий тиск не знижують. Його приймає бригада інтенсивної терапії інсультного центру."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 96
+      vitals:
+        spo2: 96
+        systolic: 162
+        diastolic: 90
+        rr: 12
+        etco2: 40
+    tasks:
+      - id: icu-handover
+        label:
+          en: "Hand over in a structured form: onset time, FAST findings, the times of the arrest and of ROSC, the glucose, the medication and the ventilation"
+          cs: "Předat ve strukturované podobě: čas vzniku, nález FAST, časy zástavy a ROSC, glykemie, léky a ventilace"
+          uk: "Передати за структурованою формою: час початку, результат FAST, час зупинки та ВСК, глюкоза, ліки та вентиляція"
+    transitions: []
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: "The patient reaches the stroke unit; the handover is structured: onset time, FAST findings, glucose, pressures, rhythm, medication and the course during the transport."
+      cs: "Pacient přijíždí na iktovou jednotku; předání je strukturované: čas vzniku, nález FAST, glykemie, tlaky, rytmus, léky a průběh během transportu."
+      uk: "Пацієнт прибуває до інсультного відділення; структурована передача: час початку, результат FAST, глюкоза, тиск, ритм, ліки та перебіг під час транспортування."
+    patient:
+      rhythmId: atrial-fibrillation
+      rateBpm: 90
+      vitals:
+        spo2: 95
+        systolic: 170
+        diastolic: 92
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the onset time, the FAST findings, the glucose and the medication
+          cs: Předat ve strukturované podobě, s časem vzniku, nálezem FAST, glykemií a léky
+          uk: "Передати за структурованою формою: час початку, результат FAST, глюкоза та ліки"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The hypoxic arrest has become asystole. The team continues with the non-shockable algorithm, ventilates with oxygen and looks for the reversible causes.
+      cs: Hypoxická zástava přešla do asystolie. Tým pokračuje podle algoritmu pro nedefibrilovatelný rytmus, ventiluje kyslíkem a hledá reverzibilní příčiny.
+      uk: "Гіпоксична зупинка серця перейшла в асистолію. Команда продовжує алгоритм без дефібриляції, вентилює киснем і шукає оборотні причини."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm, ventilation with oxygen and adrenaline every 3 to 5 minutes
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus, s ventilací kyslíkem a adrenalinem každých 3 až 5 minut
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, з вентиляцією киснем та адреналіном кожні 3–5 хвилин"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: explain-patient
+        label:
+          en: The patient is spoken to and told what is happening even though he cannot answer
+          cs: S pacientem se mluví a vysvětluje se mu, co se děje, i když nemůže odpovídat
+          uk: "З пацієнтом розмовляють і пояснюють, що відбувається, хоча відповісти він не може"
+      - id: family-informed
+        label:
+          en: The wife is informed about the destination and asked to come with the medication list
+          cs: Manželka je informována o cílovém pracovišti a požádána, aby přijela se seznamem léků
+          uk: "Дружину поінформовано про місце призначення та попрошено приїхати зі списком ліків"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: witness-contact
+        label:
+          en: Take the contact of the witness who knows the time of onset
+          cs: Vzít kontakt na svědka, který zná čas vzniku příznaků
+          uk: "Узяти контакт свідка, який знає час початку"
+      - id: safe-move
+        label:
+          en: "Plan the carry from the flat: carry chair or stretcher, the weak side supported"
+          cs: "Naplánovat vynesení z bytu: transportní křeslo nebo nosítka, slabá strana podepřená"
+          uk: "Спланувати винесення з квартири: крісло-ноші або ноші, слабкий бік підтримувати"

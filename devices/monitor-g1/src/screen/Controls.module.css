@@ -1,0 +1,290 @@
+/*
+ * The buttons and the two blocks of MonitorG1 (02-screen.md). Device scene rules (UI-01, UI-02): px
+ * only, no media or container queries. Colours are the custom properties `--g1-*` of the root. The
+ * letter spacing of a number (-0.02 em, G1-SCR-011) and of `SHOCK` (0.04 em) is written in px of
+ * its font size, because `em` is not allowed: 40 px -> -0.8 px, 30 px -> -0.6 px, 22 px -> 0.88 px.
+ */
+.lead,
+.nibpButton,
+.sync,
+.energyStep,
+.charge,
+.shock,
+.paceStep,
+.paceButton {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+/* The lead buttons of the ECG row (G1-SCR-021). */
+.lead {
+  font-size: 15px;
+  color: var(--g1-text);
+  background-color: var(--g1-well);
+  border: 1px solid var(--g1-chip-line);
+  border-radius: 10px;
+}
+
+.lead[aria-pressed="true"] {
+  color: var(--g1-on-accent);
+  background-color: var(--g1-ecg);
+  border-color: var(--g1-ecg);
+}
+
+.nibpButton {
+  font-size: 16px;
+  color: var(--g1-on-accent);
+  background-color: var(--g1-nibp);
+  border-radius: 12px;
+}
+
+.defiBlock,
+.paceBlock {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 14px;
+}
+
+.defiBlock {
+  background-color: var(--g1-defi-card);
+  box-shadow: inset 0 0 0 1px var(--g1-defi-line);
+}
+
+.paceBlock {
+  background-color: var(--g1-pace-card);
+  box-shadow: inset 0 0 0 1px var(--g1-pace-line);
+}
+
+/* A text of one line, centred vertically in its box (01, "Conventions"). */
+.defiTitle,
+.paceTitle,
+.energyLabel,
+.energyValue,
+.defiStatus,
+.paceState,
+.paceLabel,
+.paceValue {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.defiTitle,
+.paceTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.defiTitle {
+  color: var(--g1-defi);
+}
+
+.paceTitle {
+  color: var(--g1-pace);
+}
+
+/* The SYNC toggle (G1-SCR-021): outlined while off, filled while on. */
+.sync {
+  font-size: 15px;
+  color: var(--g1-sync);
+  background-color: transparent;
+  border: 2px solid var(--g1-sync);
+  border-radius: 10px;
+}
+
+.sync[aria-pressed="true"] {
+  color: var(--g1-on-accent);
+  background-color: var(--g1-sync);
+}
+
+.energyWell,
+.paceWell {
+  position: absolute;
+  box-sizing: border-box;
+  background-color: var(--g1-well);
+  border-radius: 12px;
+}
+
+/* Wells centre their text (G1-SCR-012). */
+.energyLabel,
+.energyValue,
+.paceLabel,
+.paceValue {
+  justify-content: center;
+  text-align: center;
+}
+
+.energyLabel {
+  font-size: 13px;
+  color: var(--g1-defi-muted);
+}
+
+.energyValue,
+.paceValue {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.energyValue {
+  font-size: 40px;
+  letter-spacing: -0.8px;
+  color: var(--g1-defi);
+}
+
+.energyStep {
+  font-size: 28px;
+  color: var(--g1-defi);
+  background-color: var(--g1-defi-card);
+  border: 1px solid var(--g1-defi-line);
+  border-radius: 10px;
+}
+
+/* `Charge` and `Disarm`: the charge bar lies along its bottom edge inside the border (G1-SCR-019). */
+.charge {
+  overflow: hidden;
+  font-size: 21px;
+  color: var(--g1-defi);
+  background-color: var(--g1-defi-card);
+  border: 2px solid var(--g1-defi);
+  border-radius: 12px;
+}
+
+.chargeBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background-color: var(--g1-defi);
+}
+
+.shock {
+  font-size: 22px;
+  color: var(--g1-shock-fg);
+  letter-spacing: 0.88px;
+  background-color: var(--g1-shock);
+  border-radius: 12px;
+}
+
+/*
+ * The armed pulse (G1-SCR-017): while `SHOCK` is enabled, a ring in the glow colour around the button
+ * is 0 px wide at the start and at the end of each second and 12 px wide and transparent at the
+ * middle, so it widens while it fades and then shrinks back. There is no media query (UI-02), so
+ * the pulse does not depend on the viewer's motion setting.
+ */
+.shock:enabled {
+  animation: armed-pulse 1s ease-in-out infinite;
+}
+
+@keyframes armed-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--g1-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+.defiStatus {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--g1-defi-soft);
+}
+
+.paceState {
+  justify-content: flex-end;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--g1-muted);
+}
+
+.paceState[data-running="true"] {
+  color: var(--g1-pace);
+}
+
+.paceLabel {
+  font-size: 13px;
+  color: var(--g1-pace-muted);
+}
+
+.paceValue {
+  font-size: 30px;
+  letter-spacing: -0.6px;
+  color: var(--g1-pace);
+}
+
+.paceStep {
+  font-size: 24px;
+  color: var(--g1-pace);
+  background-color: var(--g1-pace-card);
+  border: 1px solid var(--g1-pace-line);
+  border-radius: 10px;
+}
+
+/* Start and stop (02, "Colours by region"): outlined while pacing is off, filled while it runs. */
+.paceButton {
+  font-size: 19px;
+  color: var(--g1-pace);
+  background-color: var(--g1-pace-card);
+  border: 2px solid var(--g1-pace);
+  border-radius: 12px;
+}
+
+.paceButton[data-running="true"] {
+  color: var(--g1-on-accent);
+  background-color: var(--g1-pace);
+}
+
+/* G1-SCR-016: the focus ring lies outside the rectangle of the button. */
+.lead:focus-visible,
+.nibpButton:focus-visible,
+.sync:focus-visible,
+.energyStep:focus-visible,
+.charge:focus-visible,
+.shock:focus-visible,
+.paceStep:focus-visible,
+.paceButton:focus-visible {
+  outline: 3px solid var(--g1-focus);
+  outline-offset: 2px;
+}
+
+/* G1-SCR-015: the disabled look keeps the rectangle, the fill, the border and the text. */
+.lead:disabled,
+.nibpButton:disabled,
+.sync:disabled,
+.energyStep:disabled,
+.charge:disabled,
+.shock:disabled,
+.paceStep:disabled,
+.paceButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+/* The sizes of the portrait stage that differ from the landscape table (G1-SCR-013). */
+[data-orientation="portrait"] .energyValue {
+  font-size: 30px;
+  letter-spacing: -0.6px;
+}
+
+[data-orientation="portrait"] .energyStep {
+  font-size: 24px;
+}

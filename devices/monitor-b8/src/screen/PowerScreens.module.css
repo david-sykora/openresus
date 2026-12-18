@@ -1,0 +1,46 @@
+/* Device scene rules (UI-01, UI-02): px only. Positions, sizes and font sizes come from layout.ts as inline styles. */
+.welcome {
+  position: absolute;
+  inset: 0;
+}
+
+.wordmark,
+.subtitle {
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bar {
+  position: absolute;
+  box-sizing: border-box;
+  border-style: solid;
+}
+
+.window {
+  position: absolute;
+}
+
+.windowTitle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  font-size: 20px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.windowLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.windowBody {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}

@@ -1,0 +1,8 @@
+/* Device scene rules (UI-01, UI-02): px only. The wrapper makes no box of its own; a hidden layer keeps its canvases and their sweep. */
+.layer {
+  display: contents;
+}
+
+.hidden {
+  visibility: hidden;
+}

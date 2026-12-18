@@ -1,0 +1,256 @@
+.panel,
+.dialog,
+.sheet {
+  box-sizing: border-box;
+  padding: var(--app-space-4);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.panel {
+  max-width: 24rem;
+}
+
+/* The scrim covers the whole window, the dock included; a dialog sits in its middle (CR-05). The
+   layer is the container the sheet placement asks for the window width. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--app-space-5);
+  container-type: inline-size;
+  background-color: var(--color-modal-scrim);
+}
+
+.dialog {
+  /* Reset the browser's absolutely positioned dialog defaults; the layer centres the surface. */
+  position: relative;
+  inset: auto;
+  width: min(24rem, 100%);
+  max-width: 24rem;
+  max-height: 100%;
+  margin: 0;
+  overflow: auto;
+}
+
+/* A sheet comes up from the bottom below 700 px (rounded top corners, at most 88 % high), is
+   centred from 700 px and opens from the right at 36 rem, full height, from --split (CR-05). */
+.layerSheet {
+  padding: 0;
+}
+
+.sheet {
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 88%;
+  margin: 0;
+  overflow: auto;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+@container (min-width: 700px) {
+  .sheet {
+    inset: 0;
+    width: min(calc(100% - 2 * var(--app-space-5)), var(--sheet-max-width));
+    height: fit-content;
+    max-height: calc(100% - 2 * var(--app-space-5));
+    margin: auto;
+    border-radius: var(--radius-card);
+  }
+}
+
+@media (--split) {
+  .sheet {
+    inset: 0 0 0 auto;
+    width: 36rem;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
+  }
+}
+
+.titleRow {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 0 var(--app-space-3);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-body);
+}
+
+.body {
+  margin: 0;
+}
+
+.closeIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  min-width: var(--control-md);
+  min-height: var(--control-md);
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: var(--font-size-title);
+  line-height: 1;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.closeIcon:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.close {
+  min-width: var(--control-md);
+  min-height: var(--control-md);
+  padding: var(--app-space-2) var(--app-space-4);
+  margin-top: var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.close:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The panel (MX-06) is the paper surface from the edge of the window: below 700 px of the overlay it covers
+   the window, from 700 px it opens from the right at 38.75 rem (620 px), full height and never wider
+   than the window. The body scrolls under the head. The rules are scoped to the layer class and
+   selected by the attribute of the layer (`:where` adds no specificity, so they do not out-rank the adaptive
+   rules below), so the class map of this module, which the landing entry carries, does not grow (LB-06). */
+.layer:where([data-presentation="panel"]) {
+  padding: 0;
+}
+
+.layer:where([data-presentation="panel"]) > dialog {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: var(--app-space-4) var(--app-space-5);
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.layer:where([data-presentation="panel"]) .titleRow {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.layer:where([data-presentation="panel"]) .title {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.layer:where([data-presentation="panel"]) .body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.layer:where([data-presentation="panel"]) .closeIcon {
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border-color: var(--color-field-border);
+}
+
+@container (min-width: 700px) {
+  .layer:where([data-presentation="panel"]) > dialog {
+    inset: 0 0 0 auto;
+    width: min(38.75rem, 100%);
+    border-left: var(--border-width) solid var(--color-hairline);
+  }
+}
+
+/* The adaptive dialog (LK-09) is the paper sheet: paper, a hairline, no shadow. Below 700 px of the
+   overlay it comes up from the bottom edge with rounded top corners; from 700 px it is a centred
+   dialog of at most 30 rem, at every width, never the right-side sheet. The width rule is a container
+   query on the overlay layer like the sheet (UI-22). */
+.layerAdaptive {
+  padding: 0;
+}
+
+.adaptive {
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 88%;
+  padding: var(--app-space-4) var(--app-space-5) 2rem;
+  margin: 0;
+  overflow: auto;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: none;
+}
+
+.adaptive .titleRow {
+  align-items: center;
+  margin-bottom: var(--app-space-4);
+}
+
+.adaptive .title {
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+@container (min-width: 700px) {
+  .adaptive {
+    inset: 0;
+    width: min(30rem, calc(100% - 2 * var(--app-space-5)));
+    height: fit-content;
+    max-height: calc(100% - 2 * var(--app-space-5));
+    padding-bottom: var(--app-space-5);
+    margin: auto;
+    border-radius: var(--radius-card);
+  }
+}

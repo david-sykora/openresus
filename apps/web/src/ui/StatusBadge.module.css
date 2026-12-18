@@ -1,0 +1,59 @@
+.badge {
+  display: inline-flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-height: var(--control-sm);
+  padding: 0 var(--app-space-3);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-muted);
+  border-radius: var(--radius-pill);
+}
+
+.ok {
+  background-color: var(--color-ok-tint);
+  border-color: var(--color-ok-tint);
+}
+
+.ok .dot {
+  background-color: var(--color-ok);
+}
+
+.warn {
+  background-color: var(--color-warn-tint);
+  border-color: var(--color-warn-tint);
+}
+
+.warn .dot {
+  background-color: var(--color-warn);
+}
+
+.danger {
+  background-color: var(--color-danger-tint);
+  border-color: var(--color-danger-tint);
+}
+
+.danger .dot {
+  background-color: var(--color-danger);
+}
+
+.selected {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-accent);
+}
+
+.selected .dot {
+  background-color: var(--color-accent);
+}

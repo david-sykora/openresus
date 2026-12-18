@@ -1,0 +1,457 @@
+# Hypothermic cardiac arrest: ventricular fibrillation in a patient with a core temperature below 30 °C,
+# the modified algorithm (three shocks, a single dose of adrenaline, no amiodarone until 30 °C, rewarming, an ECLS
+# centre) and the two ends:
+# handover in arrest to the ECLS centre or ROSC after the core temperature rose above 30 °C.
+# In our own words after the ERC 2025 guidelines (special circumstances: hypothermia); the clinical values are a teaching aid.
+schemaVersion: 1
+id: hypothermic-arrest
+version: 2
+title:
+  en: Hypothermic cardiac arrest
+  cs: Zástava při hypotermii
+  uk: "Зупинка серця за гіпотермії"
+summary:
+  en: Man (45) found in the snow after a night outdoors, core temperature 26 °C, in VF. Three shocks, a single dose of adrenaline, no amiodarone below 30 °C, rewarming, a centre with ECLS; ROSC once warmer.
+  cs: Muž (45) nalezený ve sněhu po noci venku, tělesná teplota 26 °C, VF. Tři výboje, jediná dávka adrenalinu, pod 30 °C bez amiodaronu, ohřívání, centrum s ECLS; po zahřátí ROSC.
+  uk: "Чоловік (45), знайдений у снігу після ночі надворі, центральна температура 26 °C, ФШ. Три розряди, одноразово адреналін, без аміодарону нижче 30 °C, зігрівання, центр з ECLS; ВСК після зігрівання."
+briefing:
+  en: A hiker is found in the snow at dawn after a night lost in the hills. He is unresponsive, stiff and ice cold; the finder feels no pulse. You arrive after a 40-minute walk with the monitor.
+  cs: Turista je za svítání nalezen ve sněhu po noci bloudění v kopcích. Nereaguje, je ztuhlý a ledově chladný; nálezce nehmatá pulz. Přicházíte po 40 minutách chůze s monitorem.
+  uk: "На світанку в снігу знайшли туриста, який уночі заблукав у горах. Він не реагує, задубілий і крижаний; той, хто знайшов, не відчуває пульсу. Ви прибуваєте з монітором після 40 хвилин ходьби."
+category: arrest
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 45
+  weightKg: 78
+  history:
+    en: Healthy, no medication. Lost on a hike the evening before, wet clothing, night temperature well below freezing.
+    cs: Zdravý, bez léků. Předchozí večer se ztratil na výletě, mokré oblečení, noční teplota hluboko pod bodem mrazu.
+    uk: "Здоровий, ліків не приймає. Напередодні ввечері заблукав у поході, мокрий одяг, нічна температура значно нижче нуля."
+clock:
+  en: since the patient was found
+  cs: od nalezení pacienta
+  uk: "від моменту, коли знайшли пацієнта"
+transitionMode: auto
+estimatedMinutes: 25
+keyTasks: [first-shock, core-temperature, adrenaline-once, ecls-alert]
+phases:
+  - id: found-in-vf
+    title:
+      en: Found, VF
+      cs: Nalezen, VF
+      uk: "Знайдено, ФШ"
+    description:
+      en: The patient is unresponsive and ice cold, the monitor shows VF. Signs of life are looked for over a full minute, handling is gentle, resuscitation starts and the core temperature is measured.
+      cs: Pacient nereaguje a je ledově chladný, na monitoru VF. Známky života se hledají celou minutu, manipulace je šetrná, zahajuje se resuscitace a měří se tělesná teplota.
+      uk: "Пацієнт не реагує, крижаний, на моніторі ФШ. Ознаки життя шукають цілу хвилину, поводяться обережно, починають реанімацію та вимірюють центральну температуру."
+    patient:
+      rhythmId: vf-coarse
+      vitals:
+        temperatureC: 26
+    tasks:
+      - id: signs-of-life
+        label:
+          en: Look for signs of life for up to 1 minute (pulse and ECG), handle the patient gently
+          cs: Hledat známky života až 1 minutu (pulz a EKG), s pacientem zacházet šetrně
+          uk: "Шукати ознаки життя до 1 хвилини (пульс і ЕКГ), поводитися з пацієнтом обережно"
+      - id: start-cpr
+        label:
+          en: Start chest compressions and ventilation 30:2
+          cs: Zahájit stlačování hrudníku a ventilaci 30:2
+          uk: "Розпочати компресії грудної клітки та вентиляцію 30:2"
+      - id: analyse-rhythm
+        label:
+          en: Apply the pads and start rhythm analysis
+          cs: Přiložit elektrody a spustit analýzu rytmu
+          uk: "Накласти електроди та запустити аналіз ритму"
+        auto:
+          type: analysisStarted
+      - id: first-shock
+        label:
+          en: First shock (at least 150 J)
+          cs: První výboj (alespoň 150 J)
+          uk: "Перший розряд (щонайменше 150 Дж)"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 120000
+      - id: core-temperature
+        label:
+          en: Measure the core temperature (oesophageal or epitympanic probe)
+          cs: Změřit tělesnou teplotu (jícnové nebo epitympanické čidlo)
+          uk: "Виміряти центральну температуру (стравохідний або епітимпанальний датчик)"
+        note:
+          en: The monitor shows a core temperature of 26 °C.
+          cs: Monitor ukazuje tělesnou teplotu 26 °C.
+          uk: "Монітор показує центральну температуру 26 °C."
+        deadlineMs: 300000
+    transitions:
+      - source: monitor
+        to: vf-below-thirty
+        label:
+          en: First shock
+          cs: První výboj
+          uk: "Перший розряд"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: vf-below-thirty
+        label:
+          en: Core temperature known, VF persists
+          cs: Teplota známa, VF trvá
+          uk: "Центральну температуру виміряно, ФШ триває"
+  - id: vf-below-thirty
+    title:
+      en: VF below 30 °C
+      cs: VF pod 30 °C
+      uk: "ФШ нижче 30 °C"
+    description:
+      en: Core temperature 26 °C, VF persists. Below 30 °C up to three shocks in total, a single dose of adrenaline and no amiodarone; then neither shocks nor drugs. Airway, access, warmed fluids, insulation.
+      cs: Tělesná teplota 26 °C, VF trvá. Pod 30 °C celkem nejvýše tři výboje, jediná dávka adrenalinu a žádný amiodaron; poté ani výboje, ani léky. Dýchací cesty, přístup, ohřáté tekutiny a izolace.
+      uk: "Центральна температура 26 °C, ФШ триває. Нижче 30 °C загалом до трьох розрядів, одна доза адреналіну, без аміодарону; далі ні розрядів, ні ліків. Дихальні шляхи, доступ, підігріті рідини, утеплення."
+    patient:
+      rhythmId: vf-coarse
+      vitals:
+        temperatureC: 26
+    tasks:
+      - id: second-shock
+        label:
+          en: Second shock after the rhythm check (at least 150 J)
+          cs: Druhý výboj po kontrole rytmu (alespoň 150 J)
+          uk: "Другий розряд після перевірки ритму (щонайменше 150 Дж)"
+      - id: third-shock
+        label:
+          en: Third shock after the rhythm check (at least 150 J)
+          cs: Třetí výboj po kontrole rytmu (alespoň 150 J)
+          uk: "Третій розряд після перевірки ритму (щонайменше 150 Дж)"
+      - id: adrenaline-once
+        label:
+          en: Adrenaline 1 mg IV or IO once, unless ECPR starts at once; further doses only from a core temperature of 30 °C
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně jednou, pokud ihned nezačíná ECPR; další dávky až od tělesné teploty 30 °C
+          uk: "Адреналін 1 мг в/в або в/к одноразово, якщо негайно не починають ECPR; подальші дози лише від центральної температури 30 °C"
+        deadlineMs: 480000
+      - id: withhold-amiodarone
+        label:
+          en: Withhold amiodarone while the core temperature is below 30 °C
+          cs: Nepodávat amiodaron, dokud je tělesná teplota pod 30 °C
+          uk: "Не вводити аміодарон, поки центральна температура нижче 30 °C"
+      - id: pause-shocks
+        label:
+          en: After the third shock give no further shock until the core temperature is 30 °C or above
+          cs: Po třetím výboji nedávat další výboj, dokud tělesná teplota není alespoň 30 °C
+          uk: "Після третього розряду не завдавати нових розрядів, доки центральна температура не досягне 30 °C або вище"
+      - id: airway
+        label:
+          en: Secure the airway and ventilate with oxygen, with a secured airway 10 breaths per minute
+          cs: Zajistit dýchací cesty a ventilovat kyslíkem, se zajištěnými dýchacími cestami 10 dechů za minutu
+          uk: "Забезпечити прохідність дихальних шляхів і вентилювати киснем; після забезпечення — 10 вдихів за хвилину"
+      - id: vascular-access
+        label:
+          en: Secure IV or IO access and give warmed fluids
+          cs: Zajistit intravenózní nebo intraoseální přístup a podat ohřáté tekutiny
+          uk: "Забезпечити в/в або в/к доступ і вводити підігріті рідини"
+      - id: insulate
+        label:
+          en: Remove wet clothing, insulate the whole body and apply heat packs to the trunk
+          cs: Odstranit mokré oblečení, zabalit celé tělo a přiložit hřejivé balíčky na trup
+          uk: "Зняти мокрий одяг, утеплити все тіло та прикласти грілки до тулуба"
+    transitions:
+      - source: task
+        to: transport-decision
+        label:
+          en: Three shocks and the dose of adrenaline given, amiodarone and further shocks withheld
+          cs: Tři výboje a dávka adrenalinu podány, amiodaron a další výboje odloženy
+          uk: "Завдано три розряди, введено дозу адреналіну, аміодарон і подальші розряди відкладено"
+        condition:
+          tasks: [third-shock, adrenaline-once, withhold-amiodarone, pause-shocks]
+      - source: instructor
+        to: transport-decision
+        label:
+          en: Transport decision
+          cs: Rozhodnutí o transportu
+          uk: "Рішення про транспортування"
+  - id: transport-decision
+    title:
+      en: Way to an ECLS centre
+      cs: Cesta do centra s ECLS
+      uk: "Шлях до центру з ECLS"
+    description:
+      en: VF persists, the core temperature is 26 °C. The team chooses a centre with extracorporeal life support, keeps compressions going during the move and gathers what the centre needs for the prognosis.
+      cs: VF trvá, tělesná teplota je 26 °C. Tým volí centrum s mimotělní podporou oběhu, během přesunu pokračuje ve stlačování hrudníku a sbírá údaje, které centrum potřebuje pro prognózu.
+      uk: "ФШ триває, центральна температура 26 °C. Команда обирає центр з екстракорпоральною підтримкою життя, не припиняє компресій під час переміщення та збирає дані, потрібні центру для прогнозу."
+    patient:
+      rhythmId: vf-fine
+      vitals:
+        temperatureC: 26
+    tasks:
+      - id: ecls-alert
+        label:
+          en: Pre-alert a centre with extracorporeal life support (ECLS) and agree on the destination
+          cs: Avizovat centrum s mimotělní podporou oběhu (ECLS) a domluvit cílové pracoviště
+          uk: "Завчасно сповістити центр з екстракорпоральною підтримкою життя (ECLS) і узгодити місце призначення"
+        deadlineMs: 900000
+      - id: continuous-cpr
+        label:
+          en: Continue compressions during the move, with a mechanical device if available; interrupt them only when continuous CPR is impossible
+          cs: Pokračovat ve stlačování hrudníku během přesunu, pokud lze s mechanickým přístrojem; přerušovat je jen tehdy, když nepřetržitá KPR není možná
+          uk: "Продовжувати компресії під час переміщення, за наявності з механічним пристроєм; переривати їх, лише коли безперервна СЛР неможлива"
+      - id: horizontal-move
+        label:
+          en: Move the patient horizontally and gently, keep the insulation on
+          cs: Přesouvat pacienta vodorovně a šetrně, ponechat izolaci
+          uk: "Переміщувати пацієнта горизонтально й обережно, не знімати утеплення"
+      - id: prognosis-data
+        label:
+          en: Gather the data for the HOPE score of the ECLS centre (age, sex, asphyxia, duration of CPR, core temperature, potassium)
+          cs: Shromáždit údaje pro skóre HOPE centra s ECLS (věk, pohlaví, asfyxie, trvání resuscitace, tělesná teplota, draslík)
+          uk: "Зібрати дані для шкали HOPE центру з ECLS (вік, стать, асфіксія, тривалість СЛР, центральна температура, калій)"
+    transitions:
+      - source: task
+        to: ecls-handover
+        label:
+          en: Transport tasks completed
+          cs: Úkoly transportu splněny
+          uk: "Завдання транспортування виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: vf-above-thirty
+        label:
+          en: Core temperature 30 °C after rewarming
+          cs: Tělesná teplota 30 °C po ohřátí
+          uk: "Центральна температура 30 °C після зігрівання"
+  - id: vf-above-thirty
+    title:
+      en: VF above 30 °C
+      cs: VF nad 30 °C
+      uk: "ФШ вище 30 °C"
+    description:
+      en: The core temperature has reached 30 °C. Shocks resume; adrenaline is given again, with twice the usual interval (every 6 to 10 minutes), until the core temperature reaches 35 °C.
+      cs: Tělesná teplota dosáhla 30 °C. Výboje se obnovují; adrenalin se znovu podává, s dvojnásobným intervalem (každých 6 až 10 minut), dokud teplota nedosáhne 35 °C.
+      uk: "Центральна температура досягла 30 °C. Розряди відновлюють; адреналін знову вводять, з удвічі довшим інтервалом (кожні 6–10 хвилин), доки центральна температура не досягне 35 °C."
+    patient:
+      rhythmId: vf-coarse
+      vitals:
+        temperatureC: 30
+    tasks:
+      - id: resume-shocks
+        label:
+          en: Resume the shocks after the rhythm check (at least 150 J)
+          cs: Obnovit výboje po kontrole rytmu (alespoň 150 J)
+          uk: "Відновити розряди після перевірки ритму (щонайменше 150 Дж)"
+      - id: adrenaline-doubled
+        label:
+          en: Adrenaline 1 mg IV or IO, repeated every 6 to 10 minutes while the core temperature is 30 to 35 °C
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně, opakovat každých 6 až 10 minut, dokud je tělesná teplota 30 až 35 °C
+          uk: "Адреналін 1 мг в/в або в/к, повторювати кожні 6–10 хвилин, поки центральна температура 30–35 °C"
+        deadlineMs: 180000
+      - id: amiodarone
+        label:
+          en: Amiodarone 300 mg IV or IO
+          cs: Amiodaron 300 mg intravenózně nebo intraoseálně
+          uk: "Аміодарон 300 мг в/в або в/к"
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Shock above 30 °C
+          cs: Výboj nad 30 °C
+          uk: "Розряд вище 30 °C"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 8 minutes in this phase without ROSC
+          cs: 8 minut v této fázi bez ROSC
+          uk: "8 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: rosc
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: rosc
+    title:
+      en: ROSC, still cold
+      cs: ROSC, stále chladný
+      uk: "ВСК, пацієнт досі холодний"
+    description:
+      en: The shock restored a slow sinus rhythm. The patient is cold, hypotensive and breathing poorly. Rewarming continues, ventilation is careful, the destination stays a centre with intensive care and ECLS.
+      cs: Výboj obnovil pomalý sinusový rytmus. Pacient je chladný, hypotenzní a dýchá nedostatečně. Ohřívání pokračuje, ventilace je šetrná a cílem zůstává centrum s intenzivní péčí a ECLS.
+      uk: "Розряд відновив повільний синусовий ритм. Пацієнт холодний, гіпотензивний, погано дихає. Зігрівання триває, вентиляція обережна, місце призначення — центр з інтенсивною терапією та ECLS."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 48
+      vitals:
+        spo2: 91
+        etco2: 30
+        rr: 10
+        systolic: 84
+        diastolic: 50
+        temperatureC: 31
+    tasks:
+      - id: confirm-rosc
+        label:
+          en: Confirm pulse and signs of life
+          cs: Potvrdit pulz a známky života
+          uk: "Підтвердити пульс і ознаки життя"
+      - id: continue-rewarming
+        label:
+          en: Continue active rewarming and prevent a further fall of the temperature during the transport
+          cs: Pokračovat v aktivním ohřívání a zabránit dalšímu poklesu teploty během transportu
+          uk: "Продовжувати активне зігрівання та не допустити подальшого зниження температури під час транспортування"
+      - id: ventilation-targets
+        label:
+          en: Ventilate to normocapnia and titrate oxygen to SpO2 94 to 98 %
+          cs: Ventilovat k normokapnii a titrovat kyslík na saturaci 94 až 98 %
+          uk: "Вентилювати до нормокапнії та титрувати кисень до SpO2 94–98 %"
+        note:
+          en: After adjusting the ventilation, correct the vitals by hand in the patient card.
+          cs: Po úpravě ventilace opravte hodnoty ručně v kartě pacienta.
+          uk: "Після зміни вентиляції виправте показники вручну в картці пацієнта."
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+      - id: tolerate-bradycardia
+        label:
+          en: Tolerate the bradycardia and the low pressure while the patient is cold, no pacing or atropine
+          cs: Tolerovat bradykardii a nízký tlak, dokud je pacient chladný, bez stimulace a atropinu
+          uk: "Допускати брадикардію та низький тиск, поки пацієнт холодний; без стимуляції та атропіну"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacienta
+          uk: "Передача пацієнта"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient has a pulse, is insulated and warming, and is handed over to the intensive care unit with a structured report.
+      cs: Pacient má pulz, je zabalený a ohřívá se, předává se na jednotku intenzivní péče se strukturovanou zprávou.
+      uk: "У пацієнта є пульс, його утеплено, він зігрівається; його передають до відділення інтенсивної терапії зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 56
+      vitals:
+        temperatureC: 32
+        spo2: 93
+        systolic: 90
+        diastolic: 54
+        rr: 12
+        etco2: 32
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over in a structured form, with the core temperature, the shocks and the drugs given
+          cs: Předat ve strukturované podobě, s tělesnou teplotou, výboji a podanými léky
+          uk: "Передати пацієнта за структурованою формою: центральна температура, розряди та введені ліки"
+    transitions: []
+  - id: ecls-handover
+    title:
+      en: Handover in arrest
+      cs: Předání v zástavě
+      uk: "Передача під час зупинки серця"
+    description:
+      en: The patient reaches the ECLS centre in VF with compressions running. The report names the time found, the core temperature, the three shocks, the dose of adrenaline and the data for the prognosis.
+      cs: Pacient přijíždí do centra s ECLS ve VF s běžícím stlačováním hrudníku. Zpráva uvádí čas nalezení, tělesnou teplotu, tři výboje, dávku adrenalinu a údaje pro prognózu.
+      uk: "Пацієнт прибуває до центру з ECLS із ФШ, компресії тривають. У доповіді називають час, коли його знайшли, центральну температуру, три розряди, дозу адреналіну та дані для прогнозу."
+    patient:
+      rhythmId: vf-fine
+      vitals:
+        temperatureC: 27
+    tasks:
+      - id: arrest-handover
+        label:
+          en: Hand over in arrest in a structured form; compressions continue until the ECLS team takes over
+          cs: Předat v zástavě ve strukturované podobě; stlačování hrudníku pokračuje, dokud pacienta nepřevezme tým ECLS
+          uk: "Передати пацієнта під час зупинки серця за структурованою формою; компресії тривають, доки його не прийме команда ECLS"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: VF has deteriorated into asystole. In hypothermia resuscitation is not stopped for the rhythm alone; the patient is rewarmed before death is considered, unless the injuries are clearly fatal.
+      cs: VF přešla do asystolie. Při hypotermii se resuscitace neukončuje jen podle rytmu; pacient se před úvahou o úmrtí ohřeje, pokud nejsou zranění zjevně smrtelná.
+      uk: "ФШ перейшла в асистолію. За гіпотермії реанімацію не припиняють лише через ритм; пацієнта зігрівають, перш ніж говорити про смерть, якщо травми не є явно смертельними."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm and the rewarming; no termination before the patient is warm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus a v ohřívání; neukončovat, dokud není pacient zahřátý
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції, і зігрівати; не припиняти, доки пацієнт не зігріється"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: modified-algorithm-announced
+        label:
+          en: The leader announced the modified algorithm for hypothermia to the team
+          cs: Vedoucí týmu oznámil týmu upravený algoritmus pro hypotermii
+          uk: "Лідер оголосив команді модифікований алгоритм за гіпотермії"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene and protect the team from the cold
+          cs: Zkontrolovat bezpečnost místa a chránit tým před chladem
+          uk: "Перевірити безпеку місця події та захистити команду від холоду"
+      - id: exposure-history
+        label:
+          en: Find out how long the patient was exposed and whether the head was under snow or water
+          cs: Zjistit, jak dlouho byl pacient vystaven chladu a zda měl hlavu pod sněhem nebo vodou
+          uk: "З’ясувати, як довго пацієнт був на холоді та чи була голова під снігом або водою"

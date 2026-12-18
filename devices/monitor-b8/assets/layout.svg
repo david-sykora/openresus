@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1000"
+  height="936"
+  viewBox="0 0 1000 936"
+>
+  <image id="image1" x="0" y="0" width="1000" height="936" href="device-front.svg" />
+  <rect id="display_area" x="50" y="84" width="900" height="720" />
+  <rect id="power_button" x="101.5" y="843.5" width="31" height="31" />
+  <ellipse id="power_led" cx="117" cy="859" rx="6" ry="7" />
+  <rect id="mains_led" x="148" y="855" width="14" height="8" />
+  <ellipse id="knob" cx="896" cy="864" rx="42" ry="42" />
+  <rect id="alarm_light_left" x="360" y="0" width="85" height="25" />
+  <rect id="alarm_light_right" x="445" y="0" width="195" height="25" />
+</svg>

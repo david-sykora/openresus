@@ -1,0 +1,205 @@
+/* The header is its own container: the 700 px rules below do not depend on the page around it. */
+.header {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: var(--header-height);
+  color: var(--color-text);
+  white-space: nowrap;
+  container-type: inline-size;
+  background-color: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.inner {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  padding: 0 var(--app-space-4);
+  margin: 0 auto;
+}
+
+.page {
+  max-width: 75rem;
+}
+
+.column {
+  max-width: 51.25rem;
+}
+
+/* The plain header (LK-05) keeps the height of the bar and draws no bar: no background
+   and no hairline, on the page background. The page's column sets its width and its padding. */
+.plain {
+  color: var(--color-ink);
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+.plain .inner {
+  gap: var(--app-space-2);
+  padding: 0;
+}
+
+/* The logo tile and the name as one link (SX-54): at least 44 px high, the 3 px ink ring on focus. */
+.home {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-height: var(--control-md);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.home:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.plainName {
+  flex-shrink: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  color: var(--color-bg);
+  background-color: var(--color-text);
+  border-radius: var(--radius-sm);
+}
+
+/* The tile of the plain header is 32 px, not 44 px, and the gaps between the tile, the name and the controls are 8 px: with
+   the language select (142 px) and the theme button the row needs 326 px of the 328 px that 360 px leaves, in every
+   language, and the controls stay where they were, at the end of the row (LL-41). */
+.plain .logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* A header with a leading slot (the way back) hides the tile on a phone: the way back and the page
+   title then stay whole from 360 px (LS-01). */
+.logoHidden {
+  display: none;
+}
+
+.logoIcon {
+  width: var(--app-space-5);
+  height: var(--app-space-5);
+}
+
+.name {
+  display: none;
+  flex-shrink: 0;
+  font-size: var(--font-size-heading);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+}
+
+/* A long title takes the room of the hidden app name and wraps to a second line (the header is high
+   enough for two lines) instead of being cut off. It breaks between words and never inside one: the
+   box is at least as wide as its longest word. */
+.title {
+  min-width: min-content;
+  max-height: 2.5em;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-muted);
+  white-space: normal;
+}
+
+.end {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+/* A select at the end (the language) is as wide as its text, so the controls fit a phone. */
+.end select {
+  min-width: 0;
+}
+
+.code {
+  display: none;
+  flex-shrink: 0;
+  padding: var(--app-space-1) var(--app-space-3);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.wide {
+  display: none;
+}
+
+/* The run header (MX-71) is marked by an attribute, not by classes, so the class map of this module, which
+   the landing entry carries, does not grow (LB-06). Its context takes what the chips and the menu leave
+   (it starts from nothing, so they keep their words) and is cut with an ellipsis; only when even that does
+   not fit do the chips shrink, so a phone shows the title, the monitor chip and the menu from 360 px
+   without a wrap. */
+.header[data-variant="run"] .inner > :first-child {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 5rem;
+}
+
+.header[data-variant="run"] .end {
+  flex-shrink: 1;
+}
+
+/* The code chip keeps its words: whatever has to give way, it is not this. */
+.header[data-variant="run"] .wide {
+  flex-shrink: 0;
+}
+
+@container (min-width: 700px) {
+  .name,
+  .wide,
+  .logoHidden {
+    display: inline-flex;
+  }
+
+  .code {
+    display: inline-block;
+  }
+}
+
+/* The plain header needs 326 px: the tile 32, the name 84, the language select 142, the theme button 44 and
+   three gaps of 8. In a box narrower than that (a 320 px window leaves 288 px) the logo tile, which is decoration
+   (the name next to it says the same), is left out, so the name, the language select and the theme button
+   stay whole with their 44 px targets and the row fits. From 326 px nothing changes. */
+@container (max-width: 325.98px) {
+  .plain .logo {
+    display: none;
+  }
+}
+
+@media (--split) {
+  .plainName {
+    font-size: 1.125rem;
+  }
+}
+
+@media (--wide) {
+  .inner {
+    padding: 0 1.25rem;
+  }
+}

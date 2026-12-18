@@ -1,0 +1,32 @@
+/* The box has a fixed height whichever device is shown: 18.75 rem on a phone, 25 rem from --split (LL-25).
+   It is as wide as the picture column and frameless: no edge, no corners, and once the picture is on
+   screen no surface either (the front is transparent around the device). While the picture loads or
+   when it failed the box shows the soft surface, so its final size is visible. The whole picture is
+   visible, contained in the box, and its lower edge sits on the lower edge of the box: a device cut
+   at the bottom grows out of the box. Where the width of the box limits the art (a phone; a
+   desktop for the MonitorC3 and the MonitorL15) it touches the sides and the bottom and the only free
+   band is at the top; where the fixed height limits it (tablet widths up to --split, and a desktop for
+   the nearly square MonitorB8 and the MonitorD3) it touches the top and the bottom, sits in the
+   middle and the free bands are at the sides. There is no padding. */
+.box {
+  box-sizing: border-box;
+  width: 100%;
+  height: 18.75rem;
+  overflow: hidden;
+}
+
+@media (--split) {
+  .box {
+    height: 25rem;
+  }
+}
+
+/* The frameless box: the surface of the loading state goes when the picture is there. */
+.box [data-loaded="true"] {
+  background-color: transparent;
+}
+
+/* Two classes win over the `.image` of `LazyPicture`, whichever stylesheet comes first. */
+.box .image {
+  object-position: bottom;
+}

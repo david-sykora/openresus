@@ -1,0 +1,42 @@
+/* One scenario of the list (SX-62): a button at least 44 px high with the title and, on the right,
+   the underlined "Choose". The cards around the rows draw the hairlines. */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--control-md);
+  padding: var(--app-space-1) var(--app-space-4) var(--app-space-1) 1.75rem;
+  font: inherit;
+  color: var(--color-ink);
+  text-align: start;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}
+
+.row:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.row:disabled {
+  color: var(--color-ink-muted);
+  cursor: default;
+}
+
+.title {
+  min-width: 0;
+  padding-block: var(--app-space-1);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  flex: none;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}

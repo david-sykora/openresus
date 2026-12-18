@@ -1,0 +1,15 @@
+{
+  "$comment": "Approved eslint-disable-next-line comments (TS-81). Each entry: file, rule, reason. Changes need approval in review.",
+  "entries": [
+    {
+      "file": "apps/web/src/services/browser-landing-services.ts",
+      "rule": "@typescript-eslint/no-deprecated",
+      "reason": "document.execCommand(\"copy\") is the only way to copy through a selection on a page without the clipboard API (plain HTTP origin); it is used only when the clipboard API is absent."
+    },
+    {
+      "file": "tools/brand-guard/src/matcher.ts",
+      "rule": "security/detect-non-literal-regexp",
+      "reason": "Pattern is built only from escaped literal denylist terms."
+    }
+  ]
+}

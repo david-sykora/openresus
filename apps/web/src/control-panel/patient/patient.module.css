@@ -1,0 +1,171 @@
+/* The content of the run screen (MX-28, MX-91, MX-92): one column below 700 px (the rhythm column above the
+   vitals, the screen's content scrolls); from 700 px the rhythm column above the desk, each of the two
+   rows scrolls by itself and the desk keeps at least 20 rem or 55 % of the height (the faders stay at 80 px
+   at least); from --split the rhythm column on the left, 300 px (360 px from --wide), and the desk to its
+   right. */
+.tab {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--app-space-4);
+  align-items: start;
+  min-width: 0;
+}
+
+.column {
+  min-width: 0;
+}
+
+/* The padding and the equal negative margin keep the focus rings of the controls at the edge of a column
+   inside its scroll box and leave the content of the column as wide as its track. */
+@container (min-width: 700px) {
+  .tab {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .columns {
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, auto) minmax(min(20rem, 55%), 1fr);
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .column {
+    min-height: 0;
+    padding: var(--app-space-1);
+    margin: calc(-1 * var(--app-space-1));
+    overflow-y: auto;
+  }
+}
+
+@media (--split) {
+  .columns {
+    grid-template-columns: 18.75rem minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--app-space-5);
+  }
+}
+
+@media (--wide) {
+  .columns {
+    grid-template-columns: 22.5rem minmax(0, 1fr);
+  }
+}
+
+.entryField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  margin-bottom: var(--app-space-3);
+}
+
+/* The exact entry (MX-44): a hairline field on the paper colour, the value in the mono font and the
+   ink ring on focus. */
+.entryInput {
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+}
+
+.entryInput:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.entryHint,
+.entryError {
+  margin: 0 0 var(--app-space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.entryError {
+  color: var(--color-danger);
+}
+
+/* MD-05: the two steppers of "Custom change duration" and its buttons. */
+.customChange {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+}
+
+.customChangeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-3);
+}
+
+.customField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+}
+
+.customUnit {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.customChangeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+}
+
+.nextShockRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.nextShockRow > button {
+  align-self: flex-start;
+}
+
+.nextShockSelect {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--control-sm);
+  padding: var(--app-space-1) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.nextShockSelect:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.nextShockSelect:disabled {
+  color: var(--color-muted);
+}
+
+.nextShockPreview {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}

@@ -1,0 +1,728 @@
+{
+  "name": "MonitorC3",
+  "profileHint": "Пункти групи Симуляція діють одразу, інші налаштування - після наступного ввімкнення.",
+  "frontPanel": {
+    "imageAlt": "Передня панель MonitorC3",
+    "screenAlt": "Екран MonitorC3"
+  },
+  "control": {
+    "on": "Увімк./Вимк.",
+    "aed": "AED",
+    "manual": "Ручний режим",
+    "analyse": "Аналіз",
+    "charge": "Зарядити",
+    "shock": "Розряд",
+    "jogDial": "Поворотний регулятор",
+    "monitor": "Монітор",
+    "pacer": "Стимулятор",
+    "browser": "Браузер",
+    "back": "Назад",
+    "home": "Головна",
+    "alarm": "Тривога",
+    "event": "Подія",
+    "softkey1": "Програмна клавіша 1",
+    "softkey2": "Програмна клавіша 2",
+    "softkey3": "Програмна клавіша 3",
+    "softkey4": "Програмна клавіша 4",
+    "softkey5": "Програмна клавіша 5",
+    "softkey6": "Програмна клавіша 6",
+    "softkey7": "Програмна клавіша 7"
+  },
+  "battery": {
+    "slot1": "Модуль дисплея",
+    "slot2": "Модуль пацієнта",
+    "slot3": "Терапевтичний модуль"
+  },
+  "softkey": {
+    "ok": "OK",
+    "cancel": "Скасувати",
+    "yes": "Так",
+    "no": "Ні",
+    "qrsPt": "QRS/PT",
+    "views": "Вигляди",
+    "trend": "Тренд",
+    "ltEcg": "LT-ЕКГ",
+    "ecg12": "D-ЕКГ",
+    "nibp": "NIBP",
+    "mode": "Режим",
+    "initial": "Початковий",
+    "interval": "Інтерв.",
+    "auto": "Авто",
+    "view": "Вигляд",
+    "start": "Старт",
+    "stop": "Стоп",
+    "close": "Закрити",
+    "metronome": "Метроном",
+    "metrOff": "Метр. вимк.",
+    "energy": "Енергія",
+    "sync": "Синхр.",
+    "connect": "Підключити",
+    "contCpr": "СЛР прод.",
+    "intens": "Інтенс.",
+    "freq": "Част.",
+    "pause": "Пауза",
+    "off": "Вимк.",
+    "continuePacing": "Продовжити стимуляцію",
+    "fix": "FIX",
+    "demand": "DEMAND",
+    "ovr": "OVR",
+    "amplUp": "Ampl+",
+    "amplDown": "Ampl-",
+    "filter": "Фільтр",
+    "config": "Конф.",
+    "cont": "Прод.",
+    "send": "Надіслати",
+    "print": "Друк",
+    "lead22": "22 відв."
+  },
+  "field": {
+    "hr": "HR",
+    "spo2": "SpO2",
+    "pr": "PR",
+    "nibp": "NIBP",
+    "co2": "CO2"
+  },
+  "curve": {
+    "deAuto": "DEauto",
+    "iiAuto": "IIauto",
+    "iii": "III",
+    "pleth": "Pleth",
+    "co2": "CO2",
+    "calibration": "1mV",
+    "i": "I",
+    "ii": "II",
+    "aVR": "aVR",
+    "aVL": "aVL",
+    "aVF": "aVF",
+    "negAVR": "-aVR",
+    "v1": "V1",
+    "v2": "V2",
+    "v3": "V3",
+    "v4": "V4",
+    "v5": "V5",
+    "v6": "V6",
+    "de": "DE",
+    "calibrationHalf": "0.5mV",
+    "filterBox": "20Hz"
+  },
+  "unit": {
+    "perMin": "1/min",
+    "percent": "%",
+    "mmHg": "mmHg",
+    "kPa": "kPa",
+    "joule": "J",
+    "mA": "mA",
+    "panelPerMin": "/min"
+  },
+  "nibp": {
+    "last": "Останнє:",
+    "rWave": "Зубець R"
+  },
+  "menu": {
+    "ecg": "ЕКГ",
+    "lead": {
+      "auto": "Авто II/DE",
+      "de": "Відведення DE",
+      "i": "Відведення I",
+      "ii": "Відведення II",
+      "iii": "Відведення III",
+      "aVR": "Відведення aVR",
+      "aVL": "Відведення aVL",
+      "aVF": "Відведення aVF",
+      "negAVR": "Відведення -aVR",
+      "v1": "Відведення V1",
+      "v2": "Відведення V2",
+      "v3": "Відведення V3",
+      "v4": "Відведення V4",
+      "v5": "Відведення V5",
+      "v6": "Відведення V6"
+    },
+    "speed": {
+      "v3p13": "3,13 mm/s",
+      "v6p25": "6,25 mm/s",
+      "v12p5": "12,5 mm/s",
+      "v25": "25 mm/s",
+      "v50": "50 mm/s"
+    },
+    "gain": {
+      "auto": "Авто",
+      "x025": "x0,25",
+      "x05": "x0,5",
+      "x1": "x1",
+      "x2": "x2"
+    },
+    "scale": {
+      "s60": "0 - 60",
+      "s80": "0 - 80",
+      "s100": "0 - 100",
+      "k80": "0 - 8,0",
+      "k107": "0 - 10,7",
+      "k133": "0 - 13,3"
+    },
+    "qrs": {
+      "off": "Вимк.",
+      "v4": "4",
+      "v6": "6",
+      "v8": "8",
+      "v10": "10"
+    },
+    "filterOn": "Фільтр 20 Hz увімк.",
+    "filterOff": "Фільтр 20 Hz вимк.",
+    "alarmOn": "Тривога УВІМК",
+    "autolimits": "Автолімити",
+    "vtVfAlarmOn": "Тривога VT/VF УВІМК",
+    "fastAveraging": "Швидке усереднення увімк.",
+    "sensNormal": "Чутл. нормальна",
+    "main": {
+      "alarms": "Тривоги",
+      "signals": "Сигнали",
+      "printer": "Принтер",
+      "telemetry": "Телеметрія",
+      "shortRange": "Мал. рад.",
+      "ecg": "ЕКГ",
+      "oximetry": "Оксиметрія",
+      "co2": "CO2",
+      "nibp": "NIBP",
+      "ibp": "IBP",
+      "defib": "Дефібрил.",
+      "patient": "Пацієнт",
+      "system": "Система"
+    },
+    "entry": {
+      "settings": "Налаштування",
+      "limits": "Межі",
+      "autolimits": "Автолімити",
+      "curves": "Криві",
+      "parameters": "Параметри",
+      "views": "Вигляди",
+      "editViews": "Змінити вигляди",
+      "record": "Запис",
+      "trend": "Тренд",
+      "trendPage": "Сторінка тренду",
+      "ecg12": "D-ЕКГ",
+      "cprSummary": "Підсумок СЛР",
+      "textMessage": "Текстове повідомлення",
+      "connect": "Підключити",
+      "abortFax": "Скасувати факс",
+      "services": "Служби",
+      "networks": "Мережі",
+      "connections": "З’єднання",
+      "missionUpload": "Вивантаження місії",
+      "offlineMode": "Режим офлайн",
+      "discovery": "Пошук",
+      "disconnect": "Відключити",
+      "calibrP1": "Калібр. P1",
+      "calibrP2": "Калібр. P2",
+      "calibrP3": "Калібр. P3",
+      "calibrP4": "Калібр. P4",
+      "cpr": "СЛР",
+      "cprTest": "Тест СЛР",
+      "editData": "Змінити дані",
+      "eraseData": "Стерти дані",
+      "login": "Вхід",
+      "info": "Інфо",
+      "events": "Події",
+      "demo": "Демо",
+      "startPairing": "Почати спарювання"
+    }
+  },
+  "status": {
+    "runTime": "{n} min",
+    "charge": "{n} %"
+  },
+  "msg": {
+    "connectTherapyElectrodes": "Підключіть терапевтичні електроди",
+    "pressAnalyse": "Натисніть Analyse",
+    "doNotTouchAnalysing": "Не торкайтеся пацієнта - Аналіз серцевого ритму",
+    "doNotTouch": "Не торкайтеся пацієнта",
+    "analysingHeartRhythm": "Аналіз серцевого ритму",
+    "performPreShockCpr": "Виконайте preShock СЛР",
+    "metronomePreShock": "Метроном: preShock СЛР",
+    "deliverShock": "Подайте розряд",
+    "shockPerformedCpr": "Розряд подано - Виконайте СЛР",
+    "shockNotRecommended": "Розряд не рекомендовано",
+    "shockAbortedCpr": "Розряд перервано - Виконайте СЛР",
+    "performCpr": "Виконайте СЛР",
+    "connectTherapyElectrAlarm": "Підключіть терапевт. електроди",
+    "therapyElectrodesLoose": "Терапевтичні електроди відійшли",
+    "selectChargeEnergy": "Оберіть енергію / Зарядіть енергію",
+    "charging": "Заряджання",
+    "readyForShock": "Готово до розряду",
+    "assessHeartRhythm": "Оцініть серцевий ритм",
+    "shockAbortedManual": "Розряд перервано",
+    "metronomeOff": "Метроном: вимкнено",
+    "metronomeMode": "Метроном: {mode}",
+    "metronomeVolume": "Гучність {n}",
+    "metronomeChildCont": "Дитина безперерв.",
+    "metronomeChild15": "Дитина 15:2",
+    "metronomeChild30": "Дитина 30:2",
+    "metronomeAdultCont": "Дорослий безперерв.",
+    "metronomeAdult30": "Дорослий 30:2",
+    "metronomeMenuOff": "Вимк.",
+    "syncAsync": "Async.",
+    "syncSync": "Sync.",
+    "syncAuto": "Auto Sync.",
+    "syncBoxAsync": "АСИНХР",
+    "syncBoxSync": "СИНХР",
+    "labelDefibrillator": "Дефібрилятор",
+    "labelAed": "AED",
+    "labelManual": "Ручний",
+    "labelAutoAnalyse": "Авто аналіз",
+    "labelImpedance": "Імпеданс",
+    "labelImpedanceLow": "НИЗ.",
+    "labelImpedanceOk": "OK",
+    "labelImpedanceHigh": "ВИС.",
+    "labelPacer": "Стимулятор",
+    "labelDemand": "DEMAND",
+    "labelFix": "FIX",
+    "labelOverdrive": "(OVERDRIVE)",
+    "labelIntensity": "Інтенсивність",
+    "labelFrequency": "Частота",
+    "recommendedPlacement": "Рекомендоване розміщення електродів",
+    "selectIntensityFrequency": "Оберіть інтенсивність/частоту",
+    "selectIntensity": "Оберіть інтенсивність",
+    "selectFrequency": "Оберіть частоту",
+    "selectMode": "Оберіть режим",
+    "pacing": "Стимуляція",
+    "pause": "Пауза",
+    "pausePacing": "Призупинити стимуляцію?",
+    "continuePacing": "Продовжити стимуляцію?",
+    "switchOffPacer": "Вимкнути стимулятор?",
+    "switchPacerFix": "Перемкнути стимулятор у режим FIX?",
+    "noEcgCableDemand": "Немає кабелю ЕКГ у режимі DEMAND",
+    "connectPacerCable": "Підключіть кабель стимулятора",
+    "circuitOpen": "Коло розімкнено - Перевірте електроди стимулятора",
+    "stim": "STIM",
+    "noEcgCablePacerAlarm": "Немає кабелю ЕКГ (стимулятор)",
+    "pacerCircuitOpenAlarm": "Коло стимулятора розімкнено",
+    "pacerOff": "Стимулятор вимкнено",
+    "ecgElectrodeLoose": "Електрод ЕКГ {x} відійшов",
+    "ecgElectrodesLoose": "Електроди ЕКГ відійшли",
+    "ecgCable4Loose": "Кабель ЕКГ (4-полюсний) від’єднано",
+    "ecgCable6Loose": "Кабель ЕКГ (6-полюсний) від’єднано",
+    "oxiSensorLoose": "Датчик oxi відійшов",
+    "oxiLowPerfusion": "Oxi: Низька перфузія",
+    "oxiCalibrating": "Oxi: Калібрування",
+    "co2SensorLoose": "Датчик CO2 відійшов",
+    "co2NoSensorField": "Немає\nдатчика",
+    "co2NoSensorCurve": "Немає датчика",
+    "nibpWeakSignal": "NIBP слабкий сигнал",
+    "nibpNoisySignal": "NIBP зашумлений/нерегулярний сигнал",
+    "nibpMeasurementFailed": "NIBP вимірювання невдале",
+    "nibpCuffOverpressure": "NIBP надлишковий тиск у манжеті",
+    "nibpInflatingImpossible": "NIBP накачування неможливе",
+    "nibpNoSignal": "NIBP немає сигналу",
+    "nibpAutoFailed": "NIBP авт. вимір. невдале",
+    "batteryLow": "Низький заряд батареї",
+    "noBatteryInserted": "Батарею не вставлено",
+    "selftestFailed": "Самотест не пройдено",
+    "systemPowerDown": "Вимкнення системи через {n} с",
+    "patIdNa": "ID пац. н/д",
+    "splashStartingSystem": "Запуск системи",
+    "splashMonitorMode": "Режим монітора",
+    "splashAedMode": "Режим AED",
+    "splashManualMode": "Ручний режим",
+    "splashSelfTest": "Виконується самотест...",
+    "shutdown": "Вимкнення...",
+    "powerOff": "Вимкнути пристрій?",
+    "switchOffPacerPowerOff": "Вимкнути стимулятор? - Вимкнути пристрій?",
+    "enterCode": "Введіть код: _ _ _ _",
+    "codeInvalid": "Недійсний код - Повторити?",
+    "notImplemented": "Не реалізовано",
+    "pacerActiveEcg12": "Стимулятор активний - D-ЕКГ недоступна",
+    "ecg12Speed": "6,25 mm/s",
+    "ecg12FilterBand": "0,05 Hz - {n} Hz",
+    "ecg12Preview": "Перегляд...",
+    "ecg12Ready": "Готово до D-ЕКГ",
+    "ecg12Measured": "D-ЕКГ виміряно",
+    "ecg12PatientTitle": "Пацієнт",
+    "ecg12Sex": "Стать",
+    "ecg12Age": "Вік",
+    "ecg12Male": "Чоловік",
+    "ecg12Female": "Жінка",
+    "ecg12Unset": "---",
+    "ecg12TransmissionFailed": "Передавання D-ЕКГ не вдалося",
+    "ecg12TransmissionSuccess": "Передавання D-ЕКГ успішне",
+    "ecg12DestinationTitle": "Телеметрія - Вибір призначення",
+    "ecg12DestinationName": "Ім’я/призначення",
+    "ecg12DestinationType": "Тип",
+    "ecg12KindFax": "Факс",
+    "ecg12KindServer": "Сервер",
+    "ecg12KindServerAuto": "Сервер авто",
+    "ecg12KindEmail": "E-mail"
+  },
+  "setup": {
+    "group": {
+      "system": "Система",
+      "display": "Дисплей",
+      "ecg": "ЕКГ",
+      "qrsPulseTone": "Тон QRS/пульсу",
+      "oximetry": "Оксиметрія",
+      "co2": "CO2",
+      "nibp": "NIBP",
+      "defib": "Дефібриляція",
+      "metronome": "Метроном СЛР",
+      "voice": "Голосові підказки",
+      "access": "Авторизація",
+      "alarms": "Межі тривог",
+      "simulation": "Симуляція",
+      "telemetry": "Телеметрія"
+    },
+    "field": {
+      "system": {
+        "language": "Мова"
+      },
+      "display": {
+        "colours": "Кольори"
+      },
+      "ecg": {
+        "speedMmPerS": "Швидкість кривої ЕКГ",
+        "amplitude": "Амплітуда ЕКГ",
+        "qrsMarker": "Маркер QRS",
+        "autoCurve": "Автокрива",
+        "filter20Hz": "Фільтр 20 Hz",
+        "electrodeCode": "Позначення електродів"
+      },
+      "qrsPulseTone": {
+        "enabled": "Тон QRS/пульсу ввімкнено",
+        "dynamic": "Динамічна висота тону",
+        "volume": "Гучність тону QRS/пульсу",
+        "qrsTone": "Тон QRS",
+        "pulseTone": "Тон пульсу"
+      },
+      "oximetry": {
+        "speedMmPerS": "Швидкість плетизмограми",
+        "autoCurve": "Автокрива",
+        "averaging": "Усереднення"
+      },
+      "co2": {
+        "speedMmPerS": "Швидкість кривої CO2",
+        "scaleMaxMmHg": "Шкала CO2",
+        "autoCurve": "Автокрива",
+        "unit": "Одиниця CO2"
+      },
+      "nibp": {
+        "autoIntervalMin": "Автоматичний інтервал",
+        "autoEnabled": "Автоматичне вимірювання",
+        "initialPatient": "Початковий режим пацієнта",
+        "initialPressureAdultMmHg": "Початковий тиск, дорослий",
+        "initialPressureChildMmHg": "Початковий тиск, дитина",
+        "initialPressureNeonateMmHg": "Початковий тиск, новонароджений",
+        "rWaveGating": "Синхронізація із зубцем R"
+      },
+      "defib": {
+        "autoEnergyManualAdultJ": "Енергія при першому вході в ручний режим, дорослий",
+        "reminderAnalyse": "Нагадування: аналіз",
+        "autoEnergyAedAdultJ": "Енергія AED, дорослий",
+        "aedEnergyLocked": "Енергію AED заблоковано",
+        "preShockCprCompressions": "Компресії preShock СЛР",
+        "preShockCprMetronome": "Метроном preShock СЛР",
+        "aedAnalysisAutostart": "Автозапуск аналізу",
+        "chargingToneAed": "Тон заряджання, AED",
+        "chargingToneManual": "Тон заряджання, ручний"
+      },
+      "metronome": {
+        "adultCompressionRatePerMin": "Частота компресій, дорослий",
+        "adultVentilation30to2S": "Пауза на вентиляцію, дорослий 30:2",
+        "childCompressionRatePerMin": "Частота компресій, дитина",
+        "childVentilation15to2S": "Пауза на вентиляцію, дитина 15:2",
+        "childVentilation30to2S": "Пауза на вентиляцію, дитина 30:2",
+        "cprIntervalMin": "Інтервал СЛР",
+        "cprCycleShown": "Показ циклу СЛР",
+        "compressionToneVolume": "Гучність тону компресій",
+        "ventilationToneVolume": "Гучність тону вентиляції",
+        "autostartAed": "Автозапуск метронома, AED",
+        "autostartManual": "Автозапуск метронома, ручний"
+      },
+      "voice": {
+        "aedPrompts": "Голосові підказки в режимі AED",
+        "volume": "Гучність голосу"
+      },
+      "access": {
+        "manualDefibCodeRequired": "Ручний режим вимагає код",
+        "manualDefibCode": "Код ручного режиму"
+      },
+      "alarms": {
+        "hrLimitsPerMin": {
+          "low": "HR нижня межа",
+          "high": "HR верхня межа"
+        },
+        "spo2LimitsPercent": {
+          "low": "SpO2 нижня межа",
+          "high": "SpO2 верхня межа"
+        },
+        "prLimitsPerMin": {
+          "low": "PR нижня межа",
+          "high": "PR верхня межа"
+        },
+        "co2LimitsMmHg": {
+          "low": "CO2 нижня межа",
+          "high": "CO2 верхня межа"
+        },
+        "rrLimitsPerMin": {
+          "low": "RR нижня межа",
+          "high": "RR верхня межа"
+        },
+        "nibpLimitsMmHg": {
+          "systolicLow": "NIBP систолічна нижня межа",
+          "systolicHigh": "NIBP систолічна верхня межа",
+          "diastolicLow": "NIBP діастолічна нижня межа",
+          "diastolicHigh": "NIBP діастолічна верхня межа"
+        }
+      },
+      "simulation": {
+        "battery1": "Слот батареї 1 (модуль дисплея)",
+        "battery2": "Слот батареї 2 (модуль пацієнта)",
+        "battery3": "Слот батареї 3 (терапевтичний модуль)",
+        "mains": "Зовнішнє живлення",
+        "selfTestResult": "Результат самотесту",
+        "nibpDurationProfile": "Тривалість вимірювання NIBP",
+        "startMode": "Запуск після ввімкнення",
+        "qrsToneAtSwitchOn": "Тон QRS/пульсу при ввімкненні"
+      },
+      "telemetry": {
+        "destinations": "Призначення",
+        "defaultDestination": "Призначення за замовчуванням"
+      }
+    },
+    "hint": {
+      "display": {
+        "colours": "Темна палітра (inverted) або світла палітра (default). Утримання Monitor протягом 3 s перемикає палітру на час місії."
+      },
+      "ecg": {
+        "autoCurve": "Без видимого ефекту: вигляд екрана моніторингу фіксований.",
+        "electrodeCode": "Колірне кодування кабелю ЕКГ."
+      },
+      "qrsPulseTone": {
+        "enabled": "Якщо ввімкнено, працює програмна клавіша тону QRS/пульсу. Тон вимкнено при кожному ввімкненні.",
+        "dynamic": "Висота тону залежить від SpO2.",
+        "volume": "Від 3 до 10. Не використовується: гучність тону задає програмна клавіша 1."
+      },
+      "oximetry": {
+        "autoCurve": "Без видимого ефекту: вигляд екрана моніторингу фіксований."
+      },
+      "co2": {
+        "scaleMaxMmHg": "Верхня межа шкали в mmHg."
+      },
+      "nibp": {
+        "autoEnabled": "Якщо ввімкнено, інтервальне вимірювання починається після натискання Start у меню NIBP.",
+        "initialPressureAdultMmHg": "Від 120 до 280 mmHg з кроком 10.",
+        "initialPressureChildMmHg": "Від 80 до 170 mmHg з кроком 10.",
+        "initialPressureNeonateMmHg": "Від 60 до 140 mmHg з кроком 10.",
+        "rWaveGating": "Показує індикатор зубця R. Не впливає на вимірювання."
+      },
+      "defib": {
+        "autoEnergyManualAdultJ": "Енергія при першому вході в ручний режим під час місії. Вимкнено залишає вибір ручній зоні.",
+        "reminderAnalyse": "Показує Оцініть серцевий ритм через 2 або 3 хвилини після останнього розряду, як задає інтервал СЛР.",
+        "aedEnergyLocked": "Якщо вимкнено, енергію в режимі AED можна обирати як у ручному режимі.",
+        "preShockCprMetronome": "Неактивно, доки компресії встановлено на «немає».",
+        "aedAnalysisAutostart": "Якщо ввімкнено, аналіз починається після попередження тривалістю 3 s.",
+        "chargingToneAed": "Тон заряджання зі зростаючою висотою в режимі AED.",
+        "chargingToneManual": "Тон заряджання зі зростаючою висотою в ручному режимі."
+      },
+      "metronome": {
+        "adultCompressionRatePerMin": "Від 80 до 120 за хвилину з кроком 5.",
+        "adultVentilation30to2S": "Від 3 до 6 s.",
+        "childCompressionRatePerMin": "Від 80 до 140 за хвилину з кроком 5.",
+        "childVentilation15to2S": "Від 3 до 8 s.",
+        "childVentilation30to2S": "Від 3 до 8 s.",
+        "cprIntervalMin": "Тривалість реанімаційного протоколу: таймер СЛР і нагадування.",
+        "cprCycleShown": "Показує залишок циклу СЛР у вигляді секторної діаграми.",
+        "compressionToneVolume": "Від 3 до 10.",
+        "ventilationToneVolume": "Вимкнено або від 3 до 10.",
+        "autostartAed": "Метроном запускається в цьому режимі під час входу в режим AED.",
+        "autostartManual": "Метроном запускається в цьому режимі під час входу в ручний режим."
+      },
+      "voice": {
+        "volume": "Вимкнено або від 3 до 10."
+      },
+      "access": {
+        "manualDefibCodeRequired": "Якщо ввімкнено, ручний режим вимагає код ручної дефібриляції.",
+        "manualDefibCode": "Чотири цифри."
+      },
+      "alarms": {
+        "hrLimitsPerMin": {
+          "low": "Від 25 до 150 за хвилину з кроком 5 або вимкнено.",
+          "high": "Від 70 до 250 за хвилину з кроком 5 або вимкнено."
+        },
+        "spo2LimitsPercent": {
+          "low": "Від 65 до 98 % або вимкнено.",
+          "high": "Від 90 до 99 % або вимкнено."
+        },
+        "prLimitsPerMin": {
+          "low": "Від 25 до 100 за хвилину з кроком 5 або вимкнено.",
+          "high": "Від 70 до 235 за хвилину з кроком 5 або вимкнено."
+        },
+        "co2LimitsMmHg": {
+          "low": "Від 10 до 80 mmHg або вимкнено. Якщо одиниця CO2 - kPa, друкується в kPa.",
+          "high": "Від 15 до 100 mmHg або вимкнено. Якщо одиниця CO2 - kPa, друкується в kPa."
+        },
+        "rrLimitsPerMin": {
+          "low": "Від 5 до 40 за хвилину або вимкнено.",
+          "high": "Від 15 до 80 за хвилину або вимкнено."
+        },
+        "nibpLimitsMmHg": {
+          "systolicLow": "Від 50 до 150 mmHg з кроком 5 або вимкнено.",
+          "systolicHigh": "Від 100 до 250 mmHg з кроком 5 або вимкнено.",
+          "diastolicLow": "Від 10 до 80 mmHg з кроком 5 або вимкнено.",
+          "diastolicHigh": "Від 50 до 120 mmHg з кроком 5 або вимкнено."
+        }
+      },
+      "simulation": {
+        "mains": "Мережа або 12 V DC.",
+        "selfTestResult": "Використовується під час наступного ввімкнення.",
+        "nibpDurationProfile": "Використовується від наступного вимірювання.",
+        "startMode": "Миттєвий: після ввімкнення монітор одразу готовий, початковий екран і самотест пропускаються. Реалістичний: повний запуск (21 s).",
+        "qrsToneAtSwitchOn": "Крок програмної клавіші, з яким стартує тон QRS/пульсу (Вимк. або від 4 до 10). Потребує ввімкненого тону QRS/пульсу; програмна клавіша 1 змінює його на час місії."
+      },
+      "telemetry": {
+        "destinations": "Телефонна книга діалогу Надіслати для ЕКГ у 12 відведеннях (до 50 записів з іменем і типом). Форма налаштувань поки не може редагувати цей список, його містять вбудовані профілі.",
+        "defaultDestination": "Призначення, яке діалог Надіслати підсвічує першим; це має бути ім’я одного з призначень."
+      }
+    },
+    "choice": {
+      "language": {
+        "en": "Англійська",
+        "cs": "Чеська",
+        "uk": "Українська"
+      },
+      "colours": {
+        "default": "Типова (світла палітра)",
+        "inverted": "Інвертована (темна палітра)"
+      },
+      "curveSpeed": {
+        "25": "25 mm/s",
+        "50": "50 mm/s",
+        "12p5": "12,5 mm/s"
+      },
+      "co2Speed": {
+        "25": "25 mm/s",
+        "3p13": "3,13 mm/s",
+        "6p25": "6,25 mm/s",
+        "12p5": "12,5 mm/s"
+      },
+      "amplitude": {
+        "1": "x1",
+        "2": "x2",
+        "auto": "Авто",
+        "0p25": "x0,25",
+        "0p5": "x0,5"
+      },
+      "electrodeCode": {
+        "code1": "Код 1 (R, L, F, N)",
+        "code2": "Код 2 (RA, LA, LL, RL)"
+      },
+      "tone": {
+        "tone1": "Тон 1",
+        "tone2": "Тон 2",
+        "tone3": "Тон 3",
+        "tone4": "Тон 4"
+      },
+      "averaging": {
+        "2to4s": "2 - 4 s",
+        "4to6s": "4 - 6 s",
+        "8s": "8 s",
+        "10s": "10 s",
+        "12s": "12 s",
+        "14s": "14 s",
+        "16s": "16 s"
+      },
+      "co2Scale": {
+        "60": "0 - 60",
+        "80": "0 - 80",
+        "100": "0 - 100"
+      },
+      "co2Unit": {
+        "mmHg": "mmHg",
+        "kPa": "kPa"
+      },
+      "minutes": {
+        "1": "1 min",
+        "2": "2 min",
+        "3": "3 min",
+        "5": "5 min",
+        "10": "10 min",
+        "15": "15 min",
+        "30": "30 min",
+        "60": "60 min"
+      },
+      "patient": {
+        "adult": "Дорослий",
+        "child": "Дитина",
+        "neonate": "Новонароджений"
+      },
+      "joules": {
+        "2": "2 J",
+        "3": "3 J",
+        "4": "4 J",
+        "5": "5 J",
+        "10": "10 J",
+        "15": "15 J",
+        "20": "20 J",
+        "25": "25 J",
+        "30": "30 J",
+        "35": "35 J",
+        "40": "40 J",
+        "45": "45 J",
+        "50": "50 J",
+        "55": "55 J",
+        "60": "60 J",
+        "65": "65 J",
+        "70": "70 J",
+        "75": "75 J",
+        "80": "80 J",
+        "85": "85 J",
+        "90": "90 J",
+        "95": "95 J",
+        "100": "100 J",
+        "105": "105 J",
+        "110": "110 J",
+        "115": "115 J",
+        "120": "120 J",
+        "125": "125 J",
+        "130": "130 J",
+        "135": "135 J",
+        "140": "140 J",
+        "145": "145 J",
+        "150": "150 J",
+        "155": "155 J",
+        "160": "160 J",
+        "165": "165 J",
+        "170": "170 J",
+        "175": "175 J",
+        "180": "180 J",
+        "185": "185 J",
+        "190": "190 J",
+        "195": "195 J",
+        "200": "200 J"
+      },
+      "metronomeMode": {
+        "adult30to2": "Дорослий 30:2",
+        "adultContinuous": "Дорослий безперерв.",
+        "child30to2": "Дитина 30:2",
+        "child15to2": "Дитина 15:2",
+        "childContinuous": "Дитина безперерв."
+      },
+      "selfTest": {
+        "pass": "Пройдено",
+        "fail": "Не пройдено"
+      },
+      "nibpDuration": {
+        "realistic": "Реалістична",
+        "demo": "Демонстраційна (коротка)"
+      },
+      "off": "Вимкнено",
+      "none": "Немає",
+      "startMode": {
+        "instant": "Миттєвий",
+        "realistic": "Реалістичний"
+      },
+      "qrsStep": {
+        "4": "4",
+        "6": "6",
+        "8": "8",
+        "10": "10"
+      }
+    }
+  }
+}

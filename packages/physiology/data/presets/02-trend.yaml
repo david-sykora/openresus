@@ -1,0 +1,14 @@
+# Trend presets ("Worsening" and "Improving" buttons).
+#
+# The buttons step HR by 5, RR by 2 and BP by 5 in the direction of deterioration or improvement.
+# The sign of each vital is a working choice (open question OQ-112): worsening raises HR and RR and lowers systolic and
+# diastolic pressure (the usual direction of deterioration in shock); improving does the reverse. BP 5 is applied to both systolic and diastolic pressure.
+- id: worsening
+  labelKey: physiology.preset.worsening
+  vitals: {}
+  vitalSteps: { hr: 5, rr: 2, systolic: -5, diastolic: -5 }
+
+- id: improving
+  labelKey: physiology.preset.improving
+  vitals: {}
+  vitalSteps: { hr: -5, rr: -2, systolic: 5, diastolic: 5 }

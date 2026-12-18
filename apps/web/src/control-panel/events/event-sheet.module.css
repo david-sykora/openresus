@@ -1,0 +1,339 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.closeAfter {
+  display: inline-flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.checkbox {
+  width: var(--app-space-5);
+  height: var(--app-space-5);
+  accent-color: var(--color-accent);
+}
+
+.checkbox:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.refusal {
+  margin: 0;
+  padding: var(--app-space-2) var(--app-space-3);
+  color: var(--color-danger);
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-danger);
+  border-radius: var(--radius-sm);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--app-space-4);
+}
+
+/* The event dialog (MX-82): the adaptive dialog, 900 px wide from 700 px, with two columns, the drugs and the
+   note on the left, the calls and the procedures on the right. Below 700 px it is a bottom sheet in one column. */
+@container (min-width: 700px) {
+  dialog.eventDialog {
+    width: min(56.25rem, calc(100% - 2 * var(--app-space-5)));
+    max-width: 56.25rem;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  min-width: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+
+.sectionHint {
+  margin: 0;
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+.routeControl {
+  display: inline-flex;
+  gap: var(--app-space-2);
+  align-items: center;
+}
+
+.routeLabel {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+/* The drugs are cards in two columns; from 700 px, where the dialog has two columns of its own, they
+   stand one under the other until the dialog is 1000 px wide (MX-82). */
+.drugList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.drugRow {
+  display: grid;
+  grid-template:
+    "name tally" auto
+    "doses doses" auto
+    / minmax(0, auto) minmax(0, 1fr);
+  gap: var(--app-space-1) var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+  padding: var(--app-space-2);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.drugRowWide {
+  grid-column: 1 / -1;
+  grid-template: "name doses" auto / minmax(0, 1fr) auto;
+}
+
+.drugName {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.doses {
+  display: flex;
+  gap: var(--app-space-2);
+}
+
+.doses > button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: var(--app-space-1);
+}
+
+.drugRowWide .doses > button {
+  flex: 0 0 auto;
+  padding-inline: var(--app-space-3);
+}
+
+.tally {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-muted);
+  text-align: end;
+}
+
+.drugRow > .drugName {
+  grid-area: name;
+}
+
+.drugRow > .doses {
+  grid-area: doses;
+}
+
+.drugRow > .tally {
+  grid-area: tally;
+}
+
+@container (min-width: 700px) and (max-width: 999px) {
+  .drugList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.callGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-space-2);
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-space-2);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: var(--app-space-1) var(--app-space-3);
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.tile:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.tile:disabled {
+  color: var(--color-muted);
+}
+
+.wideTile {
+  grid-column: 1 / -1;
+}
+
+.entered {
+  border-left: var(--app-space-2) solid var(--color-ok);
+}
+
+.tileName {
+  font-weight: 700;
+}
+
+.tileTime {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.noteForm textarea {
+  resize: vertical;
+}
+
+.noteForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--app-space-2);
+  align-items: end;
+}
+
+.customForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.fieldLabel {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.textInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.textInput:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.textInput[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.problem {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-danger);
+}
+
+.problem:empty {
+  display: none;
+}
+
+/* MD-04: "More drugs" is wide enough for at least three tiles in a row at 1180 px. */
+dialog.moreDrugsDialog {
+  width: min(56rem, 100%);
+  max-width: 56rem;
+}
+
+.drugToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--app-space-3);
+}
+
+.drugSearch {
+  flex: 1 1 14rem;
+  width: auto;
+  min-width: 0;
+}
+
+.drugGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--app-space-2);
+}
+
+.drugTile {
+  min-height: var(--target-primary);
+}
+
+.drugTile[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+.otherTile {
+  justify-content: center;
+  border-style: dashed;
+}
+
+.emptyHint {
+  margin: var(--app-space-3) 0 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}

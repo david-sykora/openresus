@@ -1,0 +1,194 @@
+{
+  "app": {
+    "name": "OpenResus",
+    "tagline": "Resuscitation training simulator"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "cs": "Čeština",
+    "uk": "Українська"
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "route": {
+    "loading": "Loading the page",
+    "failed": "The page could not be loaded.",
+    "retry": "Try again"
+  },
+  "dev": {
+    "layout": {
+      "title": "Layout check: {deviceId}",
+      "imageAlt": "Front image of {deviceId}",
+      "hotspotLabel": "Hotspot {id}",
+      "testPattern": "Display area test pattern",
+      "noEvent": "No event yet",
+      "lastEvent": "Last event: {event}",
+      "eventDown": "{id} down",
+      "eventUp": "{id} up",
+      "eventClick": "{id} click",
+      "unknownDevice": "Unknown device: {deviceId}"
+    },
+    "instructor": {
+      "title": "Instructor (developer page)",
+      "state": {
+        "connecting": "Connecting to the training…",
+        "connected": "Connected to training {sessionId}",
+        "refused": "The training refused the instructor.",
+        "unavailable": "The training server cannot be reached.",
+        "invalidAddress": "The address needs a training ID and a token: /dev/instructor/<training ID>#t=<token>."
+      },
+      "sensors": "Sensors",
+      "sensor": {
+        "ecgLeads": "ECG leads",
+        "pads": "Therapy pads",
+        "spo2Probe": "SpO2 probe",
+        "nibpCuff": "NIBP cuff",
+        "co2Line": "CO2 line",
+        "tempProbe": "Temperature probe"
+      },
+      "attach": "Attach {sensor}",
+      "detach": "Detach {sensor}",
+      "rhythm": {
+        "title": "Rhythm",
+        "choose": "Rhythm",
+        "set": "Set rhythm"
+      },
+      "preset": {
+        "title": "Preset",
+        "choose": "Preset",
+        "apply": "Apply preset"
+      },
+      "cpr": {
+        "title": "CPR",
+        "start": "Start CPR",
+        "stop": "Stop CPR"
+      },
+      "device": {
+        "title": "Device",
+        "choose": "Device instance",
+        "none": "No device has joined the training yet.",
+        "option": "{deviceId} {instance} ({state})",
+        "connected": "connected",
+        "disconnected": "disconnected"
+      },
+      "cable": {
+        "title": "Therapy cable",
+        "connect": "Connect therapy cable",
+        "fault": "Make therapy cable faulty"
+      },
+      "aux": {
+        "title": "Auxiliary power",
+        "on": "Connect auxiliary power",
+        "off": "Disconnect auxiliary power"
+      },
+      "battery": {
+        "title": "Batteries",
+        "level": "Battery {well} level (%)",
+        "set": "Set battery {well}",
+        "remove": "Remove battery {well}"
+      },
+      "motion": {
+        "title": "Motion",
+        "start": "Start motion",
+        "stop": "Stop motion"
+      },
+      "decision": {
+        "title": "Next analysis decision",
+        "choose": "Decision",
+        "auto": "Automatic",
+        "shock": "Shock",
+        "noShock": "No shock",
+        "set": "Set decision"
+      },
+      "result": {
+        "none": "No command sent yet.",
+        "sent": "Command sent: {command}",
+        "refused": "Command refused: {error}"
+      },
+      "catalogueFailed": "The rhythm and preset lists could not be loaded."
+    }
+  },
+  "deviceHost": {
+    "audioHint": "Click anywhere to enable sound",
+    "soundOff": "Sound off",
+    "joining": "Joining the training…",
+    "picker": {
+      "title": "Choose a device",
+      "trainingLabel": "Training",
+      "kind": {
+        "therapy": "Monitor / defibrillator",
+        "monitor": "Patient monitor"
+      },
+      "back": "← Home",
+      "loading": "Looking up the training…",
+      "noDevices": "This training has no device that this app can run.",
+      "locked": "Not available with the chosen scenario: it needs {missing}.",
+      "missing": {
+        "shock": "defibrillation",
+        "sync": "synchronised cardioversion",
+        "pacing": "pacing",
+        "analysis": "AED rhythm analysis",
+        "twelveLead": "a 12-lead ECG"
+      }
+    },
+    "connection": {
+      "reconnecting": "Connection lost. Reconnecting…",
+      "closed": "Disconnected from the training."
+    },
+    "menu": {
+      "button": "Menu",
+      "title": "Menu",
+      "close": "Close",
+      "sound": "Sound",
+      "soundOn": "On",
+      "soundOff": "Off",
+      "changeDevice": "Change device",
+      "home": "Home page",
+      "leave": "Leave training",
+      "homeTitle": "Go to the home page?",
+      "leaveTitle": "Leave the training?",
+      "confirmText": "This monitor will disconnect from the training. You can come back with the code {code}.",
+      "back": "Back",
+      "homeConfirm": "Leave",
+      "leaveConfirm": "Leave",
+      "leftTitle": "Disconnected from the training",
+      "rejoin": "Join again"
+    },
+    "error": {
+      "notFound": "No training with this code exists.",
+      "sessionEnded": "This training has ended.",
+      "invalidCode": "This is not a valid training code.",
+      "rateLimited": "Too many attempts. Wait a moment and try again.",
+      "unavailable": "The training server cannot be reached.",
+      "deviceNotAllowed": "This training does not allow this device.",
+      "unknownDevice": "This app has no device {deviceId}.",
+      "protocolMismatch": "The app and the server versions do not match. Reload the page.",
+      "sessionFull": "This training has no room for another device of this kind.",
+      "removed": "This device was removed from the training by the instructor.",
+      "startFailed": "The device could not be started.",
+      "scenarioNeedsMonitor": "The chosen scenario cannot run on this device.",
+      "chooseAnother": "Choose another device"
+    },
+    "twelveLead": {
+      "title": "12-lead ECG",
+      "number": "#{n}",
+      "heartRate": "HR {hr}/min",
+      "heartRateUnknown": "HR ---",
+      "speed": "{value} mm/s",
+      "gain": "{value} mm/mV",
+      "filter": "{low}–{high} Hz",
+      "acquired": "Acquired {time}",
+      "age": "Age {age}",
+      "sexMale": "male",
+      "sexFemale": "female",
+      "defaulted": "(default)",
+      "close": "Close",
+      "recordsButton": "Records ({n})",
+      "recordsTitle": "12-lead records",
+      "listRow": "#{n} · {time} · {model}"
+    }
+  }
+}

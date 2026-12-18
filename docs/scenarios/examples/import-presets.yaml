@@ -1,0 +1,73 @@
+# A scenario as a set of presets: the instructor moves the patient from one preset to the next.
+# Every phase has only `source: instructor` transitions, each phase leads to the next one so every
+# phase is reachable, and the last phase `end` has no transition: entering it ends the scenario.
+# Czech only. Import it in the setup of a training (see "A scenario as a set of presets" in
+# docs/architecture/scenarios.md).
+schemaVersion: 1
+id: presets-example
+version: 1
+title: { cs: "Sada předvoleb pacienta" }
+summary:
+  {
+    cs: "Pacient postupně přechází mezi třemi stavy. Instruktor ukončuje každý stav tlačítkem, žádný přechod se nespouští sám.",
+  }
+briefing: { cs: "Tým ošetřuje pacienta, jehož stav se mění. Instruktor říká, kdy se stav změní." }
+category: rhythm
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 55
+  weightKg: 70
+clock: { cs: "od příjezdu" }
+estimatedMinutes: 15
+keyTasks: []
+phases:
+  - id: stable
+    title: { cs: "Stabilní pacientka" }
+    description: { cs: "Sinusový rytmus, normální tlak. Tým pacientku vyšetřuje." }
+    patient:
+      rhythmId: sinus
+      rateBpm: 78
+      hemodynamics: stable
+    tasks:
+      - id: first-assessment
+        label: { cs: "Zhodnotit pacientku postupem ABCDE" }
+    transitions:
+      - source: instructor
+        to: tachycardia
+        label: { cs: "Přejít na tachykardii" }
+  - id: tachycardia
+    title: { cs: "Tachykardie" }
+    description: { cs: "Rychlý pravidelný rytmus, tlak klesá. Tým rozhoduje o dalším postupu." }
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 150
+      hemodynamics: unstable
+    tasks:
+      - id: recognise-tachycardia
+        label: { cs: "Rozpoznat nestabilní tachykardii" }
+    transitions:
+      - source: instructor
+        to: asystole
+        label: { cs: "Přejít na zástavu" }
+  - id: asystole
+    title: { cs: "Zástava oběhu" }
+    description: { cs: "Pacientka ztratila vědomí a nedýchá. Tým zahajuje resuscitaci." }
+    patient:
+      rhythmId: asystole
+    tasks:
+      - id: start-cpr
+        label: { cs: "Zahájit stlačování hrudníku a ventilaci 30:2" }
+    transitions:
+      - source: instructor
+        to: end
+        label: { cs: "Ukončit scénář" }
+  - id: end
+    title: { cs: "Konec" }
+    description: { cs: "Scénář skončil. Instruktor s týmem proberou průběh." }
+    patient:
+      rhythmId: sinus
+      hemodynamics: unstable
+    tasks: []
+    transitions: []
+extraTasks: []

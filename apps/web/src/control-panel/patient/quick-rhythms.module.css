@@ -1,0 +1,49 @@
+/* The region of the toggle, a block of the rhythm column: below the toggles across the width from 700 px. */
+.region {
+  min-width: 0;
+}
+
+@container (min-width: 700px) {
+  .region {
+    order: 4;
+    flex: 0 0 100%;
+  }
+}
+
+@media (--split) {
+  .region {
+    order: 0;
+    flex: 0 0 auto;
+  }
+}
+
+.quick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+/* Two columns in the rhythm column (300 and 360 px); three where the content is the full width of a
+   tablet (700 to 1099 px, the 700 px container query of the run screen, MX-28). */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-space-2);
+}
+
+@container (min-width: 700px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (--split) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.all {
+  display: flex;
+}

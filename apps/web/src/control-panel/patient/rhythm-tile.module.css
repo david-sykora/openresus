@@ -1,0 +1,62 @@
+.tile {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  min-width: 0;
+  min-height: var(--control-lg);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.tile[data-category="nonPerfusing"] {
+  border-inline-start: 4px solid var(--color-danger);
+}
+
+.tile[aria-pressed="true"] {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-accent);
+}
+
+.tile[data-category="nonPerfusing"][aria-pressed="true"] {
+  border-inline-start-color: var(--color-danger);
+}
+
+.tile:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.tile:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.name {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: var(--font-size-caption);
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+
+.tile[aria-pressed="true"] .subtitle {
+  color: inherit;
+}
+
+/* "no pulse" is in the danger colour, also on the current tile (MX-30); the words carry it (UI-32). */
+.tile[data-category="nonPerfusing"] .subtitle {
+  color: var(--color-danger);
+}

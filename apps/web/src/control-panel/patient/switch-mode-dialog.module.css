@@ -1,0 +1,11 @@
+.lead {
+  margin: 0 0 var(--app-space-3);
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+}

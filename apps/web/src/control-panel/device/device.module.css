@@ -1,0 +1,632 @@
+/* Positioned, so the visually hidden label of the profile select stays inside the scrolling content and the document never scrolls (FX-02). */
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+} /* CR-21: the caption "Cable" and the four cable choices as cards. */
+.cableBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.cableCaption {
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+.cableChoice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--app-space-2);
+}
+
+.cableCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  min-width: 0;
+  min-height: var(--control-lg);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.cableCard[aria-checked="true"] {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-accent);
+}
+
+.cableCard:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.cableCard:disabled {
+  color: var(--color-muted);
+  cursor: default;
+}
+
+.cableName {
+  font-weight: 700;
+}
+
+.cableSub {
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+}
+
+.cableCard[aria-checked="true"] .cableSub {
+  color: inherit;
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+/* EL-05: wide enough for the cable picker on one row and four electrodes per row at 1180 x 820. */
+dialog.ecgDialog {
+  width: min(32rem, 100%);
+  max-width: 32rem;
+}
+
+.electrodesHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-1) var(--app-space-2);
+  align-items: baseline;
+  margin-block-start: var(--app-space-3);
+}
+
+.electrodesTitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+
+.electrodeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  margin-block-start: var(--app-space-2);
+}
+
+.groupLabel {
+  margin: 0;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.electrodeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: var(--app-space-2);
+}
+
+.electrodeTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-selected-text);
+  text-align: start;
+  cursor: pointer;
+  background: var(--color-selected-bg);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.electrodeTile[aria-pressed="false"] {
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width) dashed var(--color-danger);
+}
+
+.electrodeTile:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.electrodeTile:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.electrodeName {
+  display: inline-flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  font-weight: 700;
+}
+
+.electrodeState {
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+}
+
+.electrodeTile[aria-pressed="false"] .electrodeState {
+  color: var(--color-danger);
+}
+
+.electrodeDot {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.electrodeDot[data-electrode="RA"],
+.electrodeDot[data-electrode="V1"] {
+  background: var(--color-electrode-red);
+}
+
+.electrodeDot[data-electrode="LA"],
+.electrodeDot[data-electrode="V2"] {
+  background: var(--color-electrode-yellow);
+}
+
+.electrodeDot[data-electrode="LL"],
+.electrodeDot[data-electrode="V3"] {
+  background: var(--color-electrode-green);
+}
+
+.electrodeDot[data-electrode="RL"],
+.electrodeDot[data-electrode="V5"] {
+  background: var(--color-electrode-black);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.electrodeDot[data-electrode="V"] {
+  background: var(--color-electrode-white);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.electrodeDot[data-electrode="V4"] {
+  background: var(--color-electrode-brown);
+}
+
+.electrodeDot[data-electrode="V6"] {
+  background: var(--color-electrode-violet);
+}
+
+.electrodeHint {
+  margin: var(--app-space-3) 0 0;
+  padding: var(--app-space-2) var(--app-space-3);
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: space-between;
+  margin-block-start: var(--app-space-3);
+}
+
+/* "Cancel" and "Apply" at the right of the apply row (MX-64). */
+.dialogButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.settingsReason {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+  text-align: end;
+}
+
+.explainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.explainer p {
+  margin: 0;
+}
+
+/* The list of the monitors of the session (PV-03, PV-04). */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.listHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.listHeadText {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-wrap: wrap;
+  gap: var(--app-space-1) var(--app-space-2);
+  align-items: baseline;
+  min-width: 0;
+}
+
+.listTitle {
+  margin: 0;
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+}
+
+.listCount {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.listHint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* The model and the texts take a row of their own on a phone; the pill and the actions wrap under them. */
+.rowMain {
+  display: flex;
+  flex: 1 1 18rem;
+  gap: var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowName {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rowName[data-muted="true"] {
+  color: var(--color-muted);
+}
+
+.rowLine {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.rowSide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+}
+
+.modelTile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  color: var(--color-muted);
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.tileDashed {
+  background-color: transparent;
+  border-style: dashed;
+}
+
+.modelGlyph {
+  width: var(--app-space-5);
+  height: var(--app-space-5);
+}
+
+.legend {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+}
+
+.legend strong {
+  font-weight: 700;
+}
+
+/* The profile card (PV-09). */
+.profileActions {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+/* The head of a card of the controlled monitor: the bold title and the muted name after it (MX-74). */
+.cardTitle {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cardTitleName {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.cardHead {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.profileSelect {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.profileLead {
+  margin: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--app-space-1) var(--app-space-3);
+  background-color: var(--color-raised);
+  border-radius: var(--radius-sm);
+}
+
+.chipLabel {
+  font-size: var(--font-size-caption);
+  color: var(--color-muted);
+}
+
+.chipValue {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* A quiet link at the left edge of its text: the padding of the button is taken back (UI-27). */
+.quietLinkRow {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: calc(-1 * var(--app-space-4));
+}
+
+.quietRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+}
+
+/* The add-monitor dialog (PV-06, MX-75): the adaptive dialog, 700 px wide from 700 px of the
+   window, so the five model cards and the connection fit. */
+@container (min-width: 700px) {
+  dialog.addMonitorDialog {
+    width: min(43.75rem, calc(100% - 2 * var(--app-space-5)));
+  }
+}
+
+/* The add-monitor sheet (PV-06): numbered sections, UI-30. */
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-5);
+  min-width: 0;
+}
+
+.sheetLead {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.sheetSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-1) var(--app-space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.sectionNumber {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--app-space-5);
+  height: var(--app-space-5);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-radius: var(--radius-pill);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+}
+
+.sectionTitle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.sectionHint,
+.sectionNote {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.modelChoice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--app-space-2);
+}
+
+.choiceCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.choiceCard:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* A card that cannot be chosen while the panel is not joined (MX-78). */
+.choiceCard:disabled {
+  cursor: default;
+}
+
+.choiceCard:disabled:not(.choiceChosen) {
+  color: var(--color-muted);
+}
+
+.choiceChosen {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-accent);
+}
+
+.choiceName {
+  font-weight: 700;
+}
+
+.choiceKind {
+  font-size: var(--font-size-small);
+}
+
+.qrBox {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.linkField {
+  padding: var(--app-space-2) var(--app-space-3);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--app-space-3);
+  color: var(--color-accent);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.quietLink:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.sheetFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+}

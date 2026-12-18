@@ -1,0 +1,38 @@
+/* Device scene rules (UI-01, UI-02): px only. The screen fills the sub-stage surface (800 x 480 logical px). */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* A layer of vector drawing over the whole surface; it takes no pointer input. */
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* The sweep canvases of the waveform rows; a panel or dialog cuts them at its top edge (D3-SCR-038). */
+.sweeps {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The brightness overlay: a layer over every screen (D3-SCR-079); its colour is the `dark` token of theme.ts, set inline. */
+.overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* The canvas of a waveform row (the SDK's sweep canvas has the same rule). */
+.canvas {
+  position: absolute;
+  display: block;
+}

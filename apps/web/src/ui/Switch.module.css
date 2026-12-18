@@ -1,0 +1,137 @@
+.row {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: var(--control-md);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--color-muted);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+}
+
+.hint {
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+.hint[data-tone="ok"] {
+  color: var(--color-ok);
+}
+
+.hint[data-tone="warn"] {
+  color: var(--color-warn);
+}
+
+/* The track is 52 x 30 px, the knob 22 px. */
+.track {
+  --switch-on: var(--color-ok);
+  --switch-on-tint: var(--color-ok-tint);
+
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 52px;
+  height: 30px;
+  padding: 0;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition-duration: var(--motion-duration);
+  transition-property: background-color, border-color;
+}
+
+.warn {
+  --switch-on: var(--color-warn);
+  --switch-on-tint: var(--color-warn-tint);
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background-color: var(--color-muted);
+  border-radius: var(--radius-pill);
+  transition-duration: var(--motion-duration);
+  transition-property: transform, background-color;
+}
+
+.track[aria-checked="true"] {
+  background-color: var(--switch-on-tint);
+  border-color: var(--switch-on);
+}
+
+.track[aria-checked="true"] .knob {
+  background-color: var(--switch-on);
+  transform: translateX(22px);
+}
+
+.track:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.track:disabled {
+  opacity: 0.5;
+}
+
+/* The label under the knob, for the sensor box (MX-03): the row turns into a column with the track
+   first, the label is centred and cut with an ellipsis, and the track (a padding box of 50 x 28 px inside
+   its border) gets a hit area of 44 px high by a pseudo element. The hint is then a description for assistive technology only. */
+.stacked {
+  flex-direction: column-reverse;
+  gap: var(--app-space-1);
+  justify-content: center;
+  min-height: 0;
+}
+
+.stacked .text {
+  flex: none;
+  align-self: stretch;
+  text-align: center;
+}
+
+.stacked .label {
+  display: block;
+  overflow: hidden;
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stacked .track::after {
+  position: absolute;
+  inset: -0.5rem 0;
+  content: "";
+}
+
+.hintHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}

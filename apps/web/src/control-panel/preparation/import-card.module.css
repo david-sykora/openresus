@@ -1,0 +1,88 @@
+/* The file row of the card of an imported scenario (SI-63): a 44 px row with the file icon, the
+   file name in monospace cut with an ellipsis and the text button "Upload again" on the right. */
+.file {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-height: var(--control-md);
+  min-width: 0;
+}
+
+.icon {
+  flex: none;
+  color: var(--color-ink-muted);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.again {
+  flex: none;
+}
+
+/* What the preview of an imported scenario adds (SI-64): the languages, the warnings, the format note. */
+.extras {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.languages {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.note {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-2);
+  padding: var(--app-space-4);
+  background-color: var(--color-soft);
+  border: 0.125rem solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+
+.noteIcon {
+  flex: none;
+  margin-top: 0.125rem;
+}
+
+.noteBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+.noteTitle {
+  margin: 0;
+  font-weight: 700;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding: 0;
+  padding-inline-start: 1.25rem;
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.formatOnly {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}

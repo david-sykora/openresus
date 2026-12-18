@@ -1,0 +1,129 @@
+/* The bottom row of the first screen. On a phone: "How it works" and "About" in the first row; the second row
+   holds the two text links and the open-source line, 16 px apart (LL-53). From --split a 72 px bar with a
+   hairline on top: the toggle left, then the line, the two links and "About" right, 24 px apart (LL-02, LL-04,
+   LL-53). The line and the links come last in the tab order and are placed by the grid only (LL-54). */
+.bottom {
+  display: grid;
+  grid-template-areas:
+    "how how about"
+    "social source source";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--app-space-4);
+  align-items: center;
+  padding-top: var(--app-space-1);
+  margin-top: 1.25rem;
+  border-block-start: var(--border-width) solid var(--color-hairline);
+}
+
+/* The links have 4 px of padding; the negative margins put their text on the edges of the column. */
+.how {
+  grid-area: how;
+  min-width: 0;
+  margin-inline-start: calc(-1 * var(--app-space-1));
+}
+
+/* A label that wraps keeps its lines at the start, next to the chevron's side, not centred in the cell (LL-53). */
+.how > button {
+  text-align: start;
+}
+
+.about {
+  grid-area: about;
+  margin-inline-end: calc(-1 * var(--app-space-1));
+}
+
+/* The two text links side by side. The label of the toggle may wrap inside its cell, the links and "About" never shrink (LL-53). */
+.social {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--app-space-4);
+  grid-area: social;
+  align-items: center;
+}
+
+/* The look of "About" (LL-52, LK-06): underlined ink text, in the size of the open-source line on a phone. */
+.socialLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: var(--target-min);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.socialLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Without a social address the row is the one of before: its columns and its gap, no social column, so no extra gap (LL-52). */
+.bottom.withoutSocial {
+  grid-template-areas:
+    "how about"
+    "source source";
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--app-space-2);
+}
+
+.source {
+  grid-area: source;
+  margin-bottom: var(--app-space-2);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.sourceLink {
+  display: inline-flex;
+  grid-area: source;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--target-min);
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.sourceLink:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (--split) {
+  .bottom {
+    grid-template-areas: "how . source social about";
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    column-gap: 1.5rem;
+    height: 4.5rem;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .bottom.withoutSocial {
+    grid-template-areas: "how . source about";
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    column-gap: 1.5rem;
+  }
+
+  .social {
+    gap: 1.5rem;
+  }
+
+  .socialLink {
+    font-size: 0.9375rem;
+  }
+
+  .source {
+    margin-bottom: 0;
+    font-size: var(--font-size-small);
+  }
+
+  .sourceLink {
+    font-size: var(--font-size-small);
+  }
+}

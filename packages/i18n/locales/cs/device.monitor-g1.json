@@ -1,0 +1,76 @@
+{
+  "name": "MonitorG1",
+  "screen": {
+    "heading": "Monitor-defibrilátor"
+  },
+  "ecg": {
+    "title": "EKG",
+    "leads": "Svod EKG",
+    "lead": {
+      "pads": "Elektr.",
+      "ii": "II"
+    },
+    "rateLabel": "TF /min"
+  },
+  "spo2": {
+    "title": "SpO₂",
+    "label": "SpO₂ %",
+    "pulse": "Puls {value} /min"
+  },
+  "co2": {
+    "title": "CO₂",
+    "label": "EtCO₂ mmHg",
+    "resp": "Dech {value} /min"
+  },
+  "nibp": {
+    "title": "Tlak (NIBP)",
+    "start": "Změřit tlak",
+    "cancel": "Zrušit měření",
+    "status": {
+      "idle": "Měří se jen na vyžádání",
+      "inflating": "Náběh manžety…",
+      "measuring": "Měření…",
+      "done": "Poslední měření",
+      "failed": "Měření selhalo",
+      "noCuff": "Připojte manžetu"
+    },
+    "label": "mmHg",
+    "labelCuff": "Manžeta mmHg",
+    "mean": "Střední ({value})",
+    "noValue": "–/–"
+  },
+  "defi": {
+    "title": "Defibrilace",
+    "syncOff": "SYNC vyp.",
+    "syncOn": "SYNC zap.",
+    "energyLabel": "Energie",
+    "energyValue": "{energy} J",
+    "energyDown": "Snížit energii",
+    "energyUp": "Zvýšit energii",
+    "charge": "Nabít",
+    "disarm": "Vybít",
+    "shock": "VÝBOJ",
+    "status": {
+      "ready": "Připraveno",
+      "charging": "Nabíjení… {value} %",
+      "disarmed": "Vybito bez výboje",
+      "shock": "Výboj podán: {energy} J",
+      "shockSync": "Synchronizovaný výboj podán: {energy} J",
+      "noQrs": "Bez QRS – výboj nepodán",
+      "noPads": "Připojte elektrody"
+    }
+  },
+  "pace": {
+    "title": "Stimulace",
+    "stateOff": "Vypnuto",
+    "stateOn": "● Běží",
+    "rateLabel": "Frekvence /min",
+    "rateDown": "Snížit frekvenci",
+    "rateUp": "Zvýšit frekvenci",
+    "currentLabel": "Proud mA",
+    "currentDown": "Snížit proud",
+    "currentUp": "Zvýšit proud",
+    "start": "Spustit stimulaci",
+    "stop": "Zastavit stimulaci"
+  }
+}

@@ -1,0 +1,56 @@
+/* The section "Scenario" (SX-61): 20 px under the device section, a hairline above, the heading,
+   the mode choice and what it stands for. The mode choice is 480 px wide from --split (SX-61). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+  padding-top: var(--app-space-4);
+  margin-top: 1.25rem;
+  border-top: var(--border-width) solid var(--color-hairline);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.modes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+.manual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+@media (--split) {
+  .section {
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .title {
+    font-size: 1.375rem;
+  }
+
+  .modes {
+    max-width: 30rem;
+  }
+
+  .description {
+    font-size: 0.9375rem;
+  }
+}

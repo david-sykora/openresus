@@ -1,0 +1,460 @@
+# Newborn life support: a term baby born unexpectedly at home, not breathing, heart rate below 60.
+# Drying and warmth, 5 inflation breaths, reassessment every 30 s, ventilation breaths, compressions 3:1 with
+# 100 % oxygen and adrenaline, then a rising heart rate, recovery and the handover of the baby and the mother.
+# In our own words after the ERC 2025 guidelines (newborn resuscitation and support of transition); the clinical values are a teaching aid.
+schemaVersion: 1
+id: newborn-life-support
+version: 1
+title:
+  en: Newborn life support
+  cs: Resuscitace novorozence
+  uk: "Реанімація новонародженого"
+summary:
+  en: Term girl born unexpectedly at home, not breathing, heart rate about 50. Inflation breaths, reassessment every 30 s, compressions 3:1 and adrenaline; the heart rate recovers, then the handover.
+  cs: Donošená holčička narozená nečekaně doma, nedýchá, srdeční frekvence kolem 50. Prodechy, kontrola každých 30 s, stlačování hrudníku 3:1 a adrenalin; frekvence se upraví, následuje předání.
+  uk: "Доношена дівчинка несподівано народилася вдома, не дихає, ЧСС близько 50. Роздувальні вдихи, повторна оцінка кожні 30 с, компресії 3:1 та адреналін; ЧСС відновлюється, далі передача."
+briefing:
+  en: A woman at term calls for labour pains; the baby is born into your hands a minute after you arrive, blue, floppy and not breathing. The mother is awake and bleeding only a little.
+  cs: Žena v termínu volá pro porodní bolesti; novorozenec se narodí do vašich rukou minutu po příjezdu, je modrý, hypotonický a nedýchá. Matka je při vědomí a krvácí jen málo.
+  uk: "Жінка на доношеному терміні викликає через пологовий біль; за хвилину після вашого прибуття дитина народжується вам у руки, синя, млява, не дихає. Мати притомна, кровотеча незначна."
+category: newborn
+patientGroup: newborn
+patient:
+  sex: female
+  ageYears: 0
+  weightKg: 3.4
+  history:
+    en: Healthy mother, second pregnancy, no problems in the antenatal checks, clear amniotic fluid. Born at term by a quick vaginal birth; the cord is intact.
+    cs: Zdravá matka, druhé těhotenství, prenatální kontroly bez nálezu, čirá plodová voda. Narozena v termínu rychlým vaginálním porodem; pupečník je neporušený.
+    uk: "Здорова мати, друга вагітність, обстеження під час вагітності без відхилень, навколоплідні води прозорі. Народилася вчасно, швидкі вагінальні пологи; пуповина неушкоджена."
+clock:
+  en: since birth
+  cs: od narození
+  uk: "від народження"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [inflation-breaths, reassess-heart-rate, compressions-3-1, keep-warm]
+phases:
+  - id: born-not-breathing
+    title:
+      en: Born, not breathing
+      cs: Narozena, nedýchá
+      uk: "Народилася, не дихає"
+    description:
+      en: Floppy, blue, not breathing; heart rate about 50 on auscultation. Dry and stimulate, keep warm, clamp the cord, neutral head position, 5 inflation breaths with air, then check the heart rate.
+      cs: Hypotonický, modrý, nedýchá; frekvence poslechem kolem 50. Osušit a stimulovat, udržet v teple, podvázat pupečník, hlava v neutrální poloze, 5 prodechů vzduchem, poté zkontrolovat frekvenci.
+      uk: "Млява, синя, не дихає; ЧСС аускультативно близько 50. Обсушити, стимулювати, зігріти, перетиснути пуповину, голова в нейтральному положенні, 5 роздувальних вдихів повітрям, потім перевірити ЧСС."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 50
+      vitals:
+        spo2: 60
+        rr: 0
+        temperatureC: 36
+        systolic: 50
+        diastolic: 28
+        etco2: 0
+    tasks:
+      - id: dry-and-stimulate
+        label:
+          en: Dry the baby, remove the wet towels and stimulate by rubbing the back
+          cs: Osušit novorozence, odstranit mokré osušky a stimulovat třením zad
+          uk: "Обсушити дитину, прибрати мокрі рушники та стимулювати, розтираючи спину"
+      - id: keep-warm
+        label:
+          en: Keep the baby warm with dry towels, a hat and skin to skin with the mother or a warm wrap, target 36.5 to 37.5 °C
+          cs: Udržet novorozence v teple suchými osuškami, čepičkou a kontaktem kůže na kůži s matkou nebo teplým zabalením, cíl 36,5 až 37,5 °C
+          uk: "Тримати дитину в теплі: сухі рушники, шапочка, контакт шкіра до шкіри з матір’ю або тепле загортання, мета 36,5–37,5 °C"
+        deadlineMs: 120000
+      - id: cord-clamp
+        label:
+          en: Clamp and cut the cord within 30 s, as the baby needs resuscitation
+          cs: Podvázat a přestřihnout pupečník do 30 s, protože novorozenec potřebuje resuscitaci
+          uk: "Перетиснути та перерізати пуповину протягом 30 с, бо дитина потребує реанімації"
+      - id: assess
+        label:
+          en: Assess tone, breathing and heart rate; auscultate and attach the pulse oximeter to the right hand
+          cs: Zhodnotit tonus, dýchání a srdeční frekvenci; poslechnout a připojit oxymetr na pravou ruku
+          uk: "Оцінити тонус, дихання та ЧСС; аускультувати й підключити пульсоксиметр до правої руки"
+      - id: inflation-breaths
+        label:
+          en: Head in the neutral position, 5 inflation breaths of 2 to 3 s with air (21 %), watch for the chest to rise
+          cs: Hlava v neutrální poloze, 5 prodechů po 2 až 3 s vzduchem (21 %), sledovat zvedání hrudníku
+          uk: "Голова в нейтральному положенні, 5 роздувальних вдихів по 2–3 с повітрям (21 %), стежити, чи піднімається грудна клітка"
+        note:
+          en: Ideally within 60 s of birth; the mask seal and the head position decide whether the chest moves.
+          cs: Ideálně do 60 s od narození; o zvedání hrudníku rozhoduje těsnost masky a poloha hlavy.
+          uk: "В ідеалі протягом 60 с від народження; чи рухатиметься грудна клітка, залежить від щільності маски та положення голови."
+        deadlineMs: 60000
+    transitions:
+      - source: task
+        to: ventilation-hr-low
+        label:
+          en: Inflation breaths given, heart rate checked
+          cs: Prodechy podány, frekvence zkontrolována
+          uk: "Роздувальні вдихи зроблено, ЧСС перевірено"
+        condition:
+          tasks: [inflation-breaths, assess]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: "5 minutes in this phase: asystole"
+          cs: "5 minut v této fázi: asystolie"
+          uk: "5 хвилин у цій фазі: асистолія"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: ventilation-hr-low
+        label:
+          en: Chest rises, heart rate stays below 60
+          cs: Hrudník se zvedá, frekvence zůstává pod 60
+          uk: "Грудна клітка піднімається, ЧСС лишається нижче 60"
+  - id: ventilation-hr-low
+    title:
+      en: Chest moves, heart rate below 60
+      cs: Hrudník se zvedá, frekvence pod 60
+      uk: "Грудна клітка рухається, ЧСС нижче 60"
+    description:
+      en: The chest rises, yet after 30 s the heart rate is about 50 and not rising. Ventilation at 30 breaths a minute, reassess every 30 s; if the chest does not move, fix the airway first.
+      cs: Hrudník se při prodechách zvedá, ale po 30 s je frekvence kolem 50 a nestoupá. Ventilace 30 vdechů za minutu, kontrola každých 30 s; pokud se hrudník nezvedá, nejdřív vyřešit dýchací cesty.
+      uk: "Грудна клітка піднімається, але за 30 с ЧСС близько 50 і не зростає. Вентиляція 30 вдихів за хвилину, повторна оцінка кожні 30 с; якщо грудна клітка не рухається, спершу дихальні шляхи."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 50
+      vitals:
+        spo2: 62
+        rr: 0
+        temperatureC: 36.3
+        systolic: 50
+        diastolic: 28
+        etco2: 0
+    tasks:
+      - id: reassess-heart-rate
+        label:
+          en: Reassess breathing and heart rate every 30 s by auscultation, pulse oximeter or ECG electrodes
+          cs: Kontrolovat dýchání a srdeční frekvenci každých 30 s poslechem, oxymetrem nebo elektrodami EKG
+          uk: "Кожні 30 с повторно оцінювати дихання та ЧСС аускультацією, пульсоксиметром або електродами ЕКГ"
+        deadlineMs: 60000
+      - id: ventilation-breaths
+        label:
+          en: Ventilation breaths about 30 a minute with an inflation time of about 1 s while the heart rate is below 100
+          cs: Ventilace zhruba 30 vdechů za minutu s dobou vdechu kolem 1 s, dokud je frekvence pod 100
+          uk: "Вентиляційні вдихи приблизно 30 за хвилину з тривалістю вдиху близько 1 с, поки ЧСС нижче 100"
+      - id: two-person-airway
+        label:
+          en: If the chest does not move, use the two-person technique with jaw thrust, reposition the mask, raise the pressure or add an airway adjunct
+          cs: Pokud se hrudník nezvedá, použít techniku ve dvojici s předsunutím čelisti, upravit polohu masky, zvýšit tlak nebo přidat pomůcku
+          uk: "Якщо грудна клітка не рухається — вентиляція удвох із виведенням нижньої щелепи, змінити положення маски, підвищити тиск або додати повітровід"
+      - id: start-oxygen
+        label:
+          en: Start with air and titrate the oxygen to the SpO2 target for the minute of life
+          cs: Začít vzduchem a titrovat kyslík podle cílové SpO2 pro danou minutu života
+          uk: "Почати з повітря та титрувати кисень до цільової SpO2 для відповідної хвилини життя"
+        note:
+          en: Targets on the right hand are 70 to 75 % at 3 minutes, 80 to 85 % at 5 minutes and 85 to 95 % at 10 minutes.
+          cs: Cíle na pravé ruce jsou 70 až 75 % ve 3 minutách, 80 až 85 % v 5 minutách a 85 až 95 % v 10 minutách.
+          uk: "Цільові значення на правій руці: 70–75 % на 3-й хвилині, 80–85 % на 5-й хвилині та 85–95 % на 10-й хвилині."
+    transitions:
+      - source: task
+        to: compressions
+        label:
+          en: Effective ventilation for 30 s, heart rate still below 60
+          cs: Účinná ventilace 30 s, frekvence stále pod 60
+          uk: "Ефективна вентиляція 30 с, ЧСС досі нижче 60"
+        condition:
+          tasks: [reassess-heart-rate, ventilation-breaths]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: "5 minutes in this phase: asystole"
+          cs: "5 minut v této fázi: asystolie"
+          uk: "5 хвилин у цій фазі: асистолія"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: compressions
+        label:
+          en: Heart rate stays below 60
+          cs: Frekvence zůstává pod 60
+          uk: "ЧСС лишається нижче 60"
+  - id: compressions
+    title:
+      en: Compressions 3:1 and adrenaline
+      cs: Stlačování hrudníku 3:1 a adrenalin
+      uk: "Компресії 3:1 та адреналін"
+    description:
+      en: After 30 s of effective ventilation the heart rate is still below 60. Compressions 3:1 with 100 % oxygen, airway if competent, umbilical venous or IO access and adrenaline; reassess every 30 s.
+      cs: Přes 30 s účinné ventilace je frekvence stále pod 60. Stlačování hrudníku 3:1 se 100 % kyslíkem, zajištění dýchacích cest, pupečníkový nebo intraoseální přístup a adrenalin; kontrola každých 30 s.
+      uk: "Після 30 с ефективної вентиляції ЧСС досі нижче 60. Компресії 3:1 зі 100 % киснем, дихальні шляхи, якщо є навички, пупкова вена або в/к доступ та адреналін; повторна оцінка кожні 30 с."
+    patient:
+      rhythmId: sinus-bradycardia
+      rateBpm: 48
+      vitals:
+        spo2: 65
+        rr: 0
+        temperatureC: 36.4
+        systolic: 50
+        diastolic: 28
+        etco2: 0
+    tasks:
+      - id: compressions-3-1
+        label:
+          en: Chest compressions 3:1 with the two-thumb encircling technique, about 90 compressions and 30 breaths a minute
+          cs: Stlačování hrudníku 3:1 oběma palci s obemknutím hrudníku, zhruba 90 stlačení a 30 vdechů za minutu
+          uk: "Компресії грудної клітки 3:1 великими пальцями обох рук з обхватом грудної клітки, приблизно 90 компресій і 30 вдихів за хвилину"
+        deadlineMs: 60000
+      - id: oxygen-100
+        label:
+          en: Increase the oxygen to 100 % when the compressions start
+          cs: Při zahájení stlačování hrudníku zvýšit kyslík na 100 %
+          uk: "Підвищити подачу кисню до 100 %, коли починаються компресії"
+      - id: airway-and-access
+        label:
+          en: Secure the airway if competent and gain umbilical venous or IO access, with minimal interruption of the compressions
+          cs: Zajistit dýchací cesty, pokud to tým umí, a přístup do pupečníkové žíly nebo intraoseálně, s minimálním přerušením stlačování hrudníku
+          uk: "Забезпечити прохідність дихальних шляхів, якщо є навички, і доступ у пупкову вену або в/к, якнайменше перериваючи компресії"
+      - id: adrenaline
+        label:
+          en: Adrenaline 10 to 30 µg/kg umbilical venous or IO (35 to 100 µg at 3.4 kg), repeated every 4 minutes while the heart rate stays below 60
+          cs: Adrenalin 10 až 30 µg/kg do pupečníkové žíly nebo intraoseálně (35 až 100 µg při 3,4 kg), opakovat každé 4 minuty, dokud je frekvence pod 60
+          uk: "Адреналін 10–30 мкг/кг у пупкову вену або в/к (35–100 мкг за маси тіла 3,4 кг), повторювати кожні 4 хвилини, поки ЧСС нижче 60"
+        deadlineMs: 180000
+      - id: reassess-during-compressions
+        label:
+          en: Reassess the heart rate every 30 s and stop the compressions once it is above 60
+          cs: Kontrolovat frekvenci každých 30 s a ukončit stlačování hrudníku, jakmile je nad 60
+          uk: "Повторно оцінювати ЧСС кожні 30 с і припинити компресії, щойно вона перевищить 60"
+      - id: consider-causes
+        label:
+          en: Consider pneumothorax, hypovolaemia (10 ml/kg crystalloid or blood) and low glucose when there is no response
+          cs: Při nedostatečné odpovědi zvážit pneumotorax, hypovolemii (10 ml/kg krystaloidu nebo krve) a nízkou glykemii
+          uk: "Якщо відповіді немає, розглянути пневмоторакс, гіповолемію (10 мл/кг кристалоїду або крові) та низьку глюкозу"
+    transitions:
+      - source: task
+        to: heart-rate-rising
+        label:
+          en: Compressions and adrenaline given, heart rate rising
+          cs: Stlačování hrudníku probíhá, adrenalin podán, frekvence stoupá
+          uk: "Компресії виконано, адреналін введено, ЧСС зростає"
+        condition:
+          tasks: [compressions-3-1, adrenaline, reassess-during-compressions]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: "8 minutes in this phase: asystole"
+          cs: "8 minut v této fázi: asystolie"
+          uk: "8 хвилин у цій фазі: асистолія"
+        condition:
+          afterMs: 480000
+      - source: instructor
+        to: heart-rate-rising
+        label:
+          en: Heart rate rises above 60
+          cs: Frekvence stoupá nad 60
+          uk: "ЧСС перевищує 60"
+  - id: heart-rate-rising
+    title:
+      en: Heart rate rising
+      cs: Frekvence stoupá
+      uk: "ЧСС зростає"
+    description:
+      en: Heart rate about 90 and rising. Compressions stop, ventilation continues until the baby breathes regularly and the heart rate is above 100; oxygen is titrated down, the neonatal unit pre-alerted.
+      cs: Frekvence je kolem 90 a stoupá. Stlačování hrudníku končí, ventilace pokračuje, dokud novorozenec nedýchá pravidelně a frekvence není nad 100; kyslík se snižuje a novorozenecké oddělení dostává avízo.
+      uk: "ЧСС близько 90 і зростає. Компресії припиняють, вентиляція триває, доки дитина не дихатиме регулярно, а ЧСС не перевищить 100; кисень поступово знижують, неонатальне відділення сповіщено."
+    patient:
+      rhythmId: sinus
+      rateBpm: 90
+      vitals:
+        spo2: 78
+        rr: 12
+        temperatureC: 36.5
+        systolic: 55
+        diastolic: 30
+        etco2: 30
+    tasks:
+      - id: stop-compressions
+        label:
+          en: Stop the compressions and continue the ventilation breaths while the heart rate is below 100
+          cs: Ukončit stlačování hrudníku a pokračovat ve ventilaci, dokud je frekvence pod 100
+          uk: "Припинити компресії та продовжувати вентиляційні вдихи, поки ЧСС нижче 100"
+      - id: titrate-oxygen
+        label:
+          en: Titrate the oxygen to the SpO2 target for the minute of life and reduce it when SpO2 is above 95 %
+          cs: Titrovat kyslík na cílovou SpO2 pro danou minutu života a snížit ho, když je SpO2 nad 95 %
+          uk: "Титрувати кисень до цільової SpO2 для відповідної хвилини життя та зменшувати, коли SpO2 понад 95 %"
+        note:
+          en: After adjusting the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po úpravě kyslíku zvyšte SpO2 ručně v kartě pacienta.
+          uk: "Після зміни подачі кисню підвищте SpO2 вручну в картці пацієнта."
+      - id: glucose
+        label:
+          en: Check the blood glucose if possible; if low give 2 ml/kg of 10 % glucose
+          cs: Pokud lze, změřit glykemii; při nízké hodnotě podat 2 ml/kg 10 % glukózy
+          uk: "За можливості перевірити рівень глюкози в крові; якщо низький, дати 2 мл/кг 10 % глюкози"
+      - id: pre-alert
+        label:
+          en: Pre-alert the neonatal unit and arrange the transport of the baby and the mother
+          cs: Avizovat novorozenecké oddělení a zajistit transport novorozence i matky
+          uk: "Завчасно сповістити неонатальне відділення та організувати транспортування дитини й матері"
+        deadlineMs: 240000
+    transitions:
+      - source: task
+        to: recovered
+        label:
+          en: Ventilation continued, oxygen titrated, unit alerted
+          cs: Ventilace pokračuje, kyslík titrován, oddělení avizováno
+          uk: "Вентиляція триває, кисень титрують, відділення сповіщено"
+        condition:
+          tasks: all
+      - source: instructor
+        to: recovered
+        label:
+          en: Heart rate above 100, regular breathing
+          cs: Frekvence nad 100, pravidelné dýchání
+          uk: "ЧСС понад 100, регулярне дихання"
+  - id: recovered
+    title:
+      en: Recovered
+      cs: Zotavená
+      uk: "Стан відновився"
+    description:
+      en: Heart rate 150, regular breathing, SpO2 90 % at about 10 minutes of life. Oxygen is weaned, the baby stays warm and goes skin to skin with the mother; the times are recorded for the handover.
+      cs: Frekvence 150, pravidelné dýchání, SpO2 90 % kolem 10. minuty života. Kyslík se snižuje, novorozenec zůstává v teple a jde na kůži matky, jakmile je stabilní; časy se zapisují pro předání.
+      uk: "ЧСС 150, регулярне дихання, SpO2 90 % приблизно на 10-й хвилині життя. Кисень поступово зменшують, дитину зігрівають і кладуть шкіра до шкіри до матері; час кожної дії записують для передачі."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 150
+      vitals:
+        spo2: 90
+        rr: 45
+        temperatureC: 36.6
+        systolic: 62
+        diastolic: 36
+        etco2: 40
+    tasks:
+      - id: wean-oxygen
+        label:
+          en: Wean the oxygen as SpO2 reaches 85 to 95 % at 10 minutes; avoid SpO2 above 95 %
+          cs: Snižovat kyslík, jakmile SpO2 dosáhne 85 až 95 % v 10 minutách; vyhnout se SpO2 nad 95 %
+          uk: "Зменшувати кисень, коли SpO2 досягає 85–95 % на 10-й хвилині; не допускати SpO2 понад 95 %"
+      - id: skin-to-skin
+        label:
+          en: Dry towels, a hat and skin to skin with the mother once stable; keep the temperature between 36.5 and 37.5 °C
+          cs: Suché osušky, čepička a kontakt kůže na kůži s matkou, jakmile je stabilní; udržet teplotu mezi 36,5 a 37,5 °C
+          uk: "Сухі рушники, шапочка та контакт шкіра до шкіри з матір’ю, щойно стан стабільний; підтримувати температуру 36,5–37,5 °C"
+      - id: record-times
+        label:
+          en: Record the times of birth, first inflation breaths, compressions and adrenaline for the handover
+          cs: Zapsat časy narození, prvních prodechů, stlačování hrudníku a adrenalinu pro předání
+          uk: "Записати для передачі час народження, перших роздувальних вдихів, компресій та адреналіну"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Recovered baby ready for the transport
+          cs: Zotavený novorozenec připravený k transportu
+          uk: "Стан дитини відновився, готова до транспортування"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the baby
+          cs: Předání novorozence
+          uk: "Передача дитини"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The baby is pink, breathing and warm, and is handed over with the mother to the neonatal unit with a structured report.
+      cs: Novorozenec je růžový, dýchá a je v teple; předává se spolu s matkou na novorozenecké oddělení se strukturovanou zprávou.
+      uk: "Дитина рожева, дихає, тепла; її разом із матір’ю передають до неонатального відділення зі структурованою доповіддю."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 140
+      vitals:
+        spo2: 94
+        rr: 40
+        temperatureC: 36.8
+        systolic: 66
+        diastolic: 40
+        etco2: 40
+    tasks:
+      - id: structured-handover
+        label:
+          en: Hand over the baby and the mother in a structured form, with the times of birth, ventilation, compressions and adrenaline
+          cs: Předat novorozence i matku ve strukturované podobě, s časy narození, ventilace, stlačování hrudníku a adrenalinu
+          uk: "Передати дитину та матір за структурованою формою, із часом народження, вентиляції, компресій та адреналіну"
+    transitions: []
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The heart rate fell to zero without effective ventilation. Airway first, the chest must move. Compressions 3:1 and adrenaline continue; stopping is considered after 20 minutes without a heart rate.
+      cs: Frekvence klesla na nulu bez účinné ventilace. Nejdřív dýchací cesty, hrudník se musí zvedat. Stlačování hrudníku 3:1 a adrenalin pokračují; o ukončení se uvažuje až po 20 minutách bez srdeční akce.
+      uk: "Без ефективної вентиляції ЧСС впала до нуля. Спершу дихальні шляхи, грудна клітка має рухатися. Компресії 3:1 та адреналін тривають; припинення розглядають після 20 хвилин без серцебиття."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Check the airway and the ventilation first, continue compressions 3:1 and adrenaline every 4 minutes, discuss stopping with the neonatal team
+          cs: Nejdřív zkontrolovat dýchací cesty a ventilaci, pokračovat ve stlačování hrudníku 3:1 a v adrenalinu každé 4 minuty, ukončení probrat s novorozeneckým týmem
+          uk: "Спершу перевірити дихальні шляхи та вентиляцію, продовжувати компресії 3:1 та адреналін кожні 4 хвилини, обговорити припинення з неонатальною командою"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: help-called
+        label:
+          en: Help was called early (a second crew or the neonatal team)
+          cs: Pomoc byla přivolána včas (druhá posádka nebo novorozenecký tým)
+          uk: "Допомогу викликали рано (другу бригаду або неонатальну команду)"
+      - id: mother-informed
+        label:
+          en: The mother is told what is happening and who looks after her baby
+          cs: Matka ví, co se děje a kdo se stará o její dítě
+          uk: "Матері кажуть, що відбувається і хто дбає про її дитину"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: warm-room
+        label:
+          en: Warm the room, close the windows and prepare a dry and warm place for the baby
+          cs: Vytopit místnost, zavřít okna a připravit suché a teplé místo pro novorozence
+          uk: "Зігріти кімнату, зачинити вікна та підготувати сухе й тепле місце для дитини"
+      - id: time-of-birth
+        label:
+          en: Note the time of birth and start the clock
+          cs: Zaznamenat čas narození a spustit stopky
+          uk: "Записати час народження та запустити відлік часу"
+      - id: mother-check
+        label:
+          en: Look after the mother at the same time (bleeding after birth, the placenta, warmth)
+          cs: Zároveň se postarat o matku (krvácení po porodu, placenta, teplo)
+          uk: "Водночас дбати про матір (кровотеча після пологів, плацента, тепло)"

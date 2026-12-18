@@ -1,0 +1,37 @@
+{
+  "rhythm": {
+    "sinus": "Sinus rhythm",
+    "sinusBradycardia": "Sinus bradycardia",
+    "sinusTachycardia": "Sinus tachycardia",
+    "atrialFibrillation": "Atrial fibrillation",
+    "atrialFlutter": "Atrial flutter",
+    "svt": "Supraventricular tachycardia",
+    "junctional": "Junctional rhythm",
+    "vtPulse": "Ventricular tachycardia (with pulse)",
+    "vtPulseless": "Ventricular tachycardia (pulseless)",
+    "polymorphicVt": "Polymorphic ventricular tachycardia (torsades de pointes)",
+    "vf": "Ventricular fibrillation",
+    "vfCoarse": "Ventricular fibrillation (coarse)",
+    "vfFine": "Ventricular fibrillation (fine)",
+    "bundleBranchBlock": "Left bundle branch block",
+    "rightBundleBranchBlock": "Right bundle branch block",
+    "avBlock1": "First-degree AV block",
+    "avBlock2Mobitz1": "Second-degree AV block, Mobitz I (Wenckebach)",
+    "avBlock2Mobitz2": "Second-degree AV block, Mobitz II",
+    "avBlock3": "Third-degree AV block",
+    "asystole": "Asystole",
+    "pea": "Pulseless electrical activity",
+    "idioventricular": "Idioventricular rhythm",
+    "paced": "Paced rhythm"
+  },
+  "preset": {
+    "normal": "Normal",
+    "pea": "Pulseless electrical activity",
+    "pvt": "Pulseless ventricular tachycardia",
+    "vf": "Ventricular fibrillation",
+    "asystole": "Asystole",
+    "rosc": "Return of spontaneous circulation",
+    "worsening": "Worsening",
+    "improving": "Improving"
+  }
+}

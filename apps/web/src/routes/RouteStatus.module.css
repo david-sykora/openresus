@@ -1,0 +1,41 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--app-space-5);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.indicator {
+  width: var(--vital-icon-lg);
+  height: var(--vital-icon-lg);
+  border: calc(var(--border-width) * 3) solid var(--color-line);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-pill);
+  animation: turn 0.9s linear infinite;
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-size-title);
+  text-align: center;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    animation: none;
+  }
+}

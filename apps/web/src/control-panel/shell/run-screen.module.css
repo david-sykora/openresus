@@ -1,0 +1,81 @@
+/* The run screen grid (MX-91): exactly the window high, one column of rows: the header, the strip, the
+   bar, the content and the dock. Below 700 px only the content scrolls; from 700 px it does not, and
+   the rhythm column and the vitals section scroll by themselves (the patient styles). The frame (MX-94)
+   spans the rows from the strip to the content. */
+.page {
+  --shell-gap: var(--app-space-4);
+  --toast-inset: var(--bar-height);
+
+  display: grid;
+  grid-template:
+    "header" auto
+    "strip" auto
+    "bar" auto
+    "content" minmax(0, 1fr)
+    "dock" auto
+    / minmax(0, 1fr);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  container-type: inline-size;
+  background-color: var(--color-bg);
+}
+
+/* The strip, the bars and the content are grid items of the page; this box only lets the frame hide
+   them together without taking part in the layout. */
+.screen {
+  display: contents;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+.content {
+  grid-area: content;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The content takes the focus when nothing else can have it after the frame closed (UI-23); it is no control, so no ring. */
+.content:focus-visible {
+  outline: none;
+}
+
+.inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--shell-gap);
+}
+
+/* While the connection is lost the content is dimmed like the dock (MX-85). */
+.content[data-enabled="false"] > .inner {
+  opacity: 0.5;
+}
+
+/* From 700 px the content does not scroll: it gives its parts the height of the window that is left. */
+@container (min-width: 700px) {
+  .content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .content > .inner {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+}
+
+@media (--wide) {
+  .page {
+    --shell-gap: 1.25rem;
+  }
+}

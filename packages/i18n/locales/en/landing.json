@@ -1,0 +1,108 @@
+{
+  "about": {
+    "title": "About",
+    "close": "Close",
+    "version": "Version {version}",
+    "licence": "OpenResus is open source under GPL-3.0-only.",
+    "copyright": "Copyright (C) 2026 David Sykora",
+    "thirdParty": "Third-party licences",
+    "disclaimer": "OpenResus is a tool for training in acute care. It is not a medical device and must never be used for patient care.",
+    "analytics": "This instance measures visits and the use of the app (no cookies).",
+    "analyticsReplay": "This instance measures visits and the use of the app and records the screen (no cookies; the content of the fields you type in is hidden). The switch below turns off the recording only, not the measurement.",
+    "replay": {
+      "label": "Screen recording",
+      "reload": "Takes effect after the page reloads."
+    }
+  },
+  "nav": {
+    "about": "About"
+  },
+  "hero": {
+    "badge": "Open source · GPL-3.0",
+    "title": "Acute care training on any screen",
+    "lead": "Run a training on this device and connect a tablet, phone or second screen as the monitor. Simulators of patient monitors and defibrillators, free and open source."
+  },
+  "social": {
+    "github": "OpenResus on GitHub",
+    "instagram": "Instagram",
+    "facebook": "Facebook"
+  },
+  "create": {
+    "action": "New training",
+    "busy": "Creating the training…",
+    "rateLimited": "Too many trainings were started. Wait a moment and try again.",
+    "network": "The training server cannot be reached.",
+    "rejected": "The training could not be created."
+  },
+  "join": {
+    "code": "Training code",
+    "action": "Connect",
+    "invalidCode": "This is not a valid training code.",
+    "notFound": "No training with this code exists.",
+    "ended": "This training has ended.",
+    "rateLimited": "Too many attempts. Wait a moment and try again.",
+    "network": "The training server cannot be reached."
+  },
+  "steps": {
+    "title": "How it works",
+    "create": "Create a training, then choose a scenario.",
+    "connect": "Open the monitor on a tablet, phone or any second screen: with the code, the QR code or the link, and choose the monitor model.",
+    "lead": "On this device control the patient in the control panel and record events.",
+    "debrief": "After the run review the course in Debriefing.",
+    "heading": {
+      "create": "Create a training",
+      "connect": "Connect the monitor",
+      "run": "Run the scenario",
+      "debrief": "Debrief"
+    },
+    "features": {
+      "create": {
+        "simulators": "Choose from several high-fidelity monitor simulators",
+        "profile": "Pick a setup profile and a ready-made scenario",
+        "scenarios": "Scenarios in English, Czech and Ukrainian"
+      },
+      "connect": {
+        "responsive": "Responsive, ideal for tablets and phones",
+        "touch": "Optimised for touch displays",
+        "layout": "Configurable layout",
+        "devices": "Control from several devices at once"
+      },
+      "run": {
+        "ecg": "ECG",
+        "nibp": "NIBP",
+        "pacing": "Pacing",
+        "cardioversion": "Cardioversion",
+        "modes": "Manual & AED mode",
+        "co2": "CO₂",
+        "temperature": "Temperature",
+        "alarms": "Alarms",
+        "rhythms": "Many rhythms, pathologies and artefacts"
+      },
+      "debrief": {
+        "prepare": "Prepare your scenario in advance",
+        "timeline": "Review the event timeline with automatic events",
+        "keyTimes": "Key times: to CPR, first shock, adrenaline, ROSC",
+        "tasks": "Task results by scenario phase, with deadlines"
+      }
+    },
+    "pictures": {
+      "session": "The Training setup page with the scenario Anaphylaxis chosen and the code for the participants' monitors",
+      "deviceC3": "The simulated MonitorC3 showing the monitoring screen of a patient after return of circulation",
+      "deviceL15": "The simulated MonitorL15 showing the monitoring screen of a patient after return of circulation",
+      "deviceB8": "The simulated MonitorB8 showing the monitoring screen of a patient after return of circulation",
+      "deviceD3": "The simulated MonitorD3 showing the monitoring screen of a patient after return of circulation",
+      "deviceG1": "The simulated MonitorG1 showing its screen with the ECG, SpO₂ and CO₂ curves of a patient after return of circulation",
+      "panelPatient": "The control panel, the run screen during a resuscitation: ventricular fibrillation, CPR running, rhythm and vital signs",
+      "panelDevices": "The control panel, the Monitor panel: the connected monitor during the resuscitation",
+      "panelScenario": "The control panel, the Tasks panel: the phase after the third shock with its tasks and the transitions the instructor decides",
+      "debriefing": "The Debriefing page after the run: key times, task results by phase and the timeline of the events",
+      "deviceSwitch": "Monitor model",
+      "panelSwitch": "Part of the control panel",
+      "tabPatient": "Patient",
+      "tabDevices": "Monitor",
+      "tabScenario": "Scenario",
+      "enlarge": "Enlarge picture",
+      "close": "Close"
+    }
+  }
+}

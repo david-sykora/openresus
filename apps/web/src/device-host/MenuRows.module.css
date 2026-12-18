@@ -1,0 +1,9 @@
+/* The rows of the device menu are 8 px apart (DM-05). */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding: 0;
+  margin: var(--app-space-4) 0 0;
+  list-style: none;
+}

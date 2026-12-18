@@ -1,0 +1,453 @@
+# Sepsis with septic shock: an elderly woman from a nursing home with a urinary source, recognised with a
+# screening tool; oxygen, access, crystalloid boluses, early antibiotics (or a pre-alert), a vasopressor when the
+# mean pressure stays below 65 mmHg, and an ATMIST handover. Untreated hypotension and hypoxia end in PEA.
+# The ERC 2025 texts name sepsis only as a cause; the management follows general practice (Surviving Sepsis
+# Campaign level) in our own words. The clinical values are a teaching aid.
+schemaVersion: 1
+id: sepsis
+version: 2
+title:
+  en: Sepsis with septic shock
+  cs: Sepse se septickým šokem
+  uk: "Сепсис із септичним шоком"
+summary:
+  en: Woman (76) from a nursing home, 2 days of a urinary infection, now confused, feverish and hypotensive. Screening, oxygen, fluids, early antibiotics and a vasopressor; untreated, the shock ends in PEA.
+  cs: Žena (76) z domova pro seniory, 2 dny močová infekce, nyní zmatená, s horečkou a hypotenzí. Screening, kyslík, tekutiny, časná antibiotika a vazopresor; bez léčby šok končí zástavou s PEA.
+  uk: "Жінка (76) з будинку для літніх людей, 2 дні інфекція сечових шляхів, тепер сплутана, гарячка, гіпотензія. Скринінг, кисень, рідини, рано антибіотики, вазопресор; без лікування шок закінчується ЕАБП."
+briefing:
+  en: Nursing-home staff call for a woman treated for a urinary infection for 2 days. This morning she is confused, hot, breathing fast and cannot stand. You arrive with the monitor and the drug bag.
+  cs: Personál domova pro seniory volá k ženě, která se 2 dny léčí s močovou infekcí. Dnes ráno je zmatená, horká, rychle dýchá a nepostaví se. Přijíždíte s monitorem a lékovou brašnou.
+  uk: "Персонал будинку для літніх людей викликає до жінки, яку 2 дні лікують від інфекції сечових шляхів. Зранку вона сплутана, гаряча, швидко дихає, не може встати. Ви прибуваєте з монітором і ліками."
+category: breathing
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 76
+  weightKg: 68
+  history:
+    en: Hypertension, type 2 diabetes on tablets, chronic kidney disease, recurrent urinary infections. Oral antibiotic for 2 days. Walks with a frame, normally fully oriented.
+    cs: Hypertenze, diabetes 2. typu na tabletách, chronické onemocnění ledvin, opakované močové infekce. Perorální antibiotikum 2 dny. Chodí s chodítkem, běžně plně orientovaná.
+    uk: "Гіпертензія, діабет 2 типу на таблетках, хронічна хвороба нирок, часті інфекції сечових шляхів. Пероральний антибіотик 2 дні. Ходить із ходунками, зазвичай повністю орієнтована."
+clock:
+  en: since arrival at the patient
+  cs: od příjezdu k pacientce
+  uk: "від прибуття до пацієнтки"
+transitionMode: auto
+estimatedMinutes: 20
+keyTasks: [recognise-sepsis, fluid-bolus, oxygen, antibiotics-alert]
+phases:
+  - id: septic-shock
+    title:
+      en: Septic shock
+      cs: Septický šok
+      uk: "Септичний шок"
+    description:
+      en: "Confused, hot and flushed, a fast weak pulse and low pressure: a sepsis screening tool is positive. ABCDE, oxygen, access, a fluid bolus. A mean pressure below 60 mmHg for 5 minutes ends in arrest."
+      cs: "Zmatená, horká a zrudlá, rychlý slabý pulz a nízký tlak: screeningový nástroj pro sepsi je pozitivní. ABCDE, kyslík, přístup, bolus tekutin. Střední tlak pod 60 mmHg po dobu 5 minut končí zástavou."
+      uk: "Сплутана, гаряча, почервоніла, частий слабкий пульс, низький тиск: скринінг на сепсис позитивний. ABCDE, кисень, доступ, болюс рідини. Середній тиск нижче 60 мм рт. ст. протягом 5 хвилин — зупинка."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 118
+      vitals:
+        spo2: 91
+        rr: 28
+        systolic: 82
+        diastolic: 48
+        mean: 59
+        temperatureC: 39.2
+        etco2: 28
+    tasks:
+      - id: recognise-sepsis
+        label:
+          en: Recognise sepsis with a screening tool (altered mentation, respiratory rate 22 or more, systolic pressure 100 or less)
+          cs: Rozpoznat sepsi screeningovým nástrojem (porucha vědomí, dechová frekvence 22 a více, systolický tlak 100 a méně)
+          uk: "Розпізнати сепсис за скринінговою шкалою (змінена свідомість, частота дихання 22 або більше, систолічний тиск 100 або менше)"
+        deadlineMs: 180000
+      - id: oxygen
+        label:
+          en: Oxygen to a SpO2 of 94 to 98 %
+          cs: Kyslík na saturaci 94 až 98 %
+          uk: "Кисень до SpO2 94–98 %"
+        note:
+          en: After the oxygen, raise the SpO2 by hand in the patient card.
+          cs: Po podání kyslíku zvyšte saturaci ručně v kartě pacienta.
+          uk: "Після подачі кисню підвищте SpO2 вручну в картці пацієнта."
+        deadlineMs: 120000
+      - id: iv-access
+        label:
+          en: IV access; blood glucose, and lactate if available
+          cs: Žilní přístup; glykemie a laktát, pokud je k dispozici
+          uk: "В/в доступ; глюкоза в крові та лактат, якщо є можливість"
+      - id: fluid-bolus
+        label:
+          en: Crystalloid bolus 500 ml IV, reassess and repeat, up to 30 ml/kg (about 2 l)
+          cs: Bolus krystaloidu 500 ml intravenózně, zhodnotit a opakovat, až do 30 ml/kg (asi 2 l)
+          uk: "Болюс кристалоїду 500 мл в/в, повторно оцінити й повторити, до 30 мл/кг (близько 2 л)"
+        note:
+          en: After each bolus, raise the pressure by hand in the patient card.
+          cs: Po každém bolusu zvyšte tlak ručně v kartě pacienta.
+          uk: "Після кожного болюсу підвищуйте тиск вручну в картці пацієнта."
+        deadlineMs: 300000
+      - id: temperature
+        label:
+          en: Measure the temperature
+          cs: Změřit teplotu
+          uk: "Виміряти температуру"
+        note:
+          en: The monitor shows 39.2 °C.
+          cs: Monitor ukazuje 39,2 °C.
+          uk: "Монітор показує 39,2 °C."
+      - id: source-urinary
+        label:
+          en: "Think of the source: the urinary infection, a urinary catheter, the skin and the lungs"
+          cs: "Myslet na zdroj: močová infekce, močový katétr, kůže a plíce"
+          uk: "Думати про джерело: інфекція сечових шляхів, сечовий катетер, шкіра та легені"
+    transitions:
+      - source: task
+        to: after-fluids
+        label:
+          en: Oxygen, access and the first bolus
+          cs: Kyslík, přístup a první bolus
+          uk: "Кисень, доступ і перший болюс"
+        condition:
+          tasks: [recognise-sepsis, oxygen, iv-access, fluid-bolus]
+      - source: patient
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: Mean pressure below 60 mmHg for 5 minutes
+          cs: Střední tlak pod 60 mmHg 5 minut
+          uk: "Середній артеріальний тиск нижче 60 мм рт. ст. протягом 5 хвилин"
+        condition:
+          vital: mean
+          below: 60
+          forMs: 300000
+      - source: instructor
+        to: after-fluids
+        label:
+          en: Response to the fluids
+          cs: Odpověď na tekutiny
+          uk: "Відповідь на рідини"
+  - id: after-fluids
+    title:
+      en: After the first fluids
+      cs: Po prvních tekutinách
+      uk: "Після перших рідин"
+    description:
+      en: The first boluses raised the pressure, the mean is just 65 mmHg and the legs are mottled. Fluids go on up to 30 ml/kg, antibiotics by the local protocol; if the pressure falls again, noradrenaline.
+      cs: Po prvních bolusech tlak stoupl, střední tlak je právě 65 mmHg a nohy jsou mramorované. Tekutiny pokračují do 30 ml/kg, antibiotika podle místního protokolu; při dalším poklesu tlaku noradrenalin.
+      uk: "Перші болюси підвищили тиск, середній ледь 65 мм рт. ст., на ногах мармурова шкіра. Рідини далі до 30 мл/кг, антибіотики за місцевим протоколом; якщо тиск знову впаде — норадреналін."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 108
+      vitals:
+        spo2: 95
+        rr: 24
+        systolic: 92
+        diastolic: 52
+        mean: 65
+        temperatureC: 39
+        etco2: 32
+    tasks:
+      - id: reassess-fluids
+        label:
+          en: Reassess after each bolus (pressure, mentation, breathing) and continue the fluids up to 30 ml/kg
+          cs: Po každém bolusu znovu zhodnotit (tlak, vědomí, dýchání) a pokračovat v tekutinách až do 30 ml/kg
+          uk: "Після кожного болюсу повторно оцінити (тиск, свідомість, дихання) та продовжувати рідини до 30 мл/кг"
+      - id: antibiotics-alert
+        label:
+          en: Early antibiotics according to the local protocol, or a pre-alert so the hospital gives them on arrival; record the time
+          cs: Časná antibiotika podle místního protokolu, nebo avízo, aby je nemocnice podala při příjezdu; zaznamenat čas
+          uk: "Рано антибіотики за місцевим протоколом або попереднє сповіщення, щоб лікарня ввела їх одразу після прибуття; записати час"
+        deadlineMs: 600000
+      - id: vasopressor
+        label:
+          en: Noradrenaline by a peripheral infusion according to the protocol when the mean pressure stays below 65 mmHg despite fluids
+          cs: Noradrenalin periferní infuzí podle protokolu, pokud střední tlak zůstává pod 65 mmHg i přes tekutiny
+          uk: "Норадреналін периферичною інфузією за протоколом, якщо середній артеріальний тиск лишається нижче 65 мм рт. ст. попри рідини"
+        note:
+          en: After the vasopressor, raise the pressure by hand in the patient card.
+          cs: Po vazopresoru zvyšte tlak ručně v kartě pacienta.
+          uk: "Після вазопресора підвищте тиск вручну в картці пацієнта."
+      - id: map-target
+        label:
+          en: Mean arterial pressure of at least 65 mmHg reached, with fluids or noradrenaline
+          cs: Dosažen střední arteriální tlak alespoň 65 mmHg, tekutinami nebo noradrenalinem
+          uk: "Досягнуто середнього артеріального тиску не нижче 65 мм рт. ст. за допомогою рідин або норадреналіну"
+      - id: destination
+        label:
+          en: Choose a hospital with intensive care and keep the time on scene short
+          cs: Zvolit nemocnici s intenzivní péčí a zkrátit čas na místě
+          uk: "Обрати лікарню з інтенсивною терапією та скоротити час на місці події"
+    transitions:
+      - source: task
+        to: stabilised
+        label:
+          en: Pressure on target, antibiotics arranged
+          cs: Tlak v cíli, antibiotika zajištěna
+          uk: "Тиск у межах цілі, антибіотики забезпечено"
+        condition:
+          tasks: [reassess-fluids, antibiotics-alert, map-target]
+      - source: patient
+        to: pea-arrest
+        deterioration: true
+        label:
+          en: Mean pressure below 60 mmHg for 5 minutes
+          cs: Střední tlak pod 60 mmHg 5 minut
+          uk: "Середній артеріальний тиск нижче 60 мм рт. ст. протягом 5 хвилин"
+        condition:
+          vital: mean
+          below: 60
+          forMs: 300000
+      - source: instructor
+        to: stabilised
+        label:
+          en: Patient stabilised
+          cs: Pacientka stabilizována
+          uk: "Стан пацієнтки стабілізовано"
+  - id: stabilised
+    title:
+      en: Stabilised
+      cs: Stabilizovaná pacientka
+      uk: "Стан стабілізовано"
+    description:
+      en: The mean pressure is above 65 mmHg and she answers simple questions. Monitoring goes on during the transport, ABCDE and the temperature are repeated, a 12-lead ECG is taken, the hospital pre-alerted.
+      cs: Střední tlak je nad 65 mmHg a odpovídá na jednoduché otázky. Během transportu pokračuje monitorace, opakuje se ABCDE a teplota, pořizuje se 12svodové EKG a nemocnici se dává avízo.
+      uk: "Середній тиск понад 65 мм рт. ст., відповідає на прості запитання. У дорозі моніторинг триває, ABCDE та температуру повторюють, знімають ЕКГ у 12 відведеннях, лікарню сповіщено завчасно."
+    patient:
+      rhythmId: sinus
+      rateBpm: 96
+      vitals:
+        spo2: 96
+        rr: 20
+        systolic: 108
+        diastolic: 64
+        temperatureC: 38.8
+        etco2: 34
+    tasks:
+      - id: monitor-en-route
+        label:
+          en: Monitor pressure, SpO2 and mentation during the transport; watch for fluid overload (crackles, falling SpO2)
+          cs: Během transportu sledovat tlak, saturaci a vědomí; hlídat přetížení tekutinami (chrůpky, klesající saturace)
+          uk: "Під час транспортування стежити за тиском, SpO2 і свідомістю; пильнувати перевантаження рідиною (вологі хрипи, зниження SpO2)"
+      - id: reassess-abcde
+        label:
+          en: Reassess ABCDE and measure the temperature again
+          cs: Znovu zhodnotit ABCDE a znovu změřit teplotu
+          uk: "Повторно оцінити ABCDE і знову виміряти температуру"
+      - id: twelve-lead
+        label:
+          en: Acquire a 12-lead ECG
+          cs: Pořídit 12svodové EKG
+          uk: "Зняти ЕКГ у 12 відведеннях"
+        auto:
+          type: twelveLeadAcquired
+      - id: pre-alert
+        label:
+          en: "Pre-alert the hospital: septic shock, the fluids given, the vasopressor and the time of the antibiotics"
+          cs: "Avízo nemocnici: septický šok, podané tekutiny, vazopresor a čas antibiotik"
+          uk: "Завчасно сповістити лікарню: септичний шок, уведені рідини, вазопресор і час уведення антибіотиків"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Ready for the handover
+          cs: Připravena k předání
+          uk: "Готова до передачі"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: pea-arrest
+    title:
+      en: PEA arrest
+      cs: Zástava s PEA
+      uk: "Зупинка серця з ЕАБП"
+    description:
+      en: "Untreated hypotension and hypoxia ended in PEA. CPR and the non-shockable algorithm; treat the causes: hypovolaemia (fluids wide open) and hypoxia (airway, oxygen)."
+      cs: "Neléčená hypotenze a hypoxie skončily zástavou s PEA. KPR a algoritmus pro nedefibrilovatelný rytmus; léčit příčiny: hypovolemii (tekutiny naplno) a hypoxii (dýchací cesty, kyslík)."
+      uk: "Неліковані гіпотензія та гіпоксія призвели до ЕАБП. СЛР і алгоритм без дефібриляції; усувати причини: гіповолемія (рідини з максимальною швидкістю) та гіпоксія (дихальні шляхи, кисень)."
+    patient:
+      rhythmId: pea
+      rateBpm: 70
+    deterioration: true
+    tasks:
+      - id: start-cpr
+        label:
+          en: Start CPR 30:2 and follow the non-shockable rhythm algorithm
+          cs: Zahájit KPR 30:2 a postupovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Розпочати СЛР 30:2 і діяти за алгоритмом для ритму, що не підлягає дефібриляції"
+      - id: adrenaline
+        label:
+          en: Adrenaline 1 mg IV or IO as soon as possible, repeated every 3 to 5 minutes
+          cs: Adrenalin 1 mg intravenózně nebo intraoseálně co nejdříve, opakovat každých 3 až 5 minut
+          uk: "Адреналін 1 мг в/в або в/к якомога швидше, повторювати кожні 3–5 хвилин"
+      - id: treat-causes
+        label:
+          en: "Treat the causes: hypovolaemia (rapid fluids) and hypoxia (airway, oxygen)"
+          cs: "Léčit příčiny: hypovolemii (rychlé tekutiny) a hypoxii (dýchací cesty, kyslík)"
+          uk: "Усувати причини: гіповолемія (швидке введення рідин) та гіпоксія (дихальні шляхи, кисень)"
+    transitions:
+      - source: task
+        to: rosc-after-arrest
+        label:
+          en: CPR, adrenaline and the causes treated, circulation returns
+          cs: KPR, adrenalin a léčba příčin, oběh se obnovuje
+          uk: "СЛР, адреналін і лікування причин, кровообіг відновлюється"
+        condition:
+          tasks: [start-cpr, adrenaline, treat-causes]
+      - source: time
+        to: asystole
+        deterioration: true
+        label:
+          en: 5 minutes in this phase without ROSC
+          cs: 5 minut v této fázi bez ROSC
+          uk: "5 хвилин у цій фазі без ВСК"
+        condition:
+          afterMs: 300000
+      - source: instructor
+        to: rosc-after-arrest
+        label:
+          en: Return of spontaneous circulation (ROSC)
+          cs: Obnovení oběhu (ROSC)
+          uk: "Відновлення спонтанного кровообігу (ВСК)"
+  - id: asystole
+    title:
+      en: Asystole
+      cs: Asystolie
+      uk: "Асистолія"
+    description:
+      en: The untreated PEA has deteriorated into asystole.
+      cs: Neléčená PEA přešla do asystolie.
+      uk: "Нелікована ЕАБП перейшла в асистолію."
+    patient:
+      rhythmId: asystole
+    deterioration: true
+    tasks:
+      - id: asystole-algorithm
+        label:
+          en: Continue with the non-shockable rhythm algorithm
+          cs: Pokračovat podle algoritmu pro nedefibrilovatelný rytmus
+          uk: "Продовжувати за алгоритмом для ритму, що не підлягає дефібриляції"
+    transitions: []
+  - id: rosc-after-arrest
+    title:
+      en: ROSC, still in shock
+      cs: ROSC, stále v šoku
+      uk: "ВСК, шок триває"
+    description:
+      en: "Fluids, oxygen and adrenaline restored a pulse. She remains in septic shock: post-ROSC care, noradrenaline to a mean pressure of at least 65 mmHg, the antibiotics and a fast transport."
+      cs: "Tekutiny, kyslík a adrenalin obnovily pulz. Zůstává v septickém šoku: péče po ROSC, noradrenalin na střední tlak alespoň 65 mmHg, antibiotika a rychlý transport."
+      uk: "Рідини, кисень та адреналін відновили пульс. Септичний шок триває: допомога після ВСК, норадреналін до середнього тиску не нижче 65 мм рт. ст., антибіотики та швидке транспортування."
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 112
+      vitals:
+        spo2: 93
+        etco2: 36
+        rr: 12
+        systolic: 88
+        diastolic: 50
+    tasks:
+      - id: post-rosc-care
+        label:
+          en: "Post-ROSC care: oxygen to a SpO2 of 94 to 98 %, ventilation to normocapnia, noradrenaline to a mean pressure of at least 65 mmHg"
+          cs: "Péče po ROSC: kyslík na saturaci 94 až 98 %, ventilace k normokapnii, noradrenalin na střední tlak alespoň 65 mmHg"
+          uk: "Допомога після ВСК: кисень до SpO2 94–98 %, вентиляція до нормокапнії, норадреналін до середнього артеріального тиску не нижче 65 мм рт. ст."
+        note:
+          en: After the vasopressor, raise the pressure by hand in the patient card.
+          cs: Po vazopresoru zvyšte tlak ručně v kartě pacienta.
+          uk: "Після вазопресора підвищте тиск вручну в картці пацієнта."
+      - id: antibiotics-after-rosc
+        label:
+          en: Antibiotics according to the local protocol or a pre-alert, with the time recorded
+          cs: Antibiotika podle místního protokolu nebo avízo, se zaznamenaným časem
+          uk: "Антибіотики за місцевим протоколом або попереднє сповіщення, із записаним часом"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: Post-ROSC tasks completed
+          cs: Úkoly po ROSC splněny
+          uk: "Завдання після ВСК виконано"
+        condition:
+          tasks: all
+      - source: instructor
+        to: handover
+        label:
+          en: Handover of the patient
+          cs: Předání pacientky
+          uk: "Передача пацієнтки"
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient has a mean pressure above 65 mmHg and is handed over to the emergency department with an ATMIST report.
+      cs: Pacientka má střední tlak nad 65 mmHg a předává se na urgentní příjem se zprávou ATMIST.
+      uk: "Середній артеріальний тиск пацієнтки понад 65 мм рт. ст.; її передають до відділення екстреної медичної допомоги з доповіддю за ATMIST."
+    patient:
+      rhythmId: sinus
+      rateBpm: 98
+      vitals:
+        spo2: 96
+        rr: 18
+        systolic: 110
+        diastolic: 66
+        temperatureC: 38.6
+        etco2: 35
+    tasks:
+      - id: structured-handover
+        label:
+          en: "Hand over in ATMIST form: the screening result, the fluids in ml, the vasopressor and the time of the antibiotics"
+          cs: "Předat ve formě ATMIST: výsledek screeningu, tekutiny v ml, vazopresor a čas antibiotik"
+          uk: "Передати за ATMIST: результат скринінгу, рідини в мл, вазопресор і час уведення антибіотиків"
+    transitions: []
+extraTasks:
+  - id: communication
+    title:
+      en: Communication
+      cs: Komunikace
+      uk: "Комунікація"
+    tasks:
+      - id: leader-roles
+        label:
+          en: The team leader assigned roles
+          cs: Vedoucí týmu přidělil role
+          uk: "Лідер команди розподілив ролі"
+      - id: closed-loop
+        label:
+          en: Orders are repeated back and confirmed
+          cs: Příkazy se opakují zpět a potvrzují
+          uk: "Вказівки повторюють уголос і підтверджують"
+      - id: patient-informed
+        label:
+          en: The confused patient is spoken to calmly and told what is being done
+          cs: Se zmatenou pacientkou se mluví klidně a vysvětluje se jí, co se dělá
+          uk: "Зі сплутаною пацієнткою говорять спокійно та пояснюють, що роблять"
+  - id: scene-orientation
+    title:
+      en: Scene orientation
+      cs: Orientace na místě zásahu
+      uk: "Орієнтація на місці події"
+    tasks:
+      - id: scene-safety
+        label:
+          en: Check the safety of the scene and use standard precautions (gloves, hand hygiene)
+          cs: Zkontrolovat bezpečnost místa a dodržet standardní opatření (rukavice, hygiena rukou)
+          uk: "Перевірити безпеку місця події та дотримуватися стандартних запобіжних заходів (рукавички, гігієна рук)"
+      - id: history-staff
+        label:
+          en: Obtain the history, the medication list, allergies and the care wishes from the nursing-home staff
+          cs: Získat anamnézu, seznam léků, alergie a přání ohledně péče od personálu domova
+          uk: "Отримати від персоналу анамнез, список ліків, алергії та побажання щодо обсягу допомоги"
+      - id: documents
+        label:
+          en: Take the medical records and the current antibiotic along
+          cs: Vzít s sebou zdravotní dokumentaci a užívané antibiotikum
+          uk: "Узяти із собою медичну документацію та антибіотик, який вона приймає"

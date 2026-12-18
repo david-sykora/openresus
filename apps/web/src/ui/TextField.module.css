@@ -1,0 +1,161 @@
+.field {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+.hiddenLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+.control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-md);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.mono {
+  min-height: var(--control-lg);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.control:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.invalid {
+  border-color: var(--color-danger);
+}
+
+.control:disabled {
+  color: var(--color-muted);
+}
+
+/* Paper code field (LK-03): 56 px high, 2 px border; the invalid 3 px border takes 1 px of the
+   padding, so the text does not move. The ring is the ink ring. */
+.codeLabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.code {
+  height: var(--control-lg);
+  min-height: var(--control-lg);
+  padding: 0 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: 0.125rem solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+}
+
+.code:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.code[aria-invalid="true"] {
+  padding: 0 0.8125rem;
+  border: 0.1875rem solid var(--color-error);
+}
+
+.code:disabled {
+  color: var(--color-ink-muted);
+  background-color: var(--color-disabled-surface);
+}
+
+/* Paper search field (SX-34): the box carries the 2 px border and the ring, the input inside has none.
+   The box is --control-lg high (48 px from --split). */
+.searchBox {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 0.75rem;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  border: 0.125rem solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+}
+
+.searchBox:focus-within {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-ink);
+  background-color: transparent;
+  border: 0;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+.searchInput:disabled {
+  color: var(--color-ink-muted);
+}
+
+@media (--split) {
+  .searchBox {
+    min-height: 3rem;
+  }
+
+  .searchInput {
+    height: 2.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .code {
+    padding: 0 1rem;
+    font-size: 1.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  .code[aria-invalid="true"] {
+    padding: 0 0.9375rem;
+  }
+}

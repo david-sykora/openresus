@@ -1,0 +1,12 @@
+/* The bar "Change rhythm" and the button "Change": the bordered box of the disclosure card look. */
+.box {
+  min-width: 0;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+}
+
+/* The button "Change" in the rhythm card keeps its width; the name beside it wraps instead. */
+.compact {
+  flex: none;
+}

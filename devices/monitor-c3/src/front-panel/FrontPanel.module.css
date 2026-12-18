@@ -1,0 +1,12 @@
+/* Device scene rules (UI-01, UI-02): px only. Positioned in stage px from the generated layout (inline style). */
+.image {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lamp {
+  position: absolute;
+  pointer-events: none;
+}

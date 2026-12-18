@@ -1,0 +1,317 @@
+.editor {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-4);
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--app-space-4) var(--app-space-4) 0;
+  color: var(--color-text);
+}
+
+.editor[data-density="compact"] {
+  gap: var(--app-space-3);
+  padding: var(--app-space-2) var(--app-space-2) 0;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 13.75rem minmax(0, 1fr);
+  gap: var(--app-space-5);
+  align-items: start;
+  min-width: 0;
+}
+
+.editor[data-density="compact"] .body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--app-space-3);
+}
+
+.groupNav {
+  min-width: 0;
+}
+
+.groupList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groupButton {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.groupButton:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.groupSelected {
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-accent);
+}
+
+.groupName {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.groupMeta {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+  font-size: var(--font-size-small);
+}
+
+.groupChanges {
+  font-weight: 700;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-3);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-3);
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.profileGroup {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.search {
+  box-sizing: border-box;
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: var(--app-space-2) var(--app-space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.search:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.search[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--app-space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.fieldRow[data-changed="true"] {
+  border-color: var(--color-border);
+}
+
+.editor[data-density="compact"] .fieldRow {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fieldText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.changedMark {
+  font-weight: 400;
+  color: var(--color-warn);
+  white-space: nowrap;
+}
+
+.fieldHint {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.fieldError {
+  margin: 0;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.fieldControl {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.editor[data-density="compact"] .fieldControl {
+  justify-content: flex-start;
+}
+
+.derived {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--app-space-4);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.derivedMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  min-width: 0;
+}
+
+.derivedTitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+
+.derivedNote {
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.derivedValue {
+  margin: 0;
+  font-size: calc(var(--font-size-title) * 1.5);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.derivedShortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.editor[data-density="compact"] .derivedShortcuts {
+  align-items: flex-start;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--app-space-3) var(--app-space-4);
+  background-color: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.footerText {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: var(--app-space-1);
+  min-width: 0;
+}
+
+.footerSummary {
+  margin: 0;
+}
+
+.footerButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+}
+
+.dialogLabel {
+  font-weight: 700;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2);
+  justify-content: flex-end;
+  margin-block-start: var(--app-space-3);
+}

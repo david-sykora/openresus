@@ -1,0 +1,72 @@
+# Atrial, supraventricular and junctional rhythms.
+# References (textbook-typical values for a training simulator; not clinical advice):
+#   [1] Goldberger AL, Goldberger ZD, Shvilkin A. Goldberger's Clinical Electrocardiography:
+#       A Simplified Approach. Elsevier.
+#   [2] Surawicz B, Knilans TK. Chou's Electrocardiography in Clinical Practice. Elsevier.
+#   [3] European Resuscitation Council Guidelines, Advanced Life Support (rhythm recognition).
+#   [4] Project documents: the quick presets (../presets/01-quick.yaml),
+#       docs/devices/monitor-l15/06-aed.md (L15-AED-040 to L15-AED-044, OQ-047),
+#       docs/devices/monitor-l15/09-pacing.md (L15-PAC-001).
+#
+# Values and where they come from:
+#   - Atrial fibrillation: irregularly irregular ventricular response, narrow QRS; a typical
+#     presentation has a ventricular rate of 100-160 bpm (range 60-180 here) [1][2].
+#   - Atrial flutter: atrial rate about 300 bpm; 2:1 conduction gives a ventricular rate of
+#     about 150 bpm, 4:1 about 75 bpm (range 75-150 here); narrow QRS [1][2].
+#   - Supraventricular tachycardia: regular, narrow QRS (under 120 ms), rate 150-250 bpm [1][2].
+#   - Junctional rhythm: 40-60 bpm, narrow QRS, P waves inverted or absent [1][2].
+#   - Default vitals of a perfusing rhythm repeat the values of the quick preset "Normal" [4] (see
+#     open question OQ-111).
+#   - rateVariability: design parameter for the waveform engine, not a clinical value;
+#     AF has a high value because its RR intervals are irregular.
+- id: atrial-fibrillation
+  labelKey: physiology.rhythm.atrialFibrillation
+  category: perfusing
+  defaultRateBpm: 110
+  rateRange: { minBpm: 60, maxBpm: 180 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: atrial-fibrillation
+    params: { qrsMs: 90, rateVariability: 0.2 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 110, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: atrial-flutter
+  labelKey: physiology.rhythm.atrialFlutter
+  category: perfusing
+  defaultRateBpm: 150
+  rateRange: { minBpm: 75, maxBpm: 150 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: atrial-flutter
+    params: { qrsMs: 90, atrialRateBpm: 300, conductionRatio: 2 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 150, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: svt
+  labelKey: physiology.rhythm.svt
+  category: perfusing
+  defaultRateBpm: 180
+  rateRange: { minBpm: 150, maxBpm: 250 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: svt
+    params: { qrsMs: 80, rateVariability: 0 }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 180, qrsMs: 80, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true
+
+- id: junctional
+  labelKey: physiology.rhythm.junctional
+  category: perfusing
+  defaultRateBpm: 50
+  rateRange: { minBpm: 40, maxBpm: 60 }
+  defaultAmplitudeMv: 1
+  generator:
+    id: junctional
+    params: { qrsMs: 90, rateVariability: 0.02, pWave: inverted }
+  shockAdvisory: { peakToPeakMv: 1, rateBpm: 50, qrsMs: 90, pulseless: false }
+  defaultVitals: { spo2: 98, systolic: 120, diastolic: 80, etco2: 38, rr: 16 }
+  selectable: true

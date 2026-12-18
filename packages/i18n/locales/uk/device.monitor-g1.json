@@ -1,0 +1,76 @@
+{
+  "name": "MonitorG1",
+  "screen": {
+    "heading": "Монітор-дефібрилятор"
+  },
+  "ecg": {
+    "title": "ЕКГ",
+    "leads": "Відведення ЕКГ",
+    "lead": {
+      "pads": "Електр.",
+      "ii": "II"
+    },
+    "rateLabel": "ЧСС /min"
+  },
+  "spo2": {
+    "title": "SpO₂",
+    "label": "SpO₂ %",
+    "pulse": "ЧП {value} /min"
+  },
+  "co2": {
+    "title": "CO₂",
+    "label": "EtCO₂ mmHg",
+    "resp": "ЧД {value} /min"
+  },
+  "nibp": {
+    "title": "Тиск (NIBP)",
+    "start": "Виміряти тиск",
+    "cancel": "Скасувати",
+    "status": {
+      "idle": "Вимірюється за запитом",
+      "inflating": "Накачування манжети…",
+      "measuring": "Вимірювання…",
+      "done": "Останнє вимірювання",
+      "failed": "Вимірювання не вдалося",
+      "noCuff": "Підключіть манжету"
+    },
+    "label": "mmHg",
+    "labelCuff": "Манжета mmHg",
+    "mean": "Серед. ({value})",
+    "noValue": "–/–"
+  },
+  "defi": {
+    "title": "Дефібриляція",
+    "syncOff": "SYNC вимк.",
+    "syncOn": "SYNC увімк.",
+    "energyLabel": "Енергія",
+    "energyValue": "{energy} J",
+    "energyDown": "Зменшити енергію",
+    "energyUp": "Збільшити енергію",
+    "charge": "Зарядити",
+    "disarm": "Скинути",
+    "shock": "РОЗРЯД",
+    "status": {
+      "ready": "Готово",
+      "charging": "Заряджання… {value} %",
+      "disarmed": "Скинуто без розряду",
+      "shock": "Розряд подано: {energy} J",
+      "shockSync": "Синхр. розряд подано: {energy} J",
+      "noQrs": "Немає QRS – розряд не подано",
+      "noPads": "Підключіть електроди"
+    }
+  },
+  "pace": {
+    "title": "Стимуляція",
+    "stateOff": "Вимкнено",
+    "stateOn": "● Працює",
+    "rateLabel": "Частота /min",
+    "rateDown": "Зменшити частоту",
+    "rateUp": "Збільшити частоту",
+    "currentLabel": "Струм mA",
+    "currentDown": "Зменшити струм",
+    "currentUp": "Збільшити струм",
+    "start": "Запустити стимуляцію",
+    "stop": "Зупинити стимуляцію"
+  }
+}

@@ -1,0 +1,28 @@
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: var(--app-space-3);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* The chosen item has a 2 px accent edge: the hairline plus a ring, so nothing moves (PV-04). */
+.selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--border-width) var(--color-accent);
+}
+
+/* A slot that is still empty: dashed, no surface, muted (PV-07). */
+.dashed {
+  color: var(--color-muted);
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--color-line);
+}

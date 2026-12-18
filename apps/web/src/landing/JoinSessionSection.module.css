@@ -1,0 +1,19 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+}
+
+/* The button sits next to the field, level with its lower edge (the label is above the field). The
+   field gives way first at 360 px, the button keeps its label on one line (UI-31). */
+.row {
+  display: flex;
+  gap: var(--app-space-2);
+  align-items: flex-end;
+}
+
+.row > button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

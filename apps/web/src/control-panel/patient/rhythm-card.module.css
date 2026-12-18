@@ -1,0 +1,78 @@
+/* The rhythm card of the rhythm column (MX-29): the raised card look of the run screen. */
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  min-width: 0;
+  padding: var(--app-space-4);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.head {
+  display: flex;
+  gap: var(--app-space-3);
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.identity {
+  min-width: 0;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--font-size-label);
+  color: var(--color-muted);
+}
+
+/* The name wraps and is never cut. */
+.name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.pulseOk,
+.pulseNo {
+  margin: 0;
+  font-weight: 600;
+}
+
+.pulseOk {
+  color: var(--color-ok);
+}
+
+.pulseNo {
+  color: var(--color-danger);
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-space-2) var(--app-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.stateCaption {
+  flex: none;
+}
+
+/* "Advanced" in the card below 700 px: at the end of the state row, or alone at the bottom right. */
+.stateFooter {
+  margin-inline-start: auto;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+}

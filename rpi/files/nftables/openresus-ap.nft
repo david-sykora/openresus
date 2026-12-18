@@ -1,0 +1,17 @@
+# Firewall table of the OpenResus appliance (PI-07, ADR 0025 "no NAT"). The access point uses
+# NetworkManager's "shared" method, which turns on IPv4 forwarding and adds a masquerade rule for
+# the hotspot's network. This table drops everything that would be FORWARDED from the access point
+# (wlan0), so its clients can never reach a wired network or anything beyond the Pi, even while
+# eth0 is up. Traffic to the Pi itself (HTTP, DHCP, DNS, mDNS, SSH) does not pass the forward hook
+# and is not affected.
+#
+# It is a table of its own, loaded by openresus-firewall.service before NetworkManager starts.
+# NetworkManager only manages its own "nm-shared-*" tables, so activating the hotspot leaves this
+# one alone. A drop in any table of the forward hook is final, whatever the other tables accept.
+# (Do not enable Debian's nftables.service with its default "flush ruleset" next to this unit.)
+table inet openresus_ap {
+  chain forward {
+    type filter hook forward priority -100; policy accept;
+    iifname "wlan0" counter drop comment "no forwarding from the access point"
+  }
+}
