@@ -4,6 +4,9 @@
 openresus.com](https://img.shields.io/website?url=https%3A%2F%2Fopenresus.com&label=openresus.com&up_message=online&down_message=offline)](https://openresus.com)
 [![Docker image
 version](https://img.shields.io/docker/v/openresus/openresus?sort=semver&label=docker&logo=docker&logoColor=white)](https://hub.docker.com/r/openresus/openresus)
+[![CI](https://github.com/david-sykora/openresus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/david-sykora/openresus/actions/workflows/ci.yml?query=branch%3Amain)
+[![Test
+coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdavid-sykora%2Fopenresus%2Fbadges%2Fcoverage.json)](https://github.com/david-sykora/openresus/actions/workflows/ci.yml?query=branch%3Amain)
 ![Platforms: amd64 and arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-blue)
 ![Languages: English, Czech,
 Ukrainian](https://img.shields.io/badge/languages-EN%20%7C%20CS%20%7C%20UK-blue) [![Licence:

@@ -44,6 +44,28 @@ jobs:
           # tests overrun their 5 s limit; one check at a time they pass.
           VERIFY_JOBS: "1"
 
+      # The coverage badge of the README: the line coverage of main, from the lcov report of
+      # `pnpm verify`. This job only computes it; the job `coverage-badge` writes it.
+      - name: Coverage badge data
+        if: github.event_name == 'push' && github.repository == 'david-sykora/openresus'
+        run: |
+          awk -F: '/^LF:/ { found += $2 } /^LH:/ { hit += $2 }
+            END {
+              if (found == 0) { exit 1 }
+              pct = 100 * hit / found
+              color = pct >= 90 ? "brightgreen" : (pct >= 80 ? "green" : "yellow")
+              printf "{\"schemaVersion\":1,\"label\":\"coverage\",\"message\":\"%.1f%%\",\"color\":\"%s\"}\n", pct, color
+            }' coverage/lcov.info > coverage-badge.json
+          cat coverage-badge.json
+
+      - name: Upload the coverage badge data
+        if: github.event_name == 'push' && github.repository == 'david-sykora/openresus'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-badge
+          path: coverage-badge.json
+          retention-days: 1
+
       - name: Commit messages
         if: github.event_name == 'pull_request'
         run: |
@@ -132,3 +154,31 @@ jobs:
       - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Writes the coverage of main to the branch `badges` (one file, coverage.json, one commit), which
+  # the README badge reads through shields.io. Only this job may write to the repository: it installs
+  # and runs nothing of the project, it only pushes the file that `verify` computed.
+  coverage-badge:
+    if: github.event_name == 'push' && github.repository == 'david-sykora/openresus'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: coverage-badge
+
+      - name: Write the badge to the branch badges
+        run: |
+          git init --quiet --object-format=sha256 --initial-branch=badges badges
+          cp coverage-badge.json badges/coverage.json
+          cd badges
+          git add coverage.json
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --message "chore: update the coverage badge"
+          git push --force --quiet \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:badges
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
