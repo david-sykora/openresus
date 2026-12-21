@@ -83,3 +83,58 @@ describe("MonitorD3 ECG row sampler", () => {
     expect(after).toEqual(Array.from({ length: 30 }, () => 0));
   });
 });
+
+describe("MonitorD3 ECG row shock artefact", () => {
+  const SHOCK_MS = 30_000;
+  const RAIL_MV = 4;
+
+  function shockedSampler(
+    trace: Trace,
+    shocks: () => readonly number[],
+  ): ReturnType<typeof createEcgSampler> {
+    return createEcgSampler({ patient: () => cabledPatient(), trace: () => trace, shocks });
+  }
+
+  it("D3-ECG-249 a sample 50 ms after a shock stands at the rail, in every lead (the Pads source draws lead II)", () => {
+    for (const lead of ["II", "I", "aVR", "V1"] as const) {
+      const values = shockedSampler(withTrace([], lead, 0), () => [SHOCK_MS])(SHOCK_MS + 50, 1);
+
+      expect(Math.abs(values.at(0) ?? 0)).toBe(RAIL_MV);
+    }
+  });
+
+  it("D3-ECG-249 a sample before the shock is as it is without a shock, and the rail lasts 150 ms", () => {
+    const trace = withTrace([], "II", 0);
+    const plain = samplerOf(trace)(SHOCK_MS - 400, 100);
+    const shocked = shockedSampler(trace, () => [SHOCK_MS]);
+
+    expect(shocked(SHOCK_MS - 400, 100)).toEqual(plain);
+    expect(shocked(SHOCK_MS, 37).every((value) => Math.abs(value) === RAIL_MV)).toBe(true);
+    expect(Math.abs(shocked(SHOCK_MS + 160, 1).at(0) ?? 0)).not.toBe(RAIL_MV);
+  });
+
+  it("D3-ECG-249 the artefact returns to the signal and the latest shock restarts it", () => {
+    const trace = withTrace([], "II", 0);
+    const late = shockedSampler(trace, () => [SHOCK_MS])(SHOCK_MS + 6000, 50);
+    const plainLate = samplerOf(trace)(SHOCK_MS + 6000, 50);
+    const restarted = shockedSampler(trace, () => [SHOCK_MS, SHOCK_MS + 1000])(SHOCK_MS + 1050, 1);
+
+    late.forEach((value, index) => {
+      expect(Math.abs(value - (plainLate.at(index) ?? 0))).toBeLessThan(1e-3);
+    });
+    expect(Math.abs(restarted.at(0) ?? 0)).toBe(RAIL_MV);
+  });
+
+  it("D3-ECG-249 the shock times are read for every request, and a sampler without them draws no shock", () => {
+    const trace = withTrace([], "II", 0);
+    const times: number[] = [];
+    const sampler = shockedSampler(trace, () => times);
+
+    const before = sampler(SHOCK_MS, 5);
+    times.push(SHOCK_MS);
+    const after = sampler(SHOCK_MS, 5);
+
+    expect(before).not.toEqual(after);
+    expect(samplerOf(trace)(SHOCK_MS, 5)).toEqual(before);
+  });
+});

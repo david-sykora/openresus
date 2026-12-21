@@ -79,7 +79,8 @@ functions take the optional `pathology` (the snapshot's `ecgPathology`, validate
   - `sensedFromPlan(plan, intrinsic, window)` is the same rule over a plan the caller already has.
   - The QRS detector of the device and its demand pacing logic use it.
 - **Shock artefact:** the device passes shock times; the engine adds a saturation and recovery
-  segment.
+  segment. A device passes only the shocks it delivered itself (MonitorL15, MonitorC3, MonitorD3 and
+  MonitorG1); the server does not publish shocks, and MonitorB8, which has no therapy, passes none.
 - **Rhythm change:** when the snapshot rhythm changes, the engine cross-fades over 1 beat or 500 ms
   at the next beat boundary to avoid discontinuities.
 

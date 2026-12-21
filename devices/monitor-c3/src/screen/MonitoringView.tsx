@@ -68,6 +68,7 @@ export const MonitoringView: Component<MonitoringViewProps> = (props) => {
           palette={props.model.palette()}
           patient={props.model.patient}
           pacing={props.model.pacing}
+          shocks={props.model.shockTimes}
           clock={props.clock}
           hidden={ecg12Open()}
           scheduler={monitoringFrames}

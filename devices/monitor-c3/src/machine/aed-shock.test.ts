@@ -322,3 +322,44 @@ describe("the notes after the shock, the result and the abort", () => {
     expect(aedOf(abort).phase).toBe("cpr");
   });
 });
+
+describe("the shock times that the curves draw in AED mode", () => {
+  it("C3-ECG-036 an AED shock records its delivery time, the time of the defibrillate action", () => {
+    const harness = readyRig();
+    press(harness, "shock");
+    harness.clock.advanceBy(199);
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+    harness.clock.advanceBy(1);
+    expect(therapyOf(harness).shockTimesMs).toEqual([harness.clock.now()]);
+    expect(actionsOfType(harness, "defibrillate")).toMatchObject([{ at: harness.clock.now() }]);
+  });
+
+  it("C3-ECG-036 the shocks of AED and manual mode are kept together, in order", () => {
+    const harness = readyRig();
+    hold(harness, "shock", 200);
+    const first = harness.clock.now();
+    harness.clock.advanceBy(4600);
+    click(harness, "analyse");
+    harness.clock.advanceBy(10_600);
+    hold(harness, "shock", 200);
+    expect(therapyOf(harness).shockTimesMs).toEqual([first, harness.clock.now()]);
+  });
+
+  it("C3-ECG-036 C3-AED-052 the discharge after 30 s and Cancel deliver no energy and record no time", () => {
+    const aborted = readyRig();
+    aborted.clock.advanceBy(30_000);
+    expect(aedOf(aborted).phase).toBe("shockAborted");
+    expect(therapyOf(aborted).shockTimesMs).toEqual([]);
+    const cancelled = readyRig();
+    click(cancelled, "soft7");
+    expect(therapyOf(cancelled).shockTimesMs).toEqual([]);
+  });
+
+  it("C3-ECG-036 C3-AED-029 electrodes lost while the Shock key is held record no time", () => {
+    const harness = readyRig();
+    press(harness, "shock");
+    changePatient(harness, PADS_OFF_PATIENT);
+    harness.clock.advanceBy(300);
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+  });
+});

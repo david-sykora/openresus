@@ -204,6 +204,34 @@ describe("the runtime of MonitorC3", () => {
     expect(patientSeenByDevice(pads, false)?.attachments.pads).toBe(false);
   });
 
+  it("C3-ECG-036 C3-L12-018 a delivered AED shock reaches the signal history of the runtime with the time of its defibrillate action", () => {
+    const { host, runtime } = rig();
+    host.setPatient(
+      monitoredPatient({
+        attachments: { pads: true },
+        rhythm: VENTRICULAR_FIBRILLATION,
+        flags: { pulsePresent: false },
+      }),
+    );
+    runtime.send({ type: "press.aed" });
+    runtime.send({ type: "release.aed" });
+    host.clock.advanceBy(17_600);
+    runtime.send({ type: "press.analyse" });
+    runtime.send({ type: "release.analyse" });
+    host.clock.advanceBy(10_500);
+    expect(runtime.signalHistory().freeze(host.clock.now() - 10_000).shockTimesMs).toEqual([]);
+    runtime.send({ type: "press.shock" });
+    host.clock.advanceBy(200);
+    runtime.send({ type: "release.shock" });
+
+    const [action] = host.actions.filter((entry) => entry.type === "defibrillate");
+    const frozen = runtime.signalHistory().freeze(host.clock.now() - 9000);
+
+    expect(frozen.shockTimesMs).toEqual([host.clock.now()]);
+    expect(action).toMatchObject({ at: host.clock.now() });
+    runtime.dispose();
+  });
+
   it("C3-AED-085 AE53 maps setNextAnalysisOverride to the forced decision, kept also while the device is off", () => {
     const { host, runtime } = rig();
     host.pushCommand({ type: "setNextAnalysisOverride", decision: "shock" });

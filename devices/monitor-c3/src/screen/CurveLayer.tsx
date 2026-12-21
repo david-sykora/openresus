@@ -8,7 +8,7 @@ import { sweepConfigOf } from "./curve-sweep.js";
 import styles from "./CurveLayer.module.css";
 import { fieldRect } from "./geometry.js";
 
-import type { PacingSource, PatientSource } from "./curve-samplers.js";
+import type { PacingSource, PatientSource, ShockSource } from "./curve-samplers.js";
 import type { CurveView } from "./curve-view.js";
 import type { PaletteName } from "./theme.js";
 import type { Component } from "solid-js";
@@ -21,6 +21,8 @@ export interface CurveLayerProps {
   readonly patient: PatientSource;
   /** Where the samplers read the pacing overlay of the pacer from when a frame asks (C3-PAC-038). */
   readonly pacing?: PacingSource;
+  /** Where the ECG samplers read the times of the shocks the device delivered from when a frame asks (C3-ECG-036). */
+  readonly shocks?: ShockSource;
   /** The injected session clock; the frames draw for its time (C3-SCR-098). */
   readonly clock: Clock;
   /** Triggers the frames; the display refresh by default, a manual one in tests. */
@@ -44,7 +46,14 @@ export const CurveLayer: Component<CurveLayerProps> = (props) => (
     <For each={props.views}>
       {(view) => {
         const config = createMemo(() =>
-          sweepConfigOf(view, fieldRect(view.field), props.palette, props.patient, props.pacing),
+          sweepConfigOf(
+            view,
+            fieldRect(view.field),
+            props.palette,
+            props.patient,
+            props.pacing,
+            props.shocks,
+          ),
         );
         return (
           <SweepCanvas

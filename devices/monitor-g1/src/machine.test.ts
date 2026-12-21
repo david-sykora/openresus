@@ -60,6 +60,7 @@ describe("MonitorG1 machine", () => {
       energyJ: 200,
       sync: false,
       shockCount: 0,
+      shockTimesMs: [],
       message: undefined,
       noQrs: false,
       wait: undefined,

@@ -1,0 +1,17 @@
+{
+  "promptSha256": "da59ae36ca8381c71356f112b966349b3fd65b8c23c197c2e01616a06f0bc2b5",
+  "outputs": [
+    {
+      "file": "adult-vf-arrest.yaml",
+      "request": "An adult cardiac arrest in ventricular fibrillation with shocks. A man of 58 years and 85 kg collapses in a waiting room and is found unresponsive and not breathing. The team starts compressions, attaches the monitor, shocks the ventricular fibrillation at least twice, gives adrenaline after the third shock, and the patient regains a pulse after the fourth shock. All texts in English only."
+    },
+    {
+      "file": "child-trauma.yaml",
+      "request": "A child trauma. A boy of 7 years and 24 kg falls from a height and arrives with signs of shock; he deteriorates into pulseless ventricular fibrillation, and the team shocks him with energies per kilogram of body weight (2 J per kilogram, then 4 J per kilogram) until he regains a pulse. All texts in Czech only (cs)."
+    },
+    {
+      "file": "bradycardia-pacing.yaml",
+      "request": "A symptomatic bradycardia with pacing. A woman of 72 years and 65 kg is dizzy and pale, with a heart rate of 32 per minute and a low blood pressure, a third-degree AV block. The team gives atropine, which does not help, then starts transcutaneous pacing; pacing captures the heart and the blood pressure rises (use pacedVitals and a pacingCaptured matcher). Every text in English, Czech and Ukrainian (en, cs, uk)."
+    }
+  ]
+}

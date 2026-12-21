@@ -1,22 +1,14 @@
 import { Composer, Lexer, LineCounter, Parser, isMap } from "yaml";
 
 import type { ScenarioImportProblem } from "@openresus/protocol";
+import { MAX_YAML_DEPTH, MAX_YAML_TOKENS } from "@openresus/scenario-engine";
 
 import { firstStructureProblem } from "./yaml-structure.js";
 
 import type { StructureCode } from "./yaml-structure.js";
 import type { CST, Document, YAMLError } from "yaml";
 
-/**
- * Most lexical tokens a file may have (SI-02): words, indentations, line ends, indicators. Every
- * node of the document needs at least one, so this also bounds the nodes, and with them the time
- * of every later step. The largest built-in scenario has about 6 500; a file with 20 phases of 8
- * tasks and 6 transitions and every text in three languages has about 26 000, without findings.
- */
-export const MAX_YAML_TOKENS = 30_000;
-
-/** Most open collections and values at one place (SI-02); a scenario file needs about 10. */
-export const MAX_YAML_DEPTH = 32;
+export { MAX_YAML_DEPTH, MAX_YAML_TOKENS };
 
 /** The text of a file read as one value. */
 export interface YamlValue {

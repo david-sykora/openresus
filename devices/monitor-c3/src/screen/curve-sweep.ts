@@ -6,6 +6,7 @@ import {
   capnogramDrawRateHz,
   ECG_RATE_HZ,
   NO_PACING,
+  NO_SHOCKS,
   PLETH_RATE_HZ,
   createCapnogramSampler,
   createEcgSampler,
@@ -15,7 +16,7 @@ import { CURVE_ANATOMY } from "./CurveField.js";
 import { PX_PER_MM } from "./geometry.js";
 import { SCREEN_THEME } from "./theme.js";
 
-import type { PacingSource, PatientSource } from "./curve-samplers.js";
+import type { PacingSource, PatientSource, ShockSource } from "./curve-samplers.js";
 import type { CurveView } from "./curve-view.js";
 import type { PixelRect } from "./geometry.js";
 import type { PaletteName } from "./theme.js";
@@ -54,10 +55,15 @@ function sampleRateOf(view: CurveView): number {
   }
 }
 
-function samplerOf(view: CurveView, patient: PatientSource, pacing: PacingSource): SweepSampler {
+function samplerOf(
+  view: CurveView,
+  patient: PatientSource,
+  pacing: PacingSource,
+  shocks: ShockSource,
+): SweepSampler {
   switch (view.signal) {
     case "ecg":
-      return createEcgSampler(patient, view, pacing);
+      return createEcgSampler(patient, view, pacing, shocks);
     case "pleth":
       return createPlethSampler(patient, view, pacing);
     case "co2":
@@ -102,6 +108,7 @@ function mappingOf(view: CurveView, height: number): SweepConfig["mapping"] {
  * @param palette - The palette in force.
  * @param patient - Where the samplers read the patient from.
  * @param pacing - Where the samplers read the pacing overlay of the pacer from.
+ * @param shocks - Where the ECG samplers read the times of the shocks the device delivered from.
  * @returns The configuration for the sweep canvas.
  */
 export function sweepConfigOf(
@@ -110,6 +117,7 @@ export function sweepConfigOf(
   palette: PaletteName,
   patient: PatientSource,
   pacing: PacingSource = NO_PACING,
+  shocks: ShockSource = NO_SHOCKS,
 ): SweepConfig {
   const colour = entryOf(entryOf(SCREEN_THEME, palette), view.token);
   return {
@@ -122,7 +130,7 @@ export function sweepConfigOf(
     pxPerMm: PX_PER_MM,
     speedMmPerS: view.speedMmPerS,
     sampleRateHz: sampleRateOf(view),
-    sample: samplerOf(view, patient, pacing),
+    sample: samplerOf(view, patient, pacing, shocks),
     mapping: mappingOf(view, rect.height),
     eraseGapPx: ERASE_GAP_PX,
     lineWidth: TRACE_LINE_PX,

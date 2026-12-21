@@ -103,6 +103,7 @@ const RowSweep: Component<RowSweepProps> = (props) => {
     patient: () => props.ecg?.patient(),
     trace: () => (props.ecg?.trace ?? NO_TRACE)(row.kind === "ecg2" ? "ecg2" : "ecg1"),
     ...(props.ecg?.pacing === undefined ? {} : { pacing: props.ecg.pacing }),
+    ...(props.ecg?.shocks === undefined ? {} : { shocks: props.ecg.shocks }),
   });
   /** Made again only when `key` changes: what else it reads is the same picture, so it is read without tracking. */
   const config = createMemo(() => {

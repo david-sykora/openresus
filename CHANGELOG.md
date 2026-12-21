@@ -6,6 +6,22 @@ All notable changes to OpenResus. The format follows
 
 OpenResus lives at <https://github.com/david-sykora/openresus>.
 
+## 1.4.0 - 2026-12-21
+
+- **Shock artefact on the ECG.** MonitorC3, MonitorD3 and MonitorG1 now draw a short artefact on
+  every ECG curve when they deliver a shock (manual, synchronised or AED): the curve saturates for a
+  moment and returns to the baseline before the pause after the shock. MonitorC3 shows it in the
+  12-lead record too, when the shock falls into the record. MonitorL15 already drew it. A device
+  draws only the shocks it delivered itself, so MonitorB8, which gives no therapy, draws none.
+- **Scenario format page.** `docs/scenarios/format.md` describes the scenario file for authors:
+  every field with its type, default and limits, the rhythm ids, the validator codes, a minimal and
+  a full example and a prompt for a language model. The reference section is written from the schema
+  by `pnpm data:gen`, so `pnpm data:check` fails when the page is stale.
+- **`pnpm scenario:check <file>...`** checks scenario files with the rules of the upload, prints
+  one line per problem and exits 0, 1 or 2.
+- **Links under the upload.** The block "Custom scenario" in the setup links to the format page, to
+  the built-in scenarios as patterns and to the prompt for a language model.
+
 ## 1.3.1 - 2026-12-18
 
 The first release of the public repository. It contains everything listed under 1.3.0, which was

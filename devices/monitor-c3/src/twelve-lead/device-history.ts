@@ -15,8 +15,8 @@ import type { MachineFacts } from "./machine-facts.js";
 
 /**
  * The signal history of a MonitorC3 and what feeds it (C3-L12-018, C3-L12-019): the patient
- * snapshots the device applies, whether it is on or off, and the pulses and the refractory period
- * of the pacer.
+ * snapshots the device applies, whether it is on or off, the pulses and the refractory period
+ * of the pacer, and the shocks the device delivered (C3-ECG-036).
  */
 export interface DeviceHistory {
   /** The history. It is one for the life of the instance: the mains frequency is not simulated, so nothing restarts it. */
@@ -33,8 +33,9 @@ export interface DeviceHistory {
    */
   readonly applyPatient: (atMs: number, patient: PatientSnapshot) => void;
   /**
-   * Records what the machine holds at a time: the refractory period and the pace pulses with the
-   * capture each had when it was delivered; each pulse once, when it is first seen.
+   * Records what the machine holds at a time: the refractory period, the pace pulses with the
+   * capture each had when it was delivered and the shocks; each pulse and each shock once, when it
+   * is first seen.
    */
   readonly applyMachine: (atMs: number, facts: MachineFacts) => void;
 }
@@ -55,6 +56,7 @@ export function createDeviceHistory(): DeviceHistory {
   let coveredFromMs: number | undefined;
   let refractoryMs: number | undefined;
   let lastPulseAtMs = Number.NEGATIVE_INFINITY;
+  let lastShockAtMs = Number.NEGATIVE_INFINITY;
 
   /** Drops what is older than the retention and moves the start of the coverage with it. */
   function prune(atMs: number): void {
@@ -84,7 +86,12 @@ export function createDeviceHistory(): DeviceHistory {
         history.addPacePulse({ atMs: pulse.atMs, captured: pulse.captured });
         lastPulseAtMs = pulse.atMs;
       }
-      if (fresh.length > 0) {
+      const freshShocks = facts.shockTimesMs.filter((shockMs) => shockMs > lastShockAtMs);
+      for (const shockMs of freshShocks) {
+        history.addShock(shockMs);
+        lastShockAtMs = shockMs;
+      }
+      if (fresh.length > 0 || freshShocks.length > 0) {
         prune(atMs);
       }
     },

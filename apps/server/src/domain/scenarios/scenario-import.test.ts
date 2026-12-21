@@ -182,6 +182,18 @@ describe("SI-14 the files of the repository", () => {
     expect(importScenarioFile(readFileSync(url, "utf8"), REFERENCES).kind).toBe("ready");
   });
 
+  it("SI-21 the minimal and the full example import with no warning, and the full one has every kind of transition", () => {
+    for (const name of ["import-minimal.yaml", "full.yaml"]) {
+      const result = importScenarioFile(readFileSync(new URL(name, examples), "utf8"), REFERENCES);
+
+      expect(result).toMatchObject({ kind: "ready", warnings: [] });
+    }
+    const full = readFileSync(new URL("full.yaml", examples), "utf8");
+    for (const source of ["monitor", "task", "patient", "time", "instructor"]) {
+      expect(full).toContain(`source: ${source}`);
+    }
+  });
+
   it("SI-02 a scenario with 20 phases, 160 tasks, 114 transitions and every text in three languages can be imported", () => {
     expect(importScenarioFile(fullScenario(), REFERENCES).kind).toBe("ready");
   });

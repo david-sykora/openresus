@@ -231,3 +231,20 @@ describe("MonitorD3 synchronised cardioversion", () => {
     expect(log).toEqual(["send syncChanged", "send syncChanged", "send powerChanged false"]);
   });
 });
+
+describe("MonitorD3 shock times of a synchronised shock", () => {
+  it("D3-ECG-249 a synchronised shock records the delivery time, peak + 30 ms, and a cancelled attempt records none", () => {
+    const rig = manualRig({ manual: { syncAfterShock: true } });
+    syncOn(rig);
+    chargeFully(rig);
+    hold(rig, "shock");
+    letGo(rig, "shock");
+    expect(therapyOf(rig).shockTimesMs).toEqual([]);
+    hold(rig, "shock");
+    const onset = rig.clock.now() + 100;
+    qrsAt(rig, onset);
+    rig.advance(onset + 45 + 30 - rig.clock.now());
+    expect(therapyOf(rig).shockTimesMs).toEqual([onset + 75]);
+    expect(actionsOfType(rig, "defibrillate")).toMatchObject([{ at: onset + 75 }]);
+  });
+});

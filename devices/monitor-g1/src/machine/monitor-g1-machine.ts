@@ -24,7 +24,7 @@ import { pacingWakeDelayMs } from "./pacing-pulses.js";
 import { steppedCurrent, steppedRate } from "./pacing-state.js";
 import { cuffAttachedIn, padsAttachedIn } from "./selectors.js";
 import { sessionTimeOf } from "./session-time.js";
-import { syncScanOf } from "./sync-wait.js";
+import { syncScanOf, syncShockAtMs } from "./sync-wait.js";
 
 import type { MachineContext } from "./context.js";
 import type { SnapshotFrom } from "xstate";
@@ -134,17 +134,17 @@ export const monitorG1Machine = setup({
     },
     /** G1-DEF-010, G1-DEF-014: the shock is delivered; the count rises and the status line says so. */
     recordShock: assign({
-      defibrillation: ({ context }) => shockDelivered(context.defibrillation, false),
+      defibrillation: ({ context }) =>
+        shockDelivered(context.defibrillation, false, context.clock.now()),
     }),
     /** G1-SYN-005, G1-PLT-011: `defibrillate` once, `at` the time of the R peak, for a synchronised shock. */
     reportSyncShock: ({ context }) => {
-      const scan = syncScanOf(context, context.clock.now());
-      const atMs = scan.kind === "peak" ? scan.atMs : context.clock.now();
-      context.sendAction(shockActionOf(context.defibrillation, true, atMs));
+      context.sendAction(shockActionOf(context.defibrillation, true, syncShockAtMs(context)));
     },
     /** G1-SYN-005: the synchronised shock is delivered. */
     recordSyncShock: assign({
-      defibrillation: ({ context }) => shockDelivered(context.defibrillation, true),
+      defibrillation: ({ context }) =>
+        shockDelivered(context.defibrillation, true, syncShockAtMs(context)),
     }),
     /** G1-SYN-005, G1-SYN-008: the shock waits for the next QRS. */
     startSyncWait: assign({

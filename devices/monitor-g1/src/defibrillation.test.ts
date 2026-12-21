@@ -344,7 +344,7 @@ describe("MonitorG1 shock", () => {
     expect(viewOf(machine).status).toEqual({ kind: "charging", percent: 0 });
   });
 
-  it("G1-DEF-015 a shock draws no artefact and changes nothing but the block: the pacing state and the NIBP state stay, and a pacing press neither stops a charge nor a shock", () => {
+  it("G1-DEF-015 a shock changes nothing but the block and its own shock artefact: the pacing state and the NIBP state stay, and a pacing press neither stops a charge nor a shock", () => {
     const machine = charged();
     const { nibp } = machine.actor.getSnapshot().context;
     machine.actor.send({ type: "pacing.press" });
@@ -735,5 +735,73 @@ describe("MonitorG1 synchronised shock", () => {
       pressedAtMs: CHARGE_MS,
       scannedUntilMs: CHARGE_MS + SYNC_SCAN_MS,
     });
+  });
+});
+
+describe("MonitorG1 shock times of the ECG trace", () => {
+  function shockTimes(machine: StartedMachine): readonly number[] {
+    return defibOf(machine).shockTimesMs;
+  }
+
+  it("G1-ECG-011 a shock without SYNC records the time of its defibrillate action", () => {
+    const machine = charged(5000);
+    expect(shockTimes(machine)).toEqual([]);
+    machine.actor.send({ type: "shock.press" });
+    expect(shockTimes(machine)).toEqual([7500]);
+    expect(sent(machine)).toMatchObject([{ type: "defibrillate", at: 7500 }]);
+  });
+
+  it("G1-ECG-011 a synchronised shock records the time of the R peak, the `at` of its defibrillate action", () => {
+    const machine = chargedWithSync();
+    advanceTo(machine, 3500);
+    machine.actor.send({ type: "shock.press" });
+    advanceTo(machine, 3500 + 10 * SYNC_SCAN_MS);
+    expect(shockTimes(machine)).toEqual([3955]);
+    expect(sent(machine).filter((action) => action.type === "defibrillate")).toMatchObject([
+      { synchronized: true, at: 3955 },
+    ]);
+  });
+
+  it("G1-ECG-011 every shock adds its time, oldest first", () => {
+    const machine = ready();
+    const times: number[] = [];
+    for (let shock = 0; shock < 3; shock += 1) {
+      machine.actor.send({ type: "charge.press" });
+      machine.clock.advanceBy(CHARGE_MS);
+      machine.actor.send({ type: "shock.press" });
+      times.push(machine.clock.now());
+    }
+    expect(shockTimes(machine)).toEqual(times);
+  });
+
+  it("G1-ECG-011 the list is bounded: the 1001st shock drops the oldest time", () => {
+    const machine = ready();
+    for (let shock = 0; shock < 1001; shock += 1) {
+      machine.actor.send({ type: "charge.press" });
+      machine.clock.advanceBy(CHARGE_MS);
+      machine.actor.send({ type: "shock.press" });
+    }
+    expect(shockTimes(machine)).toHaveLength(1000);
+    expect(shockTimes(machine).at(-1)).toBe(machine.clock.now());
+  });
+
+  it("G1-ECG-011 Disarm, a removed charge and a synchronised shock without a QRS record no time", () => {
+    const disarmed = charged();
+    disarmed.actor.send({ type: "charge.press" });
+    expect(shockTimes(disarmed)).toEqual([]);
+    const removed = charged();
+    removed.actor.send({ type: "patient.updated", snapshot: patientWith() });
+    expect(shockTimes(removed)).toEqual([]);
+    const noQrs = startMachine();
+    noQrs.actor.send({
+      type: "patient.updated",
+      snapshot: attachedPatient({ rhythm: ASYSTOLE }),
+    });
+    noQrs.actor.send({ type: "charge.press" });
+    noQrs.clock.advanceBy(CHARGE_MS);
+    noQrs.actor.send({ type: "sync.toggle" });
+    noQrs.actor.send({ type: "shock.press" });
+    noQrs.clock.advanceBy(SYNC_WINDOW_MS + SYNC_SCAN_MS);
+    expect(shockTimes(noQrs)).toEqual([]);
   });
 });

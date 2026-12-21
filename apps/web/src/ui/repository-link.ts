@@ -41,3 +41,37 @@ export function socialUrl(links: readonly SocialLink[], id: SocialId): string {
 export function githubUrl(links: readonly SocialLink[]): string {
   return socialUrl(links, "github");
 }
+
+/** The three pages of the repository that the setup links to, as absolute addresses (SI-72). */
+export interface ScenarioGuideLinks {
+  /** The page that describes the scenario file. */
+  readonly format: string;
+  /** The section of that page with the prompt for a language model. */
+  readonly prompt: string;
+  /** The folder of the built-in scenario files. */
+  readonly patterns: string;
+}
+
+const FORMAT_PAGE_PATH = "/blob/main/docs/scenarios/format.md";
+const PROMPT_ANCHOR = "#generate-a-scenario-with-a-language-model";
+const PATTERNS_PATH = "/tree/main/scenarios";
+
+/**
+ * The addresses of the scenario format page, its prompt section and the folder of the built-in
+ * scenarios: the repository address plus fixed paths (SI-72). An empty repository address gives
+ * none, so the setup shows no links.
+ *
+ * @param links - The configured links.
+ * @returns The addresses, or `undefined` when the repository address is not set.
+ */
+export function scenarioGuideLinks(links: readonly SocialLink[]): ScenarioGuideLinks | undefined {
+  const base = githubUrl(links).replace(/\/+$/u, "");
+  if (base === "") {
+    return undefined;
+  }
+  return {
+    format: `${base}${FORMAT_PAGE_PATH}`,
+    prompt: `${base}${FORMAT_PAGE_PATH}${PROMPT_ANCHOR}`,
+    patterns: `${base}${PATTERNS_PATH}`,
+  };
+}

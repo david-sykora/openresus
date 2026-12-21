@@ -29,6 +29,12 @@ export type PacingReader = () => PacingOverlay | undefined;
 /** A reader of the overlay for a trace without pacing. */
 const NO_PACING: PacingReader = () => undefined;
 
+/** Where the ECG sampler reads the session times of the shocks the device delivered, oldest first (G1-ECG-011). */
+export type ShockReader = () => readonly number[];
+
+/** A reader for a trace without shocks. */
+const NO_SHOCKS: ShockReader = () => [];
+
 /**
  * The perfusion index in percent that the pleth is sampled with. The device does not read the
  * perfusion index (G1-PLT-001), so the pleth is sampled at a fixed reference and divided by it: the
@@ -67,22 +73,26 @@ function guarded(
 
 /**
  * The sampler of the ECG: lead II of the snapshot rhythm in mV with no overlay but the pacing of the
- * device itself (G1-ECG-004, G1-ECG-008, G1-PAC-008, OQ-2530). `Pads` and `II` draw the same signal.
- * The overlay is read at every frame, so a pulse the device delivers is drawn from its time on and
- * the capture it was delivered with never changes (G1-PAC-009).
+ * device itself and the shocks it delivered (G1-ECG-004, G1-ECG-008, G1-ECG-011, G1-PAC-008,
+ * OQ-2530). `Pads` and `II` draw the same signal. The overlay is read at every frame, so a pulse
+ * the device delivers is drawn from its time on and the capture it was delivered with never changes
+ * (G1-PAC-009).
  *
  * @param read - Gives the latest patient snapshot.
  * @param pacing - Gives the pacing overlay of the device's own pulses; none by default.
+ * @param shocks - Gives the session times of the shocks the device delivered; none by default.
  * @returns The sampler at {@link ECG_SAMPLE_RATE_HZ}.
  */
 export function createEcgSampler(
   read: PatientReader,
   pacing: PacingReader = NO_PACING,
+  shocks: ShockReader = NO_SHOCKS,
 ): SweepSampler {
   return (t0Ms, count) =>
     guarded(
       (patient) => {
         const overlay = pacing();
+        const shockTimesMs = shocks();
         return Array.from(
           sampleEcg({
             rhythm: patient.rhythm,
@@ -90,7 +100,10 @@ export function createEcgSampler(
             t0Ms,
             count,
             sampleRateHz: ECG_SAMPLE_RATE_HZ,
-            ...(overlay === undefined ? {} : { overlays: { pacing: overlay } }),
+            overlays: {
+              ...(overlay === undefined ? {} : { pacing: overlay }),
+              ...(shockTimesMs.length === 0 ? {} : { shocks: { shockTimesMs: [...shockTimesMs] } }),
+            },
           }),
         );
       },
@@ -181,6 +194,7 @@ export function createCapnogramSampler(read: PatientReader, sampleRateHz: number
  * @param read - Gives the latest patient snapshot.
  * @param sampleRateHz - The rate of the sweep of the trace (see `sampleRateOf` in `trace-config.ts`).
  * @param pacing - Gives the pacing overlay the ECG and the pleth are drawn with; none by default.
+ * @param shocks - Gives the session times of the shocks the ECG is drawn with; none by default.
  * @returns The sampler.
  */
 export function samplerOf(
@@ -188,10 +202,11 @@ export function samplerOf(
   read: PatientReader,
   sampleRateHz: number,
   pacing: PacingReader = NO_PACING,
+  shocks: ShockReader = NO_SHOCKS,
 ): SweepSampler {
   switch (kind) {
     case "ecg":
-      return createEcgSampler(read, pacing);
+      return createEcgSampler(read, pacing, shocks);
     case "pleth":
       return createPlethSampler(read, pacing);
     case "capnogram":

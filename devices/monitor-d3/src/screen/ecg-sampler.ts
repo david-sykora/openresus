@@ -14,6 +14,8 @@ export interface EcgSamplerSource {
   readonly trace: () => Trace;
   /** The pacing overlay of the device's own pacer (D3-PAC-037): the paced complexes of the captured pulses; `undefined` without pulses. */
   readonly pacing?: () => PacingOverlay | undefined;
+  /** The clock times of the shocks the device delivered, oldest first (D3-ECG-249); none without the reader. */
+  readonly shocks?: () => readonly number[];
 }
 
 /** What the ECG rows read from the machine: the patient and the history of each row. */
@@ -22,6 +24,8 @@ export interface EcgTraceSource {
   readonly trace: (row: "ecg1" | "ecg2") => Trace;
   /** The pacing overlay of the device's own pacer; the rows draw the paced complexes from it (D3-PAC-037). */
   readonly pacing?: () => PacingOverlay | undefined;
+  /** The clock times of the shocks the device delivered; the rows draw the shock artefact from them (D3-ECG-249). */
+  readonly shocks?: () => readonly number[];
 }
 
 /** The sample lines of a run of consecutive samples of one lead, in mV. */
@@ -31,6 +35,7 @@ function leadRun(
   t0Ms: number,
   count: number,
   pacing: PacingOverlay | undefined,
+  shockTimesMs: readonly number[],
 ): readonly number[] {
   try {
     return Array.from(
@@ -41,7 +46,11 @@ function leadRun(
         t0Ms,
         count,
         sampleRateHz: ECG_SAMPLE_RATE_HZ,
-        overlays: { ...ecgOverlaysOf(patient), ...(pacing === undefined ? {} : { pacing }) },
+        overlays: {
+          ...ecgOverlaysOf(patient),
+          ...(pacing === undefined ? {} : { pacing }),
+          ...(shockTimesMs.length === 0 ? {} : { shocks: { shockTimesMs: [...shockTimesMs] } }),
+        },
       }),
     );
   } catch (error) {
@@ -58,7 +67,9 @@ function leadRun(
  * asks, so a lead chosen in a menu, a lead that is lost or a pad that comes off applies from the
  * time of its change and the trace goes on from the sweep position (D3-ECG-027). A time at which
  * the row has no valid signal gives the baseline; the dashed line of those times is drawn instead
- * of it (`ecg-dashes.ts`). Values are in mV; the gain of the row is the mapping of the sweep.
+ * of it (`ecg-dashes.ts`). Values are in mV; the gain of the row is the mapping of the sweep. The
+ * shocks the device delivered add the shock artefact on every row, the `Pads` source included
+ * (D3-ECG-249).
  *
  * @param source - The patient and the history of the row.
  * @returns The sampler.
@@ -68,6 +79,7 @@ export function createEcgSampler(source: EcgSamplerSource): SweepSampler {
     const patient = source.patient();
     const trace = source.trace();
     const pacing = source.pacing?.();
+    const shockTimesMs = source.shocks?.() ?? [];
     const values: number[] = [];
     let start = 0;
     while (start < count) {
@@ -80,7 +92,7 @@ export function createEcgSampler(source: EcgSamplerSource): SweepSampler {
       values.push(
         ...(patient === undefined || lead === undefined
           ? Array.from({ length: end - start }, () => 0)
-          : leadRun(patient, lead, timeOf(start), end - start, pacing)),
+          : leadRun(patient, lead, timeOf(start), end - start, pacing, shockTimesMs)),
       );
       start = end;
     }

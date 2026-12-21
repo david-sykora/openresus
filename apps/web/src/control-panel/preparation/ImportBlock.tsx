@@ -3,9 +3,11 @@ import { Show, createSignal, createUniqueId } from "solid-js";
 import { useTranslator } from "../../i18n/translator-context.js";
 import { BREAKPOINTS_PX } from "../../ui/breakpoints.js";
 import { InlineAlert } from "../../ui/InlineAlert.js";
+import { SOCIAL_LINKS, scenarioGuideLinks } from "../../ui/repository-link.js";
 import { useMinWidth } from "../shell/use-min-width.js";
 import styles from "./import-block.module.css";
 import { ImportErrors } from "./ImportErrors.js";
+import { ScenarioGuideLinks } from "./ScenarioGuideLinks.js";
 import { UploadIcon } from "./setup-icons.js";
 import { UploadButton } from "./UploadButton.js";
 import { createFilePicker } from "./use-file-picker.js";
@@ -134,7 +136,9 @@ const DropArea: Component<LayoutProps> = (props) => {
  * `h3`, the hint (or, after a file with problems, the alert block with "Choose another file") and
  * the full-width outline button "Upload a .yaml file" that opens a hidden file input. From
  * `--split` the button stands in a drop area. A refused or unreadable file is one alert line and
- * the normal button stays.
+ * the normal button stays. Under the button (on a phone) or under the drop area (from `--split`)
+ * stands the row of three text links to the format page, the built-in scenarios and the prompt
+ * (SI-71); it is part of every state of the block and absent when the repository address is empty.
  */
 export const ImportBlock: Component<ImportBlockProps> = (props) => {
   const { t } = useTranslator();
@@ -163,6 +167,9 @@ export const ImportBlock: Component<ImportBlockProps> = (props) => {
         }
       >
         <DropArea {...props} onPick={picker.open} invalid={invalid()} refused={refused()} />
+      </Show>
+      <Show when={scenarioGuideLinks(SOCIAL_LINKS)}>
+        {(links) => <ScenarioGuideLinks links={links()} />}
       </Show>
       {picker.input}
     </section>

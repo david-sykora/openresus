@@ -423,3 +423,40 @@ describe("a mode applied during the charge and during the hold", () => {
     expect(defibrillations(harness)).toHaveLength(1);
   });
 });
+
+describe("the shock times that the curves draw in Sync mode", () => {
+  it("C3-ECG-036 a Sync shock records the time at which it is delivered, 15 ms after the QRS", () => {
+    const harness = readyIn("sync");
+    press(harness, "shock");
+    harness.clock.advanceBy(300);
+    qrs(harness);
+    harness.clock.advanceBy(14);
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+    harness.clock.advanceBy(1);
+    expect(therapyOf(harness).shockTimesMs).toEqual([harness.clock.now()]);
+    expect(defibrillations(harness)).toMatchObject([
+      { synchronized: true, at: harness.clock.now() },
+    ]);
+  });
+
+  it("C3-ECG-036 an Auto Sync shock released without a QRS after 1 s records its time too", () => {
+    const harness = readyIn("autoSync");
+    press(harness, "shock");
+    harness.clock.advanceBy(1000);
+    expect(defibrillations(harness)).toMatchObject([{ synchronized: false }]);
+    expect(therapyOf(harness).shockTimesMs).toEqual([harness.clock.now()]);
+  });
+
+  it("C3-ECG-036 a release before a QRS and Cancel in the hold record no time", () => {
+    const harness = readyIn("sync");
+    press(harness, "shock");
+    harness.clock.advanceBy(700);
+    release(harness, "shock");
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+    press(harness, "shock");
+    click(harness, "soft7");
+    qrs(harness);
+    harness.clock.advanceBy(100);
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+  });
+});

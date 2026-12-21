@@ -911,6 +911,11 @@
         "dropOr": "or",
         "pickFile": "Choose a file",
         "pickOther": "Choose another file",
+        "links": {
+          "format": "File format",
+          "patterns": "Built-in scenarios as patterns",
+          "prompt": "Prompt for a language model"
+        },
         "reupload": "Upload again",
         "importedLabel": "Chosen scenario · uploaded from a file",
         "groupTitle": "Uploaded from a file",

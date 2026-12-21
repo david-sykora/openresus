@@ -188,3 +188,38 @@ describe("MonitorD3 manual shock", () => {
     expect(therapyOf(rig).charge?.phase).toBe("charging");
   });
 });
+
+describe("MonitorD3 shock times of the ECG rows", () => {
+  it("D3-ECG-249 a delivered manual shock records the delivery time, the `at` of defibrillate, and a refused press records none", () => {
+    const rig = manualRig();
+    chargeFully(rig);
+    expect(therapyOf(rig).shockTimesMs).toEqual([]);
+    tapKey(rig, "shock");
+    expect(therapyOf(rig).shockTimesMs).toEqual([rig.clock.now()]);
+    expect(actionsOfType(rig, "defibrillate")).toMatchObject([{ at: rig.clock.now() }]);
+    const refused = manualRig({ pads: false });
+    chargeFully(refused);
+    tapKey(refused, "shock");
+    expect(therapyOf(refused).shockTimesMs).toEqual([]);
+  });
+
+  it("D3-ECG-249 every delivered shock adds its time, oldest first", () => {
+    const rig = manualRig();
+    const times: number[] = [];
+    for (let shock = 0; shock < 3; shock += 1) {
+      chargeFully(rig);
+      tapKey(rig, "shock");
+      times.push(rig.clock.now());
+      rig.advance(6000);
+    }
+    expect(therapyOf(rig).shockTimesMs).toEqual(times);
+  });
+
+  it("D3-ECG-249 D3-MAN-040 the removal of the charge by the auto disarm records no time", () => {
+    const rig = manualRig();
+    chargeFully(rig);
+    rig.advance(120_000);
+    expect(therapyOf(rig).charge).toBeUndefined();
+    expect(therapyOf(rig).shockTimesMs).toEqual([]);
+  });
+});

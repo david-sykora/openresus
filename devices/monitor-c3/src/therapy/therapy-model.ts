@@ -52,6 +52,8 @@ export interface TherapyState {
   readonly padsContact: boolean;
   /** The shocks delivered in the mission, AED and manual together (C3-MAN-045). */
   readonly shockCount: number;
+  /** The clock times of the shocks delivered in the mission, oldest first; the curves draw their artefact (C3-ECG-036). */
+  readonly shockTimesMs: readonly number[];
   readonly cpr: CprTimer;
   /** The mode clock in seconds; `undefined` while it does not run (C3-MAN-049). */
   readonly modeClockS: number | undefined;
@@ -79,6 +81,7 @@ export function freshTherapy(): TherapyState {
     syncReleasing: false,
     padsContact: false,
     shockCount: 0,
+    shockTimesMs: [],
     cpr: { running: false, seconds: 0 },
     modeClockS: undefined,
   };

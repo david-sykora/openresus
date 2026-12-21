@@ -4,3 +4,6 @@ pnpm-lock.yaml
 **/*.generated.ts
 **/assets/**/*.svg
 LICENSE
+
+# Raw answers of a language model to the prompt of docs/scenarios/format.md, kept as they were given.
+docs/scenarios/examples/prompt/*.yaml

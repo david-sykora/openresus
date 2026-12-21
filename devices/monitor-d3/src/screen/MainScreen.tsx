@@ -121,6 +121,7 @@ function ecgTraceSourceOf(props: MainScreenProps): EcgTraceSource {
     patient,
     trace: (row): Trace => (row === "ecg1" ? trace1() : trace2()),
     pacing,
+    shocks: () => props.snapshot().context.therapy.shockTimesMs,
   };
 }
 

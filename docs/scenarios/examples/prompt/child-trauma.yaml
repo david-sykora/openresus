@@ -1,0 +1,172 @@
+schemaVersion: 1
+id: child-trauma-vf
+version: 1
+title: { cs: "Dítě po pádu z výšky: šok a fibrilace komor" }
+summary: { cs: "Sedmiletý chlapec po pádu je v šoku a přejde do fibrilace komor bez pulzu. Tým defibrluje energií na kilogram, 2 J/kg a poté 4 J/kg, až se vrátí pulz." }
+briefing: { cs: "Chlapec (7 let, 24 kg) spadl z výšky několika metrů. Je bledý, apatický, s tachykardií a nízkým tlakem. Přijíždíte s monitorem a defibrilátorem." }
+category: trauma
+patientGroup: child
+patient:
+  sex: male
+  ageYears: 7
+  weightKg: 24
+  history: { cs: "Zdravý, bez léků a alergií. Pád z výšky asi 4 metry, náraz na trup a pánev." }
+clock: { cs: "od příjezdu" }
+transitionMode: ask
+estimatedMinutes: 15
+keyTasks: [start-cpr, first-shock, second-shock, fluid-bolus]
+phases:
+  - id: shock-state
+    title: { cs: "Šok po úrazu" }
+    description: { cs: "Chlapec je bledý, apatický, má slabý periferní pulz, tachykardii a nízký tlak. Tým ho vyšetří, zajistí cévní vstup a zahájí tekutinovou resuscitaci." }
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 150
+      vitals: { spo2: 92, systolic: 78, diastolic: 44, rr: 32, etco2: 30 }
+    tasks:
+      - id: abcde
+        label: { cs: "Vyšetřit dítě postupem ABCDE" }
+        deadlineMs: 60000
+      - id: stop-bleeding
+        label: { cs: "Zastavit zevní krvácení a znehybnit krční páteř" }
+        deadlineMs: 90000
+      - id: oxygen
+        label: { cs: "Podat kyslík vysokým průtokem maskou s rezervoárem" }
+        deadlineMs: 90000
+      - id: monitor-on
+        label: { cs: "Připojit monitor a pulzní oxymetr" }
+        deadlineMs: 120000
+      - id: vascular-access
+        label: { cs: "Zajistit intravenózní nebo intraosální vstup" }
+        deadlineMs: 180000
+      - id: fluid-bolus
+        label: { cs: "Podat bolus krystaloidu 10 ml/kg (240 ml)" }
+        note: { cs: "Po bolusu může instruktor ručně mírně zvednout tlak." }
+        deadlineMs: 240000
+      - id: call-trauma-team
+        label: { cs: "Aktivovat traumatým a ohlásit příjezd do nemocnice" }
+    transitions:
+      - source: patient
+        to: vf-arrest
+        deterioration: true
+        label: { cs: "Systolický tlak pod 65 mmHg po dobu 1 minuty" }
+        condition:
+          vital: systolic
+          below: 65
+          forMs: 60000
+      - source: instructor
+        to: vf-arrest
+        deterioration: true
+        label: { cs: "Instruktor nechá chlapce přejít do zástavy" }
+        condition: {}
+  - id: vf-arrest
+    title: { cs: "Zástava oběhu, fibrilace komor" }
+    description: { cs: "Chlapec ztratí vědomí, nedýchá a nemá pulz. Na monitoru je fibrilace komor. Tým zahájí resuscitaci, analýzu rytmu a první výboj 2 J/kg." }
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: check-pulse
+        label: { cs: "Ověřit vědomí, dech a pulz nejvýše do 10 sekund" }
+        deadlineMs: 15000
+      - id: start-cpr
+        label: { cs: "Zahájit masáž srdce a ventilace v poměru 15:2" }
+        deadlineMs: 30000
+      - id: pads-on
+        label: { cs: "Nalepit elektrody a zvolit dětskou energii" }
+        deadlineMs: 60000
+      - id: start-analysis
+        label: { cs: "Zahájit analýzu rytmu" }
+        auto:
+          type: analysisStarted
+        deadlineMs: 90000
+      - id: first-shock
+        label: { cs: "Podat první výboj nejméně 2 J/kg" }
+        note: { cs: "Při 24 kg je to 48 J." }
+        auto:
+          type: defibrillate
+          minEnergyJPerKg: 2
+        deadlineMs: 120000
+    transitions:
+      - source: monitor
+        to: vf-second
+        label: { cs: "Výboj nejméně 2 J/kg" }
+        condition:
+          type: defibrillate
+          minEnergyJPerKg: 2
+      - source: instructor
+        to: vf-second
+        label: { cs: "Instruktor pokračuje po prvním výboji" }
+        condition: {}
+    deterioration: true
+  - id: vf-second
+    title: { cs: "Fibrilace komor přetrvává" }
+    description: { cs: "Po výboji a dvou minutách resuscitace je na monitoru stále fibrilace komor bez pulzu. Tým podá druhý výboj 4 J/kg a hledá vratné příčiny." }
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: cpr-cycle
+        label: { cs: "Dvě minuty resuscitace bez zbytečného přerušení" }
+      - id: reversible-causes
+        label: { cs: "Hledat a léčit vratné příčiny: hypovolemie, pneumotorax, tamponáda" }
+      - id: second-shock
+        label: { cs: "Podat druhý výboj 4 J/kg" }
+        note: { cs: "Při 24 kg je to 96 J. Zaškrtne instruktor podle energie na defibrilátoru." }
+    transitions:
+      - source: monitor
+        to: rosc
+        label: { cs: "Výboj nejméně 4 J/kg" }
+        condition:
+          type: defibrillate
+          minEnergyJPerKg: 4
+      - source: instructor
+        to: rosc
+        label: { cs: "Instruktor obnoví pulz" }
+        condition: {}
+    deterioration: true
+  - id: rosc
+    title: { cs: "Obnovený spontánní oběh" }
+    description: { cs: "Po výboji se vrací rytmus s pulzem. Chlapec je tachykardický s nízkým tlakem. Tým zkontroluje pulz a tlak a zahájí péči po obnovení oběhu." }
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 140
+      vitals: { spo2: 94, systolic: 85, diastolic: 50, rr: 24, etco2: 36 }
+    tasks:
+      - id: check-rosc
+        label: { cs: "Ověřit pulz, tlak a rytmus na monitoru" }
+        deadlineMs: 60000
+      - id: post-rosc-care
+        label: { cs: "Upravit kyslík na SpO2 94 až 98 %, změřit glykemii a pokračovat v tekutinách" }
+    transitions:
+      - source: task
+        to: handover
+        label: { cs: "Pulz je ověřen a péče zahájena" }
+        condition:
+          tasks: [check-rosc, post-rosc-care]
+      - source: instructor
+        to: handover
+        label: { cs: "Instruktor předá pacienta" }
+        condition: {}
+  - id: handover
+    title: { cs: "Předání" }
+    description: { cs: "Chlapec je stabilizovaný a míří do traumacentra. Tým předá pacienta a scénář končí." }
+    patient:
+      rhythmId: sinus-tachycardia
+      rateBpm: 125
+      vitals: { spo2: 96, systolic: 92, diastolic: 55, rr: 22, etco2: 38 }
+    tasks: []
+    transitions: []
+extraTasks:
+  - id: team-work
+    title: { cs: "Týmová práce" }
+    tasks:
+      - id: team-leader
+        label: { cs: "Vedoucí týmu je určen a rozděluje úkoly" }
+      - id: closed-loop
+        label: { cs: "Příkazy se opakují a potvrzují (uzavřená smyčka)" }
+  - id: equipment
+    title: { cs: "Vybavení a dávky" }
+    tasks:
+      - id: weight-estimate
+        label: { cs: "Hmotnost dítěte určena z věku nebo pásma a použita pro dávky" }
+      - id: energy-calc
+        label: { cs: "Energie výboje vypočtena na kilogram hmotnosti" }

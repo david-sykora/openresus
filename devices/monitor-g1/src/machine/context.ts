@@ -50,6 +50,7 @@ export function initialContext(input: MachineInput): MachineContext {
       energyJ: START_STATE.energyJ,
       sync: START_STATE.sync,
       shockCount: START_STATE.shockCount,
+      shockTimesMs: [],
       message: undefined,
       noQrs: false,
       wait: undefined,

@@ -1,0 +1,510 @@
+# A scenario that uses every field of the format, in English, Czech and Ukrainian: a slow heart that
+# is paced, or gets worse into a fast heart with a pulse and then into cardiac arrest. Every kind of
+# transition and every matcher occurs. The teaching content is invented for the example.
+schemaVersion: 1
+id: full-example
+version: 1
+title:
+  en: Bradycardia that gets worse
+  cs: Bradykardie, která se zhoršuje
+  uk: "Брадикардія, що погіршується"
+summary:
+  en: A man with a slow heart rate is paced. If the team is slow, he gets a fast rhythm with a pulse, then arrests; a shock restores a rhythm with a pulse.
+  cs: Muž s pomalou srdeční frekvencí dostane stimulaci. Když tým váhá, přejde do rychlého rytmu s pulzem a pak do zástavy; výboj obnoví rytmus s pulzem.
+  uk: "Чоловіка з повільним серцевим ритмом стимулюють. Якщо команда забарилася, виникає швидкий ритм із пульсом, потім зупинка; розряд відновлює ритм із пульсом."
+briefing:
+  en: A man of about 70 is dizzy and pale at home. You arrive with a monitor and a defibrillator.
+  cs: Muž kolem 70 let je doma bledý a točí se mu hlava. Přijíždíte s monitorem a defibrilátorem.
+  uk: "Чоловік близько 70 років удома блідий, у нього паморочиться голова. Ви прибуваєте з монітором і дефібрилятором."
+category: rhythm
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 68
+  weightKg: 82
+  history:
+    en: Hypertension, a beta-blocker for years, tiredness for a week.
+    cs: Hypertenze, betablokátor řadu let, týden únava.
+    uk: "Гіпертензія, бета-блокатор багато років, тиждень утоми."
+clock:
+  en: since arrival
+  cs: od příjezdu
+  uk: "від моменту прибуття"
+transitionMode: ask
+estimatedMinutes: 20
+keyTasks: [start-pacing, synchronised-shock, first-shock]
+phases:
+  - id: bradycardia
+    title:
+      en: Slow heart rate
+      cs: Pomalá srdeční frekvence
+      uk: "Повільний серцевий ритм"
+    description:
+      en: Awake, pale and clammy, a complete heart block at 35 per minute. The team examines him and starts pacing.
+      cs: Při vědomí, bledý a opocený, úplná blokáda 35 za minutu. Tým ho vyšetří a zahájí stimulaci.
+      uk: "При свідомості, блідий і спітнілий, повна АВ-блокада 35 за хвилину. Команда обстежує його й починає стимуляцію."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 35
+      vitals:
+        hr: 35
+        spo2: 90
+        systolic: 78
+        diastolic: 44
+        mean: 55
+        etco2: 34
+        rr: 22
+        temperatureC: 36.2
+        perfusionIndex: 1.2
+        cohb: 1.5
+        methb: 0.6
+      hemodynamics: unstable
+      pacedVitals:
+        systolic: 104
+        diastolic: 62
+        spo2: 95
+    tasks:
+      - id: assess-abcde
+        label:
+          en: Assess the patient with ABCDE
+          cs: Vyšetřit pacienta postupem ABCDE
+          uk: "Обстежити пацієнта за схемою ABCDE"
+        note:
+          en: Skin, pulse and blood pressure are in the findings.
+          cs: Kůže, pulz a tlak jsou v nálezech.
+          uk: "Шкіра, пульс і тиск наведені в знахідках."
+        deadlineMs: 60000
+      - id: acquire-12-lead
+        label:
+          en: Record a 12-lead ECG
+          cs: Zaznamenat 12svodové EKG
+          uk: "Записати 12-канальну ЕКГ"
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 180000
+      - id: start-pacing
+        label:
+          en: Start pacing and reach capture
+          cs: Zahájit stimulaci a dosáhnout záchytu
+          uk: "Почати стимуляцію й досягти захоплення"
+        auto:
+          type: pacingCaptured
+        deadlineMs: 300000
+    transitions:
+      - source: monitor
+        to: paced
+        label:
+          en: Pacing captures the heart
+          cs: Stimulace zachytí srdce
+          uk: "Стимуляція захоплює серце"
+        condition:
+          type: pacingCaptured
+      - source: task
+        to: paced
+        label:
+          en: All tasks done and the team leader named
+          cs: Všechny úkoly splněny a vedoucí týmu určen
+          uk: "Усі завдання виконано, лідера команди визначено"
+        condition:
+          tasks: all
+          needs: [team-leader]
+      - source: patient
+        to: vt-with-pulse
+        deterioration: true
+        label:
+          en: SpO2 below 85 % for 2 minutes
+          cs: SpO2 pod 85 % po dobu 2 minut
+          uk: "SpO2 нижче 85 % протягом 2 хвилин"
+        condition:
+          vital: spo2
+          below: 85
+          forMs: 120000
+      - source: time
+        to: vt-with-pulse
+        deterioration: true
+        label:
+          en: 10 minutes in this phase
+          cs: 10 minut v této fázi
+          uk: "10 хвилин у цій фазі"
+        condition:
+          afterMs: 600000
+      - source: instructor
+        to: paced
+        label:
+          en: The instructor lets pacing capture
+          cs: Instruktor nechá stimulaci zachytit
+          uk: "Інструктор дозволяє стимуляції захопити серце"
+        condition: {}
+    findings:
+      - label:
+          en: Skin
+          cs: Kůže
+          uk: "Шкіра"
+        value:
+          en: Pale and clammy
+          cs: Bledá a opocená
+          uk: "Бліда й волога"
+  - id: paced
+    title:
+      en: Paced and stable
+      cs: Stimulovaný a stabilní
+      uk: "Стимульований і стабільний"
+    description:
+      en: Pacing captures the heart and the pressure rises. The team checks capture and records an ECG.
+      cs: Stimulace zachytává srdce a tlak stoupá. Tým ověří záchyt a zaznamená EKG.
+      uk: "Стимуляція захоплює серце, тиск зростає. Команда перевіряє захоплення й записує ЕКГ."
+    patient:
+      rhythmId: paced
+      rateBpm: 70
+      vitals:
+        spo2: 96
+        systolic: 110
+        diastolic: 68
+        rr: 16
+        etco2: 36
+      hemodynamics: stable
+    tasks:
+      - id: check-capture
+        label:
+          en: Check the pulse for every paced beat
+          cs: Ověřit pulz při každém stimulovaném stahu
+          uk: "Перевірити пульс на кожне стимульоване скорочення"
+    transitions:
+      - source: monitor
+        to: handover
+        label:
+          en: A 12-lead ECG is recorded
+          cs: 12svodové EKG je zaznamenáno
+          uk: "12-канальну ЕКГ записано"
+        condition:
+          type: twelveLeadAcquired
+      - source: instructor
+        to: handover
+        label:
+          en: The instructor hands the patient over
+          cs: Instruktor předá pacienta
+          uk: "Інструктор передає пацієнта"
+        condition: {}
+  - id: vt-with-pulse
+    title:
+      en: Fast rhythm with a pulse
+      cs: Rychlý rytmus s pulzem
+      uk: "Швидкий ритм із пульсом"
+    description:
+      en: The rhythm becomes a ventricular tachycardia with a pulse and low pressure. The team prepares a synchronised shock.
+      cs: Rytmus přejde do komorové tachykardie s pulzem a nízkým tlakem. Tým připraví synchronizovaný výboj.
+      uk: "Ритм переходить у шлуночкову тахікардію з пульсом і низьким тиском. Команда готує синхронізований розряд."
+    patient:
+      rhythmId: vt-pulse
+      rateBpm: 170
+      vitals:
+        spo2: 91
+        systolic: 80
+        diastolic: 50
+        rr: 24
+        etco2: 30
+      hemodynamics: unstable
+    tasks:
+      - id: sync-on
+        label:
+          en: Switch Sync on
+          cs: Zapnout Sync
+          uk: "Увімкнути Sync"
+        auto:
+          type: syncChanged
+          on: true
+        deadlineMs: 60000
+      - id: synchronised-shock
+        label:
+          en: Give a synchronised shock of at least 100 J
+          cs: Podat synchronizovaný výboj nejméně 100 J
+          uk: "Подати синхронізований розряд не менше 100 Дж"
+        auto:
+          type: defibrillate
+          minEnergyJ: 100
+          synchronized: true
+      - id: check-pulse
+        label:
+          en: Check the pulse before the shock
+          cs: Zkontrolovat pulz před výbojem
+          uk: "Перевірити пульс перед розрядом"
+    transitions:
+      - source: monitor
+        to: vt-ready
+        label:
+          en: Sync is on
+          cs: Sync je zapnutý
+          uk: "Sync увімкнено"
+        condition:
+          type: syncChanged
+          on: true
+      - source: task
+        to: cardiac-arrest
+        deterioration: true
+        label:
+          en: The pulse check finds no pulse
+          cs: Kontrola pulzu pulz nenajde
+          uk: "Перевірка пульсу не знаходить пульсу"
+        condition:
+          tasks: [check-pulse]
+      - source: instructor
+        to: cardiac-arrest
+        deterioration: true
+        label:
+          en: The instructor lets the rhythm degenerate
+          cs: Instruktor nechá rytmus přejít do fibrilace
+          uk: "Інструктор дозволяє ритму перейти у фібриляцію"
+        condition: {}
+    deterioration: true
+  - id: vt-ready
+    title:
+      en: Ready for the shock
+      cs: Připraven na výboj
+      uk: "Готовий до розряду"
+    description:
+      en: Sync is on. A synchronised shock restores a rhythm with a pulse; a shock without Sync starts fibrillation.
+      cs: Sync je zapnutý. Synchronizovaný výboj obnoví rytmus s pulzem; výboj bez Sync vyvolá fibrilaci.
+      uk: "Sync увімкнено. Синхронізований розряд відновлює ритм із пульсом; розряд без Sync викликає фібриляцію."
+    patient:
+      rhythmId: vt-pulse
+      rateBpm: 170
+      hemodynamics: unstable
+    tasks: []
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: Synchronised shock of at least 100 J
+          cs: Synchronizovaný výboj nejméně 100 J
+          uk: "Синхронізований розряд не менше 100 Дж"
+        condition:
+          type: defibrillate
+          minEnergyJ: 100
+          synchronized: true
+      - source: monitor
+        to: cardiac-arrest
+        deterioration: true
+        label:
+          en: Shock without Sync
+          cs: Výboj bez Sync
+          uk: "Розряд без Sync"
+        condition:
+          type: defibrillate
+          minEnergyJPerKg: 2
+          synchronized: false
+      - source: instructor
+        to: rosc
+        label:
+          en: The instructor restores the rhythm
+          cs: Instruktor obnoví rytmus
+          uk: "Інструктор відновлює ритм"
+        condition: {}
+    deterioration: true
+  - id: cardiac-arrest
+    title:
+      en: Cardiac arrest
+      cs: Zástava oběhu
+      uk: "Зупинка кровообігу"
+    description:
+      en: The patient is unconscious and has no pulse; the monitor shows ventricular fibrillation. The team starts CPR and an analysis.
+      cs: Pacient je v bezvědomí bez pulzu; na monitoru je fibrilace komor. Tým zahájí resuscitaci a analýzu.
+      uk: "Пацієнт без свідомості й без пульсу; на моніторі фібриляція шлуночків. Команда починає СЛР й аналіз."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: start-analysis
+        label:
+          en: Start a rhythm analysis
+          cs: Zahájit analýzu rytmu
+          uk: "Розпочати аналіз ритму"
+        auto:
+          type: analysisStarted
+        deadlineMs: 120000
+    transitions:
+      - source: monitor
+        to: shock-advised
+        label:
+          en: The analysis starts
+          cs: Analýza začne
+          uk: "Аналіз починається"
+        condition:
+          type: analysisStarted
+      - source: instructor
+        to: shock-advised
+        label:
+          en: The instructor moves on
+          cs: Instruktor pokračuje
+          uk: "Інструктор переходить далі"
+        condition: {}
+    deterioration: true
+  - id: shock-advised
+    title:
+      en: Shock advised
+      cs: Výboj doporučen
+      uk: "Розряд рекомендовано"
+    description:
+      en: The analysis advises a shock. The team gives it and goes on with CPR.
+      cs: Analýza doporučuje výboj. Tým ho podá a pokračuje v resuscitaci.
+      uk: "Аналіз рекомендує розряд. Команда подає його й продовжує СЛР."
+    patient:
+      rhythmId: vf-coarse
+    tasks:
+      - id: first-shock
+        label:
+          en: Give a shock of at least 2 J per kilogram
+          cs: Podat výboj nejméně 2 J na kilogram
+          uk: "Подати розряд не менше 2 Дж на кілограм"
+        auto:
+          type: defibrillate
+          minEnergyJPerKg: 2
+        deadlineMs: 120000
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: A shock of at least 150 J
+          cs: Výboj nejméně 150 J
+          uk: "Розряд не менше 150 Дж"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: patient
+        to: rosc
+        label:
+          en: EtCO2 above 35 for 10 seconds
+          cs: EtCO2 nad 35 po dobu 10 sekund
+          uk: "EtCO2 вище 35 протягом 10 секунд"
+        condition:
+          vital: etco2
+          above: 35
+          forMs: 10000
+      - source: instructor
+        to: rosc
+        label:
+          en: The instructor restores the pulse
+          cs: Instruktor obnoví pulz
+          uk: "Інструктор відновлює пульс"
+        condition: {}
+    deterioration: true
+  - id: rosc
+    title:
+      en: Pulse restored
+      cs: Obnovený pulz
+      uk: "Пульс відновлено"
+    description:
+      en: The patient has a rhythm with a pulse. The team checks the ECG and prepares the handover.
+      cs: Pacient má rytmus s pulzem. Tým zkontroluje EKG a připraví předání.
+      uk: "У пацієнта ритм із пульсом. Команда перевіряє ЕКГ і готує передачу."
+    patient:
+      rhythmId: sinus
+      rateBpm: 90
+      vitals:
+        spo2: 94
+        systolic: 100
+        diastolic: 60
+        rr: 18
+        etco2: 38
+    tasks:
+      - id: check-rhythm
+        label:
+          en: Check the rhythm and the pressure
+          cs: Zkontrolovat rytmus a tlak
+          uk: "Перевірити ритм і тиск"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: The rhythm is checked
+          cs: Rytmus je zkontrolován
+          uk: "Ритм перевірено"
+        condition:
+          tasks: [check-rhythm]
+      - source: instructor
+        to: handover
+        label:
+          en: The instructor hands the patient over
+          cs: Instruktor předá pacienta
+          uk: "Інструктор передає пацієнта"
+        condition: {}
+  - id: handover
+    title:
+      en: Handover
+      cs: Předání
+      uk: "Передача"
+    description:
+      en: The patient is stable and goes to hospital. The scenario ends.
+      cs: Pacient je stabilní a míří do nemocnice. Scénář končí.
+      uk: "Пацієнт стабільний і прямує до лікарні. Сценарій завершено."
+    patient:
+      rhythmId: sinus
+      hemodynamics: stable
+    tasks: []
+    transitions: []
+extraTasks:
+  - id: team-work
+    title:
+      en: Teamwork
+      cs: Týmová práce
+      uk: "Робота в команді"
+    tasks:
+      - id: team-leader
+        label:
+          en: The team leader is named
+          cs: Vedoucí týmu je určen
+          uk: "Лідера команди визначено"
+        note:
+          en: Tick it when the leader says who leads.
+          cs: Zaškrtněte, když vedoucí řekne, kdo vede.
+          uk: "Позначте, коли лідер скаже, хто керує."
+  - id: equipment
+    title:
+      en: Equipment
+      cs: Vybavení
+      uk: "Обладнання"
+    tasks:
+      - id: any-12-lead
+        label:
+          en: A 12-lead ECG was recorded
+          cs: 12svodové EKG bylo zaznamenáno
+          uk: "12-канальну ЕКГ записано"
+        auto:
+          type: twelveLeadAcquired
+      - id: any-pacing
+        label:
+          en: Pacing captured the heart
+          cs: Stimulace zachytila srdce
+          uk: "Стимуляція захопила серце"
+        auto:
+          type: pacingCaptured
+      - id: any-sync
+        label:
+          en: Sync was switched on
+          cs: Sync byl zapnut
+          uk: "Sync було ввімкнено"
+        auto:
+          type: syncChanged
+          on: true
+      - id: any-analysis
+        label:
+          en: A rhythm analysis was started
+          cs: Analýza rytmu byla zahájena
+          uk: "Аналіз ритму було розпочато"
+        auto:
+          type: analysisStarted
+      - id: any-synchronised-shock
+        label:
+          en: A synchronised shock of at least 100 J was given
+          cs: Byl podán synchronizovaný výboj nejméně 100 J
+          uk: "Подано синхронізований розряд не менше 100 Дж"
+        auto:
+          type: defibrillate
+          minEnergyJ: 100
+          synchronized: true
+      - id: any-weight-shock
+        label:
+          en: A shock of at least 2 J per kilogram was given
+          cs: Byl podán výboj nejméně 2 J na kilogram
+          uk: "Подано розряд не менше 2 Дж на кілограм"
+        auto:
+          type: defibrillate
+          minEnergyJPerKg: 2

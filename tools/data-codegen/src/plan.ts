@@ -7,8 +7,10 @@ import {
 import { generateModuleSource } from "./generate.js";
 import { findMissingLabelKeys } from "./label-keys.js";
 import { loadEntries } from "./load-entries.js";
+import { rhythmRowsOf } from "./scenario-format-rhythms.js";
 
 import type { SourceFormatter } from "./generate.js";
+import type { RhythmRow } from "./scenario-format-render.js";
 import type { SystemAccess } from "./system.js";
 
 /** Folder of the rhythm YAML files. */
@@ -40,6 +42,8 @@ export interface PlanReady {
   readonly rhythmIds: readonly string[];
   /** The ids of the rhythms with a pulse, for the warnings of the scenarios. */
   readonly perfusingRhythmIds: readonly string[];
+  /** The rhythms with their English names, for the page of the scenario format. */
+  readonly rhythms: readonly RhythmRow[];
 }
 
 /** The data has problems; nothing can be generated. */
@@ -115,5 +119,6 @@ export async function planCatalogue(
     perfusingRhythmIds: rhythms.entries
       .filter((rhythm) => rhythm.category === "perfusing")
       .map((rhythm) => rhythm.id),
+    rhythms: rhythmRowsOf(system, rhythms.entries),
   };
 }

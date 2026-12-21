@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { SOCIAL_LINKS, githubUrl, socialUrl } from "./repository-link.js";
+import { SOCIAL_LINKS, githubUrl, scenarioGuideLinks, socialUrl } from "./repository-link.js";
 
 import type { SocialLink } from "./repository-link.js";
 
@@ -45,5 +45,29 @@ describe("repository address", () => {
     const unset: readonly SocialLink[] = [{ id: "github", url: "" }];
     expect(githubUrl(unset)).toBe("");
     expect(socialUrl(unset, "facebook")).toBe("");
+  });
+});
+
+describe("addresses of the scenario guide", () => {
+  it("SI-72 builds the format page, its prompt section and the scenario folder from the repository address", () => {
+    expect(scenarioGuideLinks(SOCIAL_LINKS)).toEqual({
+      format: "https://github.com/david-sykora/openresus/blob/main/docs/scenarios/format.md",
+      prompt:
+        "https://github.com/david-sykora/openresus/blob/main/docs/scenarios/format.md#generate-a-scenario-with-a-language-model",
+      patterns: "https://github.com/david-sykora/openresus/tree/main/scenarios",
+    });
+  });
+
+  it("SI-72 follows the repository address and ignores a slash at its end", () => {
+    const links: readonly SocialLink[] = [{ id: "github", url: "https://example.org/code/" }];
+
+    expect(scenarioGuideLinks(links)?.patterns).toBe(
+      "https://example.org/code/tree/main/scenarios",
+    );
+  });
+
+  it("SI-72 gives no address when the repository address is empty or missing", () => {
+    expect(scenarioGuideLinks([{ id: "github", url: "" }])).toBeUndefined();
+    expect(scenarioGuideLinks([])).toBeUndefined();
   });
 });

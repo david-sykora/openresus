@@ -1,6 +1,7 @@
 import { releaseCharge } from "../therapy/charge-model.js";
 import { isShockRefused } from "../therapy/impedance.js";
 import { removeChargeSilently } from "../therapy/manual-step.js";
+import { withShockTime } from "../therapy/shock-times.js";
 import { unchanged } from "../therapy/therapy-model.js";
 import { electrodesOf, isShockAdvised } from "./aed-decision.js";
 import { analysisOrWaiting, enteredAed } from "./aed-flow.js";
@@ -140,7 +141,14 @@ export function pressAedShock(
   const next = result.delivered
     ? shockDeliveredStep(aed.series + 1, nowMs, charge.energyJ)
     : impedanceHighStep(aed.series, nowMs);
-  return enteredAed({ ...state, charge: undefined, shocks: result.shocks }, next, result.effects);
+  const shockTimesMs = result.delivered
+    ? withShockTime(state.shockTimesMs, nowMs)
+    : state.shockTimesMs;
+  return enteredAed(
+    { ...state, charge: undefined, shocks: result.shocks, shockTimesMs },
+    next,
+    result.effects,
+  );
 }
 
 /** The state a lost electrode sends the AED to; the charge is removed silently where there is one. */

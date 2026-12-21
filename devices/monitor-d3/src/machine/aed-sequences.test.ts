@@ -285,3 +285,21 @@ describe("MonitorD3 AED timings at their exact edges", () => {
     expect(statusNow(rig).shockCount).toBe(3);
   });
 });
+
+describe("MonitorD3 AED shock times of the ECG rows", () => {
+  it("D3-ECG-249 an AED shock records the delivery time, the `at` of defibrillate; a refusal and the auto disarm record none", () => {
+    const rig = aedRig();
+    rig.advance(6000 + 2600 + chargeTimeMs(200));
+    expect(therapyOf(rig).shockTimesMs).toEqual([]);
+    tapKey(rig, "shock");
+    expect(therapyOf(rig).shockTimesMs).toEqual([rig.clock.now()]);
+    expect(actionsOfType(rig, "defibrillate")).toMatchObject([{ at: rig.clock.now() }]);
+    const refused = aedRig({ simulation: { padImpedanceOhm: 301 } });
+    refused.advance(6000 + 2600 + chargeTimeMs(200));
+    tapKey(refused, "shock");
+    expect(therapyOf(refused).shockTimesMs).toEqual([]);
+    const idle = aedRig();
+    idle.advance(6000 + 2600 + chargeTimeMs(200) + 60_000);
+    expect(therapyOf(idle).shockTimesMs).toEqual([]);
+  });
+});

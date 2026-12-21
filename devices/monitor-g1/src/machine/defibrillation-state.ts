@@ -1,6 +1,8 @@
 import { MAX_SHOCK_NUMBER, MONITOR_G1_ENERGIES_J } from "@openresus/protocol";
 import type { MonitorG1Status } from "@openresus/protocol";
 
+import { withShockTime } from "./shock-times.js";
+
 import type { ShockDefibrillationStatus } from "./status-kinds.js";
 
 /** The time between two steps of the charge in milliseconds (G1-DEF-005). */
@@ -54,6 +56,8 @@ export interface DefibrillationState {
   readonly sync: boolean;
   /** The shocks delivered since the start, at most 999 (G1-DEF-014, OQ-2567). */
   readonly shockCount: number;
+  /** The session times of the shocks delivered since the start, oldest first; the ECG trace draws their artefact (G1-ECG-011). */
+  readonly shockTimesMs: readonly number[];
   /** The last message of the status line: after `Disarm` or a shock, cleared by the next charge (G1-DEF-011). */
   readonly message: LastMessage | undefined;
   /** The notice `No QRS – shock not delivered` is active (G1-SYN-006). */
@@ -165,15 +169,18 @@ export function shockNumberAfter(state: DefibrillationState): number {
  *
  * @param state - The state in the phase `charged`.
  * @param synchronized - Whether the shock was delivered at a QRS.
+ * @param atMs - The time of the shock, the `at` of its `defibrillate` action.
  * @returns The state after the shock.
  */
 export function shockDelivered(
   state: DefibrillationState,
   synchronized: boolean,
+  atMs: number,
 ): DefibrillationState {
   return {
     ...discharged(state),
     shockCount: shockNumberAfter(state),
+    shockTimesMs: withShockTime(state.shockTimesMs, atMs),
     message: { kind: synchronized ? "shockSync" : "shock", energyJ: state.energyJ },
   };
 }

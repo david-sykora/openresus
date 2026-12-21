@@ -60,3 +60,16 @@ export function syncScanOf(context: MachineContext, nowMs: number): SyncScan {
   }
   return nowMs >= windowEndMs ? { kind: "over" } : { kind: "waiting", untilMs };
 }
+
+/**
+ * The time of a synchronised shock that is delivered now: the R peak the scan found, else now. It is
+ * the `at` of the `defibrillate` action and the time the shock artefact starts (G1-SYN-005,
+ * G1-ECG-011).
+ *
+ * @param context - The context of the machine with a waiting shock.
+ * @returns The clock time of the shock.
+ */
+export function syncShockAtMs(context: MachineContext): number {
+  const scan = syncScanOf(context, context.clock.now());
+  return scan.kind === "peak" ? scan.atMs : context.clock.now();
+}

@@ -64,6 +64,24 @@ describe("shock artefact of the ECG sampler", () => {
     expect(Math.abs((near.at(0) ?? 0) - (nearPlain.at(0) ?? 0))).toBeGreaterThan(RAIL_MV * 0.5);
   });
 
+  it("L15-ECG-016 every lead of every ECG channel is at the rail 50 ms after a shock", () => {
+    for (const ecgLead of ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V6"] as const) {
+      const sampler = createEcgSampler(
+        sourcesWith([SHOCK_MS]),
+        (): LeadAtTime => ({ lead: ecgLead, factor: 1 }),
+        0,
+      );
+      expect(Math.abs(sampler(SHOCK_MS + 50, 1).at(0) ?? 0)).toBe(RAIL_MV);
+    }
+  });
+
+  it("L15-ECG-016 the cascaded channel draws the artefact of the delay it shows", () => {
+    const delayMs = 1000;
+    const sampler = createEcgSampler(sourcesWith([SHOCK_MS]), lead, delayMs);
+
+    expect(Math.abs(sampler(SHOCK_MS + delayMs + 50, 1).at(0) ?? 0)).toBe(RAIL_MV);
+  });
+
   it("L15-MAN-026 reads the shock times for every request", () => {
     const times: number[] = [];
     const sampler = createEcgSampler({ ...sourcesWith([]), shockTimesMs: () => times }, lead, 0);

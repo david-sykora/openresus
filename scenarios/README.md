@@ -4,7 +4,9 @@ The built-in scenarios of OpenResus, in English, Czech and Ukrainian: one scenar
 map per file. A scenario is the story of one patient split into phases: a phase sets the patient, describes the situation, lists
 the tasks of the team (which are the items of the evaluation) and names what can follow.
 
-- The format, the validator codes, the compilation to a checklist and the engine:
+- The format of a file, field by field, with two examples, the validator codes and a prompt for a
+  language model: [`docs/scenarios/format.md`](../docs/scenarios/format.md).
+- The compilation to a checklist and the engine:
   [`docs/architecture/scenarios.md`](../docs/architecture/scenarios.md).
 - The content of the 26 files (phases, tasks, transitions, sources): [`docs/scenarios/library.md`](../docs/scenarios/library.md)
   and the pages it lists.

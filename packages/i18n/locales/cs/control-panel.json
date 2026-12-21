@@ -927,6 +927,11 @@
         "dropOr": "nebo",
         "pickFile": "Vybrat soubor",
         "pickOther": "Vybrat jiný soubor",
+        "links": {
+          "format": "Formát souboru",
+          "patterns": "Vestavěné scénáře jako vzor",
+          "prompt": "Prompt pro jazykový model"
+        },
         "reupload": "Nahrát znovu",
         "importedLabel": "Zvolený scénář · nahraný ze souboru",
         "groupTitle": "Nahraný ze souboru",

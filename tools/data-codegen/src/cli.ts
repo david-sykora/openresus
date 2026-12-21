@@ -15,6 +15,8 @@ export interface CliInput {
   readonly system: SystemAccess;
   /** Formats generated TypeScript source with the repository's Prettier options. */
   readonly format: SourceFormatter;
+  /** Formats generated Markdown with the repository's Prettier options. */
+  readonly formatMarkdown: SourceFormatter;
   readonly writeOut: (line: string) => void;
 }
 
@@ -77,7 +79,7 @@ export async function runCli(input: CliInput): Promise<ExitCode> {
     if (extra.length > 0 || (command !== "gen" && command !== "check")) {
       throw new DataCodegenError(USAGE);
     }
-    const plan = await planAll(input.system, input.format);
+    const plan = await planAll(input.system, input.format, input.formatMarkdown);
     if (plan.kind === "problems") {
       return reportProblems(input, plan);
     }

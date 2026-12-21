@@ -44,6 +44,19 @@ function samplesOf(
 }
 
 describe("MonitorB8 trace samplers", () => {
+  it("B8-ECG-057 an ECG row draws no shock artefact: no sample of the row stands at the 4 mV rail of the waveform engine", () => {
+    const patient = monitoredPatient();
+    const field = fieldFor("ecg1", patient);
+    const trace = field.trace;
+    if (trace.kind !== "ecg") {
+      throw new Error("The first field is not an ECG row");
+    }
+
+    const values = samplesOf(field, patient, 40_000, 1250);
+
+    expect(Math.max(...values.map((value) => Math.abs(value / trace.pxPerMv)))).toBeLessThan(4);
+  });
+
   it("B8-ECG-012 an ECG row draws mV times px per mV: 34 px at 1x and the double at 2x", () => {
     const patient = monitoredPatient();
     const mv = sampleEcg({

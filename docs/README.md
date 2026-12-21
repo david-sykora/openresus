@@ -58,7 +58,8 @@ An id that stands in none of these places is not used in this repository
 | [`../apps/web/README.md`](../apps/web/README.md)       | The web app and its developer pages                                                                               |
 | [`../docker/README.md`](../docker/README.md)           | The container image                                                                                               |
 | [`../rpi/README.md`](../rpi/README.md)                 | The Raspberry Pi appliance image                                                                                  |
-| [`../scenarios/README.md`](../scenarios/README.md)     | Writing and importing a scenario file                                                                             |
+| [`scenarios/format.md`](scenarios/format.md)           | The format of a scenario file, how to check it and a prompt for writing one with a language model                 |
+| [`../scenarios/README.md`](../scenarios/README.md)     | The built-in scenario files                                                                                       |
 | [`scenarios/library.md`](scenarios/library.md)         | The built-in scenarios and the pages that describe them                                                           |
 
 ### Architecture

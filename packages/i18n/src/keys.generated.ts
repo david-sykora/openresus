@@ -899,6 +899,9 @@ export type TranslationKey =
   | "controlPanel.preparation.scenario.import.language.name.en"
   | "controlPanel.preparation.scenario.import.language.name.uk"
   | "controlPanel.preparation.scenario.import.languages"
+  | "controlPanel.preparation.scenario.import.links.format"
+  | "controlPanel.preparation.scenario.import.links.patterns"
+  | "controlPanel.preparation.scenario.import.links.prompt"
   | "controlPanel.preparation.scenario.import.pickFile"
   | "controlPanel.preparation.scenario.import.pickOther"
   | "controlPanel.preparation.scenario.import.reupload"
@@ -4926,6 +4929,9 @@ export interface TranslationParams {
   readonly "controlPanel.preparation.scenario.import.languages": {
     readonly languages: string | number;
   };
+  readonly "controlPanel.preparation.scenario.import.links.format": Record<never, never>;
+  readonly "controlPanel.preparation.scenario.import.links.patterns": Record<never, never>;
+  readonly "controlPanel.preparation.scenario.import.links.prompt": Record<never, never>;
   readonly "controlPanel.preparation.scenario.import.pickFile": Record<never, never>;
   readonly "controlPanel.preparation.scenario.import.pickOther": Record<never, never>;
   readonly "controlPanel.preparation.scenario.import.reupload": Record<never, never>;

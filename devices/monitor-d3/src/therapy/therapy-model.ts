@@ -68,6 +68,8 @@ export interface ManualState {
 export interface TherapyState {
   /** The shocks of the mission, Manual Defib and AED together (D3-MAN-047). */
   readonly shocks: number;
+  /** The clock times of the shocks delivered in the mission, oldest first; the ECG rows draw their artefact (D3-ECG-249). */
+  readonly shockTimesMs: readonly number[];
   /** The charge of either owner (D3-MAN-048). */
   readonly charge: ChargeState | undefined;
   /** The state of Manual Defib mode; `undefined` in the other modes. */
@@ -90,6 +92,7 @@ export const SYNC_OFF: SyncState = {
 /** The therapy of a new mission (D3-PWR-090): no shock, no charge, no mode. */
 export const FRESH_THERAPY: TherapyState = {
   shocks: 0,
+  shockTimesMs: [],
   charge: undefined,
   manual: undefined,
   aed: undefined,

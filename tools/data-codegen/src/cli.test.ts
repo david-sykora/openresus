@@ -4,6 +4,7 @@ import { runCli } from "./cli.js";
 import { fixtureFiles, identityFormat, rhythmYaml } from "./fixtures.test-support.js";
 import { createMemorySystem } from "./memory-system.test-support.js";
 import { PRESETS_OUTPUT, RHYTHMS_OUTPUT } from "./plan.js";
+import { FORMAT_PAGE_PATH } from "./scenario-format-page.js";
 import { SCENARIOS_OUTPUT } from "./scenarios.js";
 
 import type { MemorySystem } from "./memory-system.test-support.js";
@@ -25,6 +26,7 @@ async function run(
     args,
     system,
     format: identityFormat,
+    formatMarkdown: identityFormat,
     writeOut: (line) => {
       output.push(line);
     },
@@ -41,6 +43,7 @@ describe("runCli gen", () => {
       `data-codegen: wrote ${RHYTHMS_OUTPUT}`,
       `data-codegen: wrote ${PRESETS_OUTPUT}`,
       `data-codegen: wrote ${SCENARIOS_OUTPUT}`,
+      `data-codegen: wrote ${FORMAT_PAGE_PATH}`,
     ]);
     expect(result.system.files.get(RHYTHMS_OUTPUT)).toContain("RHYTHM_DATA");
     expect(result.system.files.get(PRESETS_OUTPUT)).toContain("PRESET_DATA");
@@ -148,6 +151,7 @@ describe("runCli usage", () => {
         args: ["check"],
         system: broken,
         format: identityFormat,
+        formatMarkdown: identityFormat,
         writeOut: () => undefined,
       }),
     ).rejects.toThrow("disk failure");

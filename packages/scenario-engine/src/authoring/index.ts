@@ -20,6 +20,7 @@ export {
   withImportedId,
 } from "../import-scenario.js";
 export type { ImportCheck } from "../import-scenario.js";
+export { MAX_LIST_ITEMS, MAX_YAML_DEPTH, MAX_YAML_TOKENS } from "../import-limits.js";
 export { normalizeImportedTexts } from "../import-texts.js";
 export type { NormalizedImport } from "../import-texts.js";
 export { initialState } from "../initial-state.js";
@@ -52,6 +53,7 @@ export {
 } from "../required-actions.js";
 export {
   AutoMatcherSchema,
+  ExtraTaskSchema,
   ExtraTasksSchema,
   FindingSchema,
   PatientConditionSchema,

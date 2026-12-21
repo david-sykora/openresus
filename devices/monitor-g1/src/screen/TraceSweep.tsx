@@ -71,6 +71,8 @@ export const TraceSweep: Component<TraceSweepProps> = (props) => {
   /** The overlay of the device's own pulses, made again only when the pacing state changes, not at every frame (TS-70). */
   const pacingState = createMemo(() => props.context.pacing);
   const pacing = createMemo(() => pacingOverlayOf(pacingState()));
+  /** The shocks the device delivered, for the shock artefact of the ECG (G1-ECG-011). */
+  const shocks = (): readonly number[] => props.context.defibrillation.shockTimesMs;
   /** The session time at which the sweep of the stage in force started; it moves with the orientation only. */
   const origin = createMemo(
     on(
@@ -91,6 +93,7 @@ export const TraceSweep: Component<TraceSweepProps> = (props) => {
         () => props.context.snapshot,
         sampleRateOf(props.kind, props.layout.pxPerMm),
         pacing,
+        shocks,
       ),
     }),
   );

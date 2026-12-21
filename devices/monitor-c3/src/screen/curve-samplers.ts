@@ -25,6 +25,12 @@ export type PacingSource = () => PacingOverlay | undefined;
 /** The source for a sweep that draws no pacing. */
 export const NO_PACING: PacingSource = () => undefined;
 
+/** The clock times of the shocks the device delivered at the moment a frame asks, oldest first (C3-ECG-036). */
+export type ShockSource = () => readonly number[];
+
+/** The source for a sweep that draws no shock. */
+export const NO_SHOCKS: ShockSource = () => [];
+
 /** The 3 dB point of a moving average of N samples is this factor times the sample rate divided by N. */
 export const MOVING_AVERAGE_3DB = 0.443;
 
@@ -80,12 +86,17 @@ function cprOf(patient: PatientSnapshot): CprOverlay | undefined {
     : undefined;
 }
 
-/** The artefacts the patient flags ask for and the pacing of the pacer: compressions, motion, electrical noise and paced complexes (C3-ECG-021, C3-PAC-038). */
-function overlaysOf(patient: PatientSnapshot, pacing: PacingOverlay | undefined): EcgOverlays {
+/** The artefacts the patient flags ask for, the pacing of the pacer and the shocks the device delivered: compressions, motion, electrical noise, paced complexes and the shock artefact (C3-ECG-021, C3-PAC-038, C3-ECG-036). */
+function overlaysOf(
+  patient: PatientSnapshot,
+  pacing: PacingOverlay | undefined,
+  shockTimesMs: readonly number[],
+): EcgOverlays {
   const cpr = cprOf(patient);
   return {
     ...(cpr === undefined ? {} : { cpr }),
     ...(pacing === undefined ? {} : { pacing }),
+    ...(shockTimesMs.length === 0 ? {} : { shocks: { shockTimesMs: [...shockTimesMs] } }),
     ...(patient.flags.motion ? { motion: { intensity: MOTION_INTENSITY } } : {}),
     ...(patient.flags.ecgNoise
       ? { mains: { frequencyHz: MAINS_HZ, amplitudeMv: MAINS_AMPLITUDE_MV } }
@@ -115,17 +126,20 @@ function smoothed(values: Float32Array, lag: number, count: number): readonly nu
  * The sampler of an ECG curve: millivolts of the lead, upside down for `-aVR`, smoothed by a short
  * average while the 20 Hz filter is on. The paced complexes of the pacer are drawn from its overlay,
  * on every lead including `DE`; the spikes are the device's own (C3-PAC-038, C3-PAC-045). A rhythm
- * the engine refuses draws the zero line.
+ * the engine refuses draws the zero line. Every shock the device delivered adds the shock artefact on
+ * every lead including `DE` (C3-ECG-036).
  *
  * @param patient - Where the patient is read from.
  * @param view - The curve.
  * @param pacing - Where the pacing overlay is read from.
+ * @param shocks - Where the times of the delivered shocks are read from.
  * @returns The sampler.
  */
 export function createEcgSampler(
   patient: PatientSource,
   view: CurveView,
   pacing: PacingSource = NO_PACING,
+  shocks: ShockSource = NO_SHOCKS,
 ): SweepSampler {
   const sign = view.lead?.inverted === true ? -1 : 1;
   const lead = view.lead?.lead ?? "II";
@@ -142,7 +156,7 @@ export function createEcgSampler(
           snapshot,
           lead,
           { t0Ms: t0Ms - lag * stepMs, count: count + lag, sampleRateHz: ECG_RATE_HZ },
-          overlaysOf(snapshot, pacing()),
+          overlaysOf(snapshot, pacing(), shocks()),
         ),
       );
       return smoothed(values, lag, count).map((value) => sign * value);

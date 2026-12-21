@@ -164,6 +164,7 @@ describe("runCli with scenarios", () => {
       args: [command],
       system: createMemorySystem(files),
       format: identityFormat,
+      formatMarkdown: identityFormat,
       writeOut: (line) => {
         output.push(line);
       },
@@ -178,6 +179,7 @@ describe("runCli with scenarios", () => {
       args: ["gen"],
       system,
       format: identityFormat,
+      formatMarkdown: identityFormat,
       writeOut: (line) => {
         output.push(line);
       },
@@ -200,7 +202,13 @@ describe("runCli with scenarios", () => {
 
   it("check fails when the generated scenario module is stale or missing", async () => {
     const gen = createMemorySystem(fixtureFiles());
-    await runCli({ args: ["gen"], system: gen, format: identityFormat, writeOut: () => undefined });
+    await runCli({
+      args: ["gen"],
+      system: gen,
+      format: identityFormat,
+      formatMarkdown: identityFormat,
+      writeOut: () => undefined,
+    });
     const files = Object.fromEntries(gen.files);
 
     expect((await run("check", files)).code).toBe(0);
@@ -218,7 +226,13 @@ describe("runCli with scenarios", () => {
 
   it("check fails when a scenario changed and the module was not regenerated", async () => {
     const gen = createMemorySystem(fixtureFiles());
-    await runCli({ args: ["gen"], system: gen, format: identityFormat, writeOut: () => undefined });
+    await runCli({
+      args: ["gen"],
+      system: gen,
+      format: identityFormat,
+      formatMarkdown: identityFormat,
+      writeOut: () => undefined,
+    });
     const changed = { ...Object.fromEntries(gen.files), [FILE]: scenarioYaml("renamed-scenario") };
 
     const result = await run("check", changed);
@@ -233,7 +247,13 @@ describe("runCli with scenarios", () => {
     const gen = await run("gen", withWarning);
     const generated = await (async (): Promise<Record<string, string>> => {
       const system = createMemorySystem(withWarning);
-      await runCli({ args: ["gen"], system, format: identityFormat, writeOut: () => undefined });
+      await runCli({
+        args: ["gen"],
+        system,
+        format: identityFormat,
+        formatMarkdown: identityFormat,
+        writeOut: () => undefined,
+      });
       return Object.fromEntries(system.files);
     })();
     const check = await run("check", generated);

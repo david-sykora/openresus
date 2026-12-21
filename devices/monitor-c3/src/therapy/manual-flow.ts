@@ -1,6 +1,7 @@
 import { chargeTimeMs } from "./charge-time.js";
 import { restartCpr, startCprIfStopped } from "./clocks.js";
 import { stepEnergy } from "./energy-list.js";
+import { withShockTime } from "./shock-times.js";
 import { change, emit } from "./therapy-draft.js";
 import { startTherapyTimer, stopTherapyTimer } from "./therapy-effects.js";
 import { energySelectionText, noShockText, shockText } from "./therapy-log.js";
@@ -269,7 +270,13 @@ export function deliverShock(draft: Draft, input: TherapyInput, synchronized: bo
   const shockNumber = shockCount + 1;
   const discharged = dischargeSilently(draft, input);
   return emit(
-    restartCpr(change(discharged, { shockCount: shockNumber, note: "shockPerformed" })),
+    restartCpr(
+      change(discharged, {
+        shockCount: shockNumber,
+        shockTimesMs: withShockTime(draft.state.shockTimesMs, input.nowMs),
+        note: "shockPerformed",
+      }),
+    ),
     { kind: "shock", energyJ, synchronized, shockNumber },
     startTherapyTimer("instrMsg", SHOCK_NOTE_MS),
     { kind: "raise", event: "metronome.resume" },

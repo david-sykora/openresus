@@ -24,6 +24,8 @@ async function runInRepository(command: string): Promise<readonly string[]> {
     system: createSystemAccess(repositoryRoot),
     format: (source: string): Promise<string> =>
       format(source, { ...options, parser: "typescript" }),
+    formatMarkdown: (source: string): Promise<string> =>
+      format(source, { ...options, parser: "markdown" }),
     writeOut: (line: string): void => {
       output.push(line);
     },
@@ -89,5 +91,68 @@ describe("the catalogue of this repository", () => {
 
     expect(names.length).toBeGreaterThan(0);
     expect(ids.filter(({ id }) => id.startsWith("import-"))).toEqual([]);
+  });
+
+  it("SI-16 the format page has its sections in order, and the documentation index lists it", () => {
+    const page = readFileSync(join(repositoryRoot, "docs", "scenarios", "format.md"), "utf8");
+    const headings = [
+      "## What a scenario is",
+      "## The structure of the file",
+      "## Text in several languages",
+      "## Reference",
+      "## Minimal example",
+      "## Full example",
+      "## Check a file",
+      "## Validator codes",
+      "## Generate a scenario with a language model",
+    ];
+
+    const positions = headings.map((heading) => page.indexOf(`\n${heading}\n`));
+
+    expect(positions.filter((position) => position < 0)).toEqual([]);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    expect(readFileSync(join(repositoryRoot, "docs", "README.md"), "utf8")).toContain(
+      "(scenarios/format.md)",
+    );
+  });
+
+  it("SI-21 the page embeds the minimal and the full example as the files are", () => {
+    const page = readFileSync(join(repositoryRoot, "docs", "scenarios", "format.md"), "utf8");
+
+    for (const name of ["import-minimal.yaml", "full.yaml"]) {
+      const text = readFileSync(
+        join(repositoryRoot, "docs", "scenarios", "examples", name),
+        "utf8",
+      );
+
+      expect(page).toContain(`\`\`\`yaml\n${text}\`\`\``);
+    }
+  });
+
+  it("SI-24 the section Check a file names the upload, the command, the table of codes and the limit of the check", () => {
+    const page = readFileSync(join(repositoryRoot, "docs", "scenarios", "format.md"), "utf8");
+    const start = page.indexOf("\n## Check a file\n");
+    const end = page.indexOf("\n## Validator codes\n");
+    const section = page.slice(start, end);
+
+    expect(start).toBeGreaterThan(0);
+    expect(end).toBeGreaterThan(start);
+    expect(section).toContain('choose "Custom scenario" and upload the file');
+    expect(section).toContain("`pnpm scenario:check <file>...`");
+    expect(section).toContain("table below");
+    expect(section).toContain("not at its content");
+    expect(page.indexOf("| Code ")).toBeGreaterThan(end);
+  });
+
+  it("SI-25 the README of the scenario files, the user guide and the authoring guide link to the format page", () => {
+    const links: ReadonlyMap<string, string> = new Map([
+      ["scenarios/README.md", "(../docs/scenarios/format.md)"],
+      ["docs/user-guide.md", "(scenarios/format.md)"],
+      ["docs/architecture/scenarios.md", "(../scenarios/format.md)"],
+    ]);
+
+    for (const [file, link] of links) {
+      expect(readFileSync(join(repositoryRoot, file), "utf8")).toContain(link);
+    }
   });
 });

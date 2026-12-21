@@ -1,6 +1,7 @@
 import { exitSync } from "../sync/sync-step.js";
 import { releaseCharge } from "./charge-model.js";
 import { isShockRefused } from "./impedance.js";
+import { withShockTime } from "./shock-times.js";
 import { MESSAGE_MS, unchanged } from "./therapy-model.js";
 
 import type { ChargeState } from "./charge-model.js";
@@ -40,6 +41,7 @@ export function finishShock(
     ...state,
     charge: undefined,
     shocks: result.shocks,
+    shockTimesMs: result.delivered ? withShockTime(state.shockTimesMs, atMs) : state.shockTimesMs,
     manual: {
       ...manual,
       recharge: result.delivered ? false : manual.recharge,

@@ -83,14 +83,6 @@ describe("SI-60 the block Custom scenario at the end of the list", () => {
     expect(lastCard.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("SI-60 renders no link: neither sample files nor the format guide", async () => {
-    openList();
-    const block = await blockOf();
-    expect(block.querySelectorAll("a")).toHaveLength(0);
-    expect(screen.queryByText(/sample/iu)).toBeNull();
-    expect(screen.queryByText(/format guide/iu)).toBeNull();
-  });
-
   it("SI-60 opens the file dialog from the button and is not shown once the run started", async () => {
     openList();
     await blockOf();

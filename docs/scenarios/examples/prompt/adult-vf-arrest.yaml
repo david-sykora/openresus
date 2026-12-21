@@ -1,0 +1,213 @@
+schemaVersion: 1
+id: vf-arrest-waiting-room
+version: 1
+title:
+  en: "Ventricular fibrillation in a waiting room"
+summary:
+  en: "A man of 58 collapses in a waiting room. The team gives CPR and four shocks for ventricular fibrillation and adrenaline after the third shock. A pulse returns after the fourth shock."
+briefing:
+  en: "A man of 58 years and 85 kg collapses in a waiting room. He is unresponsive and not breathing. You arrive with a monitor and a defibrillator."
+category: arrest
+patientGroup: adult
+patient:
+  sex: male
+  ageYears: 58
+  weightKg: 85
+  history:
+    en: "Smoker, treated for high blood pressure. He complained of chest tightness before he collapsed."
+clock:
+  en: "since the collapse"
+transitionMode: ask
+estimatedMinutes: 15
+keyTasks: [start-compressions, first-shock, give-adrenaline, fourth-shock]
+phases:
+  - id: collapse
+    title:
+      en: "Collapse"
+    description:
+      en: "The man is unresponsive, not breathing and has no pulse. The monitor, once attached, shows ventricular fibrillation. The team starts CPR and attaches the monitor."
+    patient:
+      rhythmId: vf
+    tasks:
+      - id: confirm-arrest
+        label:
+          en: "Check responsiveness and breathing"
+        deadlineMs: 15000
+      - id: call-help
+        label:
+          en: "Call for help and ask for a defibrillator"
+        deadlineMs: 30000
+      - id: start-compressions
+        label:
+          en: "Start chest compressions"
+        deadlineMs: 30000
+      - id: attach-monitor
+        label:
+          en: "Attach the monitor and pads"
+        deadlineMs: 120000
+    transitions:
+      - source: task
+        to: vf-first-shock
+        label:
+          en: "All tasks done"
+        condition:
+          tasks: all
+      - source: instructor
+        to: vf-first-shock
+        label:
+          en: "The instructor moves on"
+        condition: {}
+  - id: vf-first-shock
+    title:
+      en: "First shock"
+    description:
+      en: "The monitor shows ventricular fibrillation. The team clears the patient and gives the first shock, then goes on with CPR."
+    patient:
+      rhythmId: vf
+    tasks:
+      - id: first-shock
+        label:
+          en: "Give the first shock of at least 150 J"
+        auto:
+          type: defibrillate
+          minEnergyJ: 150
+        deadlineMs: 120000
+      - id: cpr-cycle-1
+        label:
+          en: "Resume compressions at once after the shock"
+    transitions:
+      - source: monitor
+        to: vf-second-shock
+        label:
+          en: "A shock of at least 150 J"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: instructor
+        to: vf-second-shock
+        label:
+          en: "The instructor moves on"
+        condition: {}
+  - id: vf-second-shock
+    title:
+      en: "Second shock"
+    description:
+      en: "After two minutes of CPR the rhythm is still ventricular fibrillation. The team gives the second shock."
+    patient:
+      rhythmId: vf
+    tasks:
+      - id: second-shock
+        label:
+          en: "Give the second shock of at least 150 J"
+        deadlineMs: 150000
+      - id: cpr-cycle-2
+        label:
+          en: "Resume compressions at once after the shock"
+    transitions:
+      - source: monitor
+        to: vf-third-shock
+        label:
+          en: "A shock of at least 150 J"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: instructor
+        to: vf-third-shock
+        label:
+          en: "The instructor moves on"
+        condition: {}
+  - id: vf-third-shock
+    title:
+      en: "Third shock"
+    description:
+      en: "The rhythm is still ventricular fibrillation after another two minutes of CPR. The team gives the third shock."
+    patient:
+      rhythmId: vf
+    tasks:
+      - id: third-shock
+        label:
+          en: "Give the third shock of at least 150 J"
+        deadlineMs: 150000
+      - id: cpr-cycle-3
+        label:
+          en: "Resume compressions at once after the shock"
+    transitions:
+      - source: monitor
+        to: vf-fourth-shock
+        label:
+          en: "A shock of at least 150 J"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: instructor
+        to: vf-fourth-shock
+        label:
+          en: "The instructor moves on"
+        condition: {}
+  - id: vf-fourth-shock
+    title:
+      en: "Adrenaline and fourth shock"
+    description:
+      en: "The rhythm is still ventricular fibrillation after the third shock. The team gives adrenaline and, after the next rhythm check, the fourth shock. A pulse returns after it."
+    patient:
+      rhythmId: vf
+    tasks:
+      - id: give-adrenaline
+        label:
+          en: "Give adrenaline after the third shock"
+        note:
+          en: "The instructor confirms the drug and the dose by voice."
+        deadlineMs: 120000
+      - id: cpr-cycle-4
+        label:
+          en: "Keep compressions going between the shocks"
+      - id: fourth-shock
+        label:
+          en: "Give the fourth shock of at least 150 J"
+        deadlineMs: 180000
+    transitions:
+      - source: monitor
+        to: rosc
+        label:
+          en: "A shock of at least 150 J"
+        condition:
+          type: defibrillate
+          minEnergyJ: 150
+      - source: instructor
+        to: rosc
+        label:
+          en: "The instructor restores the pulse"
+        condition: {}
+  - id: rosc
+    title:
+      en: "Pulse restored"
+    description:
+      en: "The man has a rhythm with a pulse and starts to breathe. The team checks the pulse, reassesses him and prepares the handover."
+    patient:
+      rhythmId: sinus
+      rateBpm: 95
+      vitals:
+        spo2: 93
+        systolic: 105
+        diastolic: 65
+        rr: 16
+        etco2: 38
+    tasks:
+      - id: check-pulse
+        label:
+          en: "Check the pulse and the rhythm"
+      - id: post-rosc-abcde
+        label:
+          en: "Reassess the patient with ABCDE"
+    transitions: []
+extraTasks:
+  - id: team-work
+    title:
+      en: "Teamwork"
+    tasks:
+      - id: team-leader
+        label:
+          en: "The team leader is named"
+      - id: clear-communication
+        label:
+          en: "Orders are given clearly and repeated back"

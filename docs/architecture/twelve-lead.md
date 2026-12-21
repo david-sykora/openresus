@@ -424,7 +424,7 @@ Each of the three monitors with a 12-lead keeps a history of the inputs that dec
   `{ fromMs, rhythm, ecgPathology, cpr { inProgress, quality }, motion, ecgNoise, ecgLeads }`, keyed
   by the session time the device applied them (consecutive identical segments are merged);
 - the pace pulses with their capture decisions, `refractoryMs` and the shock times it used for its
-  own channels;
+  own channels (the shocks the device delivered; MonitorL15 and MonitorC3 keep them);
 - per-electrode off intervals, mapped to leads by the device's own electrode table.
 
 The history covers at least the last 60 s (the MonitorL15 noise pause can last 30 s). A record

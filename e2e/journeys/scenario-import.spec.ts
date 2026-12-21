@@ -33,6 +33,18 @@ const LONG_FILE_NAME = `${"a-very-long-name-of-a-scenario-file-".repeat(4)}.yaml
 /** The server stores and the card shows the first 120 characters of a name. */
 const SHOWN_FILE_NAME = LONG_FILE_NAME.slice(0, 120);
 
+/** The addresses of the three links (SI-72). */
+const FORMAT_URL = "https://github.com/david-sykora/openresus/blob/main/docs/scenarios/format.md";
+const PROMPT_URL = `${FORMAT_URL}#generate-a-scenario-with-a-language-model`;
+const PATTERNS_URL = "https://github.com/david-sykora/openresus/tree/main/scenarios";
+
+/** The texts of the three links in each language (SI-74). */
+const LINK_TEXTS = [
+  ["en", ["File format", "Built-in scenarios as patterns", "Prompt for a language model"]],
+  ["cs", ["Formát souboru", "Vestavěné scénáře jako vzor", "Prompt pro jazykový model"]],
+  ["uk", ["Формат файлу", "Вбудовані сценарії як зразок", "Промпт для мовної моделі"]],
+] as const;
+
 /** The height and the width of a visible element, in CSS pixels. */
 interface Size {
   readonly height: number;
@@ -67,7 +79,7 @@ async function scrollsSideways(page: Page): Promise<boolean> {
 }
 
 test.describe("the import of a scenario file in the setup", () => {
-  test("SI-60 SI-62 SI-63 SI-64 SI-67 on a phone a valid Czech-only file is chosen at once and shown with its file name, the extended preview, the languages and the note; no link is rendered", async ({
+  test("SI-60 SI-62 SI-63 SI-64 SI-67 on a phone a valid Czech-only file is chosen at once and shown with its file name, the extended preview, the languages and the note", async ({
     page,
     session,
   }) => {
@@ -78,7 +90,6 @@ test.describe("the import of a scenario file in the setup", () => {
     await expect(block).toBeVisible();
     await expect(block.getByRole("heading", { level: 3 })).toHaveText("Custom scenario");
     await expect(preparation.dropArea()).toHaveCount(0);
-    await expect(block.getByRole("link")).toHaveCount(0);
     expect((await sizeOf(preparation.uploadButton())).height).toBeGreaterThanOrEqual(TARGET_PX);
 
     const posts: string[] = [];
@@ -105,11 +116,96 @@ test.describe("the import of a scenario file in the setup", () => {
     await expect(
       card.getByRole("heading", { level: 4, name: /^Phases and transitions · 1/u }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: /sample|format/iu })).toHaveCount(0);
+    await expect(preparation.guideLinks()).toHaveCount(0);
     expect(await scrollsSideways(page)).toBe(false);
     const server = session.instructor.eventsOfType("scenarioImported");
     expect(server).toHaveLength(1);
   });
+
+  test("SI-71 SI-73 the three links stand under the upload button, open the pages in a new tab and are reached by the Tab key after the button", async ({
+    page,
+    session,
+  }) => {
+    await page.setViewportSize(PHONE);
+    const preparation = await openSetup(page, session);
+    await preparation.openScenario();
+    const links = preparation.guideLinks().getByRole("link");
+    await expect(links).toHaveText([
+      "File format",
+      "Built-in scenarios as patterns",
+      "Prompt for a language model",
+    ]);
+    const hrefs = [FORMAT_URL, PATTERNS_URL, PROMPT_URL];
+    for (const [index, href] of hrefs.entries()) {
+      const link = preparation.guideLink(index);
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect((await sizeOf(link)).height).toBeGreaterThanOrEqual(TARGET_PX);
+    }
+    const button = await sizeOf(preparation.uploadButton());
+    const buttonBox = await preparation.uploadButton().boundingBox();
+    const linkBox = await preparation.guideLink(0).boundingBox();
+    expect(linkBox?.y ?? 0).toBeGreaterThan((buttonBox?.y ?? 0) + button.height - 1);
+
+    await preparation.uploadButton().focus();
+    await page.keyboard.press("Tab");
+    await expect(preparation.guideLink(0)).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(preparation.guideLink(1)).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(preparation.guideLink(2)).toBeFocused();
+  });
+
+  test("SI-71 SI-73 SI-74 a link opens its page in a new tab and the setup stays", async ({
+    page,
+    session,
+    context,
+  }) => {
+    await page.setViewportSize(PHONE);
+    const preparation = await openSetup(page, session);
+    await preparation.openScenario();
+    // The pages are on another host: the test answers the request itself and never reaches it.
+    await context.route("https://github.com/**", (route) =>
+      route.fulfill({ status: 200, contentType: "text/html", body: "<title>repository</title>" }),
+    );
+    const opened = context.waitForEvent("page");
+    await preparation.guideLink(0).click();
+    const tab = await opened;
+    expect(tab.url()).toBe(FORMAT_URL);
+    await tab.close();
+    await expect(preparation.guideLinks()).toBeVisible();
+  });
+
+  for (const [language, texts] of LINK_TEXTS) {
+    test(`SI-71 SI-74 at 360 px the links wrap and the page does not scroll sideways (${language})`, async ({
+      page,
+      session,
+    }) => {
+      await page.setViewportSize(NARROW);
+      const panel = new ControlPanelPage(page);
+      if (language === "cs") {
+        await panel.useCzech();
+      } else if (language === "uk") {
+        await panel.useUkrainian();
+      }
+      const preparation = await openSetup(page, session);
+      await preparation.openScenario();
+      await expect(preparation.guideLinks().getByRole("link")).toHaveText([...texts]);
+      for (let index = 0; index < 3; index += 1) {
+        const link = preparation.guideLink(index);
+        await link.scrollIntoViewIfNeeded();
+        expect((await sizeOf(link)).height).toBeGreaterThanOrEqual(TARGET_PX);
+      }
+      expect(await scrollsSideways(page)).toBe(false);
+      // The block with the error block of a file with problems, in the same language (SI-65).
+      await preparation.importFile(INVALID_PHASES);
+      await expect(preparation.importAlert()).toBeVisible();
+      await expect(preparation.guideLinks().getByRole("link")).toHaveText([...texts]);
+      await preparation.guideLink(2).scrollIntoViewIfNeeded();
+      expect(await scrollsSideways(page)).toBe(false);
+    });
+  }
 
   test("SI-64 a warning of the file is said in a note with the number and the title of the phase, and the file can still be run", async ({
     page,
@@ -144,6 +240,17 @@ test.describe("the import of a scenario file in the setup", () => {
     await expect(preparation.pickFileButton()).toBeVisible();
     await expect(preparation.uploadButton()).toHaveCount(0);
     await expect(area).toHaveCSS("outline-style", "dashed");
+    // The row of links stands under the drop area and not in it, and the area keeps its height (SI-71).
+    await expect(preparation.guideLinks().getByRole("link")).toHaveCount(3);
+    await expect(area.getByRole("link")).toHaveCount(0);
+    const areaBox = await area.boundingBox();
+    const rowBox = await preparation.guideLinks().boundingBox();
+    expect(rowBox?.y ?? 0).toBeGreaterThanOrEqual((areaBox?.y ?? 0) + (areaBox?.height ?? 0));
+    // The height of the area is the same with the row of links taken out of the layout.
+    const withLinks = (await sizeOf(area)).height;
+    await page.addStyleTag({ content: "[data-testid='scenario-import-links'] { display: none; }" });
+    await expect(preparation.guideLinks()).toBeHidden();
+    expect((await sizeOf(area)).height).toBe(withLinks);
     await preparation.importFile(MINIMAL);
     await expect(preparation.importedCard()).toBeVisible();
     await expect(preparation.importedCard().getByText("import-minimal.yaml")).toBeVisible();

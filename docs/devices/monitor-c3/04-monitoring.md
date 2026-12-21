@@ -72,6 +72,7 @@ The generic component, its position, row navigation, the 30 s timeout, Back and 
 | C3-ECG-028 | HR parameter context menu: rows `HR` (value icon), `Alarm ON`, `Autolimits`, `VT/VF alarm ON`; `HR` highlighted at open; `HR` per C3-ECG-033; the three alarm rows are greyed without effect (C3-ALM-007). |
 | C3-ECG-029 | VT/VF surveillance in monitoring mode belongs to the deferred alarm system: no surveillance runs and no text of it appears; only the greyed context row `VT/VF alarm ON` (C3-ALM-007) is drawn. |
 | C3-ECG-035 | Every switch-on applies the setup profile to the display settings of this file: the leads of the fixed view, `ecg.amplitude`, `ecg.speedMmPerS`, `ecg.filter20Hz`, `ecg.qrsMarker`, `oximetry.speedMmPerS`, `co2.unit`, `co2.scaleMaxMmHg`, `co2.speedMmPerS`. Changes made in the context menus last until switch-off. |
+| C3-ECG-036 | Every shock the device delivers (Async, Sync, Auto Sync and AED; exactly the shocks that send `defibrillate`, C3-MAN-064) adds the shock artefact of the waveform engine to every ECG curve from the time of delivery, the pads lead `DE` included: the amplifier saturates at its rail for a short time and the trace returns to the isoline exponentially, with the polarity of the lead; a later shock restarts the artefact. The 20 Hz filter (C3-ECG-016) acts on it like on the rest of the curve. Internal discharges (C3-MAN-037 to C3-MAN-040, C3-AED-030, C3-AED-052) deliver no energy and draw none. The device draws only the shocks it delivered; the shock times stay on the device. | OQ-867 |
 
 ## SpO2, PR and pleth
 

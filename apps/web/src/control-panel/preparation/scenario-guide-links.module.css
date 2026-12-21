@@ -1,0 +1,25 @@
+/* The row of three text links under the upload (SI-71, SI-73): the look of the text links of the landing page. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--app-space-4);
+  align-items: center;
+  min-width: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ink);
+  outline-offset: var(--focus-ring-offset);
+}

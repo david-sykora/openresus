@@ -372,6 +372,16 @@ export class PreparationPage {
     return this.page.getByTestId("scenario-import-drop");
   }
 
+  /** The row of the three text links of the block (SI-71). */
+  public guideLinks(): Locator {
+    return this.page.getByTestId("scenario-import-links");
+  }
+
+  /** The three text links of the block, in the order of the row (SI-71). */
+  public guideLink(index: number): Locator {
+    return this.guideLinks().getByRole("link").nth(index);
+  }
+
   /** The alert of a file that cannot be used or of a refusal (SI-65, SI-66). */
   public importAlert(): Locator {
     return this.importBlock().getByRole("alert");

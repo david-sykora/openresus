@@ -38,78 +38,13 @@ validator returns it deep-frozen).
 ## File format
 
 One YAML map per file in `scenarios/`, validated by `ScenarioFileSchema` (strict; unknown keys are
-errors). Excerpt of [`scenarios/als-adult.yaml`](../../scenarios/als-adult.yaml):
-
-```yaml
-schemaVersion: 1
-id: als-adult
-version: 2
-title: # every text has this form; below only `en` is shown
-  en: ALS adult
-  cs: ALS dospělý
-  uk: ALS у дорослого
-summary: { en: "Man (62) collapsed during exertion. Ventricular fibrillation, ..." }
-briefing: { en: "A man of about 60 collapsed while working in the garden; ..." }
-category: arrest # arrest | rhythm | postRosc | trauma | child | newborn | breathing | neuro
-patientGroup: adult # adult | child | newborn
-patient:
-  sex: male
-  ageYears: 62
-  weightKg: 80
-  history: { en: "Ischaemic heart disease, ..." }
-clock: { en: since the collapse }
-transitionMode: auto # auto | ask, default auto
-estimatedMinutes: 25
-keyTasks: [first-shock, adrenaline, twelve-lead] # 0 to 4 task ids, tiles of the debriefing
-phases:
-  - id: vf-first-cycle
-    title: { en: VF – cycle 1 }
-    description: { en: "The patient is unconscious and pulseless, ..." }
-    patient: { rhythmId: vf-coarse } # rateBpm?, vitals? (partial numeric vitals), hemodynamics? (stable | unstable), pacedVitals?
-    tasks:
-      - id: first-shock
-        label: { en: First shock (at least 150 J) }
-        auto: { type: defibrillate, minEnergyJ: 150 }
-        deadlineMs: 120000
-    transitions:
-      - source: monitor
-        to: vf-second-cycle
-        label: { en: First shock }
-        condition: { type: defibrillate, minEnergyJ: 150 }
-      - source: time
-        to: asystole
-        deterioration: true
-        label: { en: 5 minutes in this phase without ROSC }
-        condition: { afterMs: 300000 }
-      - source: instructor
-        to: rosc
-        label: { en: Return of spontaneous circulation (ROSC) }
-  # ... vf-second-cycle, vf-after-second-shock, vf-after-third-shock, refractory-vf, rosc, post-rosc, handover, asystole
-extraTasks:
-  - id: communication
-    title: { en: Communication }
-    tasks:
-      - { id: leader-roles, label: { en: The team leader assigned roles } }
-```
-
-**Matchers (`auto`, and the `condition` of a `monitor` transition)** are tagged by `type`:
-
-- `defibrillate`, with at most one of `minEnergyJ` (1 to 360 J) and `minEnergyJPerKg` (multiplied by
-  `patient.weightKg` when the scenario is compiled) and an optional `synchronized`;
-- `syncChanged { on }`;
-- `pacingCaptured`;
-- `twelveLeadAcquired`;
-- `analysisStarted`.
-
-**Transitions** are tagged by `source` and the `condition` goes with it:
-
-| `source`     | `condition`                                        | Holds when                                                                                  |
-| ------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `monitor`    | an auto matcher                                    | the input whose item meets the matcher (an edge: it is not remembered)                      |
-| `task`       | `{ tasks: [ids] \| all, needs?: [ids] }`           | every named task (or every task of the phase, at least one) and every `needs` task is `met` |
-| `patient`    | `{ vital, below? \| above? (exactly one), forMs }` | the vital has been beyond the bound for `forMs` of scenario time                            |
-| `time`       | `{ afterMs }`                                      | the phase is `afterMs` old                                                                  |
-| `instructor` | none (an empty map)                                | never by itself; the instructor fires it with `fireTransition`                              |
+errors). The file holds the story of one patient: `schemaVersion: 1`, texts in `en`, `cs` and
+`uk`, the patient, 1 to 20 phases with their tasks and transitions, and the extra-task groups.
+The field reference is on one page, [`docs/scenarios/format.md`](../scenarios/format.md): every
+field with its type, its default and its limits, the five matchers, the five transition sources,
+the rhythm ids, the validator codes and two example files. Its reference section is written from
+the schema by `pnpm data:gen` (SI-17), so the schema stays the only place where a bound is
+written. A real file to copy is [`scenarios/als-adult.yaml`](../../scenarios/als-adult.yaml).
 
 Transitions are evaluated in file order and the first that holds wins. A transition may only lead to
 a later phase in file order, so a scenario has no loops; the instructor can still jump back with
@@ -433,8 +368,34 @@ the record stays the only source of truth.
 - **The file name.** It is stored as the browser gives it, without a path, cut to 120
   characters, and shown as text only; the extension is not checked. The chronology of the debriefing
   shows "Scenario imported from file <file name>" (SI-13).
-- **Out of scope.** A library, deleting or renaming imports, an editor, export from the app and
-  links from the app to the sample files do not exist.
+- **Out of scope.** A library, deleting or renaming imports, an editor and export from the app do
+  not exist. The setup links to the format page, to the built-in files and to the prompt for a
+  language model (SI-71).
+
+## Scenario authoring
+
+The page [`docs/scenarios/format.md`](../scenarios/format.md) is what an author reads to write a
+file: by hand or with a chat assistant. It holds the structure of the file, the generated reference,
+the examples, the validator codes and a prompt for a language model. Requirements of the family SI
+(the tests carry the IDs; there is no `conformance.md` for them):
+
+| ID    | Requirement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SI-16 | `docs/scenarios/format.md` covers, in this order: what a scenario is; the structure of the file; the text rule; the generated reference; the minimal and the full example; "Check a file"; the validator codes; "Generate a scenario with a language model". `docs/README.md` lists it under "Using it".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| SI-17 | The reference between the markers `<!-- scenario-format:begin (generated by pnpm data:gen) -->` and `<!-- scenario-format:end -->` is written by `pnpm data:gen`. It has one table per map and one row per field: name, type, required or optional with the default, values or range, and the rule of a refinement in words.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| SI-18 | The generated section lists the rhythm ids of the catalogue with their English names, the numeric vitals with their ranges and the limits outside the schema (tasks per file, size, YAML tokens, nesting, items per list, problems listed). Each value comes from the module that holds it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| SI-19 | `pnpm data:check` fails, naming the page, when the generated section is stale or when the codes in the hand-written validator table differ from `SCENARIO_ISSUE_CODES`. The generated text is stable under Prettier.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| SI-20 | `docs/scenarios/examples/full.yaml` uses every field path of `ScenarioFileSchema` at least once, with every text in three languages. A test walks the schema and names a path the file leaves out.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| SI-21 | The minimal and the full example pass the import with no error, the full one with no warning (server test beside SI-14). The page embeds both files verbatim.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| SI-22 | `pnpm scenario:check <file>...` (`apps/server/src/cli/scenario-check/`) applies the rules of the import (SI-02 to SI-04: the YAML source and its limits, the language rule, `validateScenario` with the references of the server, at most 20 problems and the count of the rest) and prints them as `<file>:<line>:<column>: <code> at <path> (<values>)`, the warnings with the word `warning`, and a last line per file (`valid`, `valid with <n> warnings`, `invalid`). It never writes a file and opens no database.                                                                                                                                                                                                                                                                  |
+| SI-23 | The exit code of `pnpm scenario:check` is 0 when every file is valid (warnings are allowed), 1 when a file is invalid, and 2 for no argument, a missing or unreadable file, or a file over 256 KiB, with the reason on the error output.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| SI-24 | The section "Check a file" of the format page says how to check a file without the repository (upload it in "Custom scenario" in the setup of a training) and with it (`pnpm scenario:check <file>`), points to the table of validator codes and says that the content is not checked clinically.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| SI-25 | The "File format" of this page is a summary that links to the format page; `scenarios/README.md`, `docs/user-guide.md` and the "Authoring guide" link to it.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| SI-26 | The section "Generate a scenario with a language model" of the format page gives the prompt in one fenced `text` block between `<!-- scenario-prompt:begin -->` and `<!-- scenario-prompt:end -->`. The prompt links the page by its absolute address and asks the model for the text of the page when it cannot open the link; asks for exactly one YAML document with nothing before or after it, no code fence, anchors, aliases or tags; requires `schemaVersion: 1`, rhythm ids from the page, texts of at most 200 characters, the limits of the page, transitions to later phases only and the languages the author names; and ends with a placeholder for the description. The section explains how to use it, to check the answer with "Check a file" and to review the content. |
+| SI-27 | `docs/scenarios/examples/prompt/` holds three answers to the prompt, saved as given (`adult-vf-arrest.yaml`, `child-trauma.yaml`, `bradycardia-pacing.yaml`), and `recording.json` with the SHA-256 of the prompt and the request of each answer.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| SI-28 | A server test imports each saved answer as it is: no error, the languages of its request (English; Czech; English, Czech and Ukrainian) and at least the matchers the request asks for (shocks; an energy per kilogram; `pacingCaptured` and `pacedVitals`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| SI-29 | The same test computes the SHA-256 of the prompt text (UTF-8, line ends `\n`, no white space at the end of the block) and fails with "the prompt changed: record the outputs again" when it is not the recorded one.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| SI-30 | No file names a product of a language model or of a chat assistant. The page says that the answers were written with the prompt as it stands and that every answer of a model must be checked.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ## Device actions a scenario needs
 
@@ -555,7 +516,7 @@ How to add or change a built-in scenario. A scenario is data. Nothing in the cod
 file needs a matcher the engine does not have; that is a change of the schema and the engine, not of
 a file.
 
-**1. Write the file.** Copy the closest file in [`scenarios/`](../../scenarios/) to
+**1. Write the file.** Read the [format page](../scenarios/format.md) first. Copy the closest file in [`scenarios/`](../../scenarios/) to
 `scenarios/<id>.yaml`. The id is kebab-case and unique. Write every text in English (`en`, first)
 and, for a built-in scenario, in Czech (`cs`) and Ukrainian (`uk`) next to it, in this order: a test
 over the built-in set fails when any text lacks a language of `TEXT_LOCALES` and names the scenario
@@ -649,8 +610,10 @@ to the repository (section "Import"). Differences from the steps above:
 - The content is not checked clinically: the author is responsible for it.
 
 The sample files [`import-minimal.yaml`](../scenarios/examples/import-minimal.yaml) (Czech only, one
-phase) and [`import-presets.yaml`](../scenarios/examples/import-presets.yaml) (the pattern below)
-are imported by a server test (SI-14).
+phase), [`full.yaml`](../scenarios/examples/full.yaml) (every field of the format, three languages)
+and [`import-presets.yaml`](../scenarios/examples/import-presets.yaml) (the pattern below) are
+imported by a server test (SI-14, SI-21). The page [`format.md`](../scenarios/format.md) describes
+the format of the file.
 
 ### A scenario as a set of presets
 

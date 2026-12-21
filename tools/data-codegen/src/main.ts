@@ -22,6 +22,8 @@ const input: CliInput = {
   system: createSystemAccess(repositoryRoot),
   format: (source: string): Promise<string> =>
     format(source, { ...prettierOptions, parser: "typescript" }),
+  formatMarkdown: (source: string): Promise<string> =>
+    format(source, { ...prettierOptions, parser: "markdown" }),
   writeOut: (line: string): void => {
     process.stdout.write(`${line}\n`);
   },

@@ -25,7 +25,7 @@ import type { CurveView } from "../screen/curve-view.js";
 import type { MachineFacts } from "./machine-facts.js";
 
 const ECG_STEP_MS = 4;
-const NO_FACTS: MachineFacts = { pulses: [], refractoryMs: undefined };
+const NO_FACTS: MachineFacts = { pulses: [], refractoryMs: undefined, shockTimesMs: [] };
 
 /** A patient snapshot the device applies at a session time. */
 interface Step {
@@ -199,12 +199,31 @@ describe("createDeviceHistory overlays", () => {
     ]);
   });
 
-  it("C3-L12-018 records no shock: the live curves of MonitorC3 draw none", () => {
+  it("C3-L12-018 C3-ECG-036 records no shock while the device has delivered none", () => {
     const history = createDeviceHistory();
     history.applyPatient(0, patient());
     history.applyMachine(3100, facts());
 
     expect(history.history.freeze(0).shockTimesMs).toEqual([]);
+  });
+
+  it("C3-L12-018 C3-ECG-036 records each shock once, with the time of its delivery", () => {
+    const history = createDeviceHistory();
+    history.applyPatient(0, patient());
+    history.applyMachine(3100, facts({ shockTimesMs: [3000] }));
+    history.applyMachine(6200, facts({ shockTimesMs: [3000, 6100] }));
+    history.applyMachine(6300, facts({ shockTimesMs: [3000, 6100] }));
+
+    expect(history.history.freeze(0).shockTimesMs).toEqual([3000, 6100]);
+  });
+
+  it("C3-L12-018 C3-ECG-036 a shock before the window still belongs to the window within the look-back, and one after its end does not", () => {
+    const history = createDeviceHistory();
+    history.applyPatient(0, patient());
+    history.applyMachine(1000, facts({ shockTimesMs: [500] }));
+    history.applyMachine(8000, facts({ shockTimesMs: [500, 5000, 12_000] }));
+
+    expect(history.history.freeze(1000).shockTimesMs).toEqual([500, 5000]);
   });
 });
 
@@ -378,6 +397,35 @@ describe("createDeviceHistory fidelity", () => {
     });
     expect(compared).toBe(2500);
     expect(Math.max(...(lead?.samples ?? [0]))).toBeGreaterThan(0.2);
+  }, 10_000);
+
+  it("C3-L12-018 C3-ECG-036 draws lead II of a 10 s window with two shocks as the live sampler drew it, within 1e-6 mV", () => {
+    const shocks = [22_500, 26_000];
+    const snapshot = patient({ rhythm: SINUS_60 });
+    const history = createDeviceHistory();
+    history.applyPatient(20_000, snapshot);
+    history.applyMachine(22_500, facts({ shockTimesMs: shocks.slice(0, 1) }));
+    history.applyMachine(26_000, facts({ shockTimesMs: shocks }));
+
+    const resampled = resampleSignal(history.history.freeze(20_000), {
+      t0Ms: 20_000,
+      count: 2500,
+      sampleRateHz: 250,
+    });
+    const lead = resampled.leads.at(1);
+    const live = createEcgSampler(
+      () => snapshot,
+      leadIiView(),
+      undefined,
+      () => shocks,
+    )(20_000, 2500);
+
+    expect(lead?.lead).toBe("II");
+    live.forEach((value, index) => {
+      expect(Math.abs((lead?.samples.at(index) ?? Number.NaN) - value)).toBeLessThan(1e-6);
+    });
+    // The rail of 4 mV stands 50 ms after the first shock.
+    expect(Math.abs(live.at((22_550 - 20_000) / ECG_STEP_MS) ?? 0)).toBeCloseTo(4, 6);
   }, 10_000);
 
   it("C3-L12-018 C3-PAC-038 gives the frozen pulses and captures the pacer delivered", () => {

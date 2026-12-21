@@ -1,0 +1,239 @@
+schemaVersion: 1
+id: bradycardia-pacing
+version: 1
+title:
+  en: "Symptomatic bradycardia with pacing"
+  cs: "Symptomatická bradykardie se stimulací"
+  uk: "Симптомна брадикардія зі стимуляцією"
+summary:
+  en: "A woman with a third-degree AV block is dizzy and hypotensive. Atropine does not help; transcutaneous pacing captures the heart and the pressure rises."
+  cs: "Žena s AV blokádou třetího stupně má závrať a nízký tlak. Atropin nepomůže; transkutánní stimulace zachytí srdce a tlak stoupne."
+  uk: "Жінка з АВ-блокадою третього ступеня має запаморочення й низький тиск. Атропін не допомагає; черезшкірна стимуляція захоплює серце, і тиск зростає."
+briefing:
+  en: "A woman of 72 is dizzy and pale at home. Her heart rate is 32 per minute and her blood pressure is low. You arrive with a monitor and a defibrillator with pacing."
+  cs: "Žena (72 let) je doma bledá a má závrať. Srdeční frekvence je 32 za minutu a tlak je nízký. Přijíždíte s monitorem a defibrilátorem se stimulací."
+  uk: "Жінка 72 років удома бліда, у неї паморочиться голова. Частота серцевих скорочень 32 за хвилину, тиск низький. Ви прибуваєте з монітором і дефібрилятором зі стимуляцією."
+category: rhythm
+patientGroup: adult
+patient:
+  sex: female
+  ageYears: 72
+  weightKg: 65
+  history:
+    en: "Hypertension and tiredness for several days."
+    cs: "Hypertenze a několik dní únava."
+    uk: "Гіпертензія та кілька днів втома."
+clock:
+  en: "since arrival"
+  cs: "od příjezdu"
+  uk: "від моменту прибуття"
+transitionMode: ask
+estimatedMinutes: 15
+keyTasks: [give-atropine, start-pacing, check-capture]
+phases:
+  - id: bradycardia
+    title:
+      en: "Symptomatic bradycardia"
+      cs: "Symptomatická bradykardie"
+      uk: "Симптомна брадикардія"
+    description:
+      en: "Awake, pale and dizzy, a third-degree AV block at 32 per minute with low blood pressure. The team examines her and gives atropine."
+      cs: "Při vědomí, bledá se závratí, AV blokáda třetího stupně 32 za minutu a nízký tlak. Tým ji vyšetří a podá atropin."
+      uk: "При свідомості, бліда, з запамороченням, АВ-блокада третього ступеня 32 за хвилину й низький тиск. Команда обстежує її та вводить атропін."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 32
+      vitals:
+        hr: 32
+        spo2: 90
+        systolic: 74
+        diastolic: 40
+        rr: 22
+        etco2: 32
+      hemodynamics: unstable
+      pacedVitals:
+        systolic: 108
+        diastolic: 64
+        spo2: 96
+    tasks:
+      - id: assess-abcde
+        label:
+          en: "Assess the patient with ABCDE"
+          cs: "Vyšetřit pacientku postupem ABCDE"
+          uk: "Обстежити пацієнтку за схемою ABCDE"
+        deadlineMs: 60000
+      - id: record-12-lead
+        label:
+          en: "Record a 12-lead ECG"
+          cs: "Zaznamenat 12svodové EKG"
+          uk: "Записати 12-канальну ЕКГ"
+        auto:
+          type: twelveLeadAcquired
+        deadlineMs: 180000
+      - id: give-atropine
+        label:
+          en: "Give atropine"
+          cs: "Podat atropin"
+          uk: "Ввести атропін"
+        note:
+          en: "Atropine has no effect: the rate stays at 32 per minute."
+          cs: "Atropin nemá účinek: frekvence zůstává 32 za minutu."
+          uk: "Атропін не діє: частота лишається 32 за хвилину."
+        deadlineMs: 180000
+    transitions:
+      - source: task
+        to: atropine-failed
+        label:
+          en: "Atropine given"
+          cs: "Atropin podán"
+          uk: "Атропін уведено"
+        condition:
+          tasks: [give-atropine]
+      - source: monitor
+        to: paced
+        label:
+          en: "Pacing captures the heart"
+          cs: "Stimulace zachytí srdce"
+          uk: "Стимуляція захоплює серце"
+        condition:
+          type: pacingCaptured
+      - source: instructor
+        to: atropine-failed
+        label:
+          en: "The instructor lets atropine fail"
+          cs: "Instruktor nechá atropin selhat"
+          uk: "Інструктор дозволяє атропіну не подіяти"
+        condition: {}
+  - id: atropine-failed
+    title:
+      en: "Atropine does not help"
+      cs: "Atropin nepomáhá"
+      uk: "Атропін не допомагає"
+    description:
+      en: "The rate stays at 32 per minute and the pressure falls. The team starts transcutaneous pacing and looks for capture."
+      cs: "Frekvence zůstává 32 za minutu a tlak klesá. Tým zahájí transkutánní stimulaci a hledá záchyt."
+      uk: "Частота лишається 32 за хвилину, тиск падає. Команда починає черезшкірну стимуляцію й шукає захоплення."
+    patient:
+      rhythmId: av-block-3
+      rateBpm: 32
+      vitals:
+        hr: 32
+        spo2: 89
+        systolic: 72
+        diastolic: 38
+        rr: 22
+        etco2: 31
+      hemodynamics: unstable
+      pacedVitals:
+        systolic: 108
+        diastolic: 64
+        spo2: 96
+    tasks:
+      - id: apply-pads
+        label:
+          en: "Apply the pacing pads"
+          cs: "Nalepit stimulační elektrody"
+          uk: "Наклеїти електроди для стимуляції"
+        deadlineMs: 120000
+      - id: start-pacing
+        label:
+          en: "Start pacing and reach capture"
+          cs: "Zahájit stimulaci a dosáhnout záchytu"
+          uk: "Почати стимуляцію й досягти захоплення"
+        auto:
+          type: pacingCaptured
+        deadlineMs: 300000
+    transitions:
+      - source: monitor
+        to: paced
+        label:
+          en: "Pacing captures the heart"
+          cs: "Stimulace zachytí srdce"
+          uk: "Стимуляція захоплює серце"
+        condition:
+          type: pacingCaptured
+      - source: instructor
+        to: paced
+        label:
+          en: "The instructor lets pacing capture"
+          cs: "Instruktor nechá stimulaci zachytit"
+          uk: "Інструктор дозволяє стимуляції захопити серце"
+        condition: {}
+  - id: paced
+    title:
+      en: "Paced and stable"
+      cs: "Stimulovaná a stabilní"
+      uk: "Стимульована й стабільна"
+    description:
+      en: "Pacing captures the heart and the blood pressure rises. The team checks the pulse for every paced beat and prepares the handover."
+      cs: "Stimulace zachytává srdce a tlak stoupá. Tým ověří pulz při každém stimulovaném stahu a připraví předání."
+      uk: "Стимуляція захоплює серце, тиск зростає. Команда перевіряє пульс на кожне стимульоване скорочення й готує передачу."
+    patient:
+      rhythmId: paced
+      rateBpm: 70
+      vitals:
+        hr: 70
+        spo2: 96
+        systolic: 108
+        diastolic: 64
+        rr: 18
+        etco2: 36
+    tasks:
+      - id: check-capture
+        label:
+          en: "Check the pulse for every paced beat"
+          cs: "Ověřit pulz při každém stimulovaném stahu"
+          uk: "Перевірити пульс на кожне стимульоване скорочення"
+      - id: analgesia
+        label:
+          en: "Consider analgesia and sedation for pacing"
+          cs: "Zvážit analgezii a sedaci při stimulaci"
+          uk: "Розглянути знеболення та седацію при стимуляції"
+    transitions:
+      - source: task
+        to: handover
+        label:
+          en: "Capture checked"
+          cs: "Záchyt ověřen"
+          uk: "Захоплення перевірено"
+        condition:
+          tasks: [check-capture]
+      - source: instructor
+        to: handover
+        label:
+          en: "The instructor hands the patient over"
+          cs: "Instruktor předá pacientku"
+          uk: "Інструктор передає пацієнтку"
+        condition: {}
+  - id: handover
+    title:
+      en: "Handover"
+      cs: "Předání"
+      uk: "Передача"
+    description:
+      en: "The patient is stable with pacing and goes to hospital. The scenario ends."
+      cs: "Pacientka je stabilní se stimulací a míří do nemocnice. Scénář končí."
+      uk: "Пацієнтка стабільна зі стимуляцією й прямує до лікарні. Сценарій завершено."
+    patient:
+      rhythmId: paced
+      rateBpm: 70
+      hemodynamics: stable
+    tasks: []
+    transitions: []
+extraTasks:
+  - id: team-work
+    title:
+      en: "Teamwork"
+      cs: "Týmová práce"
+      uk: "Робота в команді"
+    tasks:
+      - id: team-leader
+        label:
+          en: "The team leader is named"
+          cs: "Vedoucí týmu je určen"
+          uk: "Лідера команди визначено"
+      - id: structured-handover
+        label:
+          en: "The handover is structured and complete"
+          cs: "Předání je strukturované a úplné"
+          uk: "Передача структурована й повна"

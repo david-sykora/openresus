@@ -6,6 +6,8 @@ import { createFakeClock } from "@openresus/device-sdk";
 import { monitorD3FactoryProfile } from "@openresus/protocol";
 import type { MonitorD3SetupProfile, MonitorD3Mode } from "@openresus/protocol";
 
+import { withTrace } from "../monitoring/ecg-trace.js";
+import { cabledPatient } from "../monitoring/patient.test-support.js";
 import {
   ManualScheduler,
   installCanvasStub,
@@ -172,6 +174,32 @@ describe("MonitorD3 waveform sweeps", () => {
       ["pleth", true],
       ["co2", true],
     ]);
+  });
+
+  it("D3-ECG-249 the sampler of an ECG row reads the shock times of its source at every request: a shock that comes later is drawn from its time on", () => {
+    const [shocks, setShocks] = createSignal<readonly number[]>([]);
+    render(() => (
+      <WaveformSweeps
+        rows={rowsFor("monitor")}
+        colours={FULL}
+        clock={createFakeClock(0)}
+        scheduler={new ManualScheduler()}
+        ecg={{
+          patient: () => cabledPatient(),
+          trace: () => withTrace([], "II", 0),
+          shocks,
+        }}
+      />
+    ));
+    const sample = vi
+      .mocked(sweepConfigOf)
+      .mock.calls.map(([spec]) => spec)
+      .find((spec) => spec.kind === "ecg1")?.sample;
+    const railAt = (atMs: number): number => Math.abs(sample?.(atMs, 1).at(0) ?? 0);
+    expect(railAt(30_050)).not.toBe(4);
+    setShocks([30_000]);
+    expect(railAt(30_050)).toBe(4);
+    expect(railAt(29_900)).not.toBe(4);
   });
 
   it("D3-SCR-087 D3-SCR-030 the traces take the colour tokens of the palette: ECG, SpO2 and CO2", () => {

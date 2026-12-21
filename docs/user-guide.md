@@ -138,8 +138,10 @@ In the section **Scenario** you choose one of the built-in scenarios or stay in 
 - **A scenario of your own** can be uploaded into this training from a YAML file (**Custom scenario**,
   **Upload a .yaml file**, or drop the file; at most 256 KiB). The app checks the format and lists every
   problem if the file cannot be used (**The file cannot be used**); it does not check the clinical
-  content, and the file applies to this training only. The format is described in
-  [`scenarios/README.md`](../scenarios/README.md).
+  content, and the file applies to this training only. The format is described on
+  [one page](scenarios/format.md), which also explains how to check a file and gives a prompt for
+  writing one with a chat assistant. Three links under the upload lead to that page, to the built-in
+  scenarios as patterns and to the prompt.
 
 The scenario can be changed until the run starts.
 

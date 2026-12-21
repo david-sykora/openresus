@@ -2,6 +2,7 @@ import { dischargeAed } from "./aed-discharge.js";
 import { changeAed } from "./aed-draft.js";
 import { electrodesOk } from "./aed-electrodes.js";
 import { toNote } from "./aed-phases.js";
+import { withShockTime } from "./shock-times.js";
 import { change, emit } from "./therapy-draft.js";
 import { startTherapyTimer, stopTherapyTimer } from "./therapy-effects.js";
 import { aedShockText } from "./therapy-log.js";
@@ -55,7 +56,10 @@ function deliverAedShock(draft: Draft, input: TherapyInput): Draft {
     return draft;
   }
   const shockNumber = shockCount + 1;
-  const discharged = change(dischargeAed(draft, input), { shockCount: shockNumber });
+  const discharged = change(dischargeAed(draft, input), {
+    shockCount: shockNumber,
+    shockTimesMs: withShockTime(draft.state.shockTimesMs, input.nowMs),
+  });
   return emit(
     toNote(discharged, input, "shockPerformed"),
     { kind: "shock", energyJ: aedEnergyJ, synchronized: false, shockNumber },

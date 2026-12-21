@@ -94,6 +94,8 @@ export interface ScreenModel {
   readonly pacerMarkers: Accessor<PacerMarkers>;
   /** The pacing overlay of the pacer, read by the samplers of the curves when a frame asks (C3-PAC-038). */
   readonly pacing: Accessor<PacingOverlay | undefined>;
+  /** The clock times of the shocks the device delivered, read by the ECG samplers when a frame asks (C3-ECG-036). */
+  readonly shockTimes: Accessor<readonly number[]>;
   /** What the areas contribute: texts of the instruction line and the fields (C3-MSG-019, C3-MSG-020). */
   readonly hooks: Accessor<AreaHooks>;
   /** What the diagnostic ECG draws; `open` is false while it is closed (C3-L12-008). */
@@ -252,6 +254,15 @@ function ecg12Memo(sources: ScreenSources): Accessor<Ecg12Display> {
   );
 }
 
+/** The sources of the grid of the diagnostic ECG (C3-L12-018, C3-L12-026). */
+function ecg12SourcesOf(sources: ScreenSources): Ecg12Sources {
+  return {
+    history: sources.signalHistory,
+    coveredFromMs: sources.historyCoveredFromMs,
+    window: sources.ecg12Window,
+  };
+}
+
 function highlightOf(menu: MenuModel | undefined): FieldId | undefined {
   return menu?.kind === "highlight" || menu?.kind === "context" ? menu.field : undefined;
 }
@@ -309,6 +320,7 @@ export function createScreenModel(sources: ScreenSources): ScreenModel {
     pacerMarkers: pacerMarkersMemo(sources),
     patient: () => sources.snapshot().context.patient,
     pacing: () => sources.snapshot().context.pacer.overlay,
+    shockTimes: () => sources.snapshot().context.therapy.shockTimesMs,
     nowMs: createMemo(() => {
       sources.tick();
       return sources.snapshot().context.clock.now();
@@ -316,10 +328,6 @@ export function createScreenModel(sources: ScreenSources): ScreenModel {
     highlightedField: createMemo(() => highlightOf(menu())),
     hooks: createMemo(() => sources.snapshot().context.hooks),
     ecg12: ecg12Memo(sources),
-    ecg12Sources: {
-      history: sources.signalHistory,
-      coveredFromMs: sources.historyCoveredFromMs,
-      window: sources.ecg12Window,
-    },
+    ecg12Sources: ecg12SourcesOf(sources),
   };
 }

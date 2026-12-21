@@ -136,7 +136,7 @@ describe("MonitorG1 ECG sampler", () => {
     expect(Math.max(...samples)).toBeGreaterThan(0.5);
   });
 
-  it("G1-ECG-008 the trace carries no artefact: compressions, motion, noise and the other flags change no sample", () => {
+  it("G1-ECG-008 the trace carries no artefact of the patient flags: compressions, motion, noise and the other flags change no sample", () => {
     const quiet = createEcgSampler(reading(monitoredPatient()))(2000, 500);
     const disturbed = createEcgSampler(
       reading(
@@ -146,6 +146,77 @@ describe("MonitorG1 ECG sampler", () => {
       ),
     )(2000, 500);
     expect(disturbed).toEqual(quiet);
+  });
+
+  describe("the shock artefact", () => {
+    const SHOCK_MS = 30_000;
+    const RAIL_MV = 4;
+    const patient = monitoredPatient();
+
+    it("G1-ECG-011 a sample 50 ms after a shock stands at the rail, and one before the shock is as it is without a shock", () => {
+      const sampler = createEcgSampler(reading(patient), undefined, () => [SHOCK_MS]);
+
+      expect(Math.abs(sampler(SHOCK_MS + 50, 1).at(0) ?? 0)).toBe(RAIL_MV);
+      expect(sampler(SHOCK_MS - 500, 100)).toEqual(
+        createEcgSampler(reading(patient))(SHOCK_MS - 500, 100),
+      );
+    });
+
+    it("G1-ECG-011 the rail lasts 150 ms, then the trace returns exponentially to the signal", () => {
+      const sampler = createEcgSampler(reading(patient), undefined, () => [SHOCK_MS]);
+      const plain = createEcgSampler(reading(patient));
+
+      expect(sampler(SHOCK_MS, 37).every((value) => Math.abs(value) === RAIL_MV)).toBe(true);
+      expect(Math.abs(sampler(SHOCK_MS + 160, 1).at(0) ?? 0)).not.toBe(RAIL_MV);
+      sampler(SHOCK_MS + 6000, 50).forEach((value, index) => {
+        expect(Math.abs(value - (plain(SHOCK_MS + 6000, 50).at(index) ?? 0))).toBeLessThan(1e-3);
+      });
+    });
+
+    it("G1-ECG-011 the latest shock restarts the artefact from its own time", () => {
+      const sampler = createEcgSampler(reading(patient), undefined, () => [
+        SHOCK_MS,
+        SHOCK_MS + 1000,
+      ]);
+
+      expect(Math.abs(sampler(SHOCK_MS + 1050, 1).at(0) ?? 0)).toBe(RAIL_MV);
+    });
+
+    it("G1-ECG-011 the shock times are read for every request", () => {
+      const times: number[] = [];
+      const sampler = createEcgSampler(reading(patient), undefined, () => times);
+
+      const before = sampler(SHOCK_MS, 5);
+      times.push(SHOCK_MS);
+      const after = sampler(SHOCK_MS, 5);
+
+      expect(before).not.toEqual(after);
+      expect(after.every((value) => Math.abs(value) === RAIL_MV)).toBe(true);
+    });
+
+    it("G1-ECG-011 G1-PAC-008 the shock and the pacing add up: both overlays reach the engine", () => {
+      const sampler = createEcgSampler(
+        reading(patient),
+        () => overlayOf(true),
+        () => [SHOCK_MS],
+      );
+
+      expect(Math.abs(sampler(SHOCK_MS + 50, 1).at(0) ?? 0)).toBe(RAIL_MV);
+    });
+
+    it("G1-ECG-011 the trace sampler of the sweep passes the shocks to the ECG only", () => {
+      const ecg = samplerOf("ecg", reading(patient), ECG_SAMPLE_RATE_HZ, undefined, () => [
+        SHOCK_MS,
+      ]);
+      const pleth = samplerOf("pleth", reading(patient), PLETH_SAMPLE_RATE_HZ, undefined, () => [
+        SHOCK_MS,
+      ]);
+
+      expect(Math.abs(ecg(SHOCK_MS + 50, 1).at(0) ?? 0)).toBe(RAIL_MV);
+      expect(pleth(SHOCK_MS + 50, 5)).toEqual(
+        samplerOf("pleth", reading(patient), PLETH_SAMPLE_RATE_HZ)(SHOCK_MS + 50, 5),
+      );
+    });
   });
 
   it("G1-ECG-004 G1-PLT-001 OQ-2606 the ECG is lead II of the rhythm descriptor alone: the pathology of the snapshot is not read", () => {

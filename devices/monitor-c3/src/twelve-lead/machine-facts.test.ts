@@ -11,6 +11,7 @@ describe("C3-L12-018 what the history reads from the machine", () => {
     expect(machineFactsOf(snapshotOf(harness).context)).toEqual({
       pulses: [],
       refractoryMs: undefined,
+      shockTimesMs: [],
     });
   });
 
@@ -26,5 +27,14 @@ describe("C3-L12-018 what the history reads from the machine", () => {
     expect(facts.pulses.length).toBeGreaterThan(1);
     expect(facts.refractoryMs).toBe(context.pacer.overlay?.refractoryMs);
     expect(facts.refractoryMs).toBeGreaterThan(0);
+  });
+});
+
+describe("C3-ECG-036 the shocks the history reads from the machine", () => {
+  it("C3-ECG-036 C3-L12-018 the shock times of the therapy state are the facts, the same list", () => {
+    const harness = ecg12Rig(ECG12_PATIENT);
+    const { context } = snapshotOf(harness);
+
+    expect(machineFactsOf(context).shockTimesMs).toBe(context.therapy.shockTimesMs);
   });
 });

@@ -76,6 +76,7 @@ Conventions. Texts in backticks are exact screen texts (MD-1, MD-15). "Window me
 | B8-ECG-054 | `Va Lead Position` shows `V1`; touching it, `ECG Source` or `All ECG Waveforms` shows the Not Implemented notice (11) and leaves the menu as it is. `Update Lead Set` is greyed without effect: the lead set follows the server. | OQ-1156 |
 | B8-ECG-055 | `12 Lead Analysis` opens the 12-lead analysis of 10. | - |
 | B8-ECG-056 | The submenu tabs `ST`, `QT`, `Arrhythmia` and the tabs `Advanced` and `PVC/SVC Alarms` show the Not Implemented notice (11); the menu stays on the current tab. The `HR/PR Alarms` tab belongs to 05 (B8-ALM-180). | - |
+| B8-ECG-057 | The monitor draws no shock artefact: it has no therapy and does not learn of a shock that another device delivered to the patient, so no ECG row carries the shock overlay of the waveform engine. | OQ-1498 |
 
 ## SpO2
 

@@ -24,6 +24,21 @@ curl http://127.0.0.1:3000/api/health
 `SIGINT` and `SIGTERM` close the server gracefully: it stops accepting connections, lets in-flight
 requests finish and exits. After 10 s the remaining connections are cut off and the exit code is 1.
 
+## Check a scenario file
+
+```sh
+pnpm scenario:check scenarios/als-adult.yaml my-scenario.yaml
+```
+
+The command checks scenario files with exactly the rules of the import in the setup of a training
+(`domain/scenarios/scenario-import.ts`): the YAML source and its limits, the language rule and
+`validateScenario` with the references of the patient model. It reads the files and writes nothing;
+it opens no database. A problem is one line, `<file>:<line>:<column>: <code> at <path> (<values>)`
+(line and column for a YAML error only), a warning has the word `warning` after the file, and the
+last line of a file is `valid`, `valid with <n> warnings` or `invalid`. Exit code 0: every file is
+valid; 1: a file has problems; 2: no file named, or a file is missing, unreadable or over 256 KiB.
+The format is described in [`docs/scenarios/format.md`](../../docs/scenarios/format.md).
+
 ## Variables
 
 `OPENRESUS_DB_PATH` and `PUBLIC_ORIGIN` are required; the other variables have defaults.
@@ -137,6 +152,7 @@ src/
   security/   Production secure random source (`node:crypto`), used by main.ts only
   storage/    SQLite repositories and migrations (the only place with SQL)
   bundle/     Build of the production bundle (`pnpm build:server`), not part of the server
+  cli/        Commands that run beside the server: `pnpm scenario:check` (below)
   bootstrap.ts  Wires configuration, clocks, random sources, storage, expiry
               timer, logger and server
   main.ts       Process entry point (`pnpm dev:server`)

@@ -254,7 +254,8 @@ describe("SX-64 the locked group", () => {
       expect(item.querySelector("svg[data-icon='lock']")?.getAttribute("width")).toBe("16");
       expect(item.querySelector("button, a")).toBeNull();
     }
-    expect(screen.queryAllByRole("link")).toHaveLength(0);
+    // The only links of the list are the three of the block "Custom scenario" (SI-71).
+    expect(screen.queryAllByRole("link")).toHaveLength(3);
     expect(declarationsOf(LIST, ".lockedRow").get("min-height")).toBe("var(--control-md)");
     expect(declarationsOf(LIST, ".lockedRow").get("color")).toBe("var(--color-ink-muted)");
   });

@@ -1,3 +1,7 @@
+import { SCENARIO_ISSUE_CODES } from "@openresus/scenario-engine/authoring";
+
+import { BEGIN_MARKER, END_MARKER, FORMAT_PAGE_PATH } from "./scenario-format-page.js";
+
 /** Test data: a small, valid catalogue as YAML and message catalogues, as files of a repository. */
 
 /** One valid rhythm entry as YAML list text; `id` and `labelKey` can be changed. */
@@ -82,6 +86,37 @@ extraTasks: []
 `;
 }
 
+/** The codes of the validator, for the hand-written table of the page. */
+export const ISSUE_CODES: readonly string[] = SCENARIO_ISSUE_CODES;
+
+/**
+ * The format page as the tests start with it: a line before and after the generated section, which
+ * is empty, and the table of the validator codes. The codes of the table can be changed.
+ */
+export function formatPageFixture(codes: readonly string[] = ISSUE_CODES): string {
+  const rows = codes.map((code) => `| \`${code}\` | error | A problem. |`).join("\n");
+  return [
+    "# Scenario file format",
+    "",
+    "Hand-written text before the section.",
+    "",
+    BEGIN_MARKER,
+    "",
+    END_MARKER,
+    "",
+    "## Validator codes",
+    "",
+    "| Code | Kind | What it means |",
+    "| --- | --- | --- |",
+    rows,
+    "",
+    "## After the table",
+    "",
+    "| `notACode` | in a table of another section |",
+    "",
+  ].join("\n");
+}
+
 /** A repository with one rhythm, one preset, one scenario and the English and Czech catalogues. */
 export function fixtureFiles(): Record<string, string> {
   return {
@@ -90,6 +125,9 @@ export function fixtureFiles(): Record<string, string> {
     "packages/physiology/data/presets/quick.yaml": presetYaml(),
     "packages/i18n/locales/en/physiology.json": physiologyJson(),
     "packages/i18n/locales/cs/physiology.json": physiologyJson(),
+    [FORMAT_PAGE_PATH]: formatPageFixture(),
+    "docs/scenarios/examples/import-minimal.yaml": "# minimal\nschemaVersion: 1\n",
+    "docs/scenarios/examples/full.yaml": "# full\nschemaVersion: 1\n",
   };
 }
 

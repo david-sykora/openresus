@@ -1,9 +1,6 @@
-/**
- * Most items one list of a file may have before the validator sees it (SI-04). The longest list
- * of `ScenarioFileSchema`, the phases, has at most 20; a list between the two limits still gets
- * the full list of problems from the validator.
- */
-export const MAX_LIST_ITEMS = 50;
+import { MAX_LIST_ITEMS } from "@openresus/scenario-engine";
+
+export { MAX_LIST_ITEMS };
 
 /**
  * Finds the first list that is longer than {@link MAX_LIST_ITEMS}. The validator reports several

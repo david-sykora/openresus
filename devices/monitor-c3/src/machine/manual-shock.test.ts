@@ -537,3 +537,48 @@ describe("the On key and the other keys in manual mode", () => {
     expect(therapyOf(harness)).toMatchObject({ phase: before.phase, energyJ: before.energyJ });
   });
 });
+
+describe("the shock times that the curves draw", () => {
+  it("C3-ECG-036 an Async shock records its delivery time, the time of the defibrillate action, and not before the energy is delivered", () => {
+    const harness = readyRig();
+    press(harness, "shock");
+    harness.clock.advanceBy(199);
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+    harness.clock.advanceBy(1);
+    expect(therapyOf(harness).shockTimesMs).toEqual([harness.clock.now()]);
+    expect(defibrillations(harness)).toMatchObject([{ at: harness.clock.now() }]);
+  });
+
+  it("C3-ECG-036 every delivered shock adds its time, oldest first", () => {
+    const harness = asyncRig();
+    const times: number[] = [];
+    for (let shock = 1; shock <= 3; shock += 1) {
+      chargeToReady(harness);
+      hold(harness, "shock", 200);
+      times.push(harness.clock.now());
+      harness.clock.advanceBy(3000);
+    }
+    expect(therapyOf(harness).shockTimesMs).toEqual(times);
+  });
+
+  it("C3-ECG-036 a release within the hold, Cancel and the discharge after 30 s deliver no energy and record no time", () => {
+    const harness = readyRig();
+    press(harness, "shock");
+    harness.clock.advanceBy(150);
+    release(harness, "shock");
+    click(harness, "soft7");
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+    chargeToReady(harness);
+    harness.clock.advanceBy(30_000);
+    expect(therapyOf(harness).phase).toBe("idle");
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+  });
+
+  it("C3-ECG-036 C3-MAN-040 a press refused for the impedance records no time", () => {
+    const harness = readyRig();
+    sendPatient(harness, monitoredPatient(PADS_OFF));
+    hold(harness, "shock", 500);
+    expect(therapyOf(harness).note).toBe("shockAborted");
+    expect(therapyOf(harness).shockTimesMs).toEqual([]);
+  });
+});
